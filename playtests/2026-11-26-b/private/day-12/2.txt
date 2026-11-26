@@ -1,0 +1,1 @@
+Hearthkeepers's order TackleIssue { region: 2, issue: 29, turns: 8, knowledge: 5 } was void: no such issue.

@@ -1,0 +1,19 @@
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 437 → 413).
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 416 → 392).
+The Lantern Co-op campaigned against the Ministry of Continuity in Dunmere (grip 409 → 402).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Dunmere (grip 457 → 450).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 413 → 406).
+Hearthkeepers campaigned against the Patronage in Dunmere (grip 392 → 385).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 402 → 388).
+Creditor House raided Northside Assembly: froze 0 credit.
+Creditor House raided The Lantern Co-op: froze 8 credit.
+Creditor House raided Hearthkeepers: froze 11 credit.
+The Watch raided Northside Assembly: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (13 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (31 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (17 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 0 knowledge and 13 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 22 knowledge and 12 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 1 knowledge and 1 supplies.
+Hearthkeepers ran out of food; 2 members drifted away.

@@ -1,0 +1,21 @@
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 379 → 370).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 370 → 364).
+Northside Assembly campaigned against the Ministry of Continuity in Coldwater (grip 313 → 306).
+Creditor House raided Northside Assembly: froze 10 credit.
+Creditor House raided The Lantern Co-op: froze 8 credit.
+Creditor House raided Hearthkeepers: froze 8 credit.
+Creditor House raided Saltroad Commune: froze 15 credit.
+The Watch raided The Lantern Co-op: arrested 2 members.
+The Watch raided Seedbank Circle: arrested 21 members.
+The Patronage raided Northside Assembly: bought off a leader (11 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (12 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (18 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (53 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 3 knowledge and 9 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 24 knowledge and 6 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 4 knowledge and 9 supplies.
+The Ministry of Continuity raided The Quiet Mill: confiscated 12 knowledge and 20 supplies.
+The Ministry of Continuity raided Saltroad Commune: confiscated 14 knowledge and 34 supplies.
+Morale is collapsing in The Lantern Co-op; 1 members left.
+Morale is collapsing in Northside Assembly; 2 members left.

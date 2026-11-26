@@ -1,0 +1,24 @@
+In Dunmere, The Quiet Mill and Northside Assembly solved a tier-3 issue needing Organisers together.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 358 → 334).
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 337 → 313).
+The Lantern Co-op campaigned against Creditor House in Dunmere (grip 402 → 398).
+The Lantern Co-op campaigned against the Ministry of Continuity in Dunmere (grip 340 → 336).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Dunmere (grip 398 → 391).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 334 → 327).
+Hearthkeepers campaigned against the Patronage in Dunmere (grip 313 → 309).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 336 → 322).
+0 disillusioned members left Northside Assembly for Hearthkeepers.
+Creditor House raided Northside Assembly: froze 8 credit.
+Creditor House raided The Lantern Co-op: froze 7 credit.
+Creditor House raided Hearthkeepers: froze 8 credit.
+The Watch raided Northside Assembly: arrested 4 members.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (14 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (16 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (26 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 0 knowledge and 8 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 18 knowledge and 7 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 1 knowledge and 0 supplies.
+Hearthkeepers ran out of food; 7 members drifted away.
+3 of 4 regions have slipped the Concord's grip. The Accord is put to ratification.

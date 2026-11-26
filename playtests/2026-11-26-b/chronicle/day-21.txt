@@ -1,0 +1,14 @@
+In Brinemouth, Saltroad Commune and Seedbank Circle solved a tier-5 issue needing Mutualists together.
+In Brinemouth, The Quiet Mill solved a tier-4 issue needing Growers.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 410 → 406).
+Hearthkeepers campaigned against Creditor House in Dunmere (grip 530 → 521).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 444 → 437).
+Hearthkeepers campaigned against the Patronage in Dunmere (grip 423 → 416).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 418 → 409).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 521 → 457).
+Creditor House raided Hearthkeepers: froze 15 credit.
+The Patronage raided Northside Assembly: bought off a leader (16 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (18 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (35 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 4 knowledge and 13 supplies.

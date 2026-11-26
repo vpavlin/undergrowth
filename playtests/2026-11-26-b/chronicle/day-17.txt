@@ -1,0 +1,17 @@
+In Brinemouth, Saltroad Commune and Seedbank Circle solved a tier-3 issue needing Makers together.
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 550 → 526).
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 573 → 549).
+The Lantern Co-op campaigned against the Ministry of Continuity in Dunmere (grip 541 → 537).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 537 → 508).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 549 → 540).
+Hearthkeepers campaigned against the Patronage in Dunmere (grip 526 → 519).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 417 → 410).
+Northside Assembly campaigned against Creditor House in Ashford (grip 637 → 581).
+Creditor House raided Northside Assembly: froze 16 credit.
+Creditor House raided The Lantern Co-op: froze 3 credit.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Watch raided Northside Assembly: arrested 4 members.
+The Patronage raided Northside Assembly: bought off a leader (24 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (34 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 13 knowledge and 13 supplies.

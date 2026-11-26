@@ -1,0 +1,14 @@
+In Dunmere, The Lantern Co-op and The Quiet Mill solved a tier-2 issue needing Archivists together.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Dunmere (grip 689 → 677).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 508 → 496).
+Hearthkeepers campaigned against the Patronage in Dunmere (grip 487 → 480).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 476 → 462).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 677 → 616).
+Creditor House raided Hearthkeepers: froze 22 credit.
+The Watch raided Northside Assembly: arrested 4 members.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (22 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (29 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (44 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 6 knowledge and 13 supplies.

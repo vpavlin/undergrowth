@@ -1,0 +1,16 @@
+In Brinemouth, Saltroad Commune and Seedbank Circle solved a tier-4 issue needing Organisers together.
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 459 → 435).
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 400 → 381).
+The Lantern Co-op campaigned against the Ministry of Continuity in Coldwater (grip 342 → 335).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 335 → 316).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 435 → 426).
+Hearthkeepers campaigned against the Patronage in Coldwater (grip 381 → 372).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 360 → 351).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 351 → 278).
+Creditor House raided Northside Assembly: froze 11 credit.
+Creditor House raided The Lantern Co-op: froze 9 credit.
+Creditor House raided The Quiet Mill: froze 16 credit.
+The Watch raided Northside Assembly: arrested 5 members.
+The Patronage raided Northside Assembly: bought off a leader (32 trust lost).
+The Patronage raided Seedbank Circle: bought off a leader (28 trust lost).
