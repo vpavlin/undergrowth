@@ -1,0 +1,21 @@
+{
+  "name": "undergrowth_core",
+  "display_name": "Undergrowth Core",
+  "version": "0.1.0",
+  "type": "core",
+  "interface": "cdylib",
+  "category": "game",
+  "description": "Undergrowth game core: the deterministic engine (every client folds the world itself), order checking and the daily recalculation. Every method takes and returns JSON.",
+  "main": "undergrowth_core_plugin",
+  "dependencies": [],
+
+  "codegen": {
+    "rust": { "crate": "rust-lib", "trait": "UndergrowthCoreModule" }
+  },
+
+  "nix": {
+    "packages": { "build": [], "runtime": [] },
+    "external_libraries": [],
+    "cmake": { "find_packages": [], "extra_sources": [], "extra_include_dirs": [], "extra_link_libraries": [] }
+  }
+}

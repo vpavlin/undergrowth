@@ -1,0 +1,20 @@
+[package]
+name = "undergrowth_core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# The module crate is its own workspace: the builder copies only this
+# directory, so the engine lives inside it as a member.
+[workspace]
+members = ["engine"]
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+serde_json = "1"
+ug-engine = { path = "engine" }
+# Staged by the builder from the same logos-rust-sdk revision as its code generator.
+# Locally: nix build github:logos-co/logos-module-builder#rust-sdk-src -o ../logos-rust-sdk-src
+logos-rust-sdk = { path = "../logos-rust-sdk-src" }

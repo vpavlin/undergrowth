@@ -10,6 +10,6 @@ name = "ug-sim"
 path = "src/main.rs"
 
 [dependencies]
-ug-engine = { path = "../engine" }
+ug-engine = { path = "../../modules/undergrowth_core/rust-lib/engine" }
 serde_json = "1"
 serde = { version = "1", features = ["derive"] }

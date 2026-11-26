@@ -1,9 +1,9 @@
 [package]
 name = "ug-engine"
 description = "Deterministic game engine for Undergrowth"
-edition.workspace = true
-version.workspace = true
-license.workspace = true
+edition = "2021"
+version = "0.1.0"
+license = "MIT"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
