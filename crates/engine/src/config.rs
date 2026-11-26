@@ -60,6 +60,10 @@ pub struct Config {
     pub knowledge_progress: i64,
     /// Exposure gained per campaign turn (halved for Wardens).
     pub campaign_exposure: i64,
+    /// Successful raids a community can suffer per day (doubled during ratification).
+    pub raids_per_community: i64,
+    /// Contribution score per commons pledge.
+    pub commons_score: i64,
 }
 
 impl Default for Config {
@@ -79,7 +83,7 @@ impl Default for Config {
             issues_per_region: 3,
             commons_pledges: 2,
             issue_cost_base: 20,
-            issue_cost_tier: 35,
+            issue_cost_tier: 40,
             issue_grip: 16,
             issue_compliance: 15,
             campaign_grip_pct: 50,
@@ -95,6 +99,8 @@ impl Default for Config {
             campaign_compliance_pct: 25,
             knowledge_progress: 1,
             campaign_exposure: 6,
+            raids_per_community: 1,
+            commons_score: 30,
         }
     }
 }

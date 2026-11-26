@@ -338,6 +338,44 @@ fn produce_yield(c: &Community) -> (i64, i64, i64) {
     (s * scale / 100, cr * scale / 100, k * scale / 100)
 }
 
+/// How many houses are likely to target this community today, and the cap
+/// on successful raids. Mirrors the engine's targeting without the jitter.
+fn raid_outlook(w: &World, id: CommunityId) -> (usize, i64) {
+    let strength: i64 = w
+        .communities
+        .values()
+        .filter(|c| !c.shattered)
+        .map(|c| c.res.people + c.res.trust)
+        .sum();
+    let mut per_house = 1 + strength / w.config.attention_per_strength.max(1);
+    let mut cap = w.config.raids_per_community;
+    if w.accord_streak > 0 {
+        per_house *= 2;
+        cap *= 2;
+    }
+    let houses = House::ALL
+        .iter()
+        .filter(|h| {
+            let mut ranked: Vec<(i64, CommunityId)> = w
+                .communities
+                .values()
+                .filter(|c| !c.shattered && !c.is_protected(w.day))
+                .map(|c| {
+                    let reach: i64 = w
+                        .regions
+                        .iter()
+                        .map(|r| r.influence_of(c.id) * r.grip[h.idx()] / 1000)
+                        .sum();
+                    (c.exposure * (reach + 1), c.id)
+                })
+                .collect();
+            ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+            ranked.iter().take(per_house as usize).any(|&(_, c)| c == id)
+        })
+        .count();
+    (houses, cap)
+}
+
 fn brief(dir: &Path, id: CommunityId) -> String {
     let w = load_world(dir);
     let Some(c) = w.communities.get(&id) else {
@@ -420,10 +458,21 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         })
         .collect();
     line(format!(
-        "Per turn: Produce → {ys} supplies, {yc} credit, {yk} knowledge · Issue progress {} (×2 if focus matches) · Campaign grip {}",
+        "Per turn: Produce → {ys} supplies, {yc} credit, {yk} knowledge · Issue progress {} (×2 if focus matches) · Campaign grip {} (focus bonus included; no presence needed) · Exposure: Recruit +8, Campaign +{}, LieLow -15 (Wardens halve/double), -10/day naturally",
         1 + c.res.people.min(200) / 10,
-        campaign.join(", ")
+        campaign.join(", "),
+        cfg.campaign_exposure
     ));
+    if !c.shattered && !c.is_protected(w.day) {
+        let (houses, cap) = raid_outlook(&w, id);
+        let mut chance = c.exposure / 10;
+        if c.has(Focus::Wardens) {
+            chance = chance * 3 / 4;
+        }
+        line(format!(
+            "Raid outlook: {houses} of 4 houses are likely to target you today; each attempt succeeds ~{chance}% (= exposure/10). At most {cap} successful raid(s) per day can hit you."
+        ));
+    }
 
     let mut warn = Vec::new();
     if days_food < 2 {
@@ -445,13 +494,25 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         .filter(|r| r.avg_grip() < cfg.accord_grip_threshold)
         .count();
     let need = (cfg.accord_region_share * w.regions.len() as i64 + 999) / 1000;
+    let clock = if freed as i64 >= need && w.outcome.is_none() {
+        let left = cfg.accord_defence_days.saturating_sub(w.accord_streak);
+        format!(
+            " · RATIFICATION: held {}/{} days — if {need} regions are still freed at the end of day {}, the Accord is ratified (raids are doubled until then)",
+            w.accord_streak,
+            cfg.accord_defence_days,
+            day + left.saturating_sub(1)
+        )
+    } else {
+        format!(
+            " · once {need} regions are freed they must stay freed for {} consecutive day-ends",
+            cfg.accord_defence_days
+        )
+    };
     line(format!(
-        "Concord legitimacy {}/1000 · Accord: {freed} of {} regions freed (need {need}; a region is freed when its average grip < {}), held {}/{} days",
+        "Concord legitimacy {}/1000 · Accord: {freed} of {} regions freed (a region is freed when its average grip < {}){clock}",
         w.concord.legitimacy,
         w.regions.len(),
         cfg.accord_grip_threshold,
-        w.accord_streak,
-        cfg.accord_defence_days
     ));
 
     line(String::new());
@@ -629,7 +690,7 @@ fn rules(cfg: &Config) -> String {
   {{"Gather": {{"turns": 2}}}}                            +{gm} morale per turn, costs {gs} supplies per turn
   {{"Recruit": {{"region": 0, "turns": 4}}}}               +people and +3 influence/turn there (works anywhere; counts as presence for your later orders today); raises Exposure. Organisers recruit double
   {{"TackleIssue": {{"region": 0, "issue": 12, "turns": 4, "knowledge": 10}}}}   progress per turn as above; each knowledge spent adds {kp} progress. Needs presence
-  {{"BuildCommons": {{"region": 0, "kind": "Mesh"}}}}     {bt} turns + {bs} supplies, {bc} credit, {bk} knowledge. {cp} pledges complete it (can be different communities). Mesh|Vault|Ledger
+  {{"BuildCommons": {{"region": 0, "kind": "Mesh"}}}}     {bt} turns + {bs} supplies, {bc} credit, {bk} knowledge. {cp} pledges complete it (can be different communities). Mesh: -20 exposure/day for everyone present in the region and halves the Watch's raids on communities based there. Ledger: raids freeze 1/3 as much credit, trade +50%. Vault: Ministry seizes 1/3 as much knowledge
   {{"Maintain": {{"region": 0, "kind": "Mesh", "turns": 2}}}}   +50 health/turn; commons lose 60 health/day and go dark at 0
   {{"Campaign": {{"region": 0, "house": "Watch", "turns": 4}}}} lowers that house's grip (see "Per turn"), lowers compliance, and stops that house's grip recovering there for {rd} days; +1 trust/turn; raises Exposure
   {{"Contest": {{"region": 0, "target": 5, "turns": 4}}}}       take a rival's influence there (not while either side is protected)
@@ -645,9 +706,10 @@ KEY RULES
   • Raids and campaigns erode Concord legitimacy; low legitimacy makes recruiting easier and slows the Concord's recovery.
   • Any conflict between communities raises all grip in that region by {dr} (divide and rule).
   • A community with no influence anywhere, or 2 or fewer people, is SHATTERED.
-  • Contribution score: issue progress, commons pledges, campaigns, aid. If the Accord is ratified, the top 3 become its authors and shape the next age.
+  • Contribution score = grip removed: solved issues (the grip cut, split by contribution share), campaigns (grip actually removed), +{cs} per commons pledge, aid (value/15, Envoys value/8). If the Accord is ratified, the top 3 become its authors and shape the next age.
   • The parallel side WINS together if enough regions stay freed for {dd} consecutive days (the Accord). Otherwise the Concord wins at day {md}.
   • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text "...""#,
+        cs = cfg.commons_score,
         tr = cfg.trade_rate_pct,
         tl = cfg.trade_rate_pct * 3 / 2,
         gm = cfg.gather_morale,

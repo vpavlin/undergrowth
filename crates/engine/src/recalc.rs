@@ -373,7 +373,6 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
         let k = knowledge.clamp(0, c.res.knowledge);
         c.res.knowledge -= k;
         p += k * kp;
-        c.score += p / 10;
         i.progress += p;
         *i.contributions.entry(cid).or_insert(0) += p;
     }
@@ -389,10 +388,12 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
             let total: i64 = issue.contributions.values().sum::<i64>().max(1);
             let joint = issue.contributions.len() > 1;
             let r = &mut w.regions[ri];
+            let grip_before: i64 = r.grip.iter().sum();
             for g in r.grip.iter_mut() {
                 *g -= w.config.issue_grip * t;
                 clamp_permille(g);
             }
+            let cut = grip_before - r.grip.iter().sum::<i64>();
             r.compliance -= w.config.issue_compliance * t;
             clamp_permille(&mut r.compliance);
             for (&cid, &contrib) in &issue.contributions {
@@ -401,6 +402,8 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
                 if c.shattered {
                     continue;
                 }
+                // Score is grip removed, split by contribution.
+                c.score += cut * share / 1000;
                 c.res.trust += (5 * t * share / 1000).max(1) + if joint { 2 * t } else { 0 };
                 c.res.people += 3 * t * share / 1000;
                 c.exposure += 5 * t;
@@ -439,7 +442,7 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                 c.res.supplies -= cost.supplies;
                 c.res.credit -= cost.credit;
                 c.res.knowledge -= cost.knowledge;
-                c.score += 15;
+                c.score += w.config.commons_score;
                 let needed = w.config.commons_pledges;
                 let r = &mut w.regions[region as usize];
                 if !r.commons.iter().any(|m| m.kind == kind) {
@@ -514,7 +517,6 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         };
         clamp_permille(&mut c.exposure);
         c.res.trust += turns * w.config.campaign_trust_per_10 / 10;
-        c.score += power / 10;
         let cname = c.name.clone();
         let day = w.day;
         let r = &mut w.regions[region as usize];
@@ -525,6 +527,9 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         let before = *g;
         *g -= power * w.config.campaign_grip_pct / 100;
         clamp_permille(g);
+        let removed = before - *g;
+        w.communities.get_mut(&cid).unwrap().score += removed;
+        let r = &w.regions[region as usize];
         w.concord.legitimacy -= power / 40;
         clamp_permille(&mut w.concord.legitimacy);
         ev.push(format!(
@@ -621,9 +626,12 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
         .map(|c| c.res.people + c.res.trust)
         .sum();
     let mut per_house = 1 + strength / w.config.attention_per_strength.max(1);
+    let mut raid_cap = w.config.raids_per_community;
     if w.accord_streak > 0 {
         per_house *= 2; // the final crackdown
+        raid_cap *= 2;
     }
+    let mut raided: BTreeMap<CommunityId, i64> = BTreeMap::new();
 
     for house in House::ALL {
         let h = house.idx();
@@ -640,6 +648,9 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
         scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
 
         for &(_, cid) in scored.iter().take(per_house as usize) {
+            if raided.get(&cid).copied().unwrap_or(0) >= raid_cap {
+                continue;
+            }
             let home = w.communities[&cid].home as usize;
             let r = &w.regions[home];
             let c = &w.communities[&cid];
@@ -653,6 +664,7 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
             if !rng.chance(chance) {
                 continue;
             }
+            *raided.entry(cid).or_insert(0) += 1;
             let ledger = r.has_commons(CommonsKind::Ledger);
             let vault = r.has_commons(CommonsKind::Vault);
             let c = w.communities.get_mut(&cid).unwrap();

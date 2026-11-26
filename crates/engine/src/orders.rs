@@ -57,12 +57,12 @@ pub enum Order {
     Gather { turns: i64 },
 }
 
-pub const BUILD_TURNS: i64 = 4;
+pub const BUILD_TURNS: i64 = 3;
 pub const BUILD_COST: Resources = Resources {
     people: 0,
     trust: 0,
-    supplies: 30,
-    credit: 20,
+    supplies: 20,
+    credit: 10,
     knowledge: 10,
 };
 
