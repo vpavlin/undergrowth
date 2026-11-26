@@ -7,6 +7,7 @@
 pub mod bots;
 pub mod config;
 pub mod model;
+pub mod net;
 pub mod orders;
 pub mod practice;
 pub mod protocol;

@@ -39,8 +39,20 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Resolve the day with your pending orders; bots play everyone else.
     fn end_day(&mut self) -> String;
 
-    /// Delete the practice world.
+    /// Delete the practice world (or leave the networked world).
     fn abandon(&mut self) -> String;
+
+    /// This client's player identity: {"public_key", "fingerprint"}. Created on first use.
+    fn identity(&mut self) -> String;
+
+    /// Found a networked world. `spec` = {"log_dir", "players": [{"name","focus","key"}], "npcs", "days", "day_secs", "reveal_secs", "start_in_secs", "seed"}.
+    fn net_create(&mut self, spec: String) -> String;
+
+    /// Join the networked world whose log lives in `log_dir` (your key must be in its genesis).
+    fn net_join(&mut self, log_dir: String) -> String;
+
+    /// Seal today's pending orders into the world log (networked mode).
+    fn seal_orders(&mut self) -> String;
 
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
 }
@@ -57,11 +69,68 @@ use ug_engine::practice;
 #[derive(Default)]
 struct Core {
     practice: practice::Practice,
+    dir: String,
+    net: Option<Net<DirLog>>,
+    net_loaded: bool,
 }
 
+use ug_engine::net::{read_identity, DirLog, Identity, Net, NetState, WorldLog};
+
 impl Core {
+    fn base(&self) -> std::path::PathBuf {
+        if self.dir.is_empty() {
+            std::path::PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into())).join(".undergrowth")
+        } else {
+            std::path::PathBuf::from(&self.dir)
+        }
+    }
+    fn identity_obj(&self) -> Identity {
+        read_identity(&self.base().join("identity.json"))
+    }
+    fn load_net(&mut self) {
+        if self.net_loaded {
+            return;
+        }
+        self.net_loaded = true;
+        let saved: Option<NetState> = std::fs::read_to_string(self.base().join("net.json"))
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok());
+        if let Some(st) = saved {
+            if let Ok(mut n) = Net::join(DirLog::new(&st.log_dir), self.identity_obj(), &st.log_dir) {
+                n.state = st;
+                self.net = Some(n);
+            }
+        }
+    }
+    fn save_net(&self) {
+        let path = self.base().join("net.json");
+        match &self.net {
+            Some(n) => {
+                let _ = std::fs::create_dir_all(self.base());
+                let _ = std::fs::write(path, serde_json::to_vec(&n.state).unwrap());
+            }
+            None => {
+                let _ = std::fs::remove_file(path);
+            }
+        }
+    }
+    fn snap(&mut self) -> serde_json::Value {
+        self.load_net();
+        if let Some(n) = self.net.as_mut() {
+            // Reveal yesterday's orders as soon as the reveal window opens.
+            let revealed = n.tick();
+            let mut v = n.snapshot();
+            if let Err(e) = revealed {
+                v["net"]["tick_error"] = serde_json::json!(e);
+            }
+            self.save_net();
+            v
+        } else {
+            self.practice.snapshot()
+        }
+    }
     fn publish(&mut self) -> String {
-        let snap = self.practice.snapshot().to_string();
+        let snap = self.snap().to_string();
         emit_state_changed(&snap);
         snap
     }
@@ -165,7 +234,59 @@ impl UndergrowthCoreModule for Core {
     }
 
     fn snapshot(&mut self) -> String {
-        self.practice.snapshot().to_string()
+        let mut v = self.snap();
+        v["identity"] = serde_json::json!({
+            "public_key": self.identity_obj().public_key(),
+            "fingerprint": self.identity_obj().fingerprint(),
+        });
+        v.to_string()
+    }
+
+    fn identity(&mut self) -> String {
+        let id = self.identity_obj();
+        serde_json::json!({ "ok": true, "public_key": id.public_key(), "fingerprint": id.fingerprint() }).to_string()
+    }
+
+    fn net_create(&mut self, spec: String) -> String {
+        let mut run = || -> Result<(), String> {
+            let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| format!("bad world spec: {e}"))?;
+            let dir = v["log_dir"].as_str().filter(|s| !s.is_empty()).ok_or("Choose a folder for the world log.")?.to_string();
+            let now = DirLog::new(&dir).now_slot();
+            let g = ug_engine::net::genesis_from_spec(&v, now)?;
+            DirLog::new(&dir).create(&g)?;
+            self.net = Some(Net::join(DirLog::new(&dir), self.identity_obj(), &dir)?);
+            self.net_loaded = true;
+            self.save_net();
+            Ok(())
+        };
+        match run() {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_join(&mut self, log_dir: String) -> String {
+        match Net::join(DirLog::new(&log_dir), self.identity_obj(), &log_dir) {
+            Ok(n) => {
+                self.net = Some(n);
+                self.net_loaded = true;
+                self.save_net();
+                self.publish()
+            }
+            Err(e) => err(e),
+        }
+    }
+
+    fn seal_orders(&mut self) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else { return err("You are not in a networked world.") };
+        match n.commit() {
+            Ok(_) => {
+                self.save_net();
+                self.publish()
+            }
+            Err(e) => err(e),
+        }
     }
 
     fn new_practice(&mut self, spec: String) -> String {
@@ -176,6 +297,17 @@ impl UndergrowthCoreModule for Core {
     }
 
     fn set_orders(&mut self, orders: String) -> String {
+        self.load_net();
+        if let Some(n) = self.net.as_mut() {
+            let parsed: Result<Vec<Order>, _> = serde_json::from_str(&orders);
+            return match parsed.map_err(|e| format!("Those orders don't parse: {e}")).and_then(|o| n.set_orders(o)) {
+                Ok(()) => {
+                    self.save_net();
+                    self.publish()
+                }
+                Err(e) => err(e),
+            };
+        }
         match self.practice.set_orders(&orders) {
             Ok(()) => self.publish(),
             Err(e) => err(e),
@@ -183,6 +315,10 @@ impl UndergrowthCoreModule for Core {
     }
 
     fn end_day(&mut self) -> String {
+        self.load_net();
+        if self.net.is_some() {
+            return err("In a networked world the day ends by the clock — seal your orders instead.");
+        }
         match self.practice.end_day() {
             Ok(()) => self.publish(),
             Err(e) => err(e),
@@ -190,11 +326,19 @@ impl UndergrowthCoreModule for Core {
     }
 
     fn abandon(&mut self) -> String {
-        self.practice.abandon();
+        self.load_net();
+        if self.net.is_some() {
+            self.net = None;
+            self.save_net();
+        } else {
+            self.practice.abandon();
+        }
         self.publish()
     }
 
     fn on_context_ready(&mut self, ctx: &RustModuleContext) {
+        self.dir = ctx.instance_persistence_path.clone();
+        self.net_loaded = false;
         self.practice.set_dir(&ctx.instance_persistence_path);
     }
 }
