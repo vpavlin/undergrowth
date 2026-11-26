@@ -73,6 +73,14 @@ Each community chooses one or two focuses:
 | Exposure | How visible you are to the Concord. High Exposure grows you faster and draws crackdowns |
 | Morale | Member satisfaction. Low Morale → members leave, protest or get poached |
 
+Supporting mechanics (prototyped in the engine):
+
+- **Upkeep:** members eat supplies every day; starvation drives members away.
+- **Trade:** credit buys supplies (better rate where a Ledger runs).
+- **Knowledge** can be spent to speed up issues.
+- **Gather:** spend supplies on meals, festivals and assemblies to restore Morale. Morale also rises when fed, when an issue is solved and when aided; it falls with raids, starvation and being attacked.
+- **Contribution score:** issue progress, commons pledges, campaigns and aid. Ranks communities and decides the Accord's authors (§10).
+
 ### 5.3 Members
 
 Unhappy members either **leave** (to other communities or the diaspora), **protest** (Morale events, internal disruption) or **stay loyal**. Members gain skills and levels by doing work.
@@ -133,7 +141,10 @@ Capped at roughly 8–12 communities. Founders fill in a **charter template**:
 
 The engine enforces the charter.
 
-### 7.4 Shelter
+### 7.4 Shelter and aid
+
+**Aid** (prototyped): a community can gift supplies, credit or knowledge to another. Aid is **private** — only giver and recipient learn of it — and earns the giver trust and contribution score. **Envoys** make aid go further (+25%) and get double recognition: this is their mechanical identity.
+
 
 When a member is hit by a crackdown, allies can spend turns to hide its members, absorb its Exposure, or send supplies. Aid can be sent via **private transfers**, invisible to the Concord and rivals.
 
@@ -148,6 +159,8 @@ When a member is hit by a crackdown, allies can spend turns to hide its members,
 | Blackout | Weavers | Reduces Watch Grip |
 | Parallel service | Makers, Growers | Reduces Ministry Grip; people stop needing the Ministry |
 | Issues | Any | Reduce all Grip and Compliance |
+
+Campaigns also lower Compliance and give the region **respite**: that house's Grip does not recover there for a few days. Issues are the big lever; campaigns hold ground.
 
 The full action catalogue should draw on the broad real-world repertoire of non-violent action (boycotts, strikes, parallel institutions, symbolic acts). TBD.
 
@@ -166,6 +179,8 @@ The full action catalogue should draw on the broad real-world repertoire of non-
 Resolution uses stats, skills, defences and verifiable on-chain randomness.
 
 **Divide and rule:** every conflict between communities raises Concord Grip in that region.
+
+**Sieges:** a community attacked several times in the same region on the same day rallies — each further attack faces a stronger defence. Prevents dogpiling.
 
 ### 8.3 Shatter, not erase
 
@@ -190,7 +205,7 @@ Infiltrators are community players who **accepted a Patronage bribe**. The Patro
 
 ## 10. Endgame: the Accord
 
-To end an age, a coalition must **ratify the Accord** — a founding charter for the post-Concord world — across a supermajority of regions, then defend it through a final crackdown period. The Accord's authors shape the next age's starting rules. The winning coalition enters the permanent on-chain hall of fame.
+To end an age, a coalition must **ratify the Accord** — a founding charter for the post-Concord world — across a supermajority of regions, then defend it through a final crackdown period. The Accord's **authors** — the top contributors by contribution score — shape the next age's starting rules. The winning coalition enters the permanent on-chain hall of fame.
 
 ## 11. Technology
 
@@ -203,6 +218,7 @@ See [ADR-0002](adr/0002-logos-stack-basecamp.md), [ADR-0005](adr/0005-determinis
 | Orders | Committed (hashed) during the day, revealed at recalculation |
 | Archive | Full state to Logos Storage (CID); state root + CID anchored daily via a LEZ program |
 | Diplomacy | Logos Messaging (private) |
+| Private feedback | Void orders and aid are delivered only to the parties involved |
 | Pacts, bonds, charters | LEZ program state |
 | Secret aid | Private transfers |
 | Randomness | Verifiable, derived from chain data |
