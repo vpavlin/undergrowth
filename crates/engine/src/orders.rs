@@ -1,0 +1,52 @@
+//! Orders players submit during a day. In the live game they are committed
+//! as hashes and revealed at recalculation (ADR-0007); the engine only sees
+//! revealed orders.
+
+use crate::model::*;
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Order {
+    /// Gather supplies, credit and knowledge.
+    Produce { turns: i64 },
+    /// Grow membership and influence in a region. Raises Exposure.
+    Recruit { region: RegionId, turns: i64 },
+    /// Work on a local issue. Several communities can contribute.
+    TackleIssue { region: RegionId, issue: IssueId, turns: i64 },
+    /// Pledge resources toward a shared commons in a region.
+    BuildCommons { region: RegionId, kind: CommonsKind },
+    /// Keep a built commons running.
+    Maintain { region: RegionId, kind: CommonsKind, turns: i64 },
+    /// Direct action against one house's Grip in a region.
+    Campaign { region: RegionId, house: House, turns: i64 },
+    /// Push a rival's influence out of a region.
+    Contest { region: RegionId, target: CommunityId, turns: i64 },
+    /// Lure unhappy members away from a rival.
+    Poach { target: CommunityId, turns: i64 },
+    /// Reduce Exposure.
+    LieLow { turns: i64 },
+}
+
+pub const BUILD_TURNS: i64 = 4;
+pub const BUILD_COST: Resources = Resources { people: 0, trust: 0, supplies: 30, credit: 20, knowledge: 10 };
+
+impl Order {
+    pub fn turn_cost(&self) -> i64 {
+        match *self {
+            Order::BuildCommons { .. } => BUILD_TURNS,
+            Order::Produce { turns }
+            | Order::Recruit { turns, .. }
+            | Order::TackleIssue { turns, .. }
+            | Order::Maintain { turns, .. }
+            | Order::Campaign { turns, .. }
+            | Order::Contest { turns, .. }
+            | Order::Poach { turns, .. }
+            | Order::LieLow { turns } => turns,
+        }
+    }
+
+    /// True for orders that act against another community.
+    pub fn is_hostile(&self) -> bool {
+        matches!(self, Order::Contest { .. } | Order::Poach { .. })
+    }
+}

@@ -16,3 +16,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0010](0010-shatter-not-erase.md) | Communities can be shattered, not erased | Proposed |
 | [0011](0011-originality.md) | Original world and vocabulary | Accepted |
 | [0012](0012-ai-usage-and-cost.md) | AI optional, never in core rules, paid explicitly | Accepted |
+| [0013](0013-engine-first-milestone.md) | Engine first: simulator with bot players | Accepted |

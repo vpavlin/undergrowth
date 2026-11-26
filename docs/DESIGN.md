@@ -253,11 +253,11 @@ See [ADR-0011](adr/0011-originality.md). We learn from books and games but borro
 
 ## 16. Open questions
 
-1. Working title — "Undergrowth" needs a conflict check.
+1. Working title — "Undergrowth" is crowded (an upcoming insect-survival MMO *The Undergrowth*, several itch.io games, *Empires of the Undergrowth*). Keep as codename only; pick a final title later.
 2. Turn counts, banking cap, and costs per action (needs simulation).
 3. World size for the first test world (communities, regions).
 4. Who runs and pays for the recalculation; how non-reveals are penalised.
 5. Infiltrator model (§9.1) — confirm after playtests.
 6. Overlord-to-community ratio and Attention scaling.
 7. Exact Accord ratification threshold and defence period.
-8. First milestone: engine CLI with bots vs. a thin end-to-end slice.
+8. ~~First milestone~~ — decided: engine CLI with bots ([ADR-0013](adr/0013-engine-first-milestone.md)).

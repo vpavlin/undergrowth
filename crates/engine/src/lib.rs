@@ -1,0 +1,39 @@
+//! Undergrowth game engine.
+//!
+//! Deterministic: given a world and the day's revealed orders, `recalculate`
+//! always produces the same next world and the same state root (ADR-0005,
+//! ADR-0006). No floats, no OS randomness, ordered collections only.
+
+pub mod config;
+pub mod model;
+pub mod orders;
+pub mod recalc;
+pub mod rng;
+pub mod setup;
+
+pub use config::Config;
+pub use model::*;
+pub use orders::Order;
+pub use recalc::{recalculate, DayReport};
+pub use setup::CommunitySpec;
+
+use sha2::{Digest, Sha256};
+
+/// Canonical state root: SHA-256 of the world's JSON encoding. The world
+/// contains the previous root, so roots form a hash chain.
+pub fn hash_world(world: &World) -> String {
+    let bytes = serde_json::to_vec(world).expect("world serialises");
+    let digest = Sha256::digest(&bytes);
+    digest.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+pub(crate) fn decode_root(hex: &str) -> [u8; 32] {
+    let mut out = [0u8; 32];
+    for (i, byte) in out.iter_mut().enumerate() {
+        *byte = hex
+            .get(i * 2..i * 2 + 2)
+            .and_then(|s| u8::from_str_radix(s, 16).ok())
+            .unwrap_or(0);
+    }
+    out
+}

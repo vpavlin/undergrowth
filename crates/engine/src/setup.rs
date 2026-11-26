@@ -1,0 +1,109 @@
+//! Creating a new world (the start of an age).
+
+use crate::model::*;
+use crate::rng::Rng;
+use crate::Config;
+use std::collections::BTreeMap;
+
+#[derive(Debug, Clone)]
+pub struct CommunitySpec {
+    pub name: String,
+    pub focus: Vec<Focus>,
+    pub home: RegionId,
+}
+
+pub const STARTING_INFLUENCE: i64 = 100;
+
+pub fn starting_resources() -> Resources {
+    Resources { people: 20, trust: 10, supplies: 40, credit: 20, knowledge: 10 }
+}
+
+/// Daily turn allowance for a community.
+pub fn daily_allowance(cfg: &Config, c: &Community) -> i64 {
+    let mut t = cfg.base_turns;
+    if c.has(Focus::Weavers) {
+        t += 2;
+    }
+    if c.has(Focus::Organisers) {
+        t += 1;
+    }
+    t
+}
+
+pub fn new_issue(rng: &mut Rng, id: IssueId, tier: i64) -> Issue {
+    Issue {
+        id,
+        tier,
+        need: Focus::ALL[rng.below(Focus::ALL.len() as i64) as usize],
+        required: 20 * tier * tier + 20,
+        progress: 0,
+        contributions: BTreeMap::new(),
+    }
+}
+
+impl World {
+    pub fn new(config: Config, region_names: Vec<String>, specs: Vec<CommunitySpec>) -> World {
+        assert!(!region_names.is_empty(), "a world needs at least one region");
+        let mut rng = Rng::new(config.seed);
+        let mut next_issue_id = 0;
+
+        let mut regions: Vec<Region> = region_names
+            .into_iter()
+            .enumerate()
+            .map(|(i, name)| {
+                let mut grip = [0; 4];
+                for g in grip.iter_mut() {
+                    *g = rng.range(600, 850);
+                }
+                let mut issues = Vec::new();
+                for _ in 0..config.issues_per_region {
+                    issues.push(new_issue(&mut rng, next_issue_id, 1));
+                    next_issue_id += 1;
+                }
+                Region {
+                    id: i as RegionId,
+                    name,
+                    grip,
+                    compliance: rng.range(650, 800),
+                    influence: BTreeMap::new(),
+                    issues,
+                    commons: Vec::new(),
+                }
+            })
+            .collect();
+
+        let mut communities = BTreeMap::new();
+        for (i, spec) in specs.into_iter().enumerate() {
+            let id = i as CommunityId;
+            let home = spec.home.min(regions.len() as RegionId - 1);
+            let mut c = Community {
+                id,
+                name: spec.name,
+                focus: spec.focus,
+                home,
+                res: starting_resources(),
+                exposure: 100,
+                morale: 700,
+                turns: 0,
+                protected_until: config.protection_days,
+                shattered: false,
+            };
+            c.turns = daily_allowance(&config, &c);
+            regions[home as usize].influence.insert(id, STARTING_INFLUENCE);
+            communities.insert(id, c);
+        }
+
+        World {
+            config,
+            day: 0,
+            communities,
+            regions,
+            concord: Concord { legitimacy: 1000 },
+            accord_streak: 0,
+            diaspora: 0,
+            next_issue_id,
+            outcome: None,
+            prev_root: String::new(),
+        }
+    }
+}

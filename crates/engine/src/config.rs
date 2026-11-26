@@ -1,0 +1,53 @@
+//! Tunable rules for a world. Everything balance-related lives here so the
+//! simulator can sweep it.
+
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Config {
+    pub seed: u64,
+    /// Length of the age in days; the Concord wins if it survives this long.
+    pub max_days: u32,
+    /// Turns granted per day before focus bonuses.
+    pub base_turns: i64,
+    /// Turns can be banked up to this multiple of the daily allowance.
+    pub bank_multiplier: i64,
+    /// Newcomer protection (ADR-0010).
+    pub protection_days: u32,
+    /// A region counts as freed when its average Grip is below this.
+    pub accord_grip_threshold: i64,
+    /// Share of regions (permille) that must be freed to ratify the Accord.
+    pub accord_region_share: i64,
+    /// Consecutive days the condition must hold (the final defence).
+    pub accord_defence_days: u32,
+    /// Daily Grip recovery per house per region.
+    pub grip_drift: i64,
+    /// Grip added to a region for each conflict between communities.
+    pub divide_and_rule: i64,
+    /// Parallel strength needed per extra Concord action per house.
+    pub attention_per_strength: i64,
+    /// Issues kept open per region.
+    pub issues_per_region: usize,
+    /// Pledges (build orders) needed to complete a commons.
+    pub commons_pledges: i64,
+}
+
+impl Default for Config {
+    fn default() -> Self {
+        Config {
+            seed: 0,
+            max_days: 90,
+            base_turns: 16,
+            bank_multiplier: 3,
+            protection_days: 10,
+            accord_grip_threshold: 350,
+            accord_region_share: 667,
+            accord_defence_days: 5,
+            grip_drift: 4,
+            divide_and_rule: 15,
+            attention_per_strength: 600,
+            issues_per_region: 3,
+            commons_pledges: 2,
+        }
+    }
+}
