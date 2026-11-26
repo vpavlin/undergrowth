@@ -1,0 +1,18 @@
+# Architecture & Design Decision Records
+
+Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted ADR — supersede it.
+
+| # | Title | Status |
+|---|---|---|
+| [0001](0001-record-decisions-as-adrs.md) | Record decisions as ADRs | Accepted |
+| [0002](0002-logos-stack-basecamp.md) | Build on the Logos stack as a Basecamp app | Accepted |
+| [0003](0003-text-first-ui.md) | Text-first UI with decorative graphics | Accepted |
+| [0004](0004-daily-recalculation.md) | Turn economy with periodic recalculation | Accepted |
+| [0005](0005-deterministic-engine.md) | Deterministic, replayable game engine | Accepted |
+| [0006](0006-daily-onchain-snapshot.md) | Daily on-chain snapshot for provable archival | Accepted |
+| [0007](0007-hidden-orders-commit-reveal.md) | Hidden orders via commit–reveal | Proposed |
+| [0008](0008-human-overlords.md) | Volunteer human overlords on a deterministic base | Accepted |
+| [0009](0009-winners-become-concord.md) | Winners may become the next Concord (opt-in) | Accepted |
+| [0010](0010-shatter-not-erase.md) | Communities can be shattered, not erased | Proposed |
+| [0011](0011-originality.md) | Original world and vocabulary | Accepted |
+| [0012](0012-ai-usage-and-cost.md) | AI optional, never in core rules, paid explicitly | Accepted |
