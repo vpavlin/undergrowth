@@ -1,0 +1,8 @@
+Northside Assembly's order TackleIssue { region: 3, issue: 9, turns: 5 } was void: no presence in that region.
+Northside Assembly's order TackleIssue { region: 3, issue: 15, turns: 9 } was void: no presence in that region.
+In Brinemouth, Saltroad Commune and Seedbank Circle solved a tier-2 issue needing Weavers together.
+In Coldwater, The Lantern Co-op and The Quiet Mill solved a tier-1 issue needing Weavers together.
+In Coldwater, Hearthkeepers solved a tier-1 issue needing Organisers.
+A Mesh now runs in Coldwater, built by The Lantern Co-op and Hearthkeepers.
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 747 → 720).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 509 → 474).
