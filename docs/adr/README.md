@@ -25,3 +25,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0019](0019-basecamp-only.md) | Basecamp desktop only | Accepted |
 | [0020](0020-covert-acts-without-a-referee.md) | Covert acts without a referee | Proposed |
 | [0021](0021-terminal-ui.md) | Terminal-style UI in plain QtQuick | Accepted |
+| [0022](0022-world-log-on-a-bedrock-channel.md) | The world log is a Bedrock channel | Proposed |
