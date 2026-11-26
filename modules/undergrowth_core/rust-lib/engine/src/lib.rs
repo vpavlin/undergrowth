@@ -4,12 +4,15 @@
 //! always produces the same next world and the same state root (ADR-0005,
 //! ADR-0006). No floats, no OS randomness, ordered collections only.
 
+pub mod bots;
 pub mod config;
 pub mod model;
 pub mod orders;
+pub mod practice;
 pub mod recalc;
 pub mod rng;
 pub mod setup;
+pub mod view;
 
 pub use config::Config;
 pub use model::*;

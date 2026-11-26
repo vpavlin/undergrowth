@@ -24,3 +24,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0018](0018-no-central-points.md) | No central points: chain clock, client folding, commit–reveal on LEZ | Proposed |
 | [0019](0019-basecamp-only.md) | Basecamp desktop only | Accepted |
 | [0020](0020-covert-acts-without-a-referee.md) | Covert acts without a referee | Proposed |
+| [0021](0021-terminal-ui.md) | Terminal-style UI in plain QtQuick | Accepted |

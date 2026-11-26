@@ -13,7 +13,8 @@
 //!   messages.jsonl        diplomacy messages
 //!   roots.txt             "day root" per resolved day
 
-use crate::{bots, die, make_world, summary, Opts};
+use crate::{die, make_world, summary, Opts};
+use ug_engine::bots;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fs;

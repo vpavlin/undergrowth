@@ -2,9 +2,9 @@
 //! naive: the goal is to exercise the rules, not to play well.
 
 use std::collections::BTreeMap;
-use ug_engine::orders::{BUILD_COST, BUILD_TURNS};
-use ug_engine::rng::Rng;
-use ug_engine::*;
+use crate::orders::{BUILD_COST, BUILD_TURNS};
+use crate::rng::Rng;
+use crate::*;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Style {

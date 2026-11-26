@@ -24,7 +24,7 @@
 //!   --quiet           run: only print daily summary lines
 //!   --json            run: print final world state as JSON
 
-mod bots;
+use ug_engine::bots;
 mod step;
 
 use std::collections::BTreeMap;

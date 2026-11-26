@@ -26,13 +26,46 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// State root of a world JSON (to compare with peers' attestations).
     fn state_root(&mut self, world: String) -> String;
 
+    /// Everything the view needs, as one JSON document (poll this; ADR read-state rule).
+    fn snapshot(&mut self) -> String;
+
+    /// Start a local practice world: you against bot communities.
+    /// `spec` = {"seed", "days", "regions", "communities", "name", "focus": [..]} (all optional).
+    fn new_practice(&mut self, spec: String) -> String;
+
+    /// Replace today's pending orders (JSON array). Returns the snapshot with the order check.
+    fn set_orders(&mut self, orders: String) -> String;
+
+    /// Resolve the day with your pending orders; bots play everyone else.
+    fn end_day(&mut self) -> String;
+
+    /// Delete the practice world.
+    fn abandon(&mut self) -> String;
+
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
+}
+
+/// Typed events: the view subscribes to `stateChanged` and re-renders.
+pub trait UndergrowthCoreModuleEvents {
+    fn state_changed(&self, snapshot: String);
 }
 
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/generated/provider_gen.rs"));
 
+use ug_engine::practice;
+
 #[derive(Default)]
-struct Core;
+struct Core {
+    practice: practice::Practice,
+}
+
+impl Core {
+    fn publish(&mut self) -> String {
+        let snap = self.practice.snapshot().to_string();
+        emit_state_changed(&snap);
+        snap
+    }
+}
 
 fn err(e: impl std::fmt::Display) -> String {
     serde_json::json!({ "ok": false, "error": e.to_string() }).to_string()
@@ -129,6 +162,40 @@ impl UndergrowthCoreModule for Core {
             Ok(w) => serde_json::json!({ "ok": true, "root": hash_world(&w) }).to_string(),
             Err(e) => err(e),
         }
+    }
+
+    fn snapshot(&mut self) -> String {
+        self.practice.snapshot().to_string()
+    }
+
+    fn new_practice(&mut self, spec: String) -> String {
+        match self.practice.start(&spec) {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn set_orders(&mut self, orders: String) -> String {
+        match self.practice.set_orders(&orders) {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn end_day(&mut self) -> String {
+        match self.practice.end_day() {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn abandon(&mut self) -> String {
+        self.practice.abandon();
+        self.publish()
+    }
+
+    fn on_context_ready(&mut self, ctx: &RustModuleContext) {
+        self.practice.set_dir(&ctx.instance_persistence_path);
     }
 }
 

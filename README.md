@@ -5,10 +5,23 @@ A turn-based multiplayer strategy game about building a parallel society, on the
 - [Game design document](docs/DESIGN.md)
 - [Decision records](docs/adr/README.md)
 
+## Basecamp app
+
+```
+modules/undergrowth_core   core module (Rust): engine + practice mode; builds to .lgx
+modules/undergrowth        view module (pure QML, terminal style)
+```
+
+```sh
+(cd modules/undergrowth_core && nix build .#lgx-portable)   # packages for a portable Basecamp
+(cd modules/undergrowth      && nix build .#lgx-portable)
+BASECAMP=/path/to/LogosBasecamp scripts/dev-basecamp.sh     # dev: standalone host + hot reload (see script header)
+```
+
 ## Engine and simulator
 
 ```
-crates/engine   deterministic game engine (ug-engine)
+modules/undergrowth_core/rust-lib/engine   deterministic game engine (ug-engine)
 crates/sim      CLI with bot players for balancing (ug-sim)
 ```
 
