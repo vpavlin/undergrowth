@@ -43,7 +43,7 @@ pub fn all_orders(world: &World, raider_share: i64) -> BTreeMap<CommunityId, Vec
         .map(|c| {
             let style = style_of(world, c, raider_share);
             let mut rng = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ world.day as u64);
-            (c.id, orders_for(world, c, style, &mut rng))
+            (c.id, orders_for(world, c, style, &mut rng, raider_share))
         })
         .collect()
 }
@@ -57,7 +57,50 @@ fn presence(world: &World, c: &Community) -> Vec<RegionId> {
         .collect()
 }
 
-pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> Vec<Order> {
+fn diplomacy(world: &World, c: &Community, style: Style, rng: &mut Rng, raider_share: i64) -> Vec<Order> {
+    let mut out = Vec::new();
+    let mut credit = c.res.credit;
+    // Accept offers from communities without a betrayal record.
+    for p in world
+        .pacts
+        .iter()
+        .filter(|p| p.b == c.id && p.status == PactStatus::Proposed)
+    {
+        let clean = world.communities[&p.a].betrayals == 0;
+        if (clean || style == Style::Raider) && credit >= p.bond + 20 {
+            credit -= p.bond;
+            out.push(Order::AcceptPact { pact: p.id });
+        }
+    }
+    // Now and then, offer a pact to a neighbour we have nothing with.
+    if style != Style::Raider && credit >= 40 && rng.chance(200) {
+        let neighbours: Vec<CommunityId> = world
+            .regions
+            .iter()
+            .filter(|r| r.influence_of(c.id) > 0)
+            .flat_map(|r| r.influence.keys().copied())
+            .filter(|&o| o != c.id && !world.communities[&o].shattered)
+            .filter(|&o| {
+                !world.pacts.iter().any(|p| {
+                    p.involves(o) && p.involves(c.id) && matches!(p.status, PactStatus::Active | PactStatus::Proposed)
+                })
+            })
+            .collect();
+        if !neighbours.is_empty() {
+            let o = neighbours[rng.below(neighbours.len() as i64) as usize];
+            let peaceful = style_of(world, &world.communities[&o], raider_share) != Style::Raider;
+            out.push(Order::ProposePact {
+                target: o,
+                kind: if peaceful { PactKind::Alliance } else { PactKind::Truce },
+                bond: 15,
+                days: 12,
+            });
+        }
+    }
+    out
+}
+
+fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng, raider_share: i64) -> Vec<Order> {
     let mut t = c.turns;
     let mut out = Vec::new();
     let spend = |o: Order, t: &mut i64, out: &mut Vec<Order>| {
@@ -109,6 +152,10 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
     }
     if c.exposure > 550 {
         spend(Order::LieLow { turns: (t / 3).max(1) }, &mut t, &mut out);
+    }
+
+    for o in diplomacy(world, c, style, rng, raider_share) {
+        spend(o, &mut t, &mut out);
     }
 
     let here = presence(world, c);
@@ -227,6 +274,8 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                     .iter()
                     .flat_map(|&rid| world.regions[rid as usize].influence.keys().copied())
                     .filter(|&o| o != c.id && !world.communities[&o].is_protected(world.day))
+                    // Pact partners are spared — unless betrayal looks worth it.
+                    .filter(|&o| world.pact_between(c.id, o).is_none() || rng.chance(250))
                     .map(|o| (total(o), o))
                     .collect();
                 rivals.sort();

@@ -96,6 +96,7 @@ impl World {
                 shattered: false,
                 score: 0,
                 yesterday: Snapshot::default(),
+                betrayals: 0,
             };
             c.turns = daily_allowance(&config, &c);
             regions[home as usize].influence.insert(id, STARTING_INFLUENCE);
@@ -113,6 +114,7 @@ impl World {
             next_issue_id,
             outcome: None,
             accord_authors: Vec::new(),
+            pacts: Vec::new(),
             prev_root: String::new(),
         }
     }

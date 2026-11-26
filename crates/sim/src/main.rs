@@ -251,11 +251,26 @@ fn batch(o: &Opts) {
     let mut by_focus: BTreeMap<String, (i64, i64)> = BTreeMap::new();
     let mut by_style: BTreeMap<String, (i64, i64, i64)> = BTreeMap::new();
     let mut score_rank: BTreeMap<String, (i64, i64)> = BTreeMap::new();
+    let (mut sealed, mut kept, mut broken) = (0, 0, 0);
     for seed in o.seed..o.seed + o.runs {
         let mut w = make_world(o, seed);
         play(&mut w, o, |_, _| {});
         if let Some(Outcome::Accord { day }) = w.outcome {
             accords.push(day);
+        }
+        for p in &w.pacts {
+            match p.status {
+                PactStatus::Active => sealed += 1,
+                PactStatus::Kept => {
+                    sealed += 1;
+                    kept += 1
+                }
+                PactStatus::Broken { .. } => {
+                    sealed += 1;
+                    broken += 1
+                }
+                _ => {}
+            }
         }
         for c in w.communities.values() {
             shattered_total += c.shattered as i64;
@@ -288,6 +303,12 @@ fn batch(o: &Opts) {
         );
     }
     println!("shattered / world {:.2}", shattered_total as f64 / n);
+    println!(
+        "pacts / world     sealed {:.1}  kept {:.1}  broken {:.1}",
+        sealed as f64 / n,
+        kept as f64 / n,
+        broken as f64 / n
+    );
     println!("final strength (people + trust, avg) by bot style:");
     for (st, (sum, count, sh)) in by_style {
         let (sc, _) = score_rank[&st];

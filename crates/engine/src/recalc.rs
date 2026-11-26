@@ -44,6 +44,7 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
 
     let accepted = validate(world, orders, &mut private);
 
+    pacts(world, &accepted, &mut ev, &mut private);
     produce(world, &accepted);
     trade(world, &accepted, &mut private);
     aid(world, &accepted, &mut private);
@@ -57,6 +58,7 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     concord(world, &mut rng, &mut ev);
     upkeep(world, &mut ev);
     shatter(world, &mut ev);
+    expire_pacts(world, &mut ev, &mut private);
     refill_issues(world, completed, &mut rng);
     refill_turns(world);
     accord(world, &mut ev);
@@ -102,7 +104,7 @@ fn reject(w: &World, cid: CommunityId, o: &Order, why: &str) -> Option<String> {
 fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Option<String> {
     let me = &w.communities[&cid];
     let region_ok = |r: RegionId| (r as usize) < w.regions.len();
-    let present = |r: RegionId| w.regions[r as usize].influence_of(cid) > 0 || recruiting.contains(&r);
+    let present = |r: RegionId| w.present(cid, r) || recruiting.contains(&r);
     if o.turn_cost() <= 0 {
         return reject(w, cid, o, "no turns committed");
     }
@@ -175,6 +177,29 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
             None
         }
         Order::Trade { credit } if credit <= 0 => reject(w, cid, o, "no credit offered"),
+        Order::ProposePact { target, bond, days, .. } => {
+            if target == cid || !w.communities.get(&target).is_some_and(|t| !t.shattered) {
+                return reject(w, cid, o, "no such community");
+            }
+            if bond < 0 || !(3..=30).contains(&days) {
+                return reject(w, cid, o, "bond must be ≥ 0 and length 3–30 days");
+            }
+            let open = w.pacts.iter().any(|p| {
+                p.involves(cid) && p.involves(target) && matches!(p.status, PactStatus::Active | PactStatus::Proposed)
+            });
+            if open {
+                return reject(w, cid, o, "a pact or offer between you already exists");
+            }
+            None
+        }
+        Order::AcceptPact { pact } => match w.pacts.iter().find(|p| p.id == pact) {
+            Some(p) if p.b == cid && p.status == PactStatus::Proposed => None,
+            _ => reject(w, cid, o, "no open offer with that id to you"),
+        },
+        Order::BreakPact { pact } => match w.pacts.iter().find(|p| p.id == pact) {
+            Some(p) if p.involves(cid) && p.status == PactStatus::Active => None,
+            _ => reject(w, cid, o, "no active pact of yours with that id"),
+        },
         _ => None,
     }
 }
@@ -215,6 +240,159 @@ fn each(orders: &Orders) -> impl Iterator<Item = (CommunityId, &Order)> {
 }
 
 // ------------------------------------------------------------------- phases
+
+fn kind_name(k: PactKind) -> &'static str {
+    match k {
+        PactKind::Truce => "truce",
+        PactKind::Alliance => "alliance",
+    }
+}
+
+/// Break a pact: the breaker's bond goes to the partner (who also gets their
+/// own back), the breaker loses a quarter of its trust and carries a public
+/// betrayal mark.
+fn break_pact(w: &mut World, idx: usize, by: CommunityId, ev: &mut Vec<String>) {
+    let day = w.day;
+    let p = &mut w.pacts[idx];
+    if p.status != PactStatus::Active {
+        return;
+    }
+    p.status = PactStatus::Broken { by, day };
+    let (partner, bond, kind) = (p.other(by), p.bond, p.kind);
+    let b = w.communities.get_mut(&by).unwrap();
+    b.res.trust -= b.res.trust / 4;
+    b.betrayals += 1;
+    let bname = b.name.clone();
+    let t = w.communities.get_mut(&partner).unwrap();
+    t.res.credit += bond * 2;
+    let tname = t.name.clone();
+    ev.push(format!(
+        "{bname} broke its {} with {tname}. The bond of {bond} credit is forfeit to {tname}.",
+        kind_name(kind)
+    ));
+}
+
+fn pacts(w: &mut World, orders: &Orders, ev: &mut Vec<String>, private: &mut Vec<(CommunityId, String)>) {
+    for (cid, o) in each(orders) {
+        let Order::BreakPact { pact } = *o else { continue };
+        if let Some(i) = w.pacts.iter().position(|p| p.id == pact) {
+            break_pact(w, i, cid, ev);
+        }
+    }
+    for (cid, o) in each(orders) {
+        let Order::AcceptPact { pact } = *o else { continue };
+        let Some(i) = w
+            .pacts
+            .iter()
+            .position(|p| p.id == pact && p.status == PactStatus::Proposed)
+        else {
+            continue;
+        };
+        let bond = w.pacts[i].bond;
+        let c = w.communities.get_mut(&cid).unwrap();
+        if c.res.credit < bond {
+            private.push((
+                cid,
+                format!("You could not post the {bond} credit bond for pact #{pact}."),
+            ));
+            continue;
+        }
+        c.res.credit -= bond;
+        let day = w.day;
+        let p = &mut w.pacts[i];
+        p.status = PactStatus::Active;
+        p.until_day = day + p.days - 1;
+        let (a, b, kind, days) = (p.a, p.b, p.kind, p.days);
+        ev.push(format!(
+            "{} and {} sealed a {}-day {} (bond {bond} credit each).",
+            name(w, a),
+            name(w, b),
+            days,
+            kind_name(kind)
+        ));
+    }
+    for (cid, o) in each(orders) {
+        let Order::ProposePact {
+            target,
+            kind,
+            bond,
+            days,
+        } = *o
+        else {
+            continue;
+        };
+        let c = w.communities.get_mut(&cid).unwrap();
+        if c.res.credit < bond {
+            private.push((
+                cid,
+                format!("You could not post the {bond} credit bond for your pact offer."),
+            ));
+            continue;
+        }
+        c.res.credit -= bond;
+        let id = w.pacts.iter().map(|p| p.id + 1).max().unwrap_or(0);
+        w.pacts.push(Pact {
+            id,
+            kind,
+            a: cid,
+            b: target,
+            bond,
+            days,
+            proposed_day: w.day,
+            until_day: 0,
+            status: PactStatus::Proposed,
+        });
+        let (me, them) = (name(w, cid), name(w, target));
+        private.push((
+            cid,
+            format!(
+                "You offered {them} a {days}-day {} with a {bond} credit bond (pact #{id}).",
+                kind_name(kind)
+            ),
+        ));
+        private.push((
+            target,
+            format!(
+                "{me} offers you a {days}-day {} with a {bond} credit bond each (pact #{id}). Accept with AcceptPact today or it lapses.",
+                kind_name(kind)
+            ),
+        ));
+    }
+}
+
+fn expire_pacts(w: &mut World, ev: &mut Vec<String>, private: &mut Vec<(CommunityId, String)>) {
+    let day = w.day;
+    for i in 0..w.pacts.len() {
+        let p = w.pacts[i].clone();
+        let gone = |w: &World, c| w.communities[&c].shattered;
+        match p.status {
+            PactStatus::Proposed if day > p.proposed_day || gone(w, p.b) => {
+                w.pacts[i].status = PactStatus::Lapsed;
+                if let Some(a) = w.communities.get_mut(&p.a) {
+                    a.res.credit += p.bond;
+                }
+                private.push((p.a, format!("Your pact offer #{} lapsed; bond returned.", p.id)));
+            }
+            PactStatus::Active if day >= p.until_day || gone(w, p.a) || gone(w, p.b) => {
+                w.pacts[i].status = PactStatus::Kept;
+                for c in [p.a, p.b] {
+                    let c = w.communities.get_mut(&c).unwrap();
+                    if !c.shattered {
+                        c.res.credit += p.bond;
+                        c.res.trust += 5;
+                    }
+                }
+                ev.push(format!(
+                    "The {} between {} and {} ran its course, kept by both.",
+                    kind_name(p.kind),
+                    name(w, p.a),
+                    name(w, p.b)
+                ));
+            }
+            _ => {}
+        }
+    }
+}
 
 fn produce(w: &mut World, orders: &Orders) {
     for (cid, o) in each(orders) {
@@ -555,16 +733,34 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
         match *o {
             Order::Contest { region, target, turns } => {
                 let ri = region as usize;
+                // Attacking a pact partner is betrayal: it breaks the pact,
+                // but the partner is caught off guard.
+                let betrayal = w.pacts.iter().position(|p| p.binds(cid, target));
+                if let Some(i) = betrayal {
+                    break_pact(w, i, cid, ev);
+                }
                 let def_inf = snapshot[ri].get(&target).copied().unwrap_or(0);
                 let defender_wardens = w.communities[&target].has(Focus::Wardens);
-                let att = turns * 3 + rng.below(turns * 3 + 1);
+                let mut att = turns * 3 + rng.below(turns * 3 + 1);
                 let mut def = def_inf / 8 + rng.below(def_inf / 8 + 1);
                 if defender_wardens {
                     def += def / 2;
                 }
-                let prior = sieges.entry((ri, target)).or_insert(0);
-                def += def * *prior / 2;
-                *prior += 1;
+                if betrayal.is_some() {
+                    att *= 2;
+                } else {
+                    // Allies present in the region stand with the defender.
+                    let support: i64 = w
+                        .allies(target)
+                        .iter()
+                        .filter(|&&a| a != cid)
+                        .map(|a| snapshot[ri].get(a).copied().unwrap_or(0) / 8)
+                        .sum();
+                    def += support;
+                    let prior = sieges.entry((ri, target)).or_insert(0);
+                    def += def * *prior / 2;
+                    *prior += 1;
+                }
                 let (an, tn, rn) = (name(w, cid), name(w, target), w.regions[ri].name.clone());
                 if att > def {
                     let moved = ((att - def) * 2).min(def_inf);
@@ -579,6 +775,9 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
                 divide_and_rule(w, ri);
             }
             Order::Poach { target, turns } => {
+                if let Some(i) = w.pacts.iter().position(|p| p.binds(cid, target)) {
+                    break_pact(w, i, cid, ev);
+                }
                 let m = morale_snapshot[&target];
                 let (an, tn) = (name(w, cid), name(w, target));
                 let home = w.communities[&target].home as usize;

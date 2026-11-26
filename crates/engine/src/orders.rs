@@ -55,6 +55,18 @@ pub enum Order {
     },
     /// Spend supplies to restore morale (meals, festivals, assemblies).
     Gather { turns: i64 },
+    /// Offer a pact (1 turn). Your bond is locked now and returned if the
+    /// offer lapses unanswered.
+    ProposePact {
+        target: CommunityId,
+        kind: PactKind,
+        bond: i64,
+        days: u32,
+    },
+    /// Accept a pact offered to you (1 turn); locks your bond.
+    AcceptPact { pact: PactId },
+    /// Openly break a pact (1 turn). Your bond goes to the partner.
+    BreakPact { pact: PactId },
 }
 
 pub const BUILD_TURNS: i64 = 3;
@@ -70,7 +82,11 @@ impl Order {
     pub fn turn_cost(&self) -> i64 {
         match *self {
             Order::BuildCommons { .. } => BUILD_TURNS,
-            Order::Trade { .. } | Order::Aid { .. } => 1,
+            Order::Trade { .. }
+            | Order::Aid { .. }
+            | Order::ProposePact { .. }
+            | Order::AcceptPact { .. }
+            | Order::BreakPact { .. } => 1,
             Order::Produce { turns }
             | Order::Recruit { turns, .. }
             | Order::TackleIssue { turns, .. }

@@ -18,3 +18,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0012](0012-ai-usage-and-cost.md) | AI optional, never in core rules, paid explicitly | Accepted |
 | [0013](0013-engine-first-milestone.md) | Engine first: simulator with bot players | Accepted |
 | [0014](0014-ai-playtesters.md) | Step mode and AI playtesters | Accepted |
+| [0015](0015-pacts-with-bonds.md) | Pacts with bonds | Accepted |

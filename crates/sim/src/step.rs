@@ -610,6 +610,55 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         }
     }
 
+    let mine: Vec<&Pact> = w
+        .pacts
+        .iter()
+        .filter(|p| p.involves(id) && matches!(p.status, PactStatus::Active | PactStatus::Proposed))
+        .collect();
+    line(String::new());
+    line("YOUR PACTS".into());
+    if mine.is_empty() {
+        line("  none".into());
+    }
+    for p in mine {
+        let other = p.other(id);
+        let oname = &w.communities[&other].name;
+        let text = match p.status {
+            PactStatus::Active => format!(
+                "#{} {:?} with {} [{}] · bond {} each · runs through day {} · breaking it (or attacking/poaching them) forfeits your bond to them, costs 1/4 of your trust and marks you a betrayer",
+                p.id,
+                p.kind,
+                oname,
+                other,
+                p.bond,
+                p.until_day + 1
+            ),
+            _ if p.b == id => format!(
+                "#{} OFFER from {} [{}]: {}-day {:?}, bond {} each — AcceptPact today or it lapses",
+                p.id, oname, other, p.days, p.kind, p.bond
+            ),
+            _ => format!(
+                "#{} your offer to {} [{}]: {}-day {:?}, bond {} (locked) — waiting for acceptance",
+                p.id, oname, other, p.days, p.kind, p.bond
+            ),
+        };
+        line(format!("  {text}"));
+    }
+    let others: Vec<String> = w
+        .pacts
+        .iter()
+        .filter(|p| !p.involves(id) && p.status == PactStatus::Active)
+        .map(|p| {
+            format!(
+                "{} ↔ {} ({:?})",
+                w.communities[&p.a].name, w.communities[&p.b].name, p.kind
+            )
+        })
+        .collect();
+    if !others.is_empty() {
+        line(format!("  Other active pacts: {}", others.join(", ")));
+    }
+
     line(String::new());
     line("COMMUNITIES (by contribution score)".into());
     let mut all: Vec<&Community> = w.communities.values().collect();
@@ -623,7 +672,7 @@ fn brief(dir: &Path, id: CommunityId) -> String {
             ""
         };
         line(format!(
-            "  [{}] {:<20} {:<26} score {:>4} · people {:>4} · trust {:>4} · morale {:>4} {}",
+            "  [{}] {:<20} {:<26} score {:>4} · people {:>4} · trust {:>4} · morale {:>4}{} {}",
             o.id,
             o.name,
             format!("{:?}", o.focus),
@@ -631,6 +680,11 @@ fn brief(dir: &Path, id: CommunityId) -> String {
             o.res.people,
             o.res.trust,
             o.morale,
+            if o.betrayals > 0 {
+                format!(" · BETRAYED {} pact(s)", o.betrayals)
+            } else {
+                String::new()
+            },
             status
         ));
     }
@@ -696,6 +750,9 @@ fn rules(cfg: &Config) -> String {
   {{"Contest": {{"region": 0, "target": 5, "turns": 4}}}}       take a rival's influence there (not while either side is protected)
   {{"Poach": {{"target": 5, "turns": 3}}}}                      lure members away; only works if their morale < 450
   {{"LieLow": {{"turns": 3}}}}                                  -15 Exposure/turn (Wardens -30)
+  {{"ProposePact": {{"target": 5, "kind": "Truce", "bond": 15, "days": 10}}}}   1 turn; your bond (credit) is locked now, returned if they don't accept by the end of the next day. Truce|Alliance, 3–30 days
+  {{"AcceptPact": {{"pact": 3}}}}                                1 turn; locks your bond; the pact starts today
+  {{"BreakPact": {{"pact": 3}}}}                                 1 turn; openly break it (counts as betrayal)
 
 KEY RULES
   • Counters (double campaign effect): Mutualists→Creditor, Weavers→Watch, Archivists→Patronage, Makers/Growers→Ministry.
@@ -705,6 +762,8 @@ KEY RULES
   • The Concord raids communities with high Exposure and presence in high-grip regions; more raids as the parallel side grows, double during Accord ratification. Mesh halves the Watch's reach; Ledger protects credit; Vault protects knowledge (in your home region). Wardens are harder to catch.
   • Raids and campaigns erode Concord legitimacy; low legitimacy makes recruiting easier and slows the Concord's recovery.
   • Any conflict between communities raises all grip in that region by {dr} (divide and rule).
+  • Pacts: a Truce forbids Contest/Poach between the parties. An Alliance also lets each side act (tackle, build, maintain) in regions where the other has presence, and allies with presence in a region add to your defence there. Kept pacts return both bonds and +5 trust each. Breaking one — openly or by attacking/poaching your partner — gives your bond to them, costs 1/4 of your trust and a permanent public betrayal mark; but a betrayal attack doubles your force and ignores siege rallies and allied defence.
+  • Sieges: each extra attack on the same community in the same region on the same day faces +50% defence.
   • A community with no influence anywhere, or 2 or fewer people, is SHATTERED.
   • Contribution score = grip removed: solved issues (the grip cut, split by contribution share), campaigns (grip actually removed), +{cs} per commons pledge, aid (value/15, Envoys value/8). If the Accord is ratified, the top 3 become its authors and shape the next age.
   • The parallel side WINS together if enough regions stay freed for {dd} consecutive days (the Accord). Otherwise the Concord wins at day {md}.

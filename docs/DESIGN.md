@@ -114,6 +114,8 @@ Pacts are on-chain objects. Both sides post a **bond** of Credit. Breaking a pac
 3. **Shared Commons** — co-fund regional infrastructure.
 4. **Confederation** — full alliance under a charter.
 
+**Prototyped** ([ADR-0015](adr/0015-pacts-with-bonds.md)): Truce and Alliance (alliance = mutual aid + shared presence + mutual defence). Offers are private; a betrayal attack has surprise (double force, no allied defence), which makes betrayal tempting as well as costly.
+
 ### 7.2 Commons
 
 Regional infrastructure that benefits every community in the region:

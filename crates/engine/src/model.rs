@@ -115,6 +115,9 @@ pub struct Community {
     /// Values at the start of the last resolved day, for trends.
     #[serde(default)]
     pub yesterday: Snapshot,
+    /// Pacts this community has broken — public and permanent.
+    #[serde(default)]
+    pub betrayals: u32,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -172,6 +175,28 @@ pub struct Region {
     pub respite_until: [u32; 4],
 }
 
+impl World {
+    /// The active pact between two communities, if any.
+    pub fn pact_between(&self, x: CommunityId, y: CommunityId) -> Option<&Pact> {
+        self.pacts.iter().find(|p| p.binds(x, y))
+    }
+
+    /// Active allies of a community.
+    pub fn allies(&self, c: CommunityId) -> Vec<CommunityId> {
+        self.pacts
+            .iter()
+            .filter(|p| p.status == PactStatus::Active && p.kind == PactKind::Alliance && p.involves(c))
+            .map(|p| p.other(c))
+            .collect()
+    }
+
+    /// Present in a region directly or through an ally.
+    pub fn present(&self, c: CommunityId, region: RegionId) -> bool {
+        let r = &self.regions[region as usize];
+        r.influence_of(c) > 0 || self.allies(c).iter().any(|&a| r.influence_of(a) > 0)
+    }
+}
+
 impl Region {
     pub fn avg_grip(&self) -> i64 {
         self.grip.iter().sum::<i64>() / 4
@@ -183,6 +208,66 @@ impl Region {
 
     pub fn influence_of(&self, c: CommunityId) -> i64 {
         self.influence.get(&c).copied().unwrap_or(0)
+    }
+}
+
+pub type PactId = u32;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum PactKind {
+    /// No hostile actions between the parties.
+    Truce,
+    /// Truce + shared presence (act in each other's regions) + mutual defence.
+    Alliance,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum PactStatus {
+    /// Waiting for the other side to accept (lapses after one day).
+    Proposed,
+    Active,
+    /// Ran its full term; bonds were returned.
+    Kept,
+    Broken {
+        by: CommunityId,
+        day: u32,
+    },
+    /// Never accepted; the proposer's bond was returned.
+    Lapsed,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Pact {
+    pub id: PactId,
+    pub kind: PactKind,
+    /// Proposer.
+    pub a: CommunityId,
+    pub b: CommunityId,
+    /// Credit each side locks while the pact runs.
+    pub bond: i64,
+    /// Length in days once accepted.
+    pub days: u32,
+    pub proposed_day: u32,
+    /// Last day covered (inclusive), set on acceptance.
+    pub until_day: u32,
+    pub status: PactStatus,
+}
+
+impl Pact {
+    pub fn involves(&self, c: CommunityId) -> bool {
+        self.a == c || self.b == c
+    }
+
+    pub fn other(&self, c: CommunityId) -> CommunityId {
+        if self.a == c {
+            self.b
+        } else {
+            self.a
+        }
+    }
+
+    pub fn binds(&self, x: CommunityId, y: CommunityId) -> bool {
+        self.status == PactStatus::Active && self.involves(x) && self.involves(y) && x != y
     }
 }
 
@@ -216,6 +301,8 @@ pub struct World {
     /// Top contributors when the Accord was ratified; they shape the next age.
     #[serde(default)]
     pub accord_authors: Vec<CommunityId>,
+    #[serde(default)]
+    pub pacts: Vec<Pact>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,
