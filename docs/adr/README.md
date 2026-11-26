@@ -20,3 +20,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0014](0014-ai-playtesters.md) | Step mode and AI playtesters | Accepted |
 | [0015](0015-pacts-with-bonds.md) | Pacts with bonds | Accepted |
 | [0016](0016-intelligence-and-the-open-archive.md) | Fog of war, spies, informers, open archive | Accepted |
+| [0017](0017-off-chain-play-on-chain-commitments.md) | Off-chain play, daily on-chain commitments | Proposed |
