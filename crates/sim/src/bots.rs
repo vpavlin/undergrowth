@@ -43,7 +43,12 @@ pub fn all_orders(world: &World, raider_share: i64) -> BTreeMap<CommunityId, Vec
 }
 
 fn presence(world: &World, c: &Community) -> Vec<RegionId> {
-    world.regions.iter().filter(|r| r.influence_of(c.id) > 0).map(|r| r.id).collect()
+    world
+        .regions
+        .iter()
+        .filter(|r| r.influence_of(c.id) > 0)
+        .map(|r| r.id)
+        .collect()
 }
 
 pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> Vec<Order> {
@@ -69,14 +74,33 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
 
     let here = presence(world, c);
     if here.is_empty() {
-        spend(Order::Recruit { region: c.home, turns: t }, &mut t, &mut out);
+        spend(
+            Order::Recruit {
+                region: c.home,
+                turns: t,
+            },
+            &mut t,
+            &mut out,
+        );
         return out;
     }
 
     // Keep commons we depend on alive.
     for &rid in &here {
-        for m in world.regions[rid as usize].commons.iter().filter(|m| m.built && m.health < 400) {
-            spend(Order::Maintain { region: rid, kind: m.kind, turns: 2 }, &mut t, &mut out);
+        for m in world.regions[rid as usize]
+            .commons
+            .iter()
+            .filter(|m| m.built && m.health < 400)
+        {
+            spend(
+                Order::Maintain {
+                    region: rid,
+                    kind: m.kind,
+                    turns: 2,
+                },
+                &mut t,
+                &mut out,
+            );
         }
     }
 
@@ -94,9 +118,24 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                 }
             }
             if let Some((rid, iid)) = best_issue(world, c, &here) {
-                spend(Order::TackleIssue { region: rid, issue: iid, turns: t * 2 / 3 }, &mut t, &mut out);
+                spend(
+                    Order::TackleIssue {
+                        region: rid,
+                        issue: iid,
+                        turns: t * 2 / 3,
+                    },
+                    &mut t,
+                    &mut out,
+                );
             }
-            spend(Order::Recruit { region: expand_target(world, c, rng), turns: t / 2 }, &mut t, &mut out);
+            spend(
+                Order::Recruit {
+                    region: expand_target(world, c, rng),
+                    turns: t / 2,
+                },
+                &mut t,
+                &mut out,
+            );
             spend(Order::Produce { turns: t }, &mut t, &mut out);
         }
         Style::Activist => {
@@ -104,12 +143,38 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                 .into_iter()
                 .find(|h| c.focus.iter().any(|&f| h.countered_by(f)))
                 .unwrap_or(House::ALL[rng.below(4) as usize]);
-            let rid = *here.iter().max_by_key(|&&r| (world.regions[r as usize].grip[house.idx()], r)).unwrap();
-            spend(Order::Campaign { region: rid, house, turns: t / 2 }, &mut t, &mut out);
+            let rid = *here
+                .iter()
+                .max_by_key(|&&r| (world.regions[r as usize].grip[house.idx()], r))
+                .unwrap();
+            spend(
+                Order::Campaign {
+                    region: rid,
+                    house,
+                    turns: t / 2,
+                },
+                &mut t,
+                &mut out,
+            );
             if let Some((rid, iid)) = best_issue(world, c, &here) {
-                spend(Order::TackleIssue { region: rid, issue: iid, turns: t / 2 }, &mut t, &mut out);
+                spend(
+                    Order::TackleIssue {
+                        region: rid,
+                        issue: iid,
+                        turns: t / 2,
+                    },
+                    &mut t,
+                    &mut out,
+                );
             }
-            spend(Order::Recruit { region: c.home, turns: t / 2 }, &mut t, &mut out);
+            spend(
+                Order::Recruit {
+                    region: c.home,
+                    turns: t / 2,
+                },
+                &mut t,
+                &mut out,
+            );
             spend(Order::Produce { turns: t }, &mut t, &mut out);
         }
         Style::Raider => {
@@ -129,13 +194,28 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                         .filter(|&r| world.regions[r as usize].influence_of(o) > 0)
                         .max_by_key(|&r| (world.regions[r as usize].influence_of(o), r))
                         .unwrap();
-                    spend(Order::Contest { region: rid, target: o, turns: t * 2 / 3 }, &mut t, &mut out);
+                    spend(
+                        Order::Contest {
+                            region: rid,
+                            target: o,
+                            turns: t * 2 / 3,
+                        },
+                        &mut t,
+                        &mut out,
+                    );
                     if world.communities[&o].morale < 450 {
                         spend(Order::Poach { target: o, turns: 3 }, &mut t, &mut out);
                     }
                 }
             }
-            spend(Order::Recruit { region: expand_target(world, c, rng), turns: t / 2 }, &mut t, &mut out);
+            spend(
+                Order::Recruit {
+                    region: expand_target(world, c, rng),
+                    turns: t / 2,
+                },
+                &mut t,
+                &mut out,
+            );
             spend(Order::Produce { turns: t }, &mut t, &mut out);
         }
     }

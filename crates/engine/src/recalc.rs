@@ -57,7 +57,10 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
 }
 
 fn name(w: &World, c: CommunityId) -> String {
-    w.communities.get(&c).map(|c| c.name.clone()).unwrap_or_else(|| format!("#{c}"))
+    w.communities
+        .get(&c)
+        .map(|c| c.name.clone())
+        .unwrap_or_else(|| format!("#{c}"))
 }
 
 fn pct(v: i64, p: i64) -> i64 {
@@ -165,7 +168,7 @@ fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Orders {
     accepted
 }
 
-fn each<'a>(orders: &'a Orders) -> impl Iterator<Item = (CommunityId, &'a Order)> {
+fn each(orders: &Orders) -> impl Iterator<Item = (CommunityId, &Order)> {
     orders.iter().flat_map(|(&c, l)| l.iter().map(move |o| (c, o)))
 }
 
@@ -230,10 +233,14 @@ fn recruit(w: &mut World, orders: &Orders) {
 /// Returns (region index, tier) of each completed issue, for replacement.
 fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i64)> {
     for (cid, o) in each(orders) {
-        let Order::TackleIssue { region, issue, turns } = *o else { continue };
+        let Order::TackleIssue { region, issue, turns } = *o else {
+            continue;
+        };
         let c = &w.communities[&cid];
         let r = &mut w.regions[region as usize];
-        let Some(i) = r.issues.iter_mut().find(|i| i.id == issue) else { continue };
+        let Some(i) = r.issues.iter_mut().find(|i| i.id == issue) else {
+            continue;
+        };
         let mut p = turns * (1 + c.res.people.min(200) / 10);
         if c.has(i.need) {
             p *= 2;
@@ -244,8 +251,9 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
 
     let mut completed = Vec::new();
     for ri in 0..w.regions.len() {
-        let (done, keep): (Vec<Issue>, Vec<Issue>) =
-            std::mem::take(&mut w.regions[ri].issues).into_iter().partition(|i| i.progress >= i.required);
+        let (done, keep): (Vec<Issue>, Vec<Issue>) = std::mem::take(&mut w.regions[ri].issues)
+            .into_iter()
+            .partition(|i| i.progress >= i.required);
         w.regions[ri].issues = keep;
         for issue in done {
             let t = issue.tier;
@@ -298,7 +306,12 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                 let needed = w.config.commons_pledges;
                 let r = &mut w.regions[region as usize];
                 if !r.commons.iter().any(|m| m.kind == kind) {
-                    r.commons.push(Commons { kind, pledges: BTreeMap::new(), built: false, health: 0 });
+                    r.commons.push(Commons {
+                        kind,
+                        pledges: BTreeMap::new(),
+                        built: false,
+                        health: 0,
+                    });
                 }
                 let m = r.commons.iter_mut().find(|m| m.kind == kind).unwrap();
                 if m.built {
@@ -312,7 +325,12 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                     let builders: Vec<CommunityId> = m.pledges.keys().copied().collect();
                     let rname = r.name.clone();
                     let names: Vec<String> = builders.iter().map(|&c| name(w, c)).collect();
-                    ev.push(format!("A {:?} now runs in {}, built by {}.", kind, rname, names.join(" and ")));
+                    ev.push(format!(
+                        "A {:?} now runs in {}, built by {}.",
+                        kind,
+                        rname,
+                        names.join(" and ")
+                    ));
                 }
             }
             Order::Maintain { region, kind, turns } => {
@@ -333,7 +351,10 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                 m.built = false;
                 m.health = 0;
                 m.pledges.clear();
-                ev.push(format!("The {:?} in {} fell into disrepair and went dark.", m.kind, r.name));
+                ev.push(format!(
+                    "The {:?} in {} fell into disrepair and went dark.",
+                    m.kind, r.name
+                ));
             }
         }
     }
@@ -341,7 +362,9 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
 
 fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
     for (cid, o) in each(orders) {
-        let Order::Campaign { region, house, turns } = *o else { continue };
+        let Order::Campaign { region, house, turns } = *o else {
+            continue;
+        };
         let c = w.communities.get_mut(&cid).unwrap();
         let matched = c.focus.iter().any(|&f| house.countered_by(f));
         let base = if matched { 8 } else { 4 };
@@ -438,8 +461,12 @@ fn divide_and_rule(w: &mut World, ri: usize) {
 
 fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
     let day = w.day;
-    let strength: i64 =
-        w.communities.values().filter(|c| !c.shattered).map(|c| c.res.people + c.res.trust).sum();
+    let strength: i64 = w
+        .communities
+        .values()
+        .filter(|c| !c.shattered)
+        .map(|c| c.res.people + c.res.trust)
+        .sum();
     let mut per_house = 1 + strength / w.config.attention_per_strength.max(1);
     if w.accord_streak > 0 {
         per_house *= 2; // the final crackdown
@@ -598,7 +625,10 @@ fn shatter(w: &mut World, ev: &mut Vec<String>) {
         c.shattered = true;
         w.diaspora += c.res.people;
         c.res.people = 0;
-        ev.push(format!("{} has been shattered. Its members scatter into the diaspora.", c.name));
+        ev.push(format!(
+            "{} has been shattered. Its members scatter into the diaspora.",
+            c.name
+        ));
         for r in w.regions.iter_mut() {
             r.influence.remove(&c.id);
         }
@@ -609,7 +639,9 @@ fn refill_issues(w: &mut World, completed: Vec<(usize, i64)>, rng: &mut Rng) {
     for (ri, tier) in completed {
         let id = w.next_issue_id;
         w.next_issue_id += 1;
-        w.regions[ri].issues.push(new_issue(&w.config, rng, id, (tier + 1).min(5)));
+        w.regions[ri]
+            .issues
+            .push(new_issue(&w.config, rng, id, (tier + 1).min(5)));
     }
     let want = w.config.issues_per_region;
     for ri in 0..w.regions.len() {
@@ -630,7 +662,11 @@ fn refill_turns(w: &mut World) {
 }
 
 fn accord(w: &mut World, ev: &mut Vec<String>) {
-    let freed = w.regions.iter().filter(|r| r.avg_grip() < w.config.accord_grip_threshold).count() as i64;
+    let freed = w
+        .regions
+        .iter()
+        .filter(|r| r.avg_grip() < w.config.accord_grip_threshold)
+        .count() as i64;
     let total = w.regions.len() as i64;
     if freed * 1000 >= w.config.accord_region_share * total {
         w.accord_streak += 1;

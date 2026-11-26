@@ -19,5 +19,5 @@ cargo test
 cargo run --release -p ug-sim -- run --seed 3            # one world, Daily Chronicle
 cargo run --release -p ug-sim -- run --seed 3 --quiet    # summary line per day
 cargo run --release -p ug-sim -- batch --runs 200        # balance statistics
-cargo run --release -p ug-sim -- --help
+cargo run --release -p ug-sim -- --help                  # incl. step mode for human/AI players
 ```

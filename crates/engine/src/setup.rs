@@ -15,7 +15,13 @@ pub struct CommunitySpec {
 pub const STARTING_INFLUENCE: i64 = 100;
 
 pub fn starting_resources() -> Resources {
-    Resources { people: 20, trust: 10, supplies: 40, credit: 20, knowledge: 10 }
+    Resources {
+        people: 20,
+        trust: 10,
+        supplies: 40,
+        credit: 20,
+        knowledge: 10,
+    }
 }
 
 /// Daily turn allowance for a community.

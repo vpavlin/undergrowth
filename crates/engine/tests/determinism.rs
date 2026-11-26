@@ -2,10 +2,18 @@ use std::collections::BTreeMap;
 use ug_engine::*;
 
 fn world(seed: u64) -> World {
-    let config = Config { seed, max_days: 30, ..Config::default() };
+    let config = Config {
+        seed,
+        max_days: 30,
+        ..Config::default()
+    };
     let regions = vec!["North".into(), "South".into()];
     let specs = (0..4)
-        .map(|i| CommunitySpec { name: format!("C{i}"), focus: vec![Focus::ALL[i * 2]], home: (i % 2) as RegionId })
+        .map(|i| CommunitySpec {
+            name: format!("C{i}"),
+            focus: vec![Focus::ALL[i * 2]],
+            home: (i % 2) as RegionId,
+        })
         .collect();
     World::new(config, regions, specs)
 }
@@ -19,9 +27,20 @@ fn orders(w: &World) -> BTreeMap<CommunityId, Vec<Order>> {
                 c.id,
                 vec![
                     Order::Produce { turns: 4 },
-                    Order::Recruit { region: c.home, turns: 4 },
-                    Order::TackleIssue { region: c.home, issue, turns: 4 },
-                    Order::Campaign { region: c.home, house: House::Watch, turns: 4 },
+                    Order::Recruit {
+                        region: c.home,
+                        turns: 4,
+                    },
+                    Order::TackleIssue {
+                        region: c.home,
+                        issue,
+                        turns: 4,
+                    },
+                    Order::Campaign {
+                        region: c.home,
+                        house: House::Watch,
+                        turns: 4,
+                    },
                 ],
             )
         })

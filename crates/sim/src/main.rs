@@ -3,6 +3,15 @@
 //!   ug-sim run   [options]   one world, printing the Daily Chronicle
 //!   ug-sim batch [options]   many worlds, printing balance statistics
 //!
+//! Step mode — a world on disk, played one day at a time by humans or agents:
+//!   ug-sim new     --world DIR --players 0,3 [options]   create; listed ids are external players
+//!   ug-sim brief   --world DIR --as ID                   what community ID sees today
+//!   ug-sim submit  --world DIR --as ID --orders FILE|-   submit today's orders (JSON array)
+//!   ug-sim say     --world DIR --as ID --to ID|all --text "..."   send a message
+//!   ug-sim wait    --world DIR --day N [--timeout S]     block until day N is resolved
+//!   ug-sim advance --world DIR                           resolve today now; bots fill missing orders
+//!   ug-sim status  --world DIR                           day, outcome, who has submitted
+//!
 //! Options:
 //!   --seed N          world seed (run) / first seed (batch)      [1]
 //!   --runs N          number of worlds in batch mode             [100]
@@ -15,18 +24,42 @@
 //!   --json            run: print final world state as JSON
 
 mod bots;
+mod step;
 
 use std::collections::BTreeMap;
 use ug_engine::*;
 
 const REGION_NAMES: [&str; 12] = [
-    "Ashford", "Brinemouth", "Coldwater", "Dunmere", "Eastvale", "Fernhollow", "Greyport", "Harrowgate",
-    "Ironbridge", "Juniper Flats", "Kettlemoor", "Lowmarket",
+    "Ashford",
+    "Brinemouth",
+    "Coldwater",
+    "Dunmere",
+    "Eastvale",
+    "Fernhollow",
+    "Greyport",
+    "Harrowgate",
+    "Ironbridge",
+    "Juniper Flats",
+    "Kettlemoor",
+    "Lowmarket",
 ];
 const COMMUNITY_NAMES: [&str; 16] = [
-    "The Lantern Co-op", "Saltroad Commune", "Hearthkeepers", "The Quiet Mill", "Northside Assembly",
-    "Seedbank Circle", "The Tinkers' Hall", "Riverwatch", "Common Table", "The Night School",
-    "Oak & Wire", "Free Kitchen", "The Long Ledger", "Beacon Hill", "Stonefield Union", "The Open Door",
+    "The Lantern Co-op",
+    "Saltroad Commune",
+    "Hearthkeepers",
+    "The Quiet Mill",
+    "Northside Assembly",
+    "Seedbank Circle",
+    "The Tinkers' Hall",
+    "Riverwatch",
+    "Common Table",
+    "The Night School",
+    "Oak & Wire",
+    "Free Kitchen",
+    "The Long Ledger",
+    "Beacon Hill",
+    "Stonefield Union",
+    "The Open Door",
 ];
 
 struct Opts {
@@ -39,12 +72,38 @@ struct Opts {
     quiet: bool,
     json: bool,
     set: Vec<(String, String)>,
+    world: Option<std::path::PathBuf>,
+    players: Vec<CommunityId>,
+    as_id: Option<CommunityId>,
+    orders: Option<String>,
+    to: Option<String>,
+    text: Option<String>,
+    day: Option<u32>,
+    timeout: u64,
 }
 
 fn parse() -> (String, Opts) {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap_or_else(|| "run".into());
-    let mut o = Opts { seed: 1, runs: 100, days: 90, communities: 12, regions: 6, raiders: 150, quiet: false, json: false, set: Vec::new() };
+    let mut o = Opts {
+        seed: 1,
+        runs: 100,
+        days: 90,
+        communities: 12,
+        regions: 6,
+        raiders: 150,
+        quiet: false,
+        json: false,
+        set: Vec::new(),
+        world: None,
+        players: Vec::new(),
+        as_id: None,
+        orders: None,
+        to: None,
+        text: None,
+        day: None,
+        timeout: 90,
+    };
     while let Some(a) = args.next() {
         let mut val = || args.next().unwrap_or_else(|| die(&format!("{a} needs a value")));
         match a.as_str() {
@@ -59,10 +118,26 @@ fn parse() -> (String, Opts) {
                 let (k, v) = kv.split_once('=').unwrap_or_else(|| die("--set needs key=value"));
                 o.set.push((k.into(), v.into()));
             }
+            "--world" => o.world = Some(val().into()),
+            "--players" => o.players = val().split(',').filter(|s| !s.is_empty()).map(num).collect(),
+            "--as" => o.as_id = Some(num(&val())),
+            "--orders" => o.orders = Some(val()),
+            "--to" => o.to = Some(val()),
+            "--text" => o.text = Some(val()),
+            "--day" => o.day = Some(num(&val())),
+            "--timeout" => o.timeout = num(&val()),
             "--quiet" => o.quiet = true,
             "--json" => o.json = true,
             "-h" | "--help" => {
-                println!("{}", include_str!("main.rs").lines().take(16).map(|l| l.trim_start_matches("//!").trim_start_matches(' ')).collect::<Vec<_>>().join("\n"));
+                println!(
+                    "{}",
+                    include_str!("main.rs")
+                        .lines()
+                        .take(26)
+                        .map(|l| l.trim_start_matches("//!").trim_start_matches(' '))
+                        .collect::<Vec<_>>()
+                        .join("\n")
+                );
                 std::process::exit(0);
             }
             _ => die(&format!("unknown option {a}")),
@@ -87,9 +162,16 @@ fn die(msg: &str) -> ! {
 }
 
 fn make_world(o: &Opts, seed: u64) -> World {
-    let mut config = serde_json::to_value(Config { seed, max_days: o.days, ..Config::default() }).unwrap();
+    let mut config = serde_json::to_value(Config {
+        seed,
+        max_days: o.days,
+        ..Config::default()
+    })
+    .unwrap();
     for (k, v) in &o.set {
-        let slot = config.get_mut(k).unwrap_or_else(|| die(&format!("unknown config key {k}")));
+        let slot = config
+            .get_mut(k)
+            .unwrap_or_else(|| die(&format!("unknown config key {k}")));
         *slot = serde_json::from_str(v).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
     }
     let config: Config = serde_json::from_value(config).unwrap();
@@ -108,7 +190,11 @@ fn summary(w: &World) -> String {
     let alive = w.communities.values().filter(|c| !c.shattered).count();
     let grip: i64 = w.regions.iter().map(|r| r.avg_grip()).sum::<i64>() / w.regions.len() as i64;
     let people: i64 = w.communities.values().map(|c| c.res.people).sum();
-    let commons: usize = w.regions.iter().map(|r| r.commons.iter().filter(|m| m.built).count()).sum();
+    let commons: usize = w
+        .regions
+        .iter()
+        .map(|r| r.commons.iter().filter(|m| m.built).count())
+        .sum();
     format!(
         "grip {grip:>3}  legitimacy {:>4}  alive {alive:>2}  people {people:>4}  commons {commons:>2}  diaspora {:>3}",
         w.concord.legitimacy, w.diaspora
@@ -125,7 +211,11 @@ fn play(w: &mut World, o: &Opts, mut on_day: impl FnMut(&World, &DayReport)) {
 
 fn run(o: &Opts) {
     let mut w = make_world(o, o.seed);
-    println!("═══ A new age begins · seed {} · genesis {} ═══", o.seed, &hash_world(&w)[..16]);
+    println!(
+        "═══ A new age begins · seed {} · genesis {} ═══",
+        o.seed,
+        &hash_world(&w)[..16]
+    );
     play(&mut w, o, |w, rep| {
         if !o.quiet {
             println!("\n── The Daily Chronicle · Day {} ──", rep.day + 1);
@@ -196,6 +286,7 @@ fn main() {
     match mode.as_str() {
         "run" => run(&o),
         "batch" => batch(&o),
+        "new" | "brief" | "submit" | "say" | "wait" | "advance" | "status" => step::main(&mode, &o),
         m => die(&format!("unknown mode {m} (use run or batch)")),
     }
 }
