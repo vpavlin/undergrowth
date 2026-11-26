@@ -1,6 +1,6 @@
 # ADR-0017: Play off-chain (Delivery + Storage + ZK), commit on-chain once per day
 
-- **Status:** Proposed
+- **Status:** Superseded by ADR-0018 (no single recalculator)
 - **Date:** 2026-11-26
 - **Refines:** ADR-0006 (daily snapshot), ADR-0007 (hidden orders), ADR-0016 (sealed secrets)
 

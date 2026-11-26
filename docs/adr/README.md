@@ -20,4 +20,7 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0014](0014-ai-playtesters.md) | Step mode and AI playtesters | Accepted |
 | [0015](0015-pacts-with-bonds.md) | Pacts with bonds | Accepted |
 | [0016](0016-intelligence-and-the-open-archive.md) | Fog of war, spies, informers, open archive | Accepted |
-| [0017](0017-off-chain-play-on-chain-commitments.md) | Off-chain play, daily on-chain commitments | Proposed |
+| [0017](0017-off-chain-play-on-chain-commitments.md) | Off-chain play, daily on-chain commitments | Superseded by 0018 |
+| [0018](0018-no-central-points.md) | No central points: chain clock, client folding, commit–reveal on LEZ | Proposed |
+| [0019](0019-basecamp-only.md) | Basecamp desktop only | Accepted |
+| [0020](0020-covert-acts-without-a-referee.md) | Covert acts without a referee | Proposed |
