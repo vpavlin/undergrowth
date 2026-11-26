@@ -253,10 +253,10 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
             let joint = issue.contributions.len() > 1;
             let r = &mut w.regions[ri];
             for g in r.grip.iter_mut() {
-                *g -= 25 * t;
+                *g -= w.config.issue_grip * t;
                 clamp_permille(g);
             }
-            r.compliance -= 30 * t;
+            r.compliance -= w.config.issue_compliance * t;
             clamp_permille(&mut r.compliance);
             for (&cid, &contrib) in &issue.contributions {
                 let share = contrib * 1000 / total;
@@ -348,11 +348,12 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         let power = turns * base * (100 + c.res.people.min(300) / 2) / 100;
         c.exposure += if c.has(Focus::Wardens) { turns * 5 } else { turns * 10 };
         clamp_permille(&mut c.exposure);
+        c.res.trust += turns * w.config.campaign_trust_per_10 / 10;
         let cname = c.name.clone();
         let r = &mut w.regions[region as usize];
         let g = &mut r.grip[house.idx()];
         let before = *g;
-        *g -= power / 2;
+        *g -= power * w.config.campaign_grip_pct / 100;
         clamp_permille(g);
         w.concord.legitimacy -= power / 40;
         clamp_permille(&mut w.concord.legitimacy);
@@ -475,9 +476,10 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
             let ledger = r.has_commons(CommonsKind::Ledger);
             let vault = r.has_commons(CommonsKind::Vault);
             let c = w.communities.get_mut(&cid).unwrap();
+            let sev = w.config.raid_severity_pct;
             let what = match house {
                 House::Creditor => {
-                    let mut loss = pct(c.res.credit, 30) + 5;
+                    let mut loss = pct(pct(c.res.credit, 30) + 5, sev);
                     if ledger {
                         loss /= 3;
                     }
@@ -487,23 +489,23 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
                     format!("froze {loss} credit")
                 }
                 House::Watch => {
-                    let loss = (pct(c.res.people, 8)).max(1).min(c.res.people);
+                    let loss = pct(pct(c.res.people, 8), sev).max(1).min(c.res.people);
                     c.res.people -= loss;
                     c.exposure += 80;
                     format!("arrested {loss} members")
                 }
                 House::Patronage => {
-                    let loss = (pct(c.res.trust, 20) + 2).min(c.res.trust);
+                    let loss = pct(pct(c.res.trust, 20) + 2, sev).min(c.res.trust);
                     c.res.trust -= loss;
                     c.morale -= 40;
                     format!("bought off a leader ({loss} trust lost)")
                 }
                 House::Ministry => {
-                    let mut k = pct(c.res.knowledge, 25);
+                    let mut k = pct(pct(c.res.knowledge, 25), sev);
                     if vault {
                         k /= 3;
                     }
-                    let s = pct(c.res.supplies, 15);
+                    let s = pct(pct(c.res.supplies, 15), sev);
                     c.res.knowledge -= k;
                     c.res.supplies -= s;
                     format!("confiscated {k} knowledge and {s} supplies")
@@ -513,13 +515,13 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
             clamp_permille(&mut c.exposure);
             clamp_permille(&mut c.morale);
             let cname = c.name.clone();
-            w.concord.legitimacy -= 4;
+            w.concord.legitimacy -= w.config.raid_legitimacy_cost;
             ev.push(format!("{} raided {}: {}.", capitalise(house.name()), cname, what));
         }
     }
 
     // Recovery: legitimacy slowly returns; grip and compliance creep back.
-    w.concord.legitimacy = (w.concord.legitimacy + 3).min(1000);
+    w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
     clamp_permille(&mut w.concord.legitimacy);
     let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
     for r in w.regions.iter_mut() {
@@ -582,7 +584,17 @@ fn upkeep(w: &mut World, ev: &mut Vec<String>) {
 }
 
 fn shatter(w: &mut World, ev: &mut Vec<String>) {
-    for c in w.communities.values_mut().filter(|c| !c.shattered && c.res.people <= 2) {
+    let homeless: Vec<CommunityId> = w
+        .communities
+        .keys()
+        .copied()
+        .filter(|&id| w.regions.iter().all(|r| r.influence_of(id) <= 0))
+        .collect();
+    for c in w
+        .communities
+        .values_mut()
+        .filter(|c| !c.shattered && (c.res.people <= 2 || homeless.contains(&c.id)))
+    {
         c.shattered = true;
         w.diaspora += c.res.people;
         c.res.people = 0;
@@ -597,14 +609,14 @@ fn refill_issues(w: &mut World, completed: Vec<(usize, i64)>, rng: &mut Rng) {
     for (ri, tier) in completed {
         let id = w.next_issue_id;
         w.next_issue_id += 1;
-        w.regions[ri].issues.push(new_issue(rng, id, (tier + 1).min(5)));
+        w.regions[ri].issues.push(new_issue(&w.config, rng, id, (tier + 1).min(5)));
     }
     let want = w.config.issues_per_region;
     for ri in 0..w.regions.len() {
         while w.regions[ri].issues.len() < want {
             let id = w.next_issue_id;
             w.next_issue_id += 1;
-            w.regions[ri].issues.push(new_issue(rng, id, 1));
+            w.regions[ri].issues.push(new_issue(&w.config, rng, id, 1));
         }
     }
 }

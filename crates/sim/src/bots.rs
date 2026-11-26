@@ -30,11 +30,13 @@ pub fn all_orders(world: &World, raider_share: i64) -> BTreeMap<CommunityId, Vec
         .values()
         .filter(|c| !c.shattered)
         .map(|c| {
-            let mut rng = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ world.day as u64);
+            // Temperament is fixed per community for the whole age.
+            let mut temperament = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ 0xA6E);
             let mut style = style_for(&c.focus);
-            if style != Style::Raider && rng.chance(raider_share) {
+            if style != Style::Raider && temperament.chance(raider_share) {
                 style = Style::Raider;
             }
+            let mut rng = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ world.day as u64);
             (c.id, orders_for(world, c, style, &mut rng))
         })
         .collect()
@@ -112,19 +114,22 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
         }
         Style::Raider => {
             if !c.is_protected(world.day) {
-                // Weakest unprotected rival sharing a region with us.
-                let target = here
+                // Hunt the weakest unprotected rival we share a region with,
+                // and hit it where its presence is strongest.
+                let total = |id: CommunityId| -> i64 { world.regions.iter().map(|r| r.influence_of(id)).sum() };
+                let prey = here
                     .iter()
-                    .flat_map(|&rid| {
-                        world.regions[rid as usize]
-                            .influence
-                            .iter()
-                            .filter(|(&o, _)| o != c.id && !world.communities[&o].is_protected(world.day))
-                            .map(move |(&o, &inf)| (inf, rid, o))
-                    })
-                    .min();
-                if let Some((_, rid, o)) = target {
-                    spend(Order::Contest { region: rid, target: o, turns: t / 2 }, &mut t, &mut out);
+                    .flat_map(|&rid| world.regions[rid as usize].influence.keys().copied())
+                    .filter(|&o| o != c.id && !world.communities[&o].is_protected(world.day))
+                    .min_by_key(|&o| (total(o), o));
+                if let Some(o) = prey {
+                    let rid = here
+                        .iter()
+                        .copied()
+                        .filter(|&r| world.regions[r as usize].influence_of(o) > 0)
+                        .max_by_key(|&r| (world.regions[r as usize].influence_of(o), r))
+                        .unwrap();
+                    spend(Order::Contest { region: rid, target: o, turns: t * 2 / 3 }, &mut t, &mut out);
                     if world.communities[&o].morale < 450 {
                         spend(Order::Poach { target: o, turns: 3 }, &mut t, &mut out);
                     }

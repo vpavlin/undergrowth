@@ -30,6 +30,21 @@ pub struct Config {
     pub issues_per_region: usize,
     /// Pledges (build orders) needed to complete a commons.
     pub commons_pledges: i64,
+    /// Issue difficulty: required = issue_cost_base + issue_cost_tier * tier².
+    pub issue_cost_base: i64,
+    pub issue_cost_tier: i64,
+    /// Grip and Compliance removed per tier when an issue is solved.
+    pub issue_grip: i64,
+    pub issue_compliance: i64,
+    /// Percentage of campaign power that becomes Grip reduction.
+    pub campaign_grip_pct: i64,
+    /// Trust earned per 10 campaign turns (public standing).
+    pub campaign_trust_per_10: i64,
+    /// Scales all raid losses (percent).
+    pub raid_severity_pct: i64,
+    /// Legitimacy lost per successful raid, and recovered per day.
+    pub raid_legitimacy_cost: i64,
+    pub legitimacy_recovery: i64,
 }
 
 impl Default for Config {
@@ -43,11 +58,20 @@ impl Default for Config {
             accord_grip_threshold: 350,
             accord_region_share: 667,
             accord_defence_days: 5,
-            grip_drift: 4,
+            grip_drift: 3,
             divide_and_rule: 15,
             attention_per_strength: 600,
             issues_per_region: 3,
             commons_pledges: 2,
+            issue_cost_base: 20,
+            issue_cost_tier: 20,
+            issue_grip: 16,
+            issue_compliance: 15,
+            campaign_grip_pct: 50,
+            campaign_trust_per_10: 10,
+            raid_severity_pct: 100,
+            raid_legitimacy_cost: 4,
+            legitimacy_recovery: 6,
         }
     }
 }

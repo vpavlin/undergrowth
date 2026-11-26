@@ -9,7 +9,8 @@
 //!   --days N          length of the age                          [90]
 //!   --communities N   number of communities                      [12]
 //!   --regions N       number of regions                          [6]
-//!   --raiders P       permille chance a bot turns raider per day [100]
+//!   --raiders P       permille chance a bot is a raider          [150]
+//!   --set key=value   override a Config value (repeatable)
 //!   --quiet           run: only print daily summary lines
 //!   --json            run: print final world state as JSON
 
@@ -37,12 +38,13 @@ struct Opts {
     raiders: i64,
     quiet: bool,
     json: bool,
+    set: Vec<(String, String)>,
 }
 
 fn parse() -> (String, Opts) {
     let mut args = std::env::args().skip(1);
     let mode = args.next().unwrap_or_else(|| "run".into());
-    let mut o = Opts { seed: 1, runs: 100, days: 90, communities: 12, regions: 6, raiders: 100, quiet: false, json: false };
+    let mut o = Opts { seed: 1, runs: 100, days: 90, communities: 12, regions: 6, raiders: 150, quiet: false, json: false, set: Vec::new() };
     while let Some(a) = args.next() {
         let mut val = || args.next().unwrap_or_else(|| die(&format!("{a} needs a value")));
         match a.as_str() {
@@ -52,10 +54,15 @@ fn parse() -> (String, Opts) {
             "--communities" => o.communities = num(&val()),
             "--regions" => o.regions = num(&val()),
             "--raiders" => o.raiders = num(&val()),
+            "--set" => {
+                let kv = val();
+                let (k, v) = kv.split_once('=').unwrap_or_else(|| die("--set needs key=value"));
+                o.set.push((k.into(), v.into()));
+            }
             "--quiet" => o.quiet = true,
             "--json" => o.json = true,
             "-h" | "--help" => {
-                println!("{}", include_str!("main.rs").lines().take(15).map(|l| l.trim_start_matches("//!").trim_start_matches(' ')).collect::<Vec<_>>().join("\n"));
+                println!("{}", include_str!("main.rs").lines().take(16).map(|l| l.trim_start_matches("//!").trim_start_matches(' ')).collect::<Vec<_>>().join("\n"));
                 std::process::exit(0);
             }
             _ => die(&format!("unknown option {a}")),
@@ -80,7 +87,12 @@ fn die(msg: &str) -> ! {
 }
 
 fn make_world(o: &Opts, seed: u64) -> World {
-    let config = Config { seed, max_days: o.days, ..Config::default() };
+    let mut config = serde_json::to_value(Config { seed, max_days: o.days, ..Config::default() }).unwrap();
+    for (k, v) in &o.set {
+        let slot = config.get_mut(k).unwrap_or_else(|| die(&format!("unknown config key {k}")));
+        *slot = serde_json::from_str(v).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
+    }
+    let config: Config = serde_json::from_value(config).unwrap();
     let regions = REGION_NAMES[..o.regions].iter().map(|s| s.to_string()).collect();
     let specs = (0..o.communities)
         .map(|i| CommunitySpec {

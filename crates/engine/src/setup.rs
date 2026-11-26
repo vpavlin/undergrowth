@@ -30,12 +30,12 @@ pub fn daily_allowance(cfg: &Config, c: &Community) -> i64 {
     t
 }
 
-pub fn new_issue(rng: &mut Rng, id: IssueId, tier: i64) -> Issue {
+pub fn new_issue(cfg: &Config, rng: &mut Rng, id: IssueId, tier: i64) -> Issue {
     Issue {
         id,
         tier,
         need: Focus::ALL[rng.below(Focus::ALL.len() as i64) as usize],
-        required: 20 * tier * tier + 20,
+        required: cfg.issue_cost_base + cfg.issue_cost_tier * tier * tier,
         progress: 0,
         contributions: BTreeMap::new(),
     }
@@ -57,7 +57,7 @@ impl World {
                 }
                 let mut issues = Vec::new();
                 for _ in 0..config.issues_per_region {
-                    issues.push(new_issue(&mut rng, next_issue_id, 1));
+                    issues.push(new_issue(&config, &mut rng, next_issue_id, 1));
                     next_issue_id += 1;
                 }
                 Region {
