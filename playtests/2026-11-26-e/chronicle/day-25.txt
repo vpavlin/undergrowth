@@ -1,0 +1,34 @@
+In Brinemouth, Common Table and Free Kitchen solved a tier-3 issue needing Wardens together.
+In Fernhollow, Oak & Wire solved a tier-3 issue needing Envoys.
+The Lantern Co-op campaigned against the Watch in Fernhollow (grip 450 → 426).
+The Lantern Co-op campaigned against the Patronage in Fernhollow (grip 540 → 516).
+The Lantern Co-op campaigned against Creditor House in Ashford (grip 323 → 314).
+The Lantern Co-op campaigned against the Patronage in Eastvale (grip 253 → 229).
+Saltroad Commune campaigned against the Patronage in Dunmere (grip 226 → 212).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 314 → 300).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 179 → 165).
+Hearthkeepers campaigned against Creditor House in Fernhollow (grip 643 → 606).
+The Quiet Mill campaigned against the Patronage in Eastvale (grip 229 → 220).
+The Quiet Mill campaigned against the Patronage in Dunmere (grip 212 → 203).
+The Quiet Mill campaigned against the Ministry of Continuity in Fernhollow (grip 356 → 342).
+Northside Assembly campaigned against the Ministry of Continuity in Dunmere (grip 281 → 260).
+Seedbank Circle campaigned against the Watch in Ashford (grip 188 → 169).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 206 → 187).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Fernhollow (grip 342 → 304).
+The Tinkers' Hall campaigned against the Watch in Fernhollow (grip 426 → 417).
+The Tinkers' Hall campaigned against the Patronage in Fernhollow (grip 516 → 512).
+Riverwatch campaigned against Creditor House in Brinemouth (grip 165 → 159).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 227 → 221).
+Riverwatch campaigned against the Watch in Brinemouth (grip 119 → 115).
+Common Table campaigned against the Watch in Dunmere (grip 187 → 163).
+Common Table campaigned against the Patronage in Eastvale (grip 220 → 201).
+The Night School campaigned against the Ministry of Continuity in Dunmere (grip 260 → 251).
+The Night School campaigned against Creditor House in Fernhollow (grip 606 → 587).
+Creditor House raided Hearthkeepers: froze 19 credit.
+Creditor House raided Northside Assembly: froze 28 credit.
+Creditor House raided The Night School: froze 59 credit.
+The Patronage raided Northside Assembly: bought off a leader (46 trust lost).
+The Ministry of Continuity raided Free Kitchen: confiscated 8 knowledge and 11 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 2 knowledge and 12 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 20 knowledge and 20 supplies.
+The Accord is ratified and holds. The Concord's age is over. Its authors: Oak & Wire, The Lantern Co-op, Free Kitchen.

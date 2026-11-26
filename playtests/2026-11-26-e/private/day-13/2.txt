@@ -1,0 +1,4 @@
+You sent aid to Riverwatch: 100 supplies, 0 credit, 0 knowledge.
+You sent aid to Common Table: 100 supplies, 0 credit, 0 knowledge.
+You sent aid to Saltroad Commune: 100 supplies, 0 credit, 0 knowledge.
+You were raided by Creditor House: froze 21 credit. Morale -30.

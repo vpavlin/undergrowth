@@ -1,0 +1,3 @@
+The Night School's order ProposePact { target: 4, kind: Alliance, bond: 15, days: 15 } was void: a pact or offer between you already exists.
+You offered Hearthkeepers a 15-day truce with a 10 credit bond (pact #18).
+Riverwatch quietly sent you aid: 50 supplies, 0 credit, 0 knowledge.

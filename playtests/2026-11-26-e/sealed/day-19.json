@@ -1,0 +1,12 @@
+[
+  "Hearthkeepers informed on Free Kitchen to the Concord for 80 credit.",
+  "[to Northside Assembly] Northside Assembly's order ProposePact { target: 9, kind: Alliance, bond: 10, days: 15 } was void: a pact or offer between you already exists.",
+  "[to Hearthkeepers] The Concord paid you 80 credit for what you told them about Free Kitchen.",
+  "[to Free Kitchen] Someone informed on you to the Concord. Your exposure jumped — you don't know who.",
+  "[to Free Kitchen] You were raided by Creditor House: froze 21 credit. Morale -30.",
+  "[to Hearthkeepers] You were raided by Creditor House: froze 38 credit. Morale -30.",
+  "[to Northside Assembly] You were raided by the Patronage: bought off a leader (41 trust lost). Morale -30.",
+  "[to The Lantern Co-op] You were raided by the Patronage: bought off a leader (33 trust lost). Morale -30.",
+  "[to Seedbank Circle] A Patronage agent approaches you quietly: inform on Free Kitchen (Inform order) tomorrow and receive 80 credit.",
+  "[to The Night School] Your pact offer #18 lapsed; bond returned."
+]

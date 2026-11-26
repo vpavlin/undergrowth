@@ -1,0 +1,1 @@
+Seedbank Circle's order TackleIssue { region: 1, issue: 3, turns: 9, knowledge: 10 } was void: no presence in that region.

@@ -1,0 +1,16 @@
+In Brinemouth, Common Table and Free Kitchen solved a tier-2 issue needing Makers together.
+In Coldwater, Hearthkeepers and The Quiet Mill and Oak & Wire solved a tier-2 issue needing Growers together.
+A Mesh now runs in Dunmere, built by The Quiet Mill and The Night School.
+The Lantern Co-op campaigned against the Watch in Ashford (grip 496 → 473).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 566 → 548).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 643 → 620).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 563 → 540).
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 572 → 568).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 377 → 359).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 442 → 392).
+Seedbank Circle campaigned against the Watch in Coldwater (grip 630 → 571).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 489 → 470).
+Riverwatch campaigned against the Patronage in Ashford (grip 548 → 537).
+Riverwatch campaigned against Creditor House in Ashford (grip 626 → 615).
+The Night School campaigned against Creditor House in Dunmere (grip 392 → 365).
+The Night School campaigned against the Patronage in Dunmere (grip 666 → 653).

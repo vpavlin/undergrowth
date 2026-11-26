@@ -1,0 +1,36 @@
+The Lantern Co-op and Northside Assembly sealed a 14-day truce (bond 10 credit each).
+In Ashford, The Lantern Co-op and Free Kitchen solved a tier-3 issue needing Growers together.
+The Lantern Co-op campaigned against the Watch in Fernhollow (grip 540 → 521).
+The Lantern Co-op campaigned against the Patronage in Fernhollow (grip 602 → 588).
+Saltroad Commune campaigned against the Patronage in Dunmere (grip 359 → 345).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 395 → 376).
+Saltroad Commune campaigned against the Patronage in Eastvale (grip 374 → 360).
+Hearthkeepers campaigned against the Ministry of Continuity in Eastvale (grip 278 → 211).
+The Quiet Mill campaigned against the Patronage in Eastvale (grip 360 → 351).
+The Quiet Mill campaigned against the Patronage in Dunmere (grip 345 → 336).
+The Quiet Mill campaigned against the Ministry of Continuity in Fernhollow (grip 464 → 441).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 218 → 180).
+Seedbank Circle campaigned against the Watch in Ashford (grip 231 → 207).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 310 → 291).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 317 → 303).
+The Tinkers' Hall campaigned against the Patronage in Eastvale (grip 351 → 339).
+The Tinkers' Hall campaigned against the Watch in Eastvale (grip 303 → 291).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Eastvale (grip 211 → 197).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Brinemouth (grip 322 → 308).
+Riverwatch campaigned against Creditor House in Brinemouth (grip 265 → 256).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 308 → 299).
+Riverwatch campaigned against the Watch in Brinemouth (grip 208 → 204).
+Riverwatch campaigned against the Patronage in Brinemouth (grip 251 → 245).
+Common Table campaigned against the Watch in Brinemouth (grip 204 → 175).
+Common Table campaigned against the Patronage in Brinemouth (grip 245 → 216).
+The Night School campaigned against the Patronage in Dunmere (grip 336 → 317).
+The Night School campaigned against the Watch in Dunmere (grip 291 → 287).
+Creditor House raided Free Kitchen: froze 14 credit.
+Creditor House raided Common Table: froze 44 credit.
+The Watch raided Free Kitchen: arrested 7 members.
+The Watch raided Seedbank Circle: arrested 3 members.
+The Watch raided The Night School: arrested 3 members.
+The Patronage raided Seedbank Circle: bought off a leader (50 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 29 knowledge and 16 supplies.
+The Ministry of Continuity raided The Tinkers' Hall: confiscated 9 knowledge and 16 supplies.
+The truce between The Lantern Co-op and The Tinkers' Hall ran its course, kept by both.

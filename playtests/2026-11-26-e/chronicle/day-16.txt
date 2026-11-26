@@ -1,0 +1,23 @@
+In Fernhollow, Hearthkeepers and Free Kitchen solved a tier-2 issue needing Envoys together.
+A Vault now runs in Brinemouth, built by Free Kitchen.
+The Lantern Co-op campaigned against Creditor House in Ashford (grip 542 → 533).
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 289 → 282).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 380 → 366).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 499 → 466).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 449 → 416).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 449 → 387).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 522 → 443).
+The Tinkers' Hall campaigned against Creditor House in Ashford (grip 533 → 514).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 282 → 268).
+The Tinkers' Hall campaigned against the Patronage in Ashford (grip 366 → 359).
+Riverwatch campaigned against Creditor House in Ashford (grip 514 → 503).
+Riverwatch campaigned against the Patronage in Ashford (grip 359 → 353).
+Riverwatch campaigned against the Ministry of Continuity in Ashford (grip 268 → 262).
+Riverwatch campaigned against the Watch in Ashford (grip 295 → 289).
+Common Table campaigned against the Patronage in Coldwater (grip 344 → 286).
+The Night School campaigned against the Patronage in Dunmere (grip 389 → 375).
+Creditor House raided The Lantern Co-op: froze 26 credit.
+The Watch raided Free Kitchen: arrested 6 members.
+The Ministry of Continuity raided Hearthkeepers: confiscated 1 knowledge and 23 supplies.
+The Ministry of Continuity raided Seedbank Circle: confiscated 23 knowledge and 32 supplies.
+The truce between Hearthkeepers and Common Table ran its course, kept by both.

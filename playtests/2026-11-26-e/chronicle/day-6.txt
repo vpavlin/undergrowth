@@ -1,0 +1,14 @@
+In Brinemouth, Saltroad Commune and Free Kitchen solved a tier-1 issue needing Makers together.
+In Eastvale, Oak & Wire solved a tier-2 issue needing Growers.
+In Eastvale, The Quiet Mill solved a tier-2 issue needing Makers.
+A Mesh now runs in Ashford, built by The Lantern Co-op and Riverwatch.
+The Lantern Co-op campaigned against the Watch in Ashford (grip 564 → 537).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 629 → 607).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 515 → 470).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 666 → 643).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 578 → 528).
+Seedbank Circle campaigned against the Watch in Fernhollow (grip 607 → 568).
+Riverwatch campaigned against the Patronage in Ashford (grip 607 → 598).
+Riverwatch campaigned against the Watch in Ashford (grip 537 → 528).
+Common Table campaigned against the Patronage in Coldwater (grip 589 → 554).
+The Night School campaigned against the Patronage in Dunmere (grip 702 → 666).

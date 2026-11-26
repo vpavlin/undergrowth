@@ -1,0 +1,13 @@
+[
+  "[to The Night School] The Night School's order ProposePact { target: 4, kind: Alliance, bond: 15, days: 15 } was void: a pact or offer between you already exists.",
+  "[to The Night School] You offered Hearthkeepers a 15-day truce with a 10 credit bond (pact #18).",
+  "[to Hearthkeepers] The Night School offers you a 15-day truce with a 10 credit bond each (pact #18). Accept with AcceptPact today or it lapses.",
+  "[to Oak & Wire] You traded 10 credit for 20 supplies.",
+  "[to Riverwatch] You sent aid to The Night School: 50 supplies, 0 credit, 0 knowledge.",
+  "[to The Night School] Riverwatch quietly sent you aid: 50 supplies, 0 credit, 0 knowledge.",
+  "[to Hearthkeepers] You were raided by Creditor House: froze 17 credit. Morale -30.",
+  "[to Northside Assembly] You were raided by Creditor House: froze 35 credit. Morale -30.",
+  "[to Free Kitchen] You were raided by the Watch: arrested 7 members. Morale -30.",
+  "[to The Quiet Mill] You were raided by the Patronage: bought off a leader (34 trust lost). Morale -30.",
+  "[to Hearthkeepers] A Patronage agent approaches you quietly: inform on Free Kitchen (Inform order) tomorrow and receive 80 credit."
+]

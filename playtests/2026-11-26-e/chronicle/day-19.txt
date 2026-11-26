@@ -1,0 +1,24 @@
+The Lantern Co-op campaigned against the Watch in Eastvale (grip 573 → 545).
+The Lantern Co-op campaigned against the Patronage in Eastvale (grip 747 → 719).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 329 → 305).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 375 → 351).
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 433 → 426).
+Saltroad Commune campaigned against the Watch in Brinemouth (grip 399 → 392).
+Hearthkeepers campaigned against the Ministry of Continuity in Fernhollow (grip 569 → 521).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 405 → 377).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 355 → 327).
+Northside Assembly campaigned against the Ministry of Continuity in Brinemouth (grip 426 → 400).
+Seedbank Circle campaigned against the Watch in Brinemouth (grip 392 → 323).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Brinemouth (grip 400 → 376).
+The Tinkers' Hall campaigned against the Watch in Brinemouth (grip 323 → 311).
+The Tinkers' Hall campaigned against the Patronage in Brinemouth (grip 351 → 344).
+Riverwatch campaigned against Creditor House in Brinemouth (grip 305 → 294).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 376 → 365).
+Riverwatch campaigned against the Watch in Brinemouth (grip 311 → 305).
+Common Table campaigned against the Watch in Brinemouth (grip 305 → 276).
+Common Table campaigned against the Patronage in Brinemouth (grip 344 → 315).
+The Night School campaigned against the Patronage in Eastvale (grip 719 → 666).
+Creditor House raided Free Kitchen: froze 21 credit.
+Creditor House raided Hearthkeepers: froze 38 credit.
+The Patronage raided Northside Assembly: bought off a leader (41 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (33 trust lost).

@@ -1,0 +1,23 @@
+The Night School and Northside Assembly sealed a 20-day truce (bond 10 credit each).
+In Brinemouth, Oak & Wire solved a tier-3 issue needing Envoys.
+In Dunmere, The Night School solved a tier-2 issue needing Wardens.
+The Lantern Co-op campaigned against the Watch in Ashford (grip 322 → 308).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 423 → 409).
+The Lantern Co-op campaigned against Creditor House in Ashford (grip 606 → 594).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 472 → 454).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 392 → 374).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 477 → 464).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 565 → 532).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 502 → 479).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 645 → 596).
+The Tinkers' Hall campaigned against Creditor House in Ashford (grip 594 → 580).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 339 → 320).
+The Tinkers' Hall campaigned against the Patronage in Ashford (grip 409 → 402).
+Riverwatch campaigned against the Watch in Ashford (grip 308 → 299).
+Riverwatch campaigned against the Patronage in Ashford (grip 402 → 396).
+Riverwatch campaigned against the Ministry of Continuity in Ashford (grip 320 → 314).
+Riverwatch campaigned against Creditor House in Ashford (grip 580 → 574).
+Common Table campaigned against the Watch in Coldwater (grip 140 → 87).
+The Night School campaigned against the Patronage in Dunmere (grip 437 → 413).
+Creditor House raided Seedbank Circle: froze 12 credit.
+The truce between The Lantern Co-op and Riverwatch ran its course, kept by both.

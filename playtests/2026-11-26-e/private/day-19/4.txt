@@ -1,0 +1,2 @@
+Northside Assembly's order ProposePact { target: 9, kind: Alliance, bond: 10, days: 15 } was void: a pact or offer between you already exists.
+You were raided by the Patronage: bought off a leader (41 trust lost). Morale -30.

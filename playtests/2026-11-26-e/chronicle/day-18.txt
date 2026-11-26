@@ -1,0 +1,22 @@
+In Coldwater, Saltroad Commune and Oak & Wire solved a tier-3 issue needing Mutualists together.
+In Coldwater, Free Kitchen solved a tier-4 issue needing Makers.
+In Fernhollow, Hearthkeepers solved a tier-2 issue needing Envoys.
+The Lantern Co-op campaigned against the Watch in Brinemouth (grip 435 → 411).
+The Lantern Co-op campaigned against the Patronage in Brinemouth (grip 406 → 382).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 433 → 405).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 383 → 355).
+Northside Assembly campaigned against the Ministry of Continuity in Brinemouth (grip 490 → 461).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 379 → 310).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Brinemouth (grip 461 → 433).
+The Tinkers' Hall campaigned against the Watch in Brinemouth (grip 411 → 399).
+The Tinkers' Hall campaigned against the Patronage in Brinemouth (grip 382 → 375).
+Riverwatch campaigned against Creditor House in Ashford (grip 454 → 443).
+Riverwatch campaigned against the Patronage in Ashford (grip 316 → 310).
+Riverwatch campaigned against the Ministry of Continuity in Ashford (grip 242 → 236).
+Riverwatch campaigned against the Watch in Ashford (grip 283 → 279).
+Common Table campaigned against the Patronage in Coldwater (grip 116 → 58).
+The Night School campaigned against the Patronage in Eastvale (grip 785 → 747).
+Creditor House raided Hearthkeepers: froze 17 credit.
+Creditor House raided Northside Assembly: froze 35 credit.
+The Watch raided Free Kitchen: arrested 7 members.
+The Patronage raided The Quiet Mill: bought off a leader (34 trust lost).

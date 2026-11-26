@@ -1,0 +1,24 @@
+The Lantern Co-op and The Tinkers' Hall sealed a 10-day truce (bond 10 credit each).
+In Coldwater, Free Kitchen solved a tier-3 issue needing Makers.
+The Lantern Co-op campaigned against the Watch in Ashford (grip 350 → 331).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 451 → 432).
+The Lantern Co-op campaigned against Creditor House in Ashford (grip 613 → 606).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 538 → 520).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 458 → 440).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 215 → 193).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 607 → 565).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 548 → 534).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 486 → 449).
+Seedbank Circle campaigned against the Watch in Dunmere (grip 726 → 677).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 372 → 348).
+The Tinkers' Hall campaigned against Creditor House in Coldwater (grip 486 → 477).
+Riverwatch campaigned against the Watch in Ashford (grip 331 → 322).
+Riverwatch campaigned against the Patronage in Ashford (grip 432 → 423).
+Riverwatch campaigned against the Ministry of Continuity in Ashford (grip 348 → 339).
+Common Table campaigned against the Watch in Coldwater (grip 193 → 140).
+The Night School campaigned against the Patronage in Dunmere (grip 473 → 469).
+Creditor House raided Free Kitchen: froze 26 credit.
+Creditor House raided Hearthkeepers: froze 21 credit.
+Creditor House raided Saltroad Commune: froze 47 credit.
+The truce between Northside Assembly and The Night School ran its course, kept by both.
+The truce between Northside Assembly and Seedbank Circle ran its course, kept by both.

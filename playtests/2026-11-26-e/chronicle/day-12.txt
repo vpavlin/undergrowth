@@ -1,0 +1,18 @@
+The Night School and Riverwatch sealed a 20-day truce (bond 10 credit each).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 383 → 359).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 479 → 460).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 556 → 538).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 476 → 458).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 570 → 543).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 649 → 607).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 562 → 548).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 532 → 486).
+Seedbank Circle campaigned against the Watch in Coldwater (grip 365 → 316).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 405 → 381).
+The Tinkers' Hall campaigned against Creditor House in Coldwater (grip 543 → 534).
+Riverwatch campaigned against the Watch in Ashford (grip 359 → 350).
+Riverwatch campaigned against the Patronage in Ashford (grip 460 → 451).
+Riverwatch campaigned against the Ministry of Continuity in Ashford (grip 381 → 372).
+Common Table campaigned against the Watch in Coldwater (grip 316 → 263).
+The Night School campaigned against the Patronage in Dunmere (grip 510 → 473).
+The Watch raided Free Kitchen: arrested 5 members.

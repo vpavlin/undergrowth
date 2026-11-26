@@ -1,0 +1,29 @@
+The Lantern Co-op campaigned against the Watch in Eastvale (grip 432 → 404).
+The Lantern Co-op campaigned against the Patronage in Eastvale (grip 519 → 491).
+Saltroad Commune campaigned against the Patronage in Eastvale (grip 491 → 453).
+Saltroad Commune campaigned against the Watch in Eastvale (grip 404 → 397).
+Saltroad Commune campaigned against the Ministry of Continuity in Eastvale (grip 363 → 359).
+Hearthkeepers campaigned against the Ministry of Continuity in Eastvale (grip 359 → 292).
+The Quiet Mill campaigned against the Patronage in Eastvale (grip 453 → 434).
+The Quiet Mill campaigned against the Watch in Eastvale (grip 397 → 388).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 276 → 218).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 388 → 329).
+The Tinkers' Hall campaigned against the Patronage in Eastvale (grip 434 → 422).
+The Tinkers' Hall campaigned against the Watch in Eastvale (grip 329 → 317).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Eastvale (grip 292 → 278).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Brinemouth (grip 345 → 331).
+Riverwatch campaigned against Creditor House in Brinemouth (grip 274 → 265).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 331 → 322).
+Riverwatch campaigned against the Watch in Brinemouth (grip 241 → 237).
+Riverwatch campaigned against the Patronage in Brinemouth (grip 286 → 280).
+Common Table campaigned against the Watch in Brinemouth (grip 237 → 208).
+Common Table campaigned against the Patronage in Brinemouth (grip 280 → 251).
+The Night School campaigned against the Patronage in Eastvale (grip 422 → 374).
+The Night School campaigned against Creditor House in Dunmere (grip 250 → 241).
+Creditor House raided Seedbank Circle: froze 12 credit.
+The Watch raided Free Kitchen: arrested 7 members.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Ministry of Continuity raided Saltroad Commune: confiscated 0 knowledge and 43 supplies.
+The Ministry of Continuity raided Northside Assembly: confiscated 2 knowledge and 22 supplies.
+The truce between The Lantern Co-op and Northside Assembly ran its course, kept by both.
+5 of 6 regions have slipped the Concord's grip. The Accord is put to ratification.
