@@ -1,0 +1,19 @@
+Hearthkeepers and Seedbank Circle sealed a 20-day truce (bond 5 credit each).
+In Coldwater, Free Kitchen solved a tier-3 issue needing Makers.
+In Eastvale, Hearthkeepers and Oak & Wire solved a tier-3 issue needing Envoys together.
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 696 → 658).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 565 → 546).
+Saltroad Commune campaigned against the Patronage in Ashford (grip 658 → 629).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 550 → 541).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 455 → 400).
+Northside Assembly campaigned against the Patronage in Ashford (grip 629 → 615).
+Northside Assembly campaigned against the Patronage in Eastvale (grip 645 → 631).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 372 → 307).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 325 → 273).
+Common Table campaigned against the Patronage in Coldwater (grip 629 → 580).
+The Night School campaigned against the Patronage in Ashford (grip 615 → 587).
+The Night School campaigned against Creditor House in Ashford (grip 541 → 523).
+The Patronage raided Oak & Wire: bought off a leader (23 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (31 trust lost).
+The Ministry of Continuity raided Saltroad Commune: confiscated 0 knowledge and 42 supplies.
+The Ministry of Continuity raided Common Table: confiscated 16 knowledge and 22 supplies.

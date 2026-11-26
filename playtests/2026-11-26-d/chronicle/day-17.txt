@@ -1,0 +1,29 @@
+The Lantern Co-op campaigned against the Watch in Ashford (grip 471 → 432).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 421 → 392).
+Saltroad Commune campaigned against the Watch in Ashford (grip 432 → 425).
+Saltroad Commune campaigned against the Patronage in Eastvale (grip 615 → 586).
+Saltroad Commune campaigned against Creditor House in Eastvale (grip 482 → 463).
+Hearthkeepers campaigned against the Ministry of Continuity in Eastvale (grip 285 → 244).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 172 → 152).
+The Quiet Mill campaigned against the Ministry of Continuity in Ashford (grip 152 → 129).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 244 → 207).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 463 → 444).
+Northside Assembly campaigned against the Patronage in Eastvale (grip 586 → 579).
+Northside Assembly campaigned against the Patronage in Ashford (grip 392 → 385).
+Northside Assembly campaigned against Creditor House in Ashford (grip 354 → 340).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 177 → 102).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 425 → 409).
+The Tinkers' Hall campaigned against Creditor House in Ashford (grip 340 → 327).
+The Tinkers' Hall campaigned against the Patronage in Ashford (grip 385 → 372).
+Common Table campaigned against the Patronage in Coldwater (grip 419 → 380).
+The Night School campaigned against the Watch in Ashford (grip 409 → 402).
+The Night School campaigned against the Patronage in Ashford (grip 372 → 358).
+The Night School campaigned against the Patronage in Eastvale (grip 579 → 561).
+The Night School campaigned against Creditor House in Eastvale (grip 444 → 430).
+Creditor House raided Northside Assembly: froze 5 credit.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Watch raided The Night School: arrested 2 members.
+The Patronage raided Oak & Wire: bought off a leader (23 trust lost).
+The Ministry of Continuity raided Saltroad Commune: confiscated 7 knowledge and 30 supplies.
+The Ministry of Continuity raided Seedbank Circle: confiscated 7 knowledge and 21 supplies.
+The alliance between Free Kitchen and Hearthkeepers ran its course, kept by both.

@@ -1,0 +1,3 @@
+Saltroad Commune's order ProposePact { target: 7, kind: Truce, bond: 5, days: 15 } was void: a pact or offer between you already exists.
+Your pact offer #11 lapsed; bond returned.
+Your pact offer #13 lapsed; bond returned.

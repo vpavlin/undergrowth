@@ -1,0 +1,2 @@
+Seedbank Circle's order ProposePact { target: 4, kind: Truce, bond: 5, days: 15 } was void: a pact or offer between you already exists.
+Hearthkeepers offers you a 20-day truce with a 5 credit bond each (pact #23). Accept with AcceptPact today or it lapses.

@@ -1,0 +1,30 @@
+A Vault now runs in Brinemouth, built by Oak & Wire and Free Kitchen.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 345 → 326).
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 381 → 374).
+Saltroad Commune campaigned against the Watch in Dunmere (grip 326 → 319).
+Saltroad Commune campaigned against the Watch in Ashford (grip 397 → 393).
+Hearthkeepers campaigned against the Ministry of Continuity in Fernhollow (grip 496 → 414).
+The Quiet Mill campaigned against the Ministry of Continuity in Brinemouth (grip 374 → 356).
+The Quiet Mill campaigned against the Ministry of Continuity in Ashford (grip 129 → 116).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 239 → 226).
+Northside Assembly campaigned against the Watch in Ashford (grip 393 → 389).
+Seedbank Circle campaigned against the Watch in Ashford (grip 389 → 349).
+The Tinkers' Hall campaigned against the Watch in Dunmere (grip 319 → 309).
+The Tinkers' Hall campaigned against the Patronage in Dunmere (grip 327 → 319).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 349 → 344).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 356 → 346).
+Riverwatch campaigned against the Watch in Coldwater (grip 230 → 220).
+The Night School campaigned against the Watch in Dunmere (grip 309 → 303).
+The Night School campaigned against the Ministry of Continuity in Brinemouth (grip 346 → 340).
+Creditor House raided Free Kitchen: froze 32 credit.
+Creditor House raided Saltroad Commune: froze 11 credit.
+Creditor House raided Northside Assembly: froze 8 credit.
+Creditor House raided The Quiet Mill: froze 51 credit.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Watch raided Seedbank Circle: arrested 4 members.
+The Watch raided The Quiet Mill: arrested 2 members.
+The Patronage raided Saltroad Commune: bought off a leader (36 trust lost).
+The Patronage raided Northside Assembly: bought off a leader (26 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (37 trust lost).
+The Ministry of Continuity raided Hearthkeepers: confiscated 3 knowledge and 18 supplies.
+The Ministry of Continuity raided Oak & Wire: confiscated 1 knowledge and 14 supplies.

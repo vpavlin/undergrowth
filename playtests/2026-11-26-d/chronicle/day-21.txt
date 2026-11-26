@@ -1,0 +1,22 @@
+Saltroad Commune campaigned against the Patronage in Eastvale (grip 476 → 462).
+Saltroad Commune campaigned against Creditor House in Coldwater (grip 235 → 221).
+Hearthkeepers campaigned against the Ministry of Continuity in Fernhollow (grip 414 → 332).
+The Quiet Mill campaigned against the Ministry of Continuity in Brinemouth (grip 340 → 327).
+The Quiet Mill campaigned against the Ministry of Continuity in Ashford (grip 116 → 107).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 226 → 217).
+Seedbank Circle campaigned against the Watch in Ashford (grip 344 → 305).
+The Tinkers' Hall campaigned against the Watch in Dunmere (grip 303 → 293).
+The Tinkers' Hall campaigned against the Patronage in Dunmere (grip 319 → 311).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 305 → 297).
+The Tinkers' Hall campaigned against the Watch in Coldwater (grip 220 → 212).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 327 → 317).
+Riverwatch campaigned against the Watch in Coldwater (grip 212 → 202).
+The Night School campaigned against the Patronage in Dunmere (grip 311 → 298).
+The Night School campaigned against the Watch in Ashford (grip 297 → 291).
+Creditor House raided Saltroad Commune: froze 14 credit.
+Creditor House raided Oak & Wire: froze 4 credit.
+The Watch raided Saltroad Commune: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (21 trust lost).
+The Patronage raided The Quiet Mill: bought off a leader (40 trust lost).
+The Ministry of Continuity raided Oak & Wire: confiscated 2 knowledge and 15 supplies.
+The Ministry of Continuity raided The Quiet Mill: confiscated 9 knowledge and 77 supplies.

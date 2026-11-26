@@ -1,0 +1,1 @@
+The Night School's order ProposePact { target: 4, kind: Truce, bond: 5, days: 15 } was void: a pact or offer between you already exists.

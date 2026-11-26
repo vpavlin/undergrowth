@@ -1,0 +1,10 @@
+In Ashford, Seedbank Circle solved a tier-2 issue needing Weavers.
+In Coldwater, The Lantern Co-op solved a tier-1 issue needing Wardens.
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 380 → 352).
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 416 → 393).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 301 → 266).
+Northside Assembly campaigned against Creditor House in Ashford (grip 312 → 257).
+Creditor House raided The Lantern Co-op: froze 9 credit.
+Creditor House raided Hearthkeepers: froze 11 credit.
+The Watch raided Northside Assembly: arrested 4 members.

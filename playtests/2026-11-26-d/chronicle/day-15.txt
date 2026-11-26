@@ -1,0 +1,16 @@
+In Coldwater, Riverwatch solved a tier-3 issue needing Wardens.
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 587 → 559).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 546 → 522).
+Saltroad Commune campaigned against the Patronage in Ashford (grip 559 → 540).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 523 → 504).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 400 → 345).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 534 → 506).
+Northside Assembly campaigned against the Patronage in Eastvale (grip 631 → 622).
+Northside Assembly campaigned against Creditor House in Ashford (grip 504 → 480).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 307 → 242).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 273 → 220).
+Common Table campaigned against the Patronage in Coldwater (grip 532 → 483).
+The Night School campaigned against the Patronage in Ashford (grip 540 → 512).
+The Night School campaigned against Creditor House in Ashford (grip 480 → 457).
+Creditor House raided Northside Assembly: froze 6 credit.
+Creditor House raided Saltroad Commune: froze 31 credit.

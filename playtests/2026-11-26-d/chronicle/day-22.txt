@@ -1,0 +1,24 @@
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 317 → 310).
+Saltroad Commune campaigned against the Watch in Dunmere (grip 293 → 286).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 313 → 304).
+Hearthkeepers campaigned against the Ministry of Continuity in Fernhollow (grip 332 → 250).
+The Quiet Mill campaigned against the Ministry of Continuity in Brinemouth (grip 310 → 297).
+The Quiet Mill campaigned against the Ministry of Continuity in Ashford (grip 107 → 98).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 217 → 208).
+Seedbank Circle campaigned against the Watch in Ashford (grip 291 → 252).
+The Tinkers' Hall campaigned against the Watch in Dunmere (grip 286 → 276).
+The Tinkers' Hall campaigned against the Patronage in Dunmere (grip 298 → 290).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 252 → 244).
+The Tinkers' Hall campaigned against the Watch in Coldwater (grip 202 → 194).
+The Night School campaigned against the Ministry of Continuity in Brinemouth (grip 297 → 291).
+The Night School campaigned against Creditor House in Eastvale (grip 369 → 356).
+Creditor House raided Hearthkeepers: froze 14 credit.
+Creditor House raided Saltroad Commune: froze 16 credit.
+Creditor House raided The Night School: froze 61 credit.
+Creditor House raided Seedbank Circle: froze 13 credit.
+The Watch raided Northside Assembly: arrested 3 members.
+The Patronage raided Hearthkeepers: bought off a leader (56 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (32 trust lost).
+The Ministry of Continuity raided Free Kitchen: confiscated 10 knowledge and 18 supplies.
+The Ministry of Continuity raided Northside Assembly: confiscated 3 knowledge and 24 supplies.
+The Accord is ratified and holds. The Concord's age is over. Its authors: Hearthkeepers, Seedbank Circle, The Lantern Co-op.

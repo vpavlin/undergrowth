@@ -1,0 +1,12 @@
+In Brinemouth, Saltroad Commune and Seedbank Circle solved a tier-4 issue needing Archivists together.
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 450 → 432).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 492 → 474).
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 413 → 404).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 404 → 344).
+Northside Assembly campaigned against Creditor House in Ashford (grip 57 → 0).
+Northside Assembly campaigned against the Watch in Ashford (grip 474 → 467).
+Creditor House raided The Lantern Co-op: froze 9 credit.
+The Patronage raided Northside Assembly: bought off a leader (34 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (41 trust lost).
+3 of 4 regions have slipped the Concord's grip. The Accord is put to ratification.

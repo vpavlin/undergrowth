@@ -1,0 +1,5 @@
+Riverwatch's order TackleIssue { region: 1, issue: 25, turns: 12, knowledge: 6 } was void: no such issue.
+Seedbank Circle offers you a 15-day truce with a 5 credit bond each (pact #19). Accept with AcceptPact today or it lapses.
+You offered The Lantern Co-op a 20-day alliance with a 5 credit bond (pact #20).
+You offered Saltroad Commune a 20-day alliance with a 5 credit bond (pact #21).
+Your pact offer #18 lapsed; bond returned.

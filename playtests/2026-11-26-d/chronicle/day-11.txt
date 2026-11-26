@@ -1,0 +1,32 @@
+The Quiet Mill and The Lantern Co-op sealed a 20-day truce (bond 10 credit each).
+The Quiet Mill and Northside Assembly sealed a 20-day truce (bond 10 credit each).
+In Brinemouth, Riverwatch solved a tier-2 issue needing Wardens.
+In Eastvale, Riverwatch and Free Kitchen solved a tier-2 issue needing Makers together.
+A Ledger now runs in Eastvale, built by Oak & Wire and Free Kitchen.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 519 → 486).
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 447 → 419).
+Saltroad Commune campaigned against the Patronage in Dunmere (grip 419 → 400).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 463 → 444).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 359 → 336).
+Hearthkeepers campaigned against the Ministry of Continuity in Dunmere (grip 405 → 376).
+Hearthkeepers campaigned against Creditor House in Brinemouth (grip 336 → 327).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 376 → 330).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 318 → 299).
+Northside Assembly campaigned against the Watch in Dunmere (grip 486 → 482).
+Northside Assembly campaigned against Creditor House in Brinemouth (grip 327 → 313).
+Northside Assembly campaigned against the Watch in Brinemouth (grip 375 → 371).
+Seedbank Circle campaigned against the Watch in Brinemouth (grip 371 → 331).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 367 → 347).
+Common Table campaigned against the Patronage in Brinemouth (grip 444 → 375).
+The Night School campaigned against the Watch in Dunmere (grip 482 → 473).
+The Night School campaigned against the Ministry of Continuity in Dunmere (grip 330 → 321).
+The Tinkers' Hall pushed Riverwatch back in Ashford, taking 24 influence.
+Creditor House raided Northside Assembly: froze 13 credit.
+Creditor House raided Free Kitchen: froze 18 credit.
+Creditor House raided The Tinkers' Hall: froze 35 credit.
+The Watch raided The Night School: arrested 3 members.
+The truce between Hearthkeepers and Common Table ran its course, kept by both.
+The truce between Hearthkeepers and The Lantern Co-op ran its course, kept by both.
+The truce between The Tinkers' Hall and The Lantern Co-op ran its course, kept by both.
+The truce between Riverwatch and The Lantern Co-op ran its course, kept by both.
+The truce between Riverwatch and Saltroad Commune ran its course, kept by both.

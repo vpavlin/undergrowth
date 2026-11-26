@@ -1,0 +1,8 @@
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 540 → 516).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 582 → 558).
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 604 → 595).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 595 → 535).
+Creditor House raided Hearthkeepers: froze 2 credit.
+The Watch raided The Lantern Co-op: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (33 trust lost).

@@ -1,0 +1,1 @@
+The Lantern Co-op's order TackleIssue { region: 1, issue: 16, turns: 3, knowledge: 60 } was void: no such issue.

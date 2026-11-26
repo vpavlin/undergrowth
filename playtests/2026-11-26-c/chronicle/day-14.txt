@@ -1,0 +1,7 @@
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 474 → 442).
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 510 → 478).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Northside Assembly campaigned against Creditor House in Ashford (grip 493 → 444).
+Creditor House raided Hearthkeepers: froze 14 credit.
+The Watch raided Northside Assembly: arrested 3 members.
+The Patronage raided The Lantern Co-op: bought off a leader (36 trust lost).

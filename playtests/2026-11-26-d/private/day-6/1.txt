@@ -1,0 +1,1 @@
+Saltroad Commune's order TackleIssue { region: 3, issue: 27, turns: 8, knowledge: 59 } was void: no such issue.

@@ -1,0 +1,2 @@
+Saltroad Commune's order ProposePact { target: 7, kind: Truce, bond: 5, days: 15 } was void: a pact or offer between you already exists.
+You traded 100 credit for 200 supplies.

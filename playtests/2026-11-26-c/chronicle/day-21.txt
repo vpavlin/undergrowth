@@ -1,0 +1,7 @@
+In Ashford, The Lantern Co-op and Seedbank Circle solved a tier-2 issue needing Weavers together.
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 683 → 674).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 674 → 604).
+Creditor House raided Hearthkeepers: froze 2 credit.
+The Patronage raided Northside Assembly: bought off a leader (41 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (30 trust lost).

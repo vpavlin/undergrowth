@@ -1,0 +1,20 @@
+The Quiet Mill and Seedbank Circle sealed a 12-day alliance (bond 15 credit each).
+In Dunmere, The Quiet Mill solved a tier-4 issue needing Makers.
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 411 → 397).
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 234 → 220).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 539 → 532).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 271 → 264).
+Hearthkeepers campaigned against the Patronage in Coldwater (grip 220 → 213).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 124 → 110).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 532 → 513).
+Northside Assembly campaigned against the Watch in Ashford (grip 430 → 416).
+Northside Assembly campaigned against the Patronage in Ashford (grip 397 → 390).
+Creditor House raided Hearthkeepers: froze 1 credit.
+Creditor House raided The Lantern Co-op: froze 8 credit.
+Creditor House raided Saltroad Commune: froze 20 credit.
+The Watch raided The Lantern Co-op: arrested 2 members.
+The Patronage raided Northside Assembly: bought off a leader (24 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (27 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (38 trust lost).
+The alliance between Saltroad Commune and Seedbank Circle ran its course, kept by both.

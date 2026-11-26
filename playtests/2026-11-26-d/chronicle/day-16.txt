@@ -1,0 +1,22 @@
+In Ashford, The Lantern Co-op solved a tier-2 issue needing Weavers.
+In Coldwater, Hearthkeepers and Oak & Wire and Free Kitchen solved a tier-4 issue needing Growers together.
+Saltroad Commune campaigned against the Patronage in Ashford (grip 480 → 461).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 425 → 406).
+Saltroad Commune campaigned against the Watch in Ashford (grip 490 → 483).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 345 → 285).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 506 → 482).
+Northside Assembly campaigned against the Patronage in Eastvale (grip 622 → 615).
+Northside Assembly campaigned against Creditor House in Ashford (grip 406 → 387).
+Northside Assembly campaigned against the Patronage in Ashford (grip 461 → 454).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 242 → 177).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 188 → 172).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 483 → 473).
+The Tinkers' Hall campaigned against Creditor House in Ashford (grip 387 → 377).
+The Tinkers' Hall campaigned against the Patronage in Ashford (grip 454 → 444).
+Common Table campaigned against the Watch in Coldwater (grip 508 → 479).
+The Night School campaigned against the Patronage in Ashford (grip 444 → 421).
+The Night School campaigned against Creditor House in Ashford (grip 377 → 354).
+The Night School campaigned against the Watch in Ashford (grip 473 → 471).
+Creditor House raided Saltroad Commune: froze 24 credit.
+The Watch raided The Night School: arrested 2 members.
+The Patronage raided Northside Assembly: bought off a leader (38 trust lost).

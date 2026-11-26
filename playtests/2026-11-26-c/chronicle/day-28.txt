@@ -1,0 +1,15 @@
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 344 → 337).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 390 → 372).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 513 → 509).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 264 → 260).
+Hearthkeepers campaigned against the Patronage in Coldwater (grip 213 → 209).
+Hearthkeepers campaigned against the Watch in Ashford (grip 416 → 409).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 337 → 323).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 509 → 480).
+Northside Assembly campaigned against the Watch in Ashford (grip 409 → 392).
+Creditor House raided Saltroad Commune: froze 21 credit.
+The Watch raided The Lantern Co-op: arrested 2 members.
+The Patronage raided The Lantern Co-op: bought off a leader (31 trust lost).
+The Ministry of Continuity raided Saltroad Commune: confiscated 19 knowledge and 17 supplies.
+The Accord is ratified and holds. The Concord's age is over. Its authors: Hearthkeepers, Seedbank Circle, Northside Assembly.

@@ -1,0 +1,34 @@
+In Coldwater, Common Table and Oak & Wire and Free Kitchen solved a tier-4 issue needing Archivists together.
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 293 → 269).
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 288 → 264).
+Saltroad Commune campaigned against Creditor House in Coldwater (grip 319 → 305).
+Saltroad Commune campaigned against the Patronage in Coldwater (grip 264 → 255).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 325 → 316).
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 398 → 394).
+Saltroad Commune campaigned against Creditor House in Dunmere (grip 253 → 244).
+Saltroad Commune campaigned against the Patronage in Dunmere (grip 336 → 327).
+Hearthkeepers campaigned against the Ministry of Continuity in Fernhollow (grip 557 → 496).
+The Quiet Mill campaigned against the Ministry of Continuity in Coldwater (grip 174 → 151).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 130 → 121).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 305 → 281).
+Northside Assembly campaigned against Creditor House in Ashford (grip 327 → 313).
+Seedbank Circle campaigned against Creditor House in Coldwater (grip 281 → 269).
+Seedbank Circle campaigned against the Watch in Coldwater (grip 269 → 244).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Coldwater (grip 151 → 130).
+The Tinkers' Hall campaigned against the Watch in Coldwater (grip 244 → 234).
+The Tinkers' Hall campaigned against Creditor House in Coldwater (grip 269 → 261).
+The Tinkers' Hall campaigned against the Patronage in Coldwater (grip 255 → 247).
+The Tinkers' Hall campaigned against the Watch in Ashford (grip 402 → 397).
+Riverwatch campaigned against Creditor House in Coldwater (grip 261 → 248).
+Riverwatch campaigned against the Ministry of Continuity in Brinemouth (grip 394 → 381).
+The Night School campaigned against Creditor House in Coldwater (grip 248 → 235).
+The Night School campaigned against the Watch in Coldwater (grip 234 → 230).
+The Night School campaigned against the Patronage in Coldwater (grip 247 → 238).
+Creditor House raided Saltroad Commune: froze 10 credit.
+Creditor House raided Hearthkeepers: froze 20 credit.
+The Watch raided The Night School: arrested 2 members.
+The Watch raided Northside Assembly: arrested 3 members.
+The Patronage raided Northside Assembly: bought off a leader (32 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (43 trust lost).
+The Ministry of Continuity raided The Night School: confiscated 18 knowledge and 45 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 8 knowledge and 24 supplies.

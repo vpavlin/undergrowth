@@ -1,0 +1,10 @@
+In Coldwater, Seedbank Circle solved a tier-3 issue needing Organisers.
+A Vault now runs in Dunmere, built by Hearthkeepers and The Quiet Mill.
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 281 → 253).
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 322 → 294).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 178 → 133).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 659 → 595).
+Creditor House raided Northside Assembly: froze 15 credit.
+Creditor House raided The Lantern Co-op: froze 10 credit.
+The Patronage raided Saltroad Commune: bought off a leader (41 trust lost).

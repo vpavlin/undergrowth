@@ -1,0 +1,19 @@
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 259 → 241).
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 300 → 282).
+The Lantern Co-op campaigned against Creditor House in Coldwater (grip 601 → 594).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 594 → 587).
+Hearthkeepers campaigned against the Watch in Coldwater (grip 282 → 275).
+Hearthkeepers campaigned against the Patronage in Coldwater (grip 241 → 234).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 139 → 124).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 587 → 558).
+Northside Assembly campaigned against the Watch in Ashford (grip 467 → 458).
+Northside Assembly campaigned against the Watch in Coldwater (grip 275 → 271).
+Creditor House raided The Lantern Co-op: froze 8 credit.
+Creditor House raided Saltroad Commune: froze 46 credit.
+The Patronage raided Northside Assembly: bought off a leader (30 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (34 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (35 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (45 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 0 knowledge and 20 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 1 knowledge and 16 supplies.

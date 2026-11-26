@@ -1,0 +1,1 @@
+Seedbank Circle's order Aid { target: 5, supplies: 15, credit: 0, knowledge: 0 } was void: no such community to aid.

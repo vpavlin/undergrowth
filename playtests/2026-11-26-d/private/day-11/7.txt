@@ -1,0 +1,3 @@
+Riverwatch's order ProposePact { target: 0, kind: Alliance, bond: 5, days: 20 } was void: a pact or offer between you already exists.
+Riverwatch's order ProposePact { target: 1, kind: Alliance, bond: 5, days: 20 } was void: a pact or offer between you already exists.
+You offered The Tinkers' Hall a 15-day truce with a 3 credit bond (pact #18).

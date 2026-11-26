@@ -1,0 +1,30 @@
+In Eastvale, Riverwatch and Oak & Wire and Free Kitchen solved a tier-4 issue needing Wardens together.
+A Mesh now runs in Ashford, built by The Lantern Co-op and The Tinkers' Hall.
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 479 → 460).
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 380 → 361).
+Saltroad Commune campaigned against Creditor House in Coldwater (grip 472 → 443).
+Saltroad Commune campaigned against the Watch in Coldwater (grip 460 → 453).
+Saltroad Commune campaigned against the Patronage in Eastvale (grip 497 → 478).
+Hearthkeepers campaigned against the Ministry of Continuity in Coldwater (grip 386 → 325).
+The Quiet Mill campaigned against the Ministry of Continuity in Coldwater (grip 325 → 274).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 143 → 130).
+Northside Assembly campaigned against Creditor House in Coldwater (grip 443 → 419).
+Northside Assembly campaigned against the Patronage in Coldwater (grip 361 → 352).
+Northside Assembly campaigned against the Watch in Coldwater (grip 453 → 446).
+Northside Assembly campaigned against the Patronage in Ashford (grip 358 → 356).
+Northside Assembly campaigned against the Patronage in Eastvale (grip 478 → 476).
+Seedbank Circle campaigned against the Watch in Coldwater (grip 446 → 376).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Coldwater (grip 274 → 242).
+The Tinkers' Hall campaigned against the Watch in Coldwater (grip 376 → 363).
+The Tinkers' Hall campaigned against Creditor House in Coldwater (grip 419 → 406).
+The Night School campaigned against Creditor House in Coldwater (grip 406 → 383).
+The Night School campaigned against the Watch in Coldwater (grip 363 → 357).
+The Night School campaigned against the Ministry of Continuity in Coldwater (grip 242 → 238).
+Creditor House raided The Lantern Co-op: froze 26 credit.
+The Patronage raided Free Kitchen: bought off a leader (22 trust lost).
+The Patronage raided Northside Assembly: bought off a leader (36 trust lost).
+The Patronage raided The Night School: bought off a leader (37 trust lost).
+The Ministry of Continuity raided Saltroad Commune: confiscated 7 knowledge and 37 supplies.
+The truce between Northside Assembly and The Night School ran its course, kept by both.
+The truce between Northside Assembly and Saltroad Commune ran its course, kept by both.
+5 of 6 regions have slipped the Concord's grip. The Accord is put to ratification.

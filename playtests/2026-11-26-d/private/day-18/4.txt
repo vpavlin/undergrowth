@@ -1,0 +1,2 @@
+Northside Assembly's order ProposePact { target: 9, kind: Truce, bond: 5, days: 20 } was void: a pact or offer between you already exists.
+Northside Assembly's order ProposePact { target: 1, kind: Truce, bond: 5, days: 20 } was void: a pact or offer between you already exists.

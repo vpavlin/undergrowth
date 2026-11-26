@@ -1,0 +1,22 @@
+Riverwatch and The Lantern Co-op sealed a 20-day alliance (bond 5 credit each).
+Riverwatch and Saltroad Commune sealed a 20-day alliance (bond 5 credit each).
+Seedbank Circle and Riverwatch sealed a 15-day truce (bond 5 credit each).
+A Mesh now runs in Dunmere, built by The Lantern Co-op and The Quiet Mill.
+The Lantern Co-op campaigned against the Watch in Ashford (grip 583 → 555).
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 780 → 752).
+Saltroad Commune campaigned against the Patronage in Ashford (grip 752 → 714).
+Saltroad Commune campaigned against Creditor House in Ashford (grip 606 → 587).
+The Quiet Mill campaigned against the Ministry of Continuity in Eastvale (grip 558 → 503).
+Northside Assembly campaigned against Creditor House in Ashford (grip 587 → 558).
+Northside Assembly campaigned against Creditor House in Eastvale (grip 606 → 582).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 251 → 247).
+Seedbank Circle campaigned against the Watch in Eastvale (grip 475 → 420).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 362 → 315).
+Common Table campaigned against the Patronage in Brinemouth (grip 258 → 179).
+The Night School campaigned against the Patronage in Ashford (grip 714 → 686).
+The Night School campaigned against Creditor House in Ashford (grip 558 → 540).
+The Tinkers' Hall tried to push Riverwatch out of Ashford and failed.
+The Watch raided Free Kitchen: arrested 5 members.
+The Watch raided Northside Assembly: arrested 3 members.
+The Patronage raided Common Table: bought off a leader (25 trust lost).
+The truce between Seedbank Circle and Northside Assembly ran its course, kept by both.

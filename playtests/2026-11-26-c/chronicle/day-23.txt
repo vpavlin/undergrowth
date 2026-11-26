@@ -1,0 +1,12 @@
+In Ashford, Northside Assembly and Seedbank Circle solved a tier-3 issue needing Mutualists together.
+In Dunmere, The Quiet Mill solved a tier-3 issue needing Makers.
+The Lantern Co-op campaigned against the Patronage in Ashford (grip 468 → 450).
+The Lantern Co-op campaigned against the Watch in Ashford (grip 510 → 492).
+The Lantern Co-op campaigned against the Ministry of Continuity in Ashford (grip 487 → 478).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Ashford (grip 478 → 413).
+Northside Assembly campaigned against Creditor House in Ashford (grip 102 → 57).
+Creditor House raided Hearthkeepers: froze 2 credit.
+Creditor House raided The Lantern Co-op: froze 10 credit.
+Creditor House raided The Quiet Mill: froze 35 credit.
+The Watch raided Northside Assembly: arrested 4 members.

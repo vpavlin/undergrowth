@@ -1,0 +1,20 @@
+In Dunmere, Hearthkeepers and Oak & Wire solved a tier-3 issue needing Growers together.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 425 → 363).
+Saltroad Commune campaigned against the Patronage in Brinemouth (grip 375 → 337).
+Saltroad Commune campaigned against the Ministry of Continuity in Brinemouth (grip 432 → 418).
+Hearthkeepers campaigned against the Watch in Dunmere (grip 363 → 354).
+The Quiet Mill campaigned against the Ministry of Continuity in Dunmere (grip 273 → 227).
+Northside Assembly campaigned against the Watch in Dunmere (grip 354 → 342).
+Northside Assembly campaigned against the Patronage in Dunmere (grip 352 → 345).
+Northside Assembly campaigned against the Ministry of Continuity in Brinemouth (grip 418 → 409).
+Northside Assembly campaigned against the Watch in Brinemouth (grip 331 → 322).
+Seedbank Circle campaigned against the Ministry of Continuity in Brinemouth (grip 409 → 389).
+Seedbank Circle campaigned against the Watch in Brinemouth (grip 322 → 282).
+The Tinkers' Hall campaigned against the Ministry of Continuity in Ashford (grip 357 → 342).
+Common Table campaigned against the Patronage in Brinemouth (grip 337 → 258).
+The Night School campaigned against the Watch in Dunmere (grip 342 → 333).
+The Night School campaigned against the Patronage in Dunmere (grip 345 → 327).
+The Tinkers' Hall pushed The Lantern Co-op back in Ashford, taking 4 influence.
+The Tinkers' Hall pushed Northside Assembly back in Ashford, taking 6 influence.
+Creditor House raided Northside Assembly: froze 13 credit.
+The Patronage raided Free Kitchen: bought off a leader (15 trust lost).

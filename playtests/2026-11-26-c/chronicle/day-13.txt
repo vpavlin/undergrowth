@@ -1,0 +1,10 @@
+In Brinemouth, Seedbank Circle solved a tier-4 issue needing Organisers.
+In Brinemouth, Saltroad Commune and The Quiet Mill solved a tier-3 issue needing Mutualists together.
+In Dunmere, Hearthkeepers solved a tier-2 issue needing Envoys.
+A Mesh now runs in Ashford, built by The Lantern Co-op and Northside Assembly.
+A Mesh now runs in Dunmere, built by The Quiet Mill and Northside Assembly.
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 488 → 474).
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 528 → 510).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Northside Assembly campaigned against Creditor House in Ashford (grip 512 → 493).
+Creditor House raided Hearthkeepers: froze 20 credit.
