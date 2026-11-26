@@ -1,0 +1,6 @@
+Northside Assembly's order TackleIssue { region: 3, issue: 21, turns: 4 } was void: no such issue.
+In Coldwater, The Lantern Co-op and Seedbank Circle solved a tier-5 issue needing Weavers together.
+In Dunmere, The Quiet Mill solved a tier-3 issue needing Growers.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 3 → 0).
+The Patronage raided Northside Assembly: bought off a leader (12 trust lost).
+Seedbank Circle ran out of food; 10 members drifted away.

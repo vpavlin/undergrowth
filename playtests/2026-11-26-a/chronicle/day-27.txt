@@ -1,0 +1,15 @@
+In Brinemouth, Saltroad Commune and The Quiet Mill and Seedbank Circle solved a tier-5 issue needing Archivists together.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 231 → 216).
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 208 → 193).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 281 → 269).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 301 → 283).
+Creditor House raided Northside Assembly: froze 79 credit.
+The Patronage raided Northside Assembly: bought off a leader (14 trust lost).
+The Patronage raided The Lantern Co-op: bought off a leader (22 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (35 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 65 knowledge and 7 supplies.
+The Ministry of Continuity raided Saltroad Commune: confiscated 78 knowledge and 8 supplies.
+Morale is collapsing in The Lantern Co-op; 3 members left.
+Morale is collapsing in Northside Assembly; 1 members left.
+Seedbank Circle ran out of food; 12 members drifted away.

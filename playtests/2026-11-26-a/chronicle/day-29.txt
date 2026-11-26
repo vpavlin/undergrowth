@@ -1,0 +1,22 @@
+In Coldwater, The Quiet Mill and Seedbank Circle solved a tier-4 issue needing Archivists together.
+The Lantern Co-op campaigned against the Watch in Dunmere (grip 207 → 192).
+The Lantern Co-op campaigned against the Patronage in Dunmere (grip 184 → 169).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 3 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 199 → 188).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 271 → 253).
+Creditor House raided The Lantern Co-op: froze 26 credit.
+Creditor House raided Saltroad Commune: froze 131 credit.
+The Watch raided The Lantern Co-op: arrested 4 members.
+The Watch raided Saltroad Commune: arrested 4 members.
+The Watch raided Seedbank Circle: arrested 12 members.
+The Patronage raided The Lantern Co-op: bought off a leader (17 trust lost).
+The Patronage raided Northside Assembly: bought off a leader (11 trust lost).
+The Patronage raided Saltroad Commune: bought off a leader (24 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 72 knowledge and 8 supplies.
+The Ministry of Continuity raided Saltroad Commune: confiscated 58 knowledge and 4 supplies.
+Morale is collapsing in The Lantern Co-op; 2 members left.
+Morale is collapsing in Hearthkeepers; 4 members left.
+Morale is collapsing in Northside Assembly; 1 members left.
+Seedbank Circle ran out of food; 8 members drifted away.
+Morale is collapsing in Seedbank Circle; 6 members left.
+The Accord is ratified and holds. The Concord's age is over.

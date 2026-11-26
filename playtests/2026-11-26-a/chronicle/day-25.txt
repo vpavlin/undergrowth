@@ -1,0 +1,17 @@
+In Dunmere, The Lantern Co-op solved a tier-4 issue needing Weavers.
+In Dunmere, Northside Assembly solved a tier-4 issue needing Mutualists.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 3 → 0).
+Northside Assembly campaigned against Creditor House in Dunmere (grip 383 → 333).
+13 disillusioned members left Northside Assembly for Hearthkeepers.
+Creditor House raided The Lantern Co-op: froze 25 credit.
+The Watch raided The Lantern Co-op: arrested 7 members.
+The Patronage raided Northside Assembly: bought off a leader (14 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (14 trust lost).
+The Ministry of Continuity raided The Lantern Co-op: confiscated 83 knowledge and 2 supplies.
+The Ministry of Continuity raided Saltroad Commune: confiscated 113 knowledge and 9 supplies.
+The Lantern Co-op ran out of food; 16 members drifted away.
+Morale is collapsing in The Lantern Co-op; 3 members left.
+Morale is collapsing in Hearthkeepers; 5 members left.
+Morale is collapsing in Northside Assembly; 2 members left.
+Seedbank Circle ran out of food; 10 members drifted away.
+3 of 4 regions have slipped the Concord's grip. The Accord is put to ratification.

@@ -1,0 +1,14 @@
+In Coldwater, Seedbank Circle solved a tier-4 issue needing Weavers.
+In Dunmere, The Quiet Mill and Northside Assembly solved a tier-4 issue needing Organisers together.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 3 → 0).
+Hearthkeepers campaigned against Creditor House in Coldwater (grip 369 → 361).
+Creditor House raided The Lantern Co-op: froze 41 credit.
+Creditor House raided Hearthkeepers: froze 14 credit.
+The Watch raided Hearthkeepers: arrested 7 members.
+The Patronage raided Northside Assembly: bought off a leader (12 trust lost).
+The Patronage raided Hearthkeepers: bought off a leader (23 trust lost).
+The Ministry of Continuity raided The Quiet Mill: confiscated 29 knowledge and 30 supplies.
+The Lantern Co-op ran out of food; 7 members drifted away.
+Northside Assembly ran out of food; 22 members drifted away.
+Morale is collapsing in Northside Assembly; 3 members left.
+Seedbank Circle ran out of food; 14 members drifted away.

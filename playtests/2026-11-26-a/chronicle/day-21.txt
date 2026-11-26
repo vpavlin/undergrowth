@@ -1,0 +1,13 @@
+In Coldwater, Hearthkeepers and Seedbank Circle solved a tier-3 issue needing Wardens together.
+The Lantern Co-op campaigned against the Watch in Coldwater (grip 387 → 365).
+The Lantern Co-op campaigned against the Patronage in Coldwater (grip 343 → 321).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 3 → 0).
+Creditor House raided Northside Assembly: froze 159 credit.
+Creditor House raided Hearthkeepers: froze 16 credit.
+Creditor House raided The Lantern Co-op: froze 46 credit.
+The Patronage raided Hearthkeepers: bought off a leader (25 trust lost).
+The Ministry of Continuity raided Northside Assembly: confiscated 38 knowledge and 15 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 82 knowledge and 7 supplies.
+The Ministry of Continuity raided Hearthkeepers: confiscated 26 knowledge and 16 supplies.
+Morale is collapsing in Northside Assembly; 4 members left.
+Seedbank Circle ran out of food; 11 members drifted away.

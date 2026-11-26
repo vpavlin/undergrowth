@@ -1,0 +1,4 @@
+The Lantern Co-op's order TackleIssue { region: 2, issue: 26, turns: 6 } was void: no such issue.
+In Brinemouth, Hearthkeepers and The Quiet Mill and Seedbank Circle solved a tier-3 issue needing Envoys together.
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 151 → 133).
+Northside Assembly campaigned against Creditor House in Ashford (grip 663 → 642).

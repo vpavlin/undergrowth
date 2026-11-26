@@ -1,0 +1,8 @@
+In Brinemouth, The Lantern Co-op and Saltroad Commune and The Quiet Mill and Northside Assembly solved a tier-4 issue needing Archivists together.
+The Lantern Co-op campaigned against the Watch in Brinemouth (grip 430 → 400).
+The Lantern Co-op campaigned against the Patronage in Brinemouth (grip 379 → 354).
+Saltroad Commune campaigned against Creditor House in Brinemouth (grip 0 → 0).
+Hearthkeepers campaigned against the Ministry of Continuity in Brinemouth (grip 347 → 307).
+Creditor House raided Hearthkeepers: froze 13 credit.
+The Ministry of Continuity raided Northside Assembly: confiscated 23 knowledge and 9 supplies.
+The Ministry of Continuity raided The Lantern Co-op: confiscated 65 knowledge and 8 supplies.
