@@ -19,3 +19,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0013](0013-engine-first-milestone.md) | Engine first: simulator with bot players | Accepted |
 | [0014](0014-ai-playtesters.md) | Step mode and AI playtesters | Accepted |
 | [0015](0015-pacts-with-bonds.md) | Pacts with bonds | Accepted |
+| [0016](0016-intelligence-and-the-open-archive.md) | Fog of war, spies, informers, open archive | Accepted |

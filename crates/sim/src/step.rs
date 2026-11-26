@@ -51,6 +51,7 @@ pub fn main(mode: &str, o: &Opts) {
             }
         }
         "status" => status(&dir),
+        "archive" => print!("{}", archive(&dir)),
         _ => unreachable!(),
     }
 }
@@ -165,6 +166,9 @@ fn submit(dir: &Path, id: CommunityId, o: &Opts) {
         c.turns,
         c.turns - total
     );
+    for m in preview(&w, id, &orders) {
+        println!("  ⚠ {m}");
+    }
 
     let waiting = missing(dir, &w, &players);
     if waiting.is_empty() {
@@ -275,6 +279,18 @@ fn advance(dir: &Path) -> bool {
         orders.insert(id, submitted);
     }
     let rep = recalculate(&mut w, &orders);
+    // Keep every community's orders (bots included) for scouts and the archive.
+    fs::create_dir_all(&od).unwrap();
+    for (id, list) in &orders {
+        fs::write(od.join(format!("{id}.json")), serde_json::to_vec_pretty(list).unwrap()).unwrap();
+    }
+    // The secret log stays off the public record until the age ends.
+    fs::create_dir_all(dir.join("sealed")).unwrap();
+    fs::write(
+        dir.join("sealed").join(format!("day-{day}.json")),
+        serde_json::to_vec_pretty(&rep.secrets).unwrap(),
+    )
+    .unwrap();
     fs::create_dir_all(dir.join("chronicle")).unwrap();
     fs::write(
         dir.join("chronicle").join(format!("day-{day}.txt")),
@@ -376,6 +392,50 @@ fn raid_outlook(w: &World, id: CommunityId) -> (usize, i64) {
     (houses, cap)
 }
 
+fn morale_word(m: i64) -> &'static str {
+    match m {
+        0..=249 => "collapsing",
+        250..=449 => "low",
+        450..=699 => "fair",
+        _ => "high",
+    }
+}
+
+/// The opened archive: every day's secret log, checked against the seals
+/// committed in the world while the age ran.
+fn archive(dir: &Path) -> String {
+    let w = load_world(dir);
+    let mut out = String::new();
+    if w.outcome.is_none() {
+        return "The archive is sealed until the age ends.\n".into();
+    }
+    out.push_str(&format!(
+        "ARCHIVE of the age (seed {}) — {:?}\n",
+        w.config.seed,
+        w.outcome.unwrap()
+    ));
+    let mut ok = 0;
+    for (i, sealed) in w.sealed.iter().enumerate() {
+        let day = i + 1;
+        let secrets: Vec<String> = fs::read_to_string(dir.join("sealed").join(format!("day-{day}.json")))
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .unwrap_or_default();
+        let verified = seal(&secrets) == *sealed;
+        ok += verified as usize;
+        out.push_str(&format!(
+            "\n── Day {day} · seal {} {}\n",
+            &sealed[..12],
+            if verified { "✓ matches" } else { "✗ DOES NOT MATCH" }
+        ));
+        for s in secrets {
+            out.push_str(&format!("  {s}\n"));
+        }
+    }
+    out.push_str(&format!("\n{ok} of {} daily seals verified.\n", w.sealed.len()));
+    out
+}
+
 fn brief(dir: &Path, id: CommunityId) -> String {
     let w = load_world(dir);
     let Some(c) = w.communities.get(&id) else {
@@ -394,13 +454,26 @@ fn brief(dir: &Path, id: CommunityId) -> String {
 
     line(format!(
         "=== {} (id {}) · Day {} of {} · focus: {:?} · contribution score {} ===",
-        c.name, c.id, day, cfg.max_days, c.focus, c.score
+        c.name,
+        c.id,
+        day.min(cfg.max_days),
+        cfg.max_days,
+        c.focus,
+        c.score
     ));
     if let Some(out) = w.outcome {
         line(format!("THE AGE IS OVER: {out:?}"));
         if !w.accord_authors.is_empty() {
             line(format!("Accord authors: {}", names(&w, &w.accord_authors)));
         }
+        line("THE ARCHIVE IS OPEN — every secret of this age is now public:".into());
+        for l in archive(dir)
+            .lines()
+            .filter(|l| l.contains("informed on") || l.contains("Patronage agent") || l.contains("scout is inside"))
+        {
+            line(format!("  {l}"));
+        }
+        line("(full record: ug-sim archive --world DIR)".into());
     }
     if c.shattered {
         line("Your community has been SHATTERED. You can no longer act.".into());
@@ -663,6 +736,7 @@ fn brief(dir: &Path, id: CommunityId) -> String {
     line("COMMUNITIES (by contribution score)".into());
     let mut all: Vec<&Community> = w.communities.values().collect();
     all.sort_by(|a, b| b.score.cmp(&a.score).then(a.id.cmp(&b.id)));
+    let over = w.outcome.is_some();
     for o in all {
         let status = if o.shattered {
             "SHATTERED"
@@ -671,22 +745,62 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         } else {
             ""
         };
+        let marks = if o.betrayals > 0 {
+            format!(" · BETRAYED {} time(s)", o.betrayals)
+        } else {
+            String::new()
+        };
+        let detail = if over || w.sees(id, o.id) {
+            format!(
+                "people {:>4} · trust {:>4} · morale {:>4} · exposure {:>4}",
+                o.res.people, o.res.trust, o.morale, o.exposure
+            )
+        } else {
+            format!(
+                "people ~{:<4} · trust ~{:<4} · morale {} (rough — ally or scout them for exact figures)",
+                (o.res.people + 5) / 10 * 10,
+                (o.res.trust + 5) / 10 * 10,
+                morale_word(o.morale)
+            )
+        };
         line(format!(
-            "  [{}] {:<20} {:<26} score {:>4} · people {:>4} · trust {:>4} · morale {:>4}{} {}",
+            "  [{}] {:<20} {:<26} score {:>4} · {detail}{marks} {status}",
             o.id,
             o.name,
             format!("{:?}", o.focus),
             o.score,
-            o.res.people,
-            o.res.trust,
-            o.morale,
-            if o.betrayals > 0 {
-                format!(" · BETRAYED {} pact(s)", o.betrayals)
-            } else {
-                String::new()
-            },
-            status
         ));
+    }
+
+    let posts: Vec<&ScoutPost> = w.scouts.iter().filter(|s| s.owner == id).collect();
+    if !posts.is_empty() {
+        line(String::new());
+        line("INTELLIGENCE (your scouts)".into());
+        for post in posts {
+            let t = &w.communities[&post.target];
+            line(format!(
+                "  Inside {} [{}] until day {}: supplies {}, credit {}, knowledge {}, turns banked {}, morale {}, exposure {}",
+                t.name,
+                t.id,
+                post.until_day + 1,
+                t.res.supplies,
+                t.res.credit,
+                t.res.knowledge,
+                t.turns,
+                t.morale,
+                t.exposure
+            ));
+            if started {
+                let orders = fs::read_to_string(orders_dir(dir, w.day).join(format!("{}.json", t.id)))
+                    .ok()
+                    .and_then(|s| serde_json::from_str::<Vec<Order>>(&s).ok())
+                    .unwrap_or_default();
+                line(format!(
+                    "    their orders yesterday: {}",
+                    serde_json::to_string(&orders).unwrap()
+                ));
+            }
+        }
     }
 
     if started {
@@ -753,6 +867,8 @@ fn rules(cfg: &Config) -> String {
   {{"ProposePact": {{"target": 5, "kind": "Truce", "bond": 15, "days": 10}}}}   1 turn; your bond (credit) is locked now, returned if they don't accept by the end of the next day. Truce|Alliance, 3–30 days
   {{"AcceptPact": {{"pact": 3}}}}                                1 turn; locks your bond; the pact starts today
   {{"BreakPact": {{"pact": 3}}}}                                 1 turn; openly break it (counts as betrayal)
+  {{"Scout": {{"target": 5, "turns": 3}}}}                       plant an observer: odds 40% + 10%/turn (max 90%, -25% vs Wardens). For {sd} days you see their exact state and their previous day's orders. Each day a scout may be caught ({sc}%, more vs Wardens or a Mesh) — a public scandal: -10% trust and divide-and-rule in their home region
+  {{"Inform": {{"target": 5}}}}                                  1 turn; secretly sell them out to the Concord: their exposure +{ie}, you get {ir} credit (more if the Patronage offered you a bribe for that target). {icp}% chance you're caught (+20% vs Wardens; certain if they have a scout inside you) → public betrayal mark, -1/3 trust, breaks any pact with them
 
 KEY RULES
   • Counters (double campaign effect): Mutualists→Creditor, Weavers→Watch, Archivists→Patronage, Makers/Growers→Ministry.
@@ -763,12 +879,24 @@ KEY RULES
   • Raids and campaigns erode Concord legitimacy; low legitimacy makes recruiting easier and slows the Concord's recovery.
   • Any conflict between communities raises all grip in that region by {dr} (divide and rule).
   • Pacts: a Truce forbids Contest/Poach between the parties. An Alliance also lets each side act (tackle, build, maintain) in regions where the other has presence, and allies with presence in a region add to your defence there. Kept pacts return both bonds and +5 trust each. Breaking one — openly or by attacking/poaching your partner — gives your bond to them, costs 1/4 of your trust and a permanent public betrayal mark; but a betrayal attack doubles your force and ignores siege rallies and allied defence.
+  • Fog of war: you see other communities' people, trust and morale only roughly, unless they are your allies or you have a scout inside. Scores, influence, pacts and betrayal marks are public.
+  • The Patronage sometimes secretly offers someone a bribe to inform on the current score leader (you'd see it in your private feed).
+  • Fear: exposure above {ft} erodes morale every day. Poach works when the target's morale is below {pt}.
+  • Every day's secrets (aid, informing, scouting, bribes, private messages) are sealed on the record as a hash. When the age ends THE ARCHIVE OPENS: everything becomes public and verifiable. You can hide during the age, not from history.
+  • Accord authors (top 3 by score at ratification) write the founding rules of the next age and enter the permanent hall of fame.
   • Sieges: each extra attack on the same community in the same region on the same day faces +50% defence.
   • A community with no influence anywhere, or 2 or fewer people, is SHATTERED.
   • Contribution score = grip removed: solved issues (the grip cut, split by contribution share), campaigns (grip actually removed), +{cs} per commons pledge, aid (value/15, Envoys value/8). If the Accord is ratified, the top 3 become its authors and shape the next age.
   • The parallel side WINS together if enough regions stay freed for {dd} consecutive days (the Accord). Otherwise the Concord wins at day {md}.
   • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text "...""#,
         cs = cfg.commons_score,
+        sd = cfg.scout_days,
+        sc = cfg.scout_catch_pct,
+        ie = cfg.inform_exposure,
+        ir = cfg.inform_reward,
+        icp = cfg.inform_catch_pct,
+        ft = cfg.fear_threshold,
+        pt = cfg.poach_threshold,
         tr = cfg.trade_rate_pct,
         tl = cfg.trade_rate_pct * 3 / 2,
         gm = cfg.gather_morale,

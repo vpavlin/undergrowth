@@ -190,6 +190,14 @@ impl World {
             .collect()
     }
 
+    /// Whether `viewer` sees `target`'s internals exactly (fog of war):
+    /// itself, its allies, and communities it has an active scout in.
+    pub fn sees(&self, viewer: CommunityId, target: CommunityId) -> bool {
+        viewer == target
+            || self.allies(viewer).contains(&target)
+            || self.scouts.iter().any(|s| s.owner == viewer && s.target == target)
+    }
+
     /// Present in a region directly or through an ally.
     pub fn present(&self, c: CommunityId, region: RegionId) -> bool {
         let r = &self.regions[region as usize];
@@ -209,6 +217,25 @@ impl Region {
     pub fn influence_of(&self, c: CommunityId) -> i64 {
         self.influence.get(&c).copied().unwrap_or(0)
     }
+}
+
+/// An observer planted by `owner` inside `target`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ScoutPost {
+    pub owner: CommunityId,
+    pub target: CommunityId,
+    /// Last day (inclusive) the post reports.
+    pub until_day: u32,
+}
+
+/// A secret offer from the Patronage: inform on `target` and be paid.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ConcordOffer {
+    pub to: CommunityId,
+    pub target: CommunityId,
+    pub credit: i64,
+    /// Day the offer was made; it can be taken up on the following day.
+    pub day: u32,
 }
 
 pub type PactId = u32;
@@ -303,6 +330,16 @@ pub struct World {
     pub accord_authors: Vec<CommunityId>,
     #[serde(default)]
     pub pacts: Vec<Pact>,
+    /// Observers planted in rival communities.
+    #[serde(default)]
+    pub scouts: Vec<ScoutPost>,
+    /// The Patronage's secret bribe offers.
+    #[serde(default)]
+    pub offers: Vec<ConcordOffer>,
+    /// SHA-256 commitment to each day's secret log. The plaintext is kept
+    /// off the public record until the age ends (the archive opens).
+    #[serde(default)]
+    pub sealed: Vec<String>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

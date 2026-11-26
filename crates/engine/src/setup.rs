@@ -115,6 +115,9 @@ impl World {
             outcome: None,
             accord_authors: Vec::new(),
             pacts: Vec::new(),
+            scouts: Vec::new(),
+            offers: Vec::new(),
+            sealed: Vec::new(),
             prev_root: String::new(),
         }
     }

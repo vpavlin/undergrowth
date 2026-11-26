@@ -64,6 +64,21 @@ pub struct Config {
     pub raids_per_community: i64,
     /// Contribution score per commons pledge.
     pub commons_score: i64,
+    /// Days a planted scout reports.
+    pub scout_days: u32,
+    /// Daily % chance a scout is caught (+20 vs Wardens, +10 if a Mesh runs in the target's home).
+    pub scout_catch_pct: i64,
+    /// Exposure added to the target of an informer.
+    pub inform_exposure: i64,
+    /// Credit the Concord pays an informer (bribe offers pay more).
+    pub inform_reward: i64,
+    pub bribe_reward: i64,
+    /// % chance an informer is caught (+20 vs Wardens; certain if the target has a scout in the informer).
+    pub inform_catch_pct: i64,
+    /// Poach only works below this morale.
+    pub poach_threshold: i64,
+    /// Above this exposure, fear erodes morale daily.
+    pub fear_threshold: i64,
 }
 
 impl Default for Config {
@@ -101,6 +116,14 @@ impl Default for Config {
             campaign_exposure: 6,
             raids_per_community: 1,
             commons_score: 30,
+            scout_days: 5,
+            scout_catch_pct: 10,
+            inform_exposure: 250,
+            inform_reward: 30,
+            bribe_reward: 80,
+            inform_catch_pct: 20,
+            poach_threshold: 550,
+            fear_threshold: 400,
         }
     }
 }

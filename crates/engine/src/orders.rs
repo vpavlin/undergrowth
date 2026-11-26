@@ -67,6 +67,12 @@ pub enum Order {
     AcceptPact { pact: PactId },
     /// Openly break a pact (1 turn). Your bond goes to the partner.
     BreakPact { pact: PactId },
+    /// Plant an observer in a rival: see its exact state and orders for a
+    /// few days. More turns → better odds. Getting caught is a public scandal.
+    Scout { target: CommunityId, turns: i64 },
+    /// Secretly sell a rival's details to the Concord for credit (1 turn).
+    /// Their exposure jumps. If caught, it is a public betrayal.
+    Inform { target: CommunityId },
 }
 
 pub const BUILD_TURNS: i64 = 3;
@@ -86,7 +92,8 @@ impl Order {
             | Order::Aid { .. }
             | Order::ProposePact { .. }
             | Order::AcceptPact { .. }
-            | Order::BreakPact { .. } => 1,
+            | Order::BreakPact { .. }
+            | Order::Inform { .. } => 1,
             Order::Produce { turns }
             | Order::Recruit { turns, .. }
             | Order::TackleIssue { turns, .. }
@@ -95,7 +102,8 @@ impl Order {
             | Order::Contest { turns, .. }
             | Order::Poach { turns, .. }
             | Order::LieLow { turns }
-            | Order::Gather { turns } => turns,
+            | Order::Gather { turns }
+            | Order::Scout { turns, .. } => turns,
         }
     }
 

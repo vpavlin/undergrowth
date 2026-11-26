@@ -11,6 +11,7 @@
 //!   ug-sim wait    --world DIR --day N [--timeout S]     block until day N is resolved
 //!   ug-sim advance --world DIR                           resolve today now; bots fill missing orders
 //!   ug-sim status  --world DIR                           day, outcome, who has submitted
+//!   ug-sim archive --world DIR                           after the age: every secret, verified against its seal
 //!
 //! Options:
 //!   --seed N          world seed (run) / first seed (batch)      [1]
@@ -133,7 +134,7 @@ fn parse() -> (String, Opts) {
                     "{}",
                     include_str!("main.rs")
                         .lines()
-                        .take(26)
+                        .take(27)
                         .map(|l| l.trim_start_matches("//!").trim_start_matches(' '))
                         .collect::<Vec<_>>()
                         .join("\n")
@@ -252,12 +253,14 @@ fn batch(o: &Opts) {
     let mut by_style: BTreeMap<String, (i64, i64, i64)> = BTreeMap::new();
     let mut score_rank: BTreeMap<String, (i64, i64)> = BTreeMap::new();
     let (mut sealed, mut kept, mut broken) = (0, 0, 0);
+    let mut caught = 0;
     for seed in o.seed..o.seed + o.runs {
         let mut w = make_world(o, seed);
         play(&mut w, o, |_, _| {});
         if let Some(Outcome::Accord { day }) = w.outcome {
             accords.push(day);
         }
+        caught += w.communities.values().map(|c| c.betrayals as i64).sum::<i64>();
         for p in &w.pacts {
             match p.status {
                 PactStatus::Active => sealed += 1,
@@ -309,6 +312,7 @@ fn batch(o: &Opts) {
         kept as f64 / n,
         broken as f64 / n
     );
+    println!("betrayal marks / world {:.1}", caught as f64 / n);
     println!("final strength (people + trust, avg) by bot style:");
     for (st, (sum, count, sh)) in by_style {
         let (sc, _) = score_rank[&st];
@@ -330,7 +334,7 @@ fn main() {
     match mode.as_str() {
         "run" => run(&o),
         "batch" => batch(&o),
-        "new" | "brief" | "submit" | "say" | "wait" | "advance" | "status" => step::main(&mode, &o),
+        "new" | "brief" | "submit" | "say" | "wait" | "advance" | "status" | "archive" => step::main(&mode, &o),
         m => die(&format!("unknown mode {m} (use run or batch)")),
     }
 }

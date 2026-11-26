@@ -21,6 +21,10 @@ pub struct DayReport {
     pub events: Vec<String>,
     /// Private feedback only the given community sees (void orders, aid).
     pub private: Vec<(CommunityId, String)>,
+    /// The day's secret log: everything that happened out of public view.
+    /// Only its hash is stored in the world (`World::sealed`); the text is
+    /// published when the age ends (the archive opens).
+    pub secrets: Vec<String>,
     /// State root after this day.
     pub root: String,
 }
@@ -32,6 +36,7 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     let mut rng = Rng::from_root(&decode_root(&parent), &[world.config.seed, day as u64]);
     let mut ev = Vec::new();
     let mut private = Vec::new();
+    let mut secrets = Vec::new();
 
     for c in world.communities.values_mut() {
         c.yesterday = Snapshot {
@@ -55,7 +60,9 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     commons(world, &accepted, &mut ev);
     campaigns(world, &accepted, &mut ev);
     conflict(world, &accepted, &mut rng, &mut ev);
-    concord(world, &mut rng, &mut ev);
+    intel(world, &accepted, &mut rng, &mut ev, &mut private, &mut secrets);
+    concord(world, &mut rng, &mut ev, &mut private);
+    bribes(world, &mut rng, &mut private);
     upkeep(world, &mut ev);
     shatter(world, &mut ev);
     expire_pacts(world, &mut ev, &mut private);
@@ -68,14 +75,36 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
         world.outcome = Some(Outcome::ConcordHolds { day: world.day });
         ev.push("The age ends. The Concord still stands.".into());
     }
+    // Everything private goes into the sealed log.
+    for (to, m) in &private {
+        secrets.push(format!("[to {}] {m}", name(world, *to)));
+    }
+    world.sealed.push(seal(&secrets));
     world.prev_root = parent;
     let root = hash_world(world);
     DayReport {
         day,
         events: ev,
         private,
+        secrets,
         root,
     }
+}
+
+/// Commitment to a day's secret log: SHA-256 of its JSON encoding.
+pub fn seal(secrets: &[String]) -> String {
+    use sha2::{Digest, Sha256};
+    let bytes = serde_json::to_vec(secrets).expect("secrets serialise");
+    Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect()
+}
+
+/// Check orders without resolving the day: returns the messages the player
+/// would get for void or redirected orders.
+pub fn preview(world: &World, cid: CommunityId, orders: &[Order]) -> Vec<String> {
+    let mut w = world.clone();
+    let mut msgs = Vec::new();
+    validate(&mut w, &Orders::from([(cid, orders.to_vec())]), &mut msgs);
+    msgs.into_iter().map(|(_, m)| m).collect()
 }
 
 fn name(w: &World, c: CommunityId) -> String {
@@ -184,11 +213,20 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
             if bond < 0 || !(3..=30).contains(&days) {
                 return reject(w, cid, o, "bond must be ≥ 0 and length 3–30 days");
             }
+            // An active pact ending within a day can be renewed.
             let open = w.pacts.iter().any(|p| {
-                p.involves(cid) && p.involves(target) && matches!(p.status, PactStatus::Active | PactStatus::Proposed)
+                p.involves(cid)
+                    && p.involves(target)
+                    && (p.status == PactStatus::Proposed || (p.status == PactStatus::Active && p.until_day > w.day + 1))
             });
             if open {
                 return reject(w, cid, o, "a pact or offer between you already exists");
+            }
+            None
+        }
+        Order::Scout { target, .. } | Order::Inform { target } => {
+            if target == cid || !w.communities.get(&target).is_some_and(|t| !t.shattered) {
+                return reject(w, cid, o, "no such community");
             }
             None
         }
@@ -215,6 +253,7 @@ fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<(CommunityId, String)>)
         let mut ok = Vec::new();
         let mut recruiting = Vec::new();
         for o in list {
+            let o = &redirect_issue(w, cid, o, ev);
             if let Some(msg) = check(w, cid, o, &recruiting) {
                 ev.push((cid, msg));
                 continue;
@@ -233,6 +272,43 @@ fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<(CommunityId, String)>)
         accepted.insert(cid, ok);
     }
     accepted
+}
+
+/// An issue that has already been solved: put the effort into the open
+/// issue in that region closest to completion instead of voiding the order.
+fn redirect_issue(w: &World, cid: CommunityId, o: &Order, ev: &mut Vec<(CommunityId, String)>) -> Order {
+    if let Order::TackleIssue {
+        region,
+        issue,
+        turns,
+        knowledge,
+    } = *o
+    {
+        if let Some(r) = w.regions.get(region as usize) {
+            if !r.issues.iter().any(|i| i.id == issue) {
+                if let Some(best) = r
+                    .issues
+                    .iter()
+                    .max_by_key(|i| (i.progress * 1000 / i.required.max(1), i.id))
+                {
+                    ev.push((
+                        cid,
+                        format!(
+                            "Issue #{issue} in {} was already solved; your effort went to issue #{} instead.",
+                            r.name, best.id
+                        ),
+                    ));
+                    return Order::TackleIssue {
+                        region,
+                        issue: best.id,
+                        turns,
+                        knowledge,
+                    };
+                }
+            }
+        }
+    }
+    o.clone()
 }
 
 fn each(orders: &Orders) -> impl Iterator<Item = (CommunityId, &Order)> {
@@ -781,9 +857,10 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
                 let m = morale_snapshot[&target];
                 let (an, tn) = (name(w, cid), name(w, target));
                 let home = w.communities[&target].home as usize;
-                if m < 450 {
+                let threshold = w.config.poach_threshold;
+                if m < threshold {
                     let t = &w.communities[&target];
-                    let moved = (turns * (450 - m) / 100).min(t.res.people / 4);
+                    let moved = (turns * (threshold - m) / 100).min(t.res.people / 4);
                     w.communities.get_mut(&target).unwrap().res.people -= moved;
                     let a = w.communities.get_mut(&cid).unwrap();
                     a.res.people += moved;
@@ -814,9 +891,164 @@ fn divide_and_rule(w: &mut World, ri: usize) {
     }
 }
 
+// -------------------------------------------------------------------- intel
+
+fn intel(
+    w: &mut World,
+    orders: &Orders,
+    rng: &mut Rng,
+    ev: &mut Vec<String>,
+    private: &mut Vec<(CommunityId, String)>,
+    secrets: &mut Vec<String>,
+) {
+    let day = w.day;
+    // Existing scouts may be caught.
+    let mut kept = Vec::new();
+    for post in std::mem::take(&mut w.scouts) {
+        if day > post.until_day || w.communities[&post.target].shattered || w.communities[&post.owner].shattered {
+            continue;
+        }
+        let t = &w.communities[&post.target];
+        let mut catch = w.config.scout_catch_pct;
+        if t.has(Focus::Wardens) {
+            catch += 20;
+        }
+        if w.regions[t.home as usize].has_commons(CommonsKind::Mesh) {
+            catch += 10;
+        }
+        if rng.below(100) < catch {
+            scout_caught(w, post.owner, post.target, ev);
+        } else {
+            kept.push(post);
+        }
+    }
+    w.scouts = kept;
+
+    for (cid, o) in each(orders) {
+        match *o {
+            Order::Scout { target, turns } => {
+                let mut odds = (40 + 10 * turns).min(90);
+                if w.communities[&target].has(Focus::Wardens) {
+                    odds -= 25;
+                }
+                let tn = name(w, target);
+                if rng.below(100) < odds {
+                    w.scouts.retain(|s| !(s.owner == cid && s.target == target));
+                    let until_day = day + w.config.scout_days;
+                    w.scouts.push(ScoutPost {
+                        owner: cid,
+                        target,
+                        until_day,
+                    });
+                    private.push((
+                        cid,
+                        format!("Your scout is inside {tn}. Reports run through day {}.", until_day + 1),
+                    ));
+                } else if rng.below(100) < 50 {
+                    scout_caught(w, cid, target, ev);
+                } else {
+                    private.push((
+                        cid,
+                        format!("Your scout could not get into {tn}, but slipped away unseen."),
+                    ));
+                }
+            }
+            Order::Inform { target } => {
+                let (iname, tname) = (name(w, cid), name(w, target));
+                // A scout inside the informer sees it happen.
+                let watched = w.scouts.iter().any(|s| s.owner == target && s.target == cid);
+                let offer = w
+                    .offers
+                    .iter()
+                    .position(|f| f.to == cid && f.target == target && f.day + 1 == day);
+                let pay = match offer {
+                    Some(i) => w.offers.remove(i).credit,
+                    None => w.config.inform_reward,
+                };
+                let t = w.communities.get_mut(&target).unwrap();
+                t.exposure = (t.exposure + w.config.inform_exposure).min(1000);
+                let wardens = t.has(Focus::Wardens);
+                w.communities.get_mut(&cid).unwrap().res.credit += pay;
+                secrets.push(format!("{iname} informed on {tname} to the Concord for {pay} credit."));
+                let mut catch = w.config.inform_catch_pct;
+                if wardens {
+                    catch += 20;
+                }
+                if watched || rng.below(100) < catch {
+                    let c = w.communities.get_mut(&cid).unwrap();
+                    c.res.trust -= c.res.trust / 3;
+                    c.betrayals += 1;
+                    ev.push(format!(
+                        "{iname} was caught informing on {tname} to the Concord{}.",
+                        if watched { " — seen by a scout" } else { "" }
+                    ));
+                    if let Some(i) = w.pacts.iter().position(|p| p.binds(cid, target)) {
+                        break_pact(w, i, cid, ev);
+                    }
+                    divide_and_rule(w, w.communities[&target].home as usize);
+                } else {
+                    private.push((
+                        cid,
+                        format!("The Concord paid you {pay} credit for what you told them about {tname}."),
+                    ));
+                    private.push((
+                        target,
+                        "Someone informed on you to the Concord. Your exposure jumped — you don't know who.".into(),
+                    ));
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+fn scout_caught(w: &mut World, owner: CommunityId, target: CommunityId, ev: &mut Vec<String>) {
+    let (on, tn) = (name(w, owner), name(w, target));
+    let c = w.communities.get_mut(&owner).unwrap();
+    c.res.trust -= c.res.trust / 10;
+    ev.push(format!("A scout from {on} was caught spying on {tn}."));
+    w.scouts.retain(|s| !(s.owner == owner && s.target == target));
+    let home = w.communities[&target].home as usize;
+    divide_and_rule(w, home);
+}
+
+/// The Patronage looks for someone to turn against the current leader.
+fn bribes(w: &mut World, rng: &mut Rng, private: &mut Vec<(CommunityId, String)>) {
+    let day = w.day;
+    w.offers.retain(|f| f.day + 1 >= day);
+    let alive: Vec<&Community> = w.communities.values().filter(|c| !c.shattered).collect();
+    let Some(leader) = alive.iter().max_by_key(|c| (c.score, c.id)).map(|c| c.id) else {
+        return;
+    };
+    if alive.len() < 3 || w.communities[&leader].score == 0 || !rng.chance(500) {
+        return;
+    }
+    // The hungriest or unhappiest community is the easiest to buy.
+    let mark = alive
+        .iter()
+        .filter(|c| c.id != leader)
+        .min_by_key(|c| (c.morale + c.res.credit * 5 + rng.below(200), c.id))
+        .map(|c| c.id)
+        .unwrap();
+    let credit = w.config.bribe_reward;
+    w.offers.push(ConcordOffer {
+        to: mark,
+        target: leader,
+        credit,
+        day,
+    });
+    private.push((
+        mark,
+        format!(
+            "A Patronage agent approaches you quietly: inform on {} (Inform order) tomorrow and receive {credit} credit.",
+            name(w, leader)
+        ),
+    ));
+}
+
 // ------------------------------------------------------------------ concord
 
-fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
+fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, private: &mut Vec<(CommunityId, String)>) {
     let day = w.day;
     let strength: i64 = w
         .communities
@@ -908,6 +1140,7 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
             let cname = c.name.clone();
             w.concord.legitimacy -= w.config.raid_legitimacy_cost;
             ev.push(format!("{} raided {}: {}.", capitalise(house.name()), cname, what));
+            private.push((cid, format!("You were raided by {}: {what}. Morale -30.", house.name())));
         }
     }
 
@@ -946,6 +1179,10 @@ fn upkeep(w: &mut World, ev: &mut Vec<String>) {
         .collect();
 
     for c in w.communities.values_mut().filter(|c| !c.shattered) {
+        // Living in fear wears people down.
+        if c.exposure > w.config.fear_threshold {
+            c.morale -= (c.exposure - w.config.fear_threshold) / 20;
+        }
         c.exposure -= 10;
         if meshed.contains(&c.id) {
             c.exposure -= 20;

@@ -72,6 +72,31 @@ fn diplomacy(world: &World, c: &Community, style: Style, rng: &mut Rng, raider_s
             out.push(Order::AcceptPact { pact: p.id });
         }
     }
+    // A Patronage bribe from yesterday: raiders usually take it, desperate
+    // communities sometimes do.
+    if let Some(f) = world.offers.iter().find(|f| f.to == c.id && f.day + 1 == world.day) {
+        let take = if style == Style::Raider {
+            700
+        } else if c.morale < 300 {
+            400
+        } else {
+            50
+        };
+        if rng.chance(take) {
+            out.push(Order::Inform { target: f.target });
+        }
+    }
+    // Raiders like to know what their prey is doing.
+    if style == Style::Raider && !c.is_protected(world.day) && rng.chance(200) {
+        let prey = world
+            .communities
+            .values()
+            .filter(|o| o.id != c.id && !o.shattered && !world.sees(c.id, o.id))
+            .min_by_key(|o| (o.res.people, o.id));
+        if let Some(o) = prey {
+            out.push(Order::Scout { target: o.id, turns: 3 });
+        }
+    }
     // Now and then, offer a pact to a neighbour we have nothing with.
     if style != Style::Raider && credit >= 40 && rng.chance(200) {
         let neighbours: Vec<CommunityId> = world

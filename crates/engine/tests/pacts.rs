@@ -6,6 +6,7 @@ fn world() -> World {
         seed: 5,
         max_days: 80,
         protection_days: 0,
+        raid_severity_pct: 0,
         ..Config::default()
     };
     let regions = vec!["North".into(), "South".into()];
@@ -129,7 +130,11 @@ fn allies_share_presence() {
             }],
         )],
     );
-    assert!(rep.private.is_empty(), "unexpected: {:?}", rep.private);
+    assert!(
+        rep.private.iter().all(|(_, m)| !m.contains("void")),
+        "unexpected: {:?}",
+        rep.private
+    );
 }
 
 #[test]

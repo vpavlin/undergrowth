@@ -184,6 +184,14 @@ Resolution uses stats, skills, defences and verifiable on-chain randomness.
 
 **Sieges:** a community attacked several times in the same region on the same day rallies — each further attack faces a stronger defence. Prevents dogpiling.
 
+### 8.2b Intelligence (prototyped, [ADR-0016](adr/0016-intelligence-and-the-open-archive.md))
+
+- **Fog of war:** rivals' internals are visible only roughly unless allied or scouted.
+- **Scout:** plant an observer to see a rival's exact state and orders; caught scouts are public scandals.
+- **Inform:** secretly sell a rival to the Concord; the victim learns only that *someone* did it. Caught informers get a public betrayal mark.
+- **Patronage bribes:** the Concord secretly pays extra to inform on the leader.
+- **The archive opens:** each day's secrets are sealed (hashed) into the on-chain snapshot; at the end of the age the plaintext is published and verifiable. Hide during the age — not from history.
+
 ### 8.3 Shatter, not erase
 
 See [ADR-0010](adr/0010-shatter-not-erase.md). A community can be reduced to nothing, but its members become **diaspora** (free to join others or help refound) and the founder keeps reputation and history. New communities get a **protection period** (10 days); players can **freeze** for holidays.
