@@ -12,10 +12,13 @@ pub enum Order {
     /// Grow membership and influence in a region. Raises Exposure.
     Recruit { region: RegionId, turns: i64 },
     /// Work on a local issue. Several communities can contribute.
+    /// Knowledge can be spent to add progress.
     TackleIssue {
         region: RegionId,
         issue: IssueId,
         turns: i64,
+        #[serde(default)]
+        knowledge: i64,
     },
     /// Pledge resources toward a shared commons in a region.
     BuildCommons { region: RegionId, kind: CommonsKind },
@@ -37,6 +40,21 @@ pub enum Order {
     Poach { target: CommunityId, turns: i64 },
     /// Reduce Exposure.
     LieLow { turns: i64 },
+    /// Buy supplies with credit (1 turn).
+    Trade { credit: i64 },
+    /// Give resources to another community (1 turn). Private: only the two
+    /// parties learn of it.
+    Aid {
+        target: CommunityId,
+        #[serde(default)]
+        supplies: i64,
+        #[serde(default)]
+        credit: i64,
+        #[serde(default)]
+        knowledge: i64,
+    },
+    /// Spend supplies to restore morale (meals, festivals, assemblies).
+    Gather { turns: i64 },
 }
 
 pub const BUILD_TURNS: i64 = 4;
@@ -52,6 +70,7 @@ impl Order {
     pub fn turn_cost(&self) -> i64 {
         match *self {
             Order::BuildCommons { .. } => BUILD_TURNS,
+            Order::Trade { .. } | Order::Aid { .. } => 1,
             Order::Produce { turns }
             | Order::Recruit { turns, .. }
             | Order::TackleIssue { turns, .. }
@@ -59,7 +78,8 @@ impl Order {
             | Order::Campaign { turns, .. }
             | Order::Contest { turns, .. }
             | Order::Poach { turns, .. }
-            | Order::LieLow { turns } => turns,
+            | Order::LieLow { turns }
+            | Order::Gather { turns } => turns,
         }
     }
 

@@ -249,6 +249,8 @@ fn batch(o: &Opts) {
     let mut accords = Vec::new();
     let mut shattered_total = 0;
     let mut by_focus: BTreeMap<String, (i64, i64)> = BTreeMap::new();
+    let mut by_style: BTreeMap<String, (i64, i64, i64)> = BTreeMap::new();
+    let mut score_rank: BTreeMap<String, (i64, i64)> = BTreeMap::new();
     for seed in o.seed..o.seed + o.runs {
         let mut w = make_world(o, seed);
         play(&mut w, o, |_, _| {});
@@ -257,9 +259,20 @@ fn batch(o: &Opts) {
         }
         for c in w.communities.values() {
             shattered_total += c.shattered as i64;
-            let e = by_focus.entry(format!("{:?}", c.focus[0])).or_default();
-            e.0 += c.res.people + c.res.trust;
+            let strength = c.res.people + c.res.trust;
+            for f in &c.focus {
+                let e = by_focus.entry(format!("{f:?}")).or_default();
+                e.0 += strength;
+                e.1 += 1;
+            }
+            let st = format!("{:?}", bots::style_of(&w, c, o.raiders));
+            let e = by_style.entry(st.clone()).or_default();
+            e.0 += strength;
             e.1 += 1;
+            e.2 += c.shattered as i64;
+            let r = score_rank.entry(st).or_default();
+            r.0 += c.score;
+            r.1 += 1;
         }
     }
     let n = o.runs as f64;
@@ -275,7 +288,17 @@ fn batch(o: &Opts) {
         );
     }
     println!("shattered / world {:.2}", shattered_total as f64 / n);
-    println!("final strength by primary focus (people + trust, avg):");
+    println!("final strength (people + trust, avg) by bot style:");
+    for (st, (sum, count, sh)) in by_style {
+        let (sc, _) = score_rank[&st];
+        println!(
+            "  {st:<12} {:>6.1}   n={count:<5} shattered {:>4.1}%   score {:>6.1}",
+            sum as f64 / count as f64,
+            sh as f64 * 100.0 / count as f64,
+            sc as f64 / count as f64
+        );
+    }
+    println!("final strength by focus (either slot):");
     for (f, (sum, count)) in by_focus {
         println!("  {f:<12} {:>6.1}", sum as f64 / count as f64);
     }

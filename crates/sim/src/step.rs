@@ -281,6 +281,16 @@ fn advance(dir: &Path) -> bool {
         rep.events.join("\n") + "\n",
     )
     .unwrap();
+    let pdir = dir.join("private").join(format!("day-{day}"));
+    fs::create_dir_all(&pdir).unwrap();
+    for (id, msg) in &rep.private {
+        let mut f = fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(pdir.join(format!("{id}.txt")))
+            .unwrap();
+        writeln!(f, "{msg}").unwrap();
+    }
     let mut roots = fs::OpenOptions::new().append(true).open(dir.join("roots.txt")).unwrap();
     writeln!(roots, "{day} {}", rep.root).unwrap();
     save_world(dir, &w);
@@ -300,6 +310,34 @@ fn status(dir: &Path) {
 
 // -------------------------------------------------------------------- brief
 
+fn delta(now: i64, before: i64) -> String {
+    match now - before {
+        0 => String::new(),
+        d if d > 0 => format!(" (+{d})"),
+        d => format!(" ({d})"),
+    }
+}
+
+/// Supplies, credit, knowledge per Produce turn for this community.
+fn produce_yield(c: &Community) -> (i64, i64, i64) {
+    let (mut s, mut cr, mut k) = (3, 1, 1);
+    if c.has(Focus::Growers) {
+        s += 3;
+    }
+    if c.has(Focus::Makers) {
+        s += 1;
+        cr += 1;
+    }
+    if c.has(Focus::Mutualists) {
+        cr += 2;
+    }
+    if c.has(Focus::Archivists) {
+        k += 2;
+    }
+    let scale = 100 + c.res.people.min(200) * 3 / 4;
+    (s * scale / 100, cr * scale / 100, k * scale / 100)
+}
+
 fn brief(dir: &Path, id: CommunityId) -> String {
     let w = load_world(dir);
     let Some(c) = w.communities.get(&id) else {
@@ -312,17 +350,25 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         s.push('\n');
     };
     let day = open_day(&w);
+    let y = &c.yesterday;
+    let started = w.day > 0;
+    let d = |now: i64, before: i64| if started { delta(now, before) } else { String::new() };
+
     line(format!(
-        "=== {} (id {}) · Day {} of {} · focus: {:?} ===",
-        c.name, c.id, day, cfg.max_days, c.focus
+        "=== {} (id {}) · Day {} of {} · focus: {:?} · contribution score {} ===",
+        c.name, c.id, day, cfg.max_days, c.focus, c.score
     ));
     if let Some(out) = w.outcome {
         line(format!("THE AGE IS OVER: {out:?}"));
+        if !w.accord_authors.is_empty() {
+            line(format!("Accord authors: {}", names(&w, &w.accord_authors)));
+        }
     }
     if c.shattered {
         line("Your community has been SHATTERED. You can no longer act.".into());
     }
     let allowance = setup::daily_allowance(cfg, c);
+    let upkeep = c.res.people / cfg.upkeep_divisor.max(1);
     line(format!(
         "Turns available: {} (+{} per day, bank cap {})",
         c.turns,
@@ -330,18 +376,27 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         allowance * cfg.bank_multiplier
     ));
     line(format!(
-        "People {} · Trust {} · Supplies {} (members eat {}/day) · Credit {} · Knowledge {}",
+        "People {}{} · Trust {} · Supplies {}{} · Credit {} · Knowledge {}",
         c.res.people,
+        d(c.res.people, y.people),
         c.res.trust,
         c.res.supplies,
-        c.res.people / 2,
+        d(c.res.supplies, y.supplies),
         c.res.credit,
         c.res.knowledge
     ));
+    let days_food = if upkeep > 0 { c.res.supplies / upkeep } else { 99 };
     line(format!(
-        "Exposure {}/1000 · Morale {}/1000 · {}",
+        "Food: members eat {upkeep}/day → {days_food} day(s) of food in store. Trading {} credit buys {} supplies.",
+        c.res.credit,
+        c.res.credit * cfg.trade_rate_pct / 100
+    ));
+    line(format!(
+        "Exposure {}/1000{} · Morale {}/1000{} · {}",
         c.exposure,
+        d(c.exposure, y.exposure),
         c.morale,
+        d(c.morale, y.morale),
         if c.is_protected(w.day) {
             format!(
                 "protected until day {} (no hostile actions either way)",
@@ -351,6 +406,39 @@ fn brief(dir: &Path, id: CommunityId) -> String {
             "not protected".into()
         }
     ));
+    let (ys, yc, yk) = produce_yield(c);
+    let campaign: Vec<String> = House::ALL
+        .iter()
+        .map(|h| {
+            let base = if c.focus.iter().any(|&f| h.countered_by(f)) {
+                8
+            } else {
+                4
+            };
+            let per = base * (100 + c.res.people.min(300) / 2) / 100 * cfg.campaign_grip_pct / 100;
+            format!("{:?} -{per}", h)
+        })
+        .collect();
+    line(format!(
+        "Per turn: Produce → {ys} supplies, {yc} credit, {yk} knowledge · Issue progress {} (×2 if focus matches) · Campaign grip {}",
+        1 + c.res.people.min(200) / 10,
+        campaign.join(", ")
+    ));
+
+    let mut warn = Vec::new();
+    if days_food < 2 {
+        warn.push("food runs out within 2 days — members will leave");
+    }
+    if c.morale < 300 {
+        warn.push("morale is low — under 250 members start leaving (Gather restores it)");
+    }
+    if c.exposure > 600 {
+        warn.push("exposure is high — the Concord is likely to raid you (LieLow lowers it)");
+    }
+    for wmsg in warn {
+        line(format!("⚠ {wmsg}"));
+    }
+
     let freed = w
         .regions
         .iter()
@@ -358,7 +446,7 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         .count();
     let need = (cfg.accord_region_share * w.regions.len() as i64 + 999) / 1000;
     line(format!(
-        "Concord legitimacy {}/1000 · Accord: {freed} of {} regions freed (need {need} with avg grip < {}), held {}/{} days",
+        "Concord legitimacy {}/1000 · Accord: {freed} of {} regions freed (need {need}; a region is freed when its average grip < {}), held {}/{} days",
         w.concord.legitimacy,
         w.regions.len(),
         cfg.accord_grip_threshold,
@@ -367,7 +455,7 @@ fn brief(dir: &Path, id: CommunityId) -> String {
     ));
 
     line(String::new());
-    line("REGIONS  (grip per house: Creditor/Watch/Patronage/Ministry)".into());
+    line("REGIONS  (grip per house: Creditor/Watch/Patronage/Ministry; grip recovers daily unless a campaign gave respite)".into());
     for r in &w.regions {
         let commons: Vec<String> = r
             .commons
@@ -385,20 +473,35 @@ fn brief(dir: &Path, id: CommunityId) -> String {
                 }
             })
             .collect();
+        let avg = r.avg_grip();
+        let status = if avg < cfg.accord_grip_threshold {
+            "FREED".to_string()
+        } else {
+            format!("needs avg -{} to be freed", avg - cfg.accord_grip_threshold + 1)
+        };
+        let respite: Vec<String> = House::ALL
+            .iter()
+            .filter(|h| r.respite_until[h.idx()] > w.day)
+            .map(|h| format!("{h:?}"))
+            .collect();
         line(format!(
-            "[{}] {} · grip {}/{}/{}/{} (avg {}) · compliance {} · commons: {}",
+            "[{}] {} · grip {}/{}/{}/{} (avg {avg}, {status}) · compliance {} · commons: {}{}",
             r.id,
             r.name,
             r.grip[0],
             r.grip[1],
             r.grip[2],
             r.grip[3],
-            r.avg_grip(),
             r.compliance,
             if commons.is_empty() {
                 "none".into()
             } else {
                 commons.join(", ")
+            },
+            if respite.is_empty() {
+                String::new()
+            } else {
+                format!(" · respite: {}", respite.join(", "))
             }
         ));
         let mut infl: Vec<(i64, CommunityId)> = r.influence.iter().map(|(&k, &v)| (v, k)).collect();
@@ -428,12 +531,15 @@ fn brief(dir: &Path, id: CommunityId) -> String {
                 .map(|(k, v)| format!("{} {v}", w.communities[k].name))
                 .collect();
             line(format!(
-                "    issue #{} tier {} needs {:?} · progress {}/{}{}",
+                "    issue #{} tier {} needs {:?} · {}/{} ({} to go) · solving cuts all grip by {}{}{}",
                 i.id,
                 i.tier,
                 i.need,
                 i.progress,
                 i.required,
+                i.required - i.progress,
+                cfg.issue_grip * i.tier,
+                if c.has(i.need) { " · YOUR FOCUS" } else { "" },
                 if contrib.is_empty() {
                     String::new()
                 } else {
@@ -444,20 +550,23 @@ fn brief(dir: &Path, id: CommunityId) -> String {
     }
 
     line(String::new());
-    line("COMMUNITIES".into());
-    for o in w.communities.values() {
+    line("COMMUNITIES (by contribution score)".into());
+    let mut all: Vec<&Community> = w.communities.values().collect();
+    all.sort_by(|a, b| b.score.cmp(&a.score).then(a.id.cmp(&b.id)));
+    for o in all {
         let status = if o.shattered {
-            "SHATTERED".to_string()
+            "SHATTERED"
         } else if o.is_protected(w.day) {
-            "protected".to_string()
+            "protected"
         } else {
-            String::new()
+            ""
         };
         line(format!(
-            "  [{}] {:<20} {:<26} people {:>4} · trust {:>4} · morale {:>4} {}",
+            "  [{}] {:<20} {:<26} score {:>4} · people {:>4} · trust {:>4} · morale {:>4} {}",
             o.id,
             o.name,
             format!("{:?}", o.focus),
+            o.score,
             o.res.people,
             o.res.trust,
             o.morale,
@@ -465,16 +574,24 @@ fn brief(dir: &Path, id: CommunityId) -> String {
         ));
     }
 
-    if w.day > 0 {
+    if started {
         line(String::new());
         line(format!("YESTERDAY'S CHRONICLE (day {})", w.day));
         let text = fs::read_to_string(dir.join("chronicle").join(format!("day-{}.txt", w.day))).unwrap_or_default();
         for e in text.lines() {
-            // Void orders are private feedback: only show your own.
-            if e.contains("was void") && !e.starts_with(&format!("{}'s", c.name)) {
-                continue;
-            }
             line(format!("  • {e}"));
+        }
+        let private = fs::read_to_string(
+            dir.join("private")
+                .join(format!("day-{}", w.day))
+                .join(format!("{id}.txt")),
+        )
+        .unwrap_or_default();
+        if !private.is_empty() {
+            line("FOR YOUR EYES ONLY".into());
+            for e in private.lines() {
+                line(format!("  • {e}"));
+            }
         }
     }
 
@@ -505,27 +622,38 @@ fn brief(dir: &Path, id: CommunityId) -> String {
 
 fn rules(cfg: &Config) -> String {
     format!(
-        r#"ORDERS — submit a JSON array; the sum of turns must not exceed your turns. Unspent turns are banked.
-  {{"Produce": {{"turns": 4}}}}                     supplies/credit/knowledge (Growers: +food, Mutualists: +credit, Archivists: +knowledge, Makers: +both)
-  {{"Recruit": {{"region": 0, "turns": 4}}}}         +people, +3 influence/turn there (works anywhere); raises Exposure. Organisers recruit double
-  {{"TackleIssue": {{"region": 0, "issue": 12, "turns": 4}}}}   progress = turns × (1 + people/10), ×2 if you have the needed focus. Needs presence
-  {{"BuildCommons": {{"region": 0, "kind": "Mesh"}}}}  {bt} turns + {bs} supplies, {bc} credit, {bk} knowledge. {cp} pledges complete it (can be different communities). Mesh|Vault|Ledger
+        r#"ORDERS — submit a JSON array; the sum of turns must not exceed your turns. Unspent turns are banked. Orders apply in this order: produce, trade, aid, gather, lie low, recruit, issues, commons, campaigns, conflict; then the Concord acts, then upkeep.
+  {{"Produce": {{"turns": 4}}}}                          see "Per turn" above for your yields; more members → higher yields
+  {{"Trade": {{"credit": 30}}}}                           1 turn: credit → supplies at {tr}% ({tl}% with a Ledger in your home region)
+  {{"Aid": {{"target": 5, "supplies": 20, "credit": 0, "knowledge": 0}}}}   1 turn: gift resources; private; earns trust + score; recipient +20 morale. Envoys: gift arrives +25%, double recognition
+  {{"Gather": {{"turns": 2}}}}                            +{gm} morale per turn, costs {gs} supplies per turn
+  {{"Recruit": {{"region": 0, "turns": 4}}}}               +people and +3 influence/turn there (works anywhere; counts as presence for your later orders today); raises Exposure. Organisers recruit double
+  {{"TackleIssue": {{"region": 0, "issue": 12, "turns": 4, "knowledge": 10}}}}   progress per turn as above; each knowledge spent adds {kp} progress. Needs presence
+  {{"BuildCommons": {{"region": 0, "kind": "Mesh"}}}}     {bt} turns + {bs} supplies, {bc} credit, {bk} knowledge. {cp} pledges complete it (can be different communities). Mesh|Vault|Ledger
   {{"Maintain": {{"region": 0, "kind": "Mesh", "turns": 2}}}}   +50 health/turn; commons lose 60 health/day and go dark at 0
-  {{"Campaign": {{"region": 0, "house": "Watch", "turns": 4}}}} lowers that house's grip; ×2 if your focus counters it; +1 trust/turn; raises Exposure. Creditor|Watch|Patronage|Ministry
+  {{"Campaign": {{"region": 0, "house": "Watch", "turns": 4}}}} lowers that house's grip (see "Per turn"), lowers compliance, and stops that house's grip recovering there for {rd} days; +1 trust/turn; raises Exposure
   {{"Contest": {{"region": 0, "target": 5, "turns": 4}}}}       take a rival's influence there (not while either side is protected)
   {{"Poach": {{"target": 5, "turns": 3}}}}                      lure members away; only works if their morale < 450
   {{"LieLow": {{"turns": 3}}}}                                  -15 Exposure/turn (Wardens -30)
 
 KEY RULES
-  • Counters: Mutualists→Creditor, Weavers→Watch, Archivists→Patronage, Makers/Growers→Ministry.
-  • Solved issues cut every house's grip by {ig}×tier and compliance in the region; rewards are split by contribution; joint solves give everyone bonus trust. A harder issue replaces it.
-  • The Concord raids communities with high Exposure and presence in high-grip regions. Raids cost credit, people, trust or knowledge and morale. Mesh halves the Watch's reach; Ledger protects credit; Vault protects knowledge (in your home region). Wardens are harder to catch.
+  • Counters (double campaign effect): Mutualists→Creditor, Weavers→Watch, Archivists→Patronage, Makers/Growers→Ministry.
+  • Solved issues cut every house's grip by {ig}×tier and lower compliance; rewards (trust, people, influence, +30 morale) are split by contribution; joint solves give bonus trust. A harder issue (tier+1) replaces it, a new tier-1 issue fills empty slots.
+  • Exposure rises with recruiting, campaigning, conflict and solving issues; it falls 10/day (30 if you have presence where a Mesh runs) and with LieLow.
+  • Morale: +15/day while fed (up to 800), +30 per solved issue, +20 when aided, Gather. Falls with raids (-30), starvation (-60), being contested (-20). Under 250 members leave.
+  • The Concord raids communities with high Exposure and presence in high-grip regions; more raids as the parallel side grows, double during Accord ratification. Mesh halves the Watch's reach; Ledger protects credit; Vault protects knowledge (in your home region). Wardens are harder to catch.
   • Raids and campaigns erode Concord legitimacy; low legitimacy makes recruiting easier and slows the Concord's recovery.
-  • Grip creeps back up every day. Any conflict between communities raises grip in that region by {dr} (divide and rule).
-  • Upkeep: members eat people/2 supplies per day; starvation drives members away. Morale under 250 makes members leave.
+  • Any conflict between communities raises all grip in that region by {dr} (divide and rule).
   • A community with no influence anywhere, or 2 or fewer people, is SHATTERED.
+  • Contribution score: issue progress, commons pledges, campaigns, aid. If the Accord is ratified, the top 3 become its authors and shape the next age.
   • The parallel side WINS together if enough regions stay freed for {dd} consecutive days (the Accord). Otherwise the Concord wins at day {md}.
   • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text "...""#,
+        tr = cfg.trade_rate_pct,
+        tl = cfg.trade_rate_pct * 3 / 2,
+        gm = cfg.gather_morale,
+        gs = cfg.gather_supplies,
+        kp = cfg.knowledge_progress,
+        rd = cfg.campaign_respite_days,
         bt = BUILD_TURNS,
         bs = BUILD_COST.supplies,
         bc = BUILD_COST.credit,

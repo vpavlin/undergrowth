@@ -24,18 +24,24 @@ pub fn style_for(focus: &[Focus]) -> Style {
     }
 }
 
+/// Temperament is fixed per community for the whole age.
+pub fn style_of(world: &World, c: &Community, raider_share: i64) -> Style {
+    let mut temperament = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ 0xA6E);
+    let style = style_for(&c.focus);
+    if style != Style::Raider && temperament.chance(raider_share) {
+        Style::Raider
+    } else {
+        style
+    }
+}
+
 pub fn all_orders(world: &World, raider_share: i64) -> BTreeMap<CommunityId, Vec<Order>> {
     world
         .communities
         .values()
         .filter(|c| !c.shattered)
         .map(|c| {
-            // Temperament is fixed per community for the whole age.
-            let mut temperament = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ 0xA6E);
-            let mut style = style_for(&c.focus);
-            if style != Style::Raider && temperament.chance(raider_share) {
-                style = Style::Raider;
-            }
+            let style = style_of(world, c, raider_share);
             let mut rng = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ world.day as u64);
             (c.id, orders_for(world, c, style, &mut rng))
         })
@@ -62,11 +68,44 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
         }
     };
 
-    // Survival first.
-    let food_need = c.res.people / 2 * 2;
-    if c.res.supplies < food_need {
+    // Survival first: two days of food, bought with credit if possible.
+    let food_need = c.res.people / world.config.upkeep_divisor.max(1) * 2;
+    if c.res.supplies < food_need && c.res.credit > 20 {
+        spend(
+            Order::Trade {
+                credit: c.res.credit - 20,
+            },
+            &mut t,
+            &mut out,
+        );
+    }
+    if c.res.supplies + (c.res.credit - 20).max(0) * 2 < food_need {
         let turns = ((food_need - c.res.supplies) / 3 + 1).min(t / 2).max(1);
         spend(Order::Produce { turns }, &mut t, &mut out);
+    }
+    if c.morale < 350 && c.res.supplies > food_need {
+        let turns = ((c.res.supplies - food_need) / world.config.gather_supplies.max(1)).min(4);
+        spend(Order::Gather { turns }, &mut t, &mut out);
+    }
+    // Envoys share surplus with the hungriest neighbour.
+    if c.has(Focus::Envoys) && c.res.supplies > food_need * 3 {
+        let needy = world
+            .communities
+            .values()
+            .filter(|o| o.id != c.id && !o.shattered && o.res.supplies < o.res.people / 3)
+            .min_by_key(|o| (o.res.supplies, o.id));
+        if let Some(o) = needy {
+            spend(
+                Order::Aid {
+                    target: o.id,
+                    supplies: (c.res.supplies - food_need * 2) / 2,
+                    credit: 0,
+                    knowledge: 0,
+                },
+                &mut t,
+                &mut out,
+            );
+        }
     }
     if c.exposure > 550 {
         spend(Order::LieLow { turns: (t / 3).max(1) }, &mut t, &mut out);
@@ -123,6 +162,7 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                         region: rid,
                         issue: iid,
                         turns: t * 2 / 3,
+                        knowledge: (c.res.knowledge - 40).max(0) / 2,
                     },
                     &mut t,
                     &mut out,
@@ -162,6 +202,7 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                         region: rid,
                         issue: iid,
                         turns: t / 2,
+                        knowledge: (c.res.knowledge - 40).max(0) / 2,
                     },
                     &mut t,
                     &mut out,
@@ -182,11 +223,20 @@ pub fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng) -> 
                 // Hunt the weakest unprotected rival we share a region with,
                 // and hit it where its presence is strongest.
                 let total = |id: CommunityId| -> i64 { world.regions.iter().map(|r| r.influence_of(id)).sum() };
-                let prey = here
+                let mut rivals: Vec<(i64, CommunityId)> = here
                     .iter()
                     .flat_map(|&rid| world.regions[rid as usize].influence.keys().copied())
                     .filter(|&o| o != c.id && !world.communities[&o].is_protected(world.day))
-                    .min_by_key(|&o| (total(o), o));
+                    .map(|o| (total(o), o))
+                    .collect();
+                rivals.sort();
+                rivals.dedup();
+                let prey = if rivals.is_empty() {
+                    None
+                } else {
+                    let pick = rng.below(rivals.len().min(3) as i64) as usize;
+                    Some(rivals[pick].1)
+                };
                 if let Some(o) = prey {
                     let rid = here
                         .iter()

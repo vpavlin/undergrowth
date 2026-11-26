@@ -35,6 +35,7 @@ fn orders(w: &World) -> BTreeMap<CommunityId, Vec<Order>> {
                         region: c.home,
                         issue,
                         turns: 4,
+                        knowledge: 0,
                     },
                     Order::Campaign {
                         region: c.home,
@@ -83,7 +84,7 @@ fn overspending_turns_is_rejected() {
     let turns = w.communities[&0].turns;
     let o = BTreeMap::from([(0, vec![Order::Produce { turns: turns + 1 }])]);
     let rep = recalculate(&mut w, &o);
-    assert!(rep.events.iter().any(|e| e.contains("not enough turns")));
+    assert!(rep.private.iter().any(|(_, e)| e.contains("not enough turns")));
 }
 
 #[test]
@@ -91,7 +92,7 @@ fn protection_blocks_hostile_orders() {
     let mut w = world(1);
     let o = BTreeMap::from([(0, vec![Order::Poach { target: 2, turns: 2 }])]);
     let rep = recalculate(&mut w, &o);
-    assert!(rep.events.iter().any(|e| e.contains("protection period")));
+    assert!(rep.private.iter().any(|(_, e)| e.contains("protection period")));
 }
 
 #[test]

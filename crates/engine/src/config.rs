@@ -45,6 +45,21 @@ pub struct Config {
     /// Legitimacy lost per successful raid, and recovered per day.
     pub raid_legitimacy_cost: i64,
     pub legitimacy_recovery: i64,
+    /// Members eat people / upkeep_divisor supplies per day.
+    pub upkeep_divisor: i64,
+    /// Supplies bought per 100 credit (Ledger in home region adds 50%).
+    pub trade_rate_pct: i64,
+    /// Morale restored and supplies consumed per Gather turn.
+    pub gather_morale: i64,
+    pub gather_supplies: i64,
+    /// Days a campaign stops that house's grip from recovering in the region.
+    pub campaign_respite_days: u32,
+    /// Percentage of campaign power that also lowers compliance.
+    pub campaign_compliance_pct: i64,
+    /// Issue progress per knowledge point spent.
+    pub knowledge_progress: i64,
+    /// Exposure gained per campaign turn (halved for Wardens).
+    pub campaign_exposure: i64,
 }
 
 impl Default for Config {
@@ -59,12 +74,12 @@ impl Default for Config {
             accord_region_share: 667,
             accord_defence_days: 5,
             grip_drift: 3,
-            divide_and_rule: 15,
+            divide_and_rule: 10,
             attention_per_strength: 600,
             issues_per_region: 3,
             commons_pledges: 2,
             issue_cost_base: 20,
-            issue_cost_tier: 20,
+            issue_cost_tier: 35,
             issue_grip: 16,
             issue_compliance: 15,
             campaign_grip_pct: 50,
@@ -72,6 +87,14 @@ impl Default for Config {
             raid_severity_pct: 100,
             raid_legitimacy_cost: 4,
             legitimacy_recovery: 6,
+            upkeep_divisor: 3,
+            trade_rate_pct: 200,
+            gather_morale: 40,
+            gather_supplies: 3,
+            campaign_respite_days: 3,
+            campaign_compliance_pct: 25,
+            knowledge_progress: 1,
+            campaign_exposure: 6,
         }
     }
 }

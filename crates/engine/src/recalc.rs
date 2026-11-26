@@ -17,8 +17,10 @@ pub type Orders = BTreeMap<CommunityId, Vec<Order>>;
 pub struct DayReport {
     /// The day that was resolved.
     pub day: u32,
-    /// Chronicle lines, in order.
+    /// Public chronicle lines, in order.
     pub events: Vec<String>,
+    /// Private feedback only the given community sees (void orders, aid).
+    pub private: Vec<(CommunityId, String)>,
     /// State root after this day.
     pub root: String,
 }
@@ -29,10 +31,23 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     let parent = hash_world(world);
     let mut rng = Rng::from_root(&decode_root(&parent), &[world.config.seed, day as u64]);
     let mut ev = Vec::new();
+    let mut private = Vec::new();
 
-    let accepted = validate(world, orders, &mut ev);
+    for c in world.communities.values_mut() {
+        c.yesterday = Snapshot {
+            people: c.res.people,
+            supplies: c.res.supplies,
+            morale: c.morale,
+            exposure: c.exposure,
+        };
+    }
+
+    let accepted = validate(world, orders, &mut private);
 
     produce(world, &accepted);
+    trade(world, &accepted, &mut private);
+    aid(world, &accepted, &mut private);
+    gather(world, &accepted);
     lie_low(world, &accepted);
     recruit(world, &accepted);
     let completed = issues(world, &accepted, &mut ev);
@@ -53,7 +68,12 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     }
     world.prev_root = parent;
     let root = hash_world(world);
-    DayReport { day, events: ev, root }
+    DayReport {
+        day,
+        events: ev,
+        private,
+        root,
+    }
 }
 
 fn name(w: &World, c: CommunityId) -> String {
@@ -77,9 +97,12 @@ fn reject(w: &World, cid: CommunityId, o: &Order, why: &str) -> Option<String> {
     Some(format!("{}'s order {:?} was void: {}.", name(w, cid), o, why))
 }
 
-fn check(w: &World, cid: CommunityId, o: &Order) -> Option<String> {
+/// `recruiting`: regions this community is recruiting into earlier in the
+/// same order list — that counts as presence for later orders.
+fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Option<String> {
     let me = &w.communities[&cid];
     let region_ok = |r: RegionId| (r as usize) < w.regions.len();
+    let present = |r: RegionId| w.regions[r as usize].influence_of(cid) > 0 || recruiting.contains(&r);
     if o.turn_cost() <= 0 {
         return reject(w, cid, o, "no turns committed");
     }
@@ -92,7 +115,7 @@ fn check(w: &World, cid: CommunityId, o: &Order) -> Option<String> {
                 return reject(w, cid, o, "no such region");
             }
             let r = &w.regions[region as usize];
-            if r.influence_of(cid) <= 0 {
+            if !present(region) {
                 return reject(w, cid, o, "no presence in that region");
             }
             if !r.issues.iter().any(|i| i.id == issue) {
@@ -104,7 +127,7 @@ fn check(w: &World, cid: CommunityId, o: &Order) -> Option<String> {
             if !region_ok(region) {
                 return reject(w, cid, o, "no such region");
             }
-            if w.regions[region as usize].influence_of(cid) <= 0 {
+            if !present(region) {
                 return reject(w, cid, o, "no presence in that region");
             }
             if let Order::Maintain { kind, .. } = *o {
@@ -137,11 +160,26 @@ fn check(w: &World, cid: CommunityId, o: &Order) -> Option<String> {
             }
             None
         }
+        Order::Aid {
+            target,
+            supplies,
+            credit,
+            knowledge,
+        } => {
+            if target == cid || !w.communities.get(&target).is_some_and(|t| !t.shattered) {
+                return reject(w, cid, o, "no such community to aid");
+            }
+            if supplies < 0 || credit < 0 || knowledge < 0 || supplies + credit + knowledge == 0 {
+                return reject(w, cid, o, "nothing to give");
+            }
+            None
+        }
+        Order::Trade { credit } if credit <= 0 => reject(w, cid, o, "no credit offered"),
         _ => None,
     }
 }
 
-fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Orders {
+fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<(CommunityId, String)>) -> Orders {
     let mut accepted = Orders::new();
     for (&cid, list) in orders {
         match w.communities.get(&cid) {
@@ -150,16 +188,20 @@ fn validate(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Orders {
         }
         let mut budget = w.communities[&cid].turns;
         let mut ok = Vec::new();
+        let mut recruiting = Vec::new();
         for o in list {
-            if let Some(msg) = check(w, cid, o) {
-                ev.push(msg);
+            if let Some(msg) = check(w, cid, o, &recruiting) {
+                ev.push((cid, msg));
                 continue;
             }
             if o.turn_cost() > budget {
-                ev.push(reject(w, cid, o, "not enough turns").unwrap());
+                ev.push((cid, reject(w, cid, o, "not enough turns").unwrap()));
                 continue;
             }
             budget -= o.turn_cost();
+            if let Order::Recruit { region, .. } = *o {
+                recruiting.push(region);
+            }
             ok.push(o.clone());
         }
         w.communities.get_mut(&cid).unwrap().turns = budget;
@@ -192,10 +234,86 @@ fn produce(w: &mut World, orders: &Orders) {
         if c.has(Focus::Archivists) {
             k += 2;
         }
-        let scale = 100 + c.res.people.min(200) / 2;
+        let scale = 100 + c.res.people.min(200) * 3 / 4;
         c.res.supplies += turns * s * scale / 100;
         c.res.credit += turns * cr * scale / 100;
         c.res.knowledge += turns * k * scale / 100;
+    }
+}
+
+fn trade(w: &mut World, orders: &Orders, private: &mut Vec<(CommunityId, String)>) {
+    for (cid, o) in each(orders) {
+        let Order::Trade { credit } = *o else { continue };
+        let ledger = {
+            let home = w.communities[&cid].home as usize;
+            w.regions[home].has_commons(CommonsKind::Ledger)
+        };
+        let c = w.communities.get_mut(&cid).unwrap();
+        let spent = credit.min(c.res.credit);
+        let mut rate = w.config.trade_rate_pct;
+        if ledger {
+            rate += rate / 2;
+        }
+        let got = spent * rate / 100;
+        c.res.credit -= spent;
+        c.res.supplies += got;
+        private.push((cid, format!("You traded {spent} credit for {got} supplies.")));
+    }
+}
+
+fn aid(w: &mut World, orders: &Orders, private: &mut Vec<(CommunityId, String)>) {
+    for (cid, o) in each(orders) {
+        let Order::Aid {
+            target,
+            supplies,
+            credit,
+            knowledge,
+        } = *o
+        else {
+            continue;
+        };
+        let giver = w.communities.get_mut(&cid).unwrap();
+        let s = supplies.min(giver.res.supplies);
+        let cr = credit.min(giver.res.credit);
+        let k = knowledge.min(giver.res.knowledge);
+        giver.res.supplies -= s;
+        giver.res.credit -= cr;
+        giver.res.knowledge -= k;
+        // Envoys know how to make help go further — and get noticed for it.
+        let envoy = giver.has(Focus::Envoys);
+        let bonus = |v: i64| if envoy { v + v / 4 } else { v };
+        let total = s + cr + k;
+        giver.score += if envoy { total / 8 } else { total / 15 };
+        giver.res.trust += if envoy { total / 25 } else { total / 50 };
+        let gname = giver.name.clone();
+        let t = w.communities.get_mut(&target).unwrap();
+        let (s2, c2, k2) = (bonus(s), bonus(cr), bonus(k));
+        t.res.supplies += s2;
+        t.res.credit += c2;
+        t.res.knowledge += k2;
+        t.morale = (t.morale + 20).min(1000);
+        let tname = t.name.clone();
+        private.push((
+            cid,
+            format!("You sent aid to {tname}: {s2} supplies, {c2} credit, {k2} knowledge."),
+        ));
+        private.push((
+            target,
+            format!("{gname} quietly sent you aid: {s2} supplies, {c2} credit, {k2} knowledge."),
+        ));
+    }
+}
+
+fn gather(w: &mut World, orders: &Orders) {
+    let (per_m, per_s) = (w.config.gather_morale, w.config.gather_supplies);
+    for (cid, o) in each(orders) {
+        let Order::Gather { turns } = *o else { continue };
+        let c = w.communities.get_mut(&cid).unwrap();
+        // Limited by the supplies available to share.
+        let affordable = if per_s > 0 { c.res.supplies / per_s } else { turns };
+        let t = turns.min(affordable);
+        c.res.supplies -= t * per_s;
+        c.morale = (c.morale + t * per_m).min(1000);
     }
 }
 
@@ -233,10 +351,17 @@ fn recruit(w: &mut World, orders: &Orders) {
 /// Returns (region index, tier) of each completed issue, for replacement.
 fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i64)> {
     for (cid, o) in each(orders) {
-        let Order::TackleIssue { region, issue, turns } = *o else {
+        let Order::TackleIssue {
+            region,
+            issue,
+            turns,
+            knowledge,
+        } = *o
+        else {
             continue;
         };
-        let c = &w.communities[&cid];
+        let kp = w.config.knowledge_progress;
+        let c = w.communities.get_mut(&cid).unwrap();
         let r = &mut w.regions[region as usize];
         let Some(i) = r.issues.iter_mut().find(|i| i.id == issue) else {
             continue;
@@ -245,6 +370,10 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
         if c.has(i.need) {
             p *= 2;
         }
+        let k = knowledge.clamp(0, c.res.knowledge);
+        c.res.knowledge -= k;
+        p += k * kp;
+        c.score += p / 10;
         i.progress += p;
         *i.contributions.entry(cid).or_insert(0) += p;
     }
@@ -269,9 +398,16 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
             for (&cid, &contrib) in &issue.contributions {
                 let share = contrib * 1000 / total;
                 let c = w.communities.get_mut(&cid).unwrap();
+                if c.shattered {
+                    continue;
+                }
                 c.res.trust += (5 * t * share / 1000).max(1) + if joint { 2 * t } else { 0 };
                 c.res.people += 3 * t * share / 1000;
                 c.exposure += 5 * t;
+                c.morale = (c.morale + 30).min(1000);
+                if joint && c.has(Focus::Envoys) {
+                    c.res.trust += 2 * t;
+                }
                 clamp_permille(&mut c.exposure);
                 *w.regions[ri].influence.entry(cid).or_insert(0) += 20 * t * share / 1000;
             }
@@ -303,6 +439,7 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                 c.res.supplies -= cost.supplies;
                 c.res.credit -= cost.credit;
                 c.res.knowledge -= cost.knowledge;
+                c.score += 15;
                 let needed = w.config.commons_pledges;
                 let r = &mut w.regions[region as usize];
                 if !r.commons.iter().any(|m| m.kind == kind) {
@@ -369,11 +506,21 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         let matched = c.focus.iter().any(|&f| house.countered_by(f));
         let base = if matched { 8 } else { 4 };
         let power = turns * base * (100 + c.res.people.min(300) / 2) / 100;
-        c.exposure += if c.has(Focus::Wardens) { turns * 5 } else { turns * 10 };
+        let ce = w.config.campaign_exposure;
+        c.exposure += if c.has(Focus::Wardens) {
+            turns * ce / 2
+        } else {
+            turns * ce
+        };
         clamp_permille(&mut c.exposure);
         c.res.trust += turns * w.config.campaign_trust_per_10 / 10;
+        c.score += power / 10;
         let cname = c.name.clone();
+        let day = w.day;
         let r = &mut w.regions[region as usize];
+        r.compliance -= power * w.config.campaign_compliance_pct / 100;
+        clamp_permille(&mut r.compliance);
+        r.respite_until[house.idx()] = r.respite_until[house.idx()].max(day + 1 + w.config.campaign_respite_days);
         let g = &mut r.grip[house.idx()];
         let before = *g;
         *g -= power * w.config.campaign_grip_pct / 100;
@@ -395,6 +542,9 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
     let snapshot: Vec<BTreeMap<CommunityId, i64>> = w.regions.iter().map(|r| r.influence.clone()).collect();
     let morale_snapshot: BTreeMap<CommunityId, i64> = w.communities.iter().map(|(&k, c)| (k, c.morale)).collect();
     let mut infl_delta: BTreeMap<(usize, CommunityId), i64> = BTreeMap::new();
+    // Communities rally when besieged: every earlier attack today on the same
+    // target in the same region makes the next one harder.
+    let mut sieges: BTreeMap<(usize, CommunityId), i64> = BTreeMap::new();
 
     for (cid, o) in each(orders) {
         match *o {
@@ -407,6 +557,9 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
                 if defender_wardens {
                     def += def / 2;
                 }
+                let prior = sieges.entry((ri, target)).or_insert(0);
+                def += def * *prior / 2;
+                *prior += 1;
                 let (an, tn, rn) = (name(w, cid), name(w, target), w.regions[ri].name.clone());
                 if att > def {
                     let moved = ((att - def) * 2).min(def_inf);
@@ -551,9 +704,12 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>) {
     w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
     clamp_permille(&mut w.concord.legitimacy);
     let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
+    let day = w.day;
     for r in w.regions.iter_mut() {
-        for g in r.grip.iter_mut() {
-            *g = (*g + drift).min(1000);
+        for (h, g) in r.grip.iter_mut().enumerate() {
+            if day >= r.respite_until[h] {
+                *g = (*g + drift).min(1000);
+            }
         }
         r.compliance = (r.compliance + 2).min(1000);
     }
@@ -585,7 +741,7 @@ fn upkeep(w: &mut World, ev: &mut Vec<String>) {
         }
         clamp_permille(&mut c.exposure);
 
-        c.res.supplies -= c.res.people / 2;
+        c.res.supplies -= c.res.people / w.config.upkeep_divisor.max(1);
         if c.res.supplies < 0 {
             let lost = ((-c.res.supplies) / 2 + 1).min(c.res.people);
             c.res.people -= lost;
@@ -677,7 +833,19 @@ fn accord(w: &mut World, ev: &mut Vec<String>) {
         }
         if w.accord_streak >= w.config.accord_defence_days {
             w.outcome = Some(Outcome::Accord { day: w.day + 1 });
-            ev.push("The Accord is ratified and holds. The Concord's age is over.".into());
+            let mut ranked: Vec<(i64, CommunityId)> = w
+                .communities
+                .values()
+                .filter(|c| !c.shattered)
+                .map(|c| (c.score, c.id))
+                .collect();
+            ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+            w.accord_authors = ranked.iter().take(3).map(|&(_, id)| id).collect();
+            let names: Vec<String> = w.accord_authors.iter().map(|&id| name(w, id)).collect();
+            ev.push(format!(
+                "The Accord is ratified and holds. The Concord's age is over. Its authors: {}.",
+                names.join(", ")
+            ));
         }
     } else if w.accord_streak > 0 {
         w.accord_streak = 0;

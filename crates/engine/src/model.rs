@@ -109,6 +109,20 @@ pub struct Community {
     /// Cannot attack or be attacked before this day (ADR-0010).
     pub protected_until: u32,
     pub shattered: bool,
+    /// Contribution to the parallel cause; decides who authors the Accord.
+    #[serde(default)]
+    pub score: i64,
+    /// Values at the start of the last resolved day, for trends.
+    #[serde(default)]
+    pub yesterday: Snapshot,
+}
+
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Snapshot {
+    pub people: i64,
+    pub supplies: i64,
+    pub morale: i64,
+    pub exposure: i64,
 }
 
 impl Community {
@@ -153,6 +167,9 @@ pub struct Region {
     pub influence: BTreeMap<CommunityId, i64>,
     pub issues: Vec<Issue>,
     pub commons: Vec<Commons>,
+    /// Per house: grip does not recover here before this day (campaign effect).
+    #[serde(default)]
+    pub respite_until: [u32; 4],
 }
 
 impl Region {
@@ -196,6 +213,9 @@ pub struct World {
     pub diaspora: i64,
     pub next_issue_id: IssueId,
     pub outcome: Option<Outcome>,
+    /// Top contributors when the Accord was ratified; they shape the next age.
+    #[serde(default)]
+    pub accord_authors: Vec<CommunityId>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,
