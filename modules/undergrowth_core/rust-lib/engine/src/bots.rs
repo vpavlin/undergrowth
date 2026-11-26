@@ -1,10 +1,10 @@
 //! Simple rule-based bot players for balancing. They are deliberately
 //! naive: the goal is to exercise the rules, not to play well.
 
-use std::collections::BTreeMap;
 use crate::orders::{BUILD_COST, BUILD_TURNS};
 use crate::rng::Rng;
 use crate::*;
+use std::collections::BTreeMap;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Style {

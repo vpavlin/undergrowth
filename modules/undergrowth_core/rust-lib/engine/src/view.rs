@@ -34,8 +34,15 @@ pub fn campaign_per_turn(cfg: &Config, c: &Community) -> Vec<(House, i64)> {
     House::ALL
         .iter()
         .map(|&h| {
-            let base = if c.focus.iter().any(|&f| h.countered_by(f)) { 8 } else { 4 };
-            (h, base * (100 + c.res.people.min(300) / 2) / 100 * cfg.campaign_grip_pct / 100)
+            let base = if c.focus.iter().any(|&f| h.countered_by(f)) {
+                8
+            } else {
+                4
+            };
+            (
+                h,
+                base * (100 + c.res.people.min(300) / 2) / 100 * cfg.campaign_grip_pct / 100,
+            )
         })
         .collect()
 }

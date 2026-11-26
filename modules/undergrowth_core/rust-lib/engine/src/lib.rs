@@ -9,6 +9,7 @@ pub mod config;
 pub mod model;
 pub mod orders;
 pub mod practice;
+pub mod protocol;
 pub mod recalc;
 pub mod rng;
 pub mod setup;

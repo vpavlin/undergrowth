@@ -12,11 +12,27 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 const REGION_NAMES: [&str; 8] = [
-    "Ashford", "Brinemouth", "Coldwater", "Dunmere", "Eastvale", "Fernhollow", "Greyport", "Harrowgate",
+    "Ashford",
+    "Brinemouth",
+    "Coldwater",
+    "Dunmere",
+    "Eastvale",
+    "Fernhollow",
+    "Greyport",
+    "Harrowgate",
 ];
 const COMMUNITY_NAMES: [&str; 11] = [
-    "Saltroad Commune", "Hearthkeepers", "The Quiet Mill", "Northside Assembly", "Seedbank Circle",
-    "The Tinkers' Hall", "Riverwatch", "Common Table", "The Night School", "Oak & Wire", "Free Kitchen",
+    "Saltroad Commune",
+    "Hearthkeepers",
+    "The Quiet Mill",
+    "Northside Assembly",
+    "Seedbank Circle",
+    "The Tinkers' Hall",
+    "Riverwatch",
+    "Common Table",
+    "The Night School",
+    "Oak & Wire",
+    "Free Kitchen",
 ];
 const KEEP_DAYS: usize = 40;
 
@@ -93,8 +109,15 @@ impl Practice {
         let seed = v["seed"].as_u64().unwrap_or_else(seed_from_time);
         let days = v["days"].as_u64().unwrap_or(40).clamp(10, 120) as u32;
         let n_regions = v["regions"].as_u64().unwrap_or(5).clamp(3, REGION_NAMES.len() as u64) as usize;
-        let n_comm = v["communities"].as_u64().unwrap_or(8).clamp(3, COMMUNITY_NAMES.len() as u64 + 1) as usize;
-        let name = v["name"].as_str().map(str::trim).filter(|s| !s.is_empty()).unwrap_or("The Lantern Co-op");
+        let n_comm = v["communities"]
+            .as_u64()
+            .unwrap_or(8)
+            .clamp(3, COMMUNITY_NAMES.len() as u64 + 1) as usize;
+        let name = v["name"]
+            .as_str()
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .unwrap_or("The Lantern Co-op");
         let focus: Vec<Focus> = serde_json::from_value(v["focus"].clone())
             .ok()
             .filter(|f: &Vec<Focus>| !f.is_empty() && f.len() <= 2)
@@ -131,7 +154,10 @@ impl Practice {
 
     pub fn set_orders(&mut self, orders: &str) -> Result<(), String> {
         self.load();
-        let s = self.session.as_mut().ok_or("No world yet — start a practice world first.")?;
+        let s = self
+            .session
+            .as_mut()
+            .ok_or("No world yet — start a practice world first.")?;
         if s.world.outcome.is_some() {
             return Err("The age is over.".into());
         }
@@ -147,7 +173,10 @@ impl Practice {
 
     pub fn end_day(&mut self) -> Result<(), String> {
         self.load();
-        let s = self.session.as_mut().ok_or("No world yet — start a practice world first.")?;
+        let s = self
+            .session
+            .as_mut()
+            .ok_or("No world yet — start a practice world first.")?;
         if s.world.outcome.is_some() {
             return Err("The age is over.".into());
         }
@@ -162,7 +191,12 @@ impl Practice {
             day: rep.day + 1,
             root: rep.root,
             events: rep.events,
-            private: rep.private.into_iter().filter(|(id, _)| *id == me).map(|(_, m)| m).collect(),
+            private: rep
+                .private
+                .into_iter()
+                .filter(|(id, _)| *id == me)
+                .map(|(_, m)| m)
+                .collect(),
         });
         if s.log.len() > KEEP_DAYS {
             s.log.remove(0);
@@ -233,7 +267,8 @@ mod tests {
         let mut p = tmp("age");
         assert_eq!(p.snapshot()["mode"], "none");
         p.start(r#"{"seed": 5, "days": 12}"#).unwrap();
-        p.set_orders(r#"[{"Produce": {"turns": 4}}, {"Recruit": {"region": 0, "turns": 4}}]"#).unwrap();
+        p.set_orders(r#"[{"Produce": {"turns": 4}}, {"Recruit": {"region": 0, "turns": 4}}]"#)
+            .unwrap();
         assert_eq!(p.snapshot()["pending_turns"], 8);
         p.end_day().unwrap();
         let snap = p.snapshot();
