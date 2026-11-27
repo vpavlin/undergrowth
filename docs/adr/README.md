@@ -32,3 +32,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0026](0026-bearers-delivery.md) | Bearers: hub is one of several; Delivery for talk, whispers, gossip | Accepted |
 | [0027](0027-field-work.md) | Field work: real-world tasks with verifiable proofs | Proposed (parked until going live) |
 | [0028](0028-day-bundles-on-storage.md) | Day bundles on Logos Storage; store catch-up | Accepted |
+| [0029](0029-age-program-on-lez.md) | The age program on LEZ: chain as clock and ordered log | Proposed |
