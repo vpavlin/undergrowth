@@ -30,13 +30,14 @@ pub struct NpcInfo {
 /// Version of the game rules. Bump it whenever a rule change would make an
 /// older client fold the same log differently.
 /// rules-2 (ADR-0025): keepers, broken seals, distinct issue needs per region.
-pub const RULES_VERSION: &str = "rules-2";
+/// rules-3 (ADR-0026): per-age encryption keys, private groups, talk opened with the archive.
+pub const RULES_VERSION: &str = "rules-3";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 2;
+pub const SUPPORTED_RULES: u32 = 3;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -174,9 +175,16 @@ pub enum Body {
     Say { to: Option<String>, text: String },
     /// rules-2: a keeper's copy for `owner`'s commit of `day` did not open.
     Unopenable { owner: String, day: u32 },
-    /// rules-2: a private message to one player (key), readable only by the two of
-    /// them (ADR-0026). Not part of the fold.
-    Whisper { to: String, cipher: String },
+    /// rules-2: a private message to one or more players (keys), readable only by
+    /// them and the sender until the age ends (ADR-0026). Not part of the fold.
+    Whisper {
+        to: Vec<String>,
+        cipher: String,
+        wraps: Vec<String>,
+    },
+    /// rules-2: a player's enc secret for this age, published when the age ends —
+    /// it opens their private talk with the archive (ADR-0016, ADR-0026).
+    Disclose { enc: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -264,110 +272,152 @@ pub fn open_orders(cipher_hex: &str, digest_hex: &str, key_hex: &str) -> Option<
     serde_json::from_slice(&plain).ok()
 }
 
+// ------------------------------------------------------- encryption keys
+
+/// A player's X25519 secret for one age, derived from their identity secret and
+/// the world id. Per age, so disclosing it when the age ends (opening its private
+/// talk with the archive) reveals nothing about other ages.
+pub fn enc_key(identity: &[u8; 32], world_id: &str) -> [u8; 32] {
+    let mut h = Sha256::new();
+    h.update(b"undergrowth-enc-v2");
+    h.update(world_id.as_bytes());
+    h.update(identity);
+    h.finalize().into()
+}
+
+/// Hex X25519 public key of an enc secret (published in the player's `Join`).
+pub fn enc_public_hex(enc: &[u8; 32]) -> String {
+    let s = x25519_dalek::StaticSecret::from(*enc);
+    hex::encode(x25519_dalek::PublicKey::from(&s).as_bytes())
+}
+
+fn dh(my_enc: &[u8; 32], their_enc_hex: &str) -> Option<[u8; 32]> {
+    let pk = <[u8; 32]>::try_from(hex::decode(their_enc_hex).ok()?.as_slice()).ok()?;
+    let shared = x25519_dalek::StaticSecret::from(*my_enc).diffie_hellman(&x25519_dalek::PublicKey::from(pk));
+    shared.was_contributory().then(|| *shared.as_bytes())
+}
+
+/// A key bound to (label, shared secret, ciphertext, the two parties): unique per
+/// ciphertext, which makes a fixed nonce safe for what it protects.
+fn bound_key(label: &[u8], shared: &[u8; 32], cipher: &str, a: &str, b: &str) -> [u8; 32] {
+    let mut h = Sha256::new();
+    h.update(label);
+    h.update(shared);
+    h.update(Sha256::digest(cipher.as_bytes()));
+    h.update(a.as_bytes());
+    h.update(b.as_bytes());
+    h.finalize().into()
+}
+
+fn lock32(key: &[u8; 32], secret: &[u8; 32]) -> Option<String> {
+    let c = ChaCha20Poly1305::new(key.into())
+        .encrypt(Nonce::from_slice(&[0u8; 12]), secret.as_slice())
+        .ok()?;
+    Some(hex::encode(c))
+}
+
+fn unlock32(key: &[u8; 32], hex_c: &str) -> Option<[u8; 32]> {
+    let plain = ChaCha20Poly1305::new(key.into())
+        .decrypt(Nonce::from_slice(&[0u8; 12]), hex::decode(hex_c).ok()?.as_slice())
+        .ok()?;
+    <[u8; 32]>::try_from(plain.as_slice()).ok()
+}
+
 // ------------------------------------------------------------ keeper crypto
 
-/// The X25519 secret of a player, derived from their identity secret.
-fn enc_secret(identity: &[u8; 32]) -> x25519_dalek::StaticSecret {
-    let mut h = Sha256::new();
-    h.update(b"undergrowth-enc-v1");
-    h.update(identity);
-    x25519_dalek::StaticSecret::from(<[u8; 32]>::from(h.finalize()))
-}
-
-/// Hex X25519 public key published in the player's `Join`.
-pub fn enc_public_hex(identity: &[u8; 32]) -> String {
-    hex::encode(x25519_dalek::PublicKey::from(&enc_secret(identity)).as_bytes())
-}
-
-/// Key protecting one keeper copy: unique per (pair, commit), because the
-/// ciphertext is unique per one-time key. That makes the fixed nonce safe.
-fn copy_key(my: &[u8; 32], their_enc: &str, cipher: &str, owner: &str, keeper: &str) -> Option<[u8; 32]> {
-    let pk = <[u8; 32]>::try_from(hex::decode(their_enc).ok()?.as_slice()).ok()?;
-    let shared = enc_secret(my).diffie_hellman(&x25519_dalek::PublicKey::from(pk));
-    if !shared.was_contributory() {
-        return None;
-    }
-    let mut h = Sha256::new();
-    h.update(b"undergrowth-keeper-v1");
-    h.update(shared.as_bytes());
-    h.update(Sha256::digest(cipher.as_bytes()));
-    h.update(owner.as_bytes());
-    h.update(keeper.as_bytes());
-    Some(h.finalize().into())
-}
-
-/// The owner encrypts their one-time key for a keeper (whose `enc` key is
-/// known from the keeper's Join).
+/// The owner encrypts their one-time key for a keeper (whose `enc` key is known
+/// from the keeper's Join).
 pub fn keeper_copy(
-    owner_secret: &[u8; 32],
+    owner_enc: &[u8; 32],
+    owner: &str,
     keeper: &str,
     keeper_enc: &str,
     cipher: &str,
     one_time: &[u8; 32],
 ) -> Option<KeeperCopy> {
-    let owner = public_key_hex(owner_secret);
-    let k = copy_key(owner_secret, keeper_enc, cipher, &owner, keeper)?;
-    let c = ChaCha20Poly1305::new((&k).into())
-        .encrypt(Nonce::from_slice(&[0u8; 12]), one_time.as_slice())
-        .ok()?;
+    let k = bound_key(
+        b"undergrowth-keeper-v2",
+        &dh(owner_enc, keeper_enc)?,
+        cipher,
+        owner,
+        keeper,
+    );
     Some(KeeperCopy {
         keeper: keeper.to_string(),
-        copy: hex::encode(c),
+        copy: lock32(&k, one_time)?,
     })
 }
 
-/// A keeper opens their copy of `owner`'s one-time key (hex), if it opens.
+/// A keeper (`me`) opens their copy of `owner`'s one-time key (hex), if it opens.
 pub fn open_keeper_copy(
-    keeper_secret: &[u8; 32],
+    my_enc: &[u8; 32],
+    me: &str,
     owner: &str,
     owner_enc: &str,
     cipher: &str,
     copy: &str,
 ) -> Option<String> {
-    let me = public_key_hex(keeper_secret);
-    let k = copy_key(keeper_secret, owner_enc, cipher, owner, &me)?;
-    let plain = ChaCha20Poly1305::new((&k).into())
-        .decrypt(Nonce::from_slice(&[0u8; 12]), hex::decode(copy).ok()?.as_slice())
-        .ok()?;
-    (plain.len() == 32).then(|| hex::encode(plain))
+    let k = bound_key(b"undergrowth-keeper-v2", &dh(my_enc, owner_enc)?, cipher, owner, me);
+    unlock32(&k, copy).map(hex::encode)
 }
 
-fn whisper_key(my: &[u8; 32], their_enc: &str, from: &str, to: &str) -> Option<[u8; 32]> {
-    let pk = <[u8; 32]>::try_from(hex::decode(their_enc).ok()?.as_slice()).ok()?;
-    let shared = enc_secret(my).diffie_hellman(&x25519_dalek::PublicKey::from(pk));
-    if !shared.was_contributory() {
-        return None;
-    }
-    let mut h = Sha256::new();
-    h.update(b"undergrowth-whisper-v1");
-    h.update(shared.as_bytes());
-    h.update(from.as_bytes());
-    h.update(to.as_bytes());
-    Some(h.finalize().into())
-}
+// ------------------------------------------------------- private messages
 
-/// Encrypt a whisper from `my_secret` to `to` (whose `enc` key is `to_enc`):
-/// hex of nonce(12) ‖ ciphertext.
-pub fn seal_whisper(my_secret: &[u8; 32], to: &str, to_enc: &str, text: &str) -> Option<String> {
-    let from = public_key_hex(my_secret);
-    let k = whisper_key(my_secret, to_enc, &from, to)?;
+/// Most recipients of one private message (a group).
+pub const MAX_GROUP: usize = 12;
+
+/// Encrypt a private message from `me` to `members` (key, enc): the text under a
+/// fresh message key, and that key wrapped for each member and, last, for the
+/// sender. Returns (cipher hex = nonce ‖ ciphertext, wraps).
+pub fn seal_message(
+    my_enc: &[u8; 32],
+    me: &str,
+    my_enc_pub: &str,
+    members: &[(String, String)],
+    text: &str,
+) -> Option<(String, Vec<String>)> {
+    let msg_key = random_secret();
     let mut nonce = [0u8; 12];
     getrandom::getrandom(&mut nonce).ok()?;
-    let c = ChaCha20Poly1305::new((&k).into())
+    let c = ChaCha20Poly1305::new((&msg_key).into())
         .encrypt(Nonce::from_slice(&nonce), text.as_bytes())
         .ok()?;
-    Some(hex::encode([nonce.as_slice(), &c].concat()))
+    let cipher = hex::encode([nonce.as_slice(), &c].concat());
+    let mut wraps = Vec::with_capacity(members.len() + 1);
+    for (key, enc) in members
+        .iter()
+        .map(|(k, e)| (k.as_str(), e.as_str()))
+        .chain([(me, my_enc_pub)])
+    {
+        let k = bound_key(b"undergrowth-wrap-v1", &dh(my_enc, enc)?, &cipher, me, key);
+        wraps.push(lock32(&k, &msg_key)?);
+    }
+    Some((cipher, wraps))
 }
 
-/// Open a whisper between `from` and `to` (either of whom I am); `other_enc` is the
-/// other party's enc key.
-pub fn open_whisper(my_secret: &[u8; 32], from: &str, to: &str, other_enc: &str, cipher: &str) -> Option<String> {
+/// Open a private message as player `as_key` (a member or the sender), with that
+/// player's enc secret — our own, or one disclosed when the age ended.
+pub fn open_message(
+    as_enc: &[u8; 32],
+    as_key: &str,
+    from: &str,
+    from_enc: &str,
+    to: &[String],
+    cipher: &str,
+    wraps: &[String],
+) -> Option<String> {
+    let i = if as_key == from {
+        to.len()
+    } else {
+        to.iter().position(|k| k == as_key)?
+    };
+    let k = bound_key(b"undergrowth-wrap-v1", &dh(as_enc, from_enc)?, cipher, from, as_key);
+    let msg_key = unlock32(&k, wraps.get(i)?)?;
     let bytes = hex::decode(cipher).ok()?;
     if bytes.len() < 12 {
         return None;
     }
-    let k = whisper_key(my_secret, other_enc, from, to)?;
-    let plain = ChaCha20Poly1305::new((&k).into())
+    let plain = ChaCha20Poly1305::new((&msg_key).into())
         .decrypt(Nonce::from_slice(&bytes[..12]), &bytes[12..])
         .ok()?;
     String::from_utf8(plain).ok()
@@ -384,9 +434,13 @@ pub struct Said {
     pub from_key: String,
     pub to: Option<String>,
     pub text: String,
-    /// rules-2 whisper: the ciphertext (text is empty).
+    /// rules-2 private message: recipients, ciphertext and key wraps (text is empty).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cipher: Option<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub group: Vec<String>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub wraps: Vec<String>,
 }
 
 /// The result of folding a log.
@@ -401,6 +455,8 @@ pub struct Fold {
     pub said: Vec<Said>,
     /// rules-2: X25519 keys from Joins (player key → enc key).
     pub encs: BTreeMap<String, String>,
+    /// rules-2: enc secrets disclosed when the age ended (player key → secret).
+    pub disclosed: BTreeMap<String, [u8; 32]>,
     /// Entries ignored, with the reason (bad signature, wrong window, …).
     pub rejected: Vec<String>,
 }
@@ -435,6 +491,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     // (day, key): the key posted a valid entry in the reveal window after `day`.
     let mut active: std::collections::BTreeSet<(u32, String)> = Default::default();
     let mut says = Vec::new();
+    let mut disclosures: Vec<(String, String)> = Vec::new();
 
     for (i, l) in log.iter().enumerate() {
         let e = &l.entry;
@@ -499,17 +556,31 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                     to.clone(),
                     text.chars().take(MAX_SAY).collect(),
                     None,
+                    Vec::new(),
+                    Vec::new(),
                 ));
                 true
             }
-            (Body::Whisper { to, cipher }, _) if cipher.len() <= MAX_WHISPER_HEX && *to != e.key => {
+            (Body::Whisper { to, cipher, wraps }, _)
+                if cipher.len() <= MAX_WHISPER_HEX
+                    && !to.is_empty()
+                    && to.len() <= MAX_GROUP
+                    && wraps.len() == to.len() + 1
+                    && !to.contains(&e.key) =>
+            {
                 says.push((
                     l.slot,
                     e.key.clone(),
-                    Some(to.clone()),
+                    None,
                     String::new(),
                     Some(cipher.clone()),
+                    to.clone(),
+                    wraps.clone(),
                 ));
+                true
+            }
+            (Body::Disclose { enc }, _) => {
+                disclosures.push((e.key.clone(), enc.clone()));
                 true
             }
             (body, phase) => {
@@ -631,13 +702,15 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     says.sort_by_key(|s| s.0);
     let said = says
         .into_iter()
-        .map(|(slot, key, to, text, cipher)| Said {
+        .map(|(slot, key, to, text, cipher, group, wraps)| Said {
             slot,
             from: players.get(&key).copied(),
             from_key: key,
             to,
             text,
             cipher,
+            group,
+            wraps,
         })
         .collect();
     Fold {
@@ -646,6 +719,13 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         joining,
         reports,
         said,
+        disclosed: disclosures
+            .into_iter()
+            .filter_map(|(k, enc)| {
+                let secret = <[u8; 32]>::try_from(hex::decode(&enc).ok()?.as_slice()).ok()?;
+                (encs.get(&k) == Some(&enc_public_hex(&secret))).then_some((k, secret))
+            })
+            .collect(),
         encs,
         rejected,
     }
@@ -659,7 +739,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Reveal { owner, .. } => owner.is_some(),
         Body::Unopenable { .. } => true,
         Body::Say { .. } => false,
-        Body::Whisper { .. } => true,
+        Body::Whisper { .. } | Body::Disclose { .. } => true,
     }
 }
 
@@ -733,6 +813,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Say { .. } => "Say",
         Body::Unopenable { .. } => "Unopenable",
         Body::Whisper { .. } => "Whisper",
+        Body::Disclose { .. } => "Disclose",
     }
 }
 
@@ -771,7 +852,7 @@ mod tests {
                 Body::Join {
                     name: name.into(),
                     focus: vec![Focus::Growers],
-                    enc: (a.rules_level() >= 2).then(|| enc_public_hex(s)),
+                    enc: (a.rules_level() >= 2).then(|| enc_public_hex(&enc_key(s, &a.world_id()))),
                 },
                 s,
             ),
@@ -957,10 +1038,25 @@ mod tests {
 
     const K: [u8; 32] = [5; 32]; // keeper
 
+    fn ek(s: &[u8; 32], a: &AgeConfig) -> [u8; 32] {
+        enc_key(s, &a.world_id())
+    }
+    fn ep(s: &[u8; 32], a: &AgeConfig) -> String {
+        enc_public_hex(&ek(s, a))
+    }
+
     /// A (owner) seals day 0 with K as keeper; B is a bystander.
     fn kept_commit(a: &AgeConfig, orders: &[Order], one_time: &[u8; 32]) -> Logged {
         let (cipher, digest) = seal_orders(orders, one_time);
-        let copy = keeper_copy(&A, &public_key_hex(&K), &enc_public_hex(&K), &cipher, one_time).unwrap();
+        let copy = keeper_copy(
+            &ek(&A, a),
+            &public_key_hex(&A),
+            &public_key_hex(&K),
+            &ep(&K, a),
+            &cipher,
+            one_time,
+        )
+        .unwrap();
         entry(
             a,
             &A,
@@ -1006,11 +1102,27 @@ mod tests {
         let Body::Commit { cipher, keepers, .. } = &log[3].entry.body else {
             panic!()
         };
-        let key = open_keeper_copy(&K, &owner_hex, &enc_public_hex(&A), cipher, &keepers[0].copy).unwrap();
+        let key = open_keeper_copy(
+            &ek(&K, &a),
+            &public_key_hex(&K),
+            &owner_hex,
+            &ep(&A, &a),
+            cipher,
+            &keepers[0].copy,
+        )
+        .unwrap();
         assert_eq!(key, hex::encode(ot));
         assert_eq!(keepers[0].keeper, keeper_hex);
         // A bystander cannot open it.
-        assert!(open_keeper_copy(&B, &owner_hex, &enc_public_hex(&A), cipher, &keepers[0].copy).is_none());
+        assert!(open_keeper_copy(
+            &ek(&B, &a),
+            &public_key_hex(&B),
+            &owner_hex,
+            &ep(&A, &a),
+            cipher,
+            &keepers[0].copy
+        )
+        .is_none());
         // A junk reveal first must not block the real one.
         log.push(entry(
             &a,
@@ -1075,7 +1187,15 @@ mod tests {
         let mut log = base2(&a);
         // A junk copy: encrypted to the wrong key.
         let (cipher, digest) = seal_orders(&[Order::Produce { turns: 4 }], &[13u8; 32]);
-        let mut copy = keeper_copy(&A, &public_key_hex(&B), &enc_public_hex(&B), &cipher, &[13u8; 32]).unwrap();
+        let mut copy = keeper_copy(
+            &ek(&A, &a),
+            &public_key_hex(&A),
+            &public_key_hex(&B),
+            &ep(&B, &a),
+            &cipher,
+            &[13u8; 32],
+        )
+        .unwrap();
         copy.keeper = public_key_hex(&K);
         log.push(entry(
             &a,
@@ -1135,7 +1255,15 @@ mod tests {
         );
         // Day 2: the owner seals with the keeper, the keeper is online and silent.
         let (cipher, digest) = seal_orders(&[Order::Produce { turns: 2 }], &[33u8; 32]);
-        let copy = keeper_copy(&A, &public_key_hex(&K), &enc_public_hex(&K), &cipher, &[33u8; 32]).unwrap();
+        let copy = keeper_copy(
+            &ek(&A, &a),
+            &public_key_hex(&A),
+            &public_key_hex(&K),
+            &ep(&K, &a),
+            &cipher,
+            &[33u8; 32],
+        )
+        .unwrap();
         log.push(entry(
             &a,
             &A,
@@ -1184,7 +1312,7 @@ mod tests {
             Body::Join {
                 name: "E".into(),
                 focus: vec![],
-                enc: Some(enc_public_hex(&B)),
+                enc: Some(enc_public_hex(&enc_key(&B, &a1.world_id()))),
             },
             2,
         ));
@@ -1282,5 +1410,69 @@ mod tests {
                 assert_eq!(needs.len(), r.issues.len(), "{}: {:?}", r.name, r.issues);
             }
         }
+    }
+
+    #[test]
+    fn group_messages_open_for_members_and_with_the_archive() {
+        let a = age2();
+        let (ka, kb, kk) = (public_key_hex(&A), public_key_hex(&B), public_key_hex(&K));
+        let members = vec![(kb.clone(), ep(&B, &a)), (kk.clone(), ep(&K, &a))];
+        let (cipher, wraps) = seal_message(&ek(&A, &a), &ka, &ep(&A, &a), &members, "north at dawn").unwrap();
+        let to = vec![kb.clone(), kk.clone()];
+        for (s, k) in [(&A, &ka), (&B, &kb), (&K, &kk)] {
+            assert_eq!(
+                open_message(&ek(s, &a), k, &ka, &ep(&A, &a), &to, &cipher, &wraps).as_deref(),
+                Some("north at dawn")
+            );
+        }
+        // An outsider can't, even claiming to be a member.
+        assert!(open_message(&ek(&[9u8; 32], &a), &kb, &ka, &ep(&A, &a), &to, &cipher, &wraps).is_none());
+
+        // In the log: the fold keeps it; a disclosure is accepted only if it matches the Join.
+        let mut log = base2(&a);
+        log.push(entry(
+            &a,
+            &A,
+            Body::Whisper {
+                to: to.clone(),
+                cipher,
+                wraps,
+            },
+            50,
+        ));
+        log.push(entry(
+            &a,
+            &B,
+            Body::Disclose {
+                enc: hex::encode(ek(&B, &a)),
+            },
+            60,
+        ));
+        log.push(entry(
+            &a,
+            &K,
+            Body::Disclose {
+                enc: hex::encode([1u8; 32]),
+            },
+            61,
+        ));
+        let f = fold(&a, &log, 70);
+        assert!(f.rejected.is_empty(), "{:?}", f.rejected);
+        assert_eq!(f.said[0].group, to);
+        assert_eq!(f.disclosed.len(), 1);
+        // Anyone can now open it, as B.
+        let s = &f.said[0];
+        let opened = open_message(
+            &f.disclosed[&kb],
+            &kb,
+            &ka,
+            &f.encs[&ka],
+            &s.group,
+            s.cipher.as_ref().unwrap(),
+            &s.wraps,
+        );
+        assert_eq!(opened.as_deref(), Some("north at dawn"));
+        // Keys differ per age.
+        assert_ne!(enc_key(&A, "one"), enc_key(&A, "two"));
     }
 }

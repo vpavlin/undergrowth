@@ -118,8 +118,9 @@ pub fn main(args: Vec<String>) {
         }
         "say" => {
             let mut net = session(&a);
-            let to = a.get("to").filter(|t| *t != "all").map(|t| {
-                let snap = net.snapshot();
+            // --to NAME[,NAME...]: privately to one player or a group (rules-2 ages).
+            let snap = net.snapshot();
+            let key_of = |t: &str| -> String {
                 snap["net"]["players"]
                     .as_array()
                     .and_then(|ps| {
@@ -128,7 +129,18 @@ pub fn main(args: Vec<String>) {
                     })
                     .and_then(|p| p["key"].as_str().map(String::from))
                     .unwrap_or_else(|| die(&format!("no player named {t}")))
-            });
+            };
+            let to: Vec<String> = a
+                .get("to")
+                .filter(|t| *t != "all")
+                .map(|t| {
+                    t.split(',')
+                        .map(str::trim)
+                        .filter(|t| !t.is_empty())
+                        .map(key_of)
+                        .collect()
+                })
+                .unwrap_or_default();
             net.say(to, a.need("text")).unwrap_or_else(|e| die(&e));
             println!("Said.");
         }
@@ -488,10 +500,17 @@ fn render(snap: &Value, with_rules: bool) -> String {
         .unwrap_or_default();
     if !said.is_empty() {
         line(String::new());
-        line("TABLE TALK (newest first; messages are public in the test flight)".into());
+        line("TALK (newest first; 🔒 = private to the people named, opened with the archive when the age ends; @Name mentions)".into());
         for m in said {
             line(format!(
-                "  {}{}: {}",
+                "  {}{}{}: {}",
+                if m["private"] == true {
+                    "🔒 "
+                } else if m["mention"] == true {
+                    "@ "
+                } else {
+                    ""
+                },
                 s(&m["from"]),
                 if m["to"].is_null() {
                     String::new()

@@ -313,6 +313,12 @@ pub struct NetState {
     /// Days whose reveal we already published (to the hub or, failing that, to peers).
     #[serde(default)]
     pub revealed: Vec<u32>,
+    /// Talk up to this slot has been seen (unread counts).
+    #[serde(default)]
+    pub read_slot: u64,
+    /// Our enc secret was published when the age ended (opens our private talk).
+    #[serde(default)]
+    pub disclosed: bool,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -564,6 +570,11 @@ impl<L: WorldLog> Net<L> {
         f.players.get(&self.identity.public_key()).copied()
     }
 
+    /// Our X25519 secret for this age.
+    fn enc(&self, age: &AgeConfig) -> [u8; 32] {
+        enc_key(&self.identity.secret_bytes(), &age.world_id())
+    }
+
     fn sign(&self, age: &AgeConfig, body: Body) -> Entry {
         sign(&age.world_id(), body, &self.identity.secret_bytes())
     }
@@ -583,7 +594,7 @@ impl<L: WorldLog> Net<L> {
         if f.players.len() >= age.max_players {
             return Err("This age is full.".into());
         }
-        let enc = (age.rules_level() >= 2).then(|| enc_public_hex(&self.identity.secret_bytes()));
+        let enc = (age.rules_level() >= 2).then(|| enc_public_hex(&self.enc(&age)));
         let e = self.sign(
             &age,
             Body::Join {
@@ -595,23 +606,43 @@ impl<L: WorldLog> Net<L> {
         self.log.append(&e)
     }
 
-    pub fn say(&mut self, to: Option<String>, text: &str) -> Result<(), String> {
+    /// Talk: to everyone (`to` empty) or privately to one player or a group.
+    pub fn say(&mut self, to: Vec<String>, text: &str) -> Result<(), String> {
         let text = text.trim();
         if text.is_empty() {
             return Err("Say something.".into());
         }
         let age = self.log.age()?;
         let text: String = text.chars().take(MAX_SAY).collect();
-        // rules-2: a message to one player is private (ADR-0026).
-        let body = match to {
-            Some(to) if age.rules_level() >= 2 => {
-                let (_, f, _) = self.current()?;
-                let enc = f.encs.get(&to).ok_or("That player has no key for private messages.")?;
-                let cipher = seal_whisper(&self.identity.secret_bytes(), &to, enc, &text)
-                    .ok_or("Could not encrypt the message.")?;
-                Body::Whisper { to, cipher }
+        let me = self.identity.public_key();
+        let mut to: Vec<String> = to.into_iter().filter(|k| *k != me).collect();
+        to.sort();
+        to.dedup();
+        // rules-2: messages to players are private (ADR-0026); rules-1 keeps the old public addressed message.
+        let body = if to.is_empty() {
+            Body::Say { to: None, text }
+        } else if age.rules_level() >= 2 {
+            if to.len() > MAX_GROUP {
+                return Err(format!("A group can have at most {MAX_GROUP} other players."));
             }
-            to => Body::Say { to, text },
+            let (_, f, _) = self.current()?;
+            let members = to
+                .iter()
+                .map(|k| {
+                    f.encs
+                        .get(k)
+                        .map(|e| (k.clone(), e.clone()))
+                        .ok_or("A player in this group has no key for private messages.")
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let enc = self.enc(&age);
+            let (cipher, wraps) = seal_message(&enc, &me, &enc_public_hex(&enc), &members, &text)
+                .ok_or("Could not encrypt the message.")?;
+            Body::Whisper { to, cipher, wraps }
+        } else if to.len() == 1 {
+            Body::Say { to: to.pop(), text }
+        } else {
+            return Err("Group messages need an age with rules-2.".into());
         };
         let e = self.sign(&age, body);
         self.log.append(&e)
@@ -658,10 +689,10 @@ impl<L: WorldLog> Net<L> {
         let key = random_secret();
         let (cipher, digest) = seal_orders(&self.state.pending, &key);
         let keepers = if age.rules_level() >= 2 {
-            let secret = self.identity.secret_bytes();
+            let (enc, me) = (self.enc(&age), self.identity.public_key());
             self.keepers_with_enc(&f)
                 .iter()
-                .filter_map(|(k, enc)| keeper_copy(&secret, k, enc, &cipher, &key))
+                .filter_map(|(k, kenc)| keeper_copy(&enc, &me, k, kenc, &cipher, &key))
                 .collect()
         } else {
             Vec::new()
@@ -774,9 +805,52 @@ impl<L: WorldLog> Net<L> {
     }
 
     /// Reveal yesterday's commit when its reveal window is open. Returns the day revealed.
+    /// Mark all talk so far as read.
+    pub fn mark_read(&mut self) -> Result<(), String> {
+        let (_, f, _) = self.current()?;
+        self.state.read_slot = f
+            .said
+            .iter()
+            .map(|s| s.slot)
+            .max()
+            .unwrap_or(0)
+            .max(self.state.read_slot);
+        Ok(())
+    }
+
+    /// When the age is over, publish our enc secret for it: our private talk
+    /// opens with the archive (ADR-0016, ADR-0026).
+    fn disclose_if_over(&mut self, age: &AgeConfig, now: u64) -> Result<(), String> {
+        if self.state.disclosed || age.rules_level() < 2 {
+            return Ok(());
+        }
+        let over = now >= age.end_slot() || {
+            let (_, f, _) = self.current()?;
+            f.world.outcome.is_some() && f.players.contains_key(&self.identity.public_key())
+        };
+        if !over {
+            return Ok(());
+        }
+        let (_, f, _) = self.current()?;
+        if !f.players.contains_key(&self.identity.public_key()) {
+            self.state.disclosed = true;
+            return Ok(());
+        }
+        let e = self.sign(
+            age,
+            Body::Disclose {
+                enc: hex::encode(self.enc(age)),
+            },
+        );
+        self.log.append(&e)?;
+        self.state.disclosed = true;
+        Ok(())
+    }
+
     pub fn tick(&mut self) -> Result<Option<u32>, String> {
         let age = self.log.age()?;
         let now = self.log.now_slot()?;
+        self.disclose_if_over(&age, now)?;
         let Some(Phase::Reveal { day }) = age.phase(now) else {
             return Ok(None);
         };
@@ -825,7 +899,7 @@ impl<L: WorldLog> Net<L> {
     pub fn keep_seals(&mut self, age: &AgeConfig, log: &[Logged], day: u32) -> Result<usize, String> {
         let wid = age.world_id();
         let me = self.identity.public_key();
-        let secret = self.identity.secret_bytes();
+        let my_enc = self.enc(age);
         let mut posted = 0;
         for (owner, cipher, digest, copy) in wards_commits(age, log, day, &me) {
             let opened = log.iter().any(|l| {
@@ -847,7 +921,7 @@ impl<L: WorldLog> Net<L> {
                 _ => None,
             });
             let key = enc
-                .and_then(|enc| open_keeper_copy(&secret, &owner, &enc, &cipher, &copy))
+                .and_then(|enc| open_keeper_copy(&my_enc, &me, &owner, &enc, &cipher, &copy))
                 .filter(|k| open_orders(&cipher, &digest, k).is_some());
             let body = match key {
                 Some(key) => Body::Reveal {
@@ -939,46 +1013,84 @@ impl<L: WorldLog> Net<L> {
         chronicle.reverse();
         chronicle.truncate(40);
         let name_of = |id: Option<CommunityId>| id.and_then(|i| f.world.communities.get(&i)).map(|c| c.name.clone());
-        let mut said: Vec<Value> = f
-            .said
-            .iter()
-            .filter(|s| s.to.is_none() || s.to.as_deref() == Some(me_key.as_str()) || s.from_key == me_key)
-            .map(|s| {
-                let to_name =
-                    s.to.as_ref()
-                        .and_then(|k| f.players.get(k).copied())
-                        .and_then(|i| name_of(Some(i)));
-                let text = match &s.cipher {
-                    None => s.text.clone(),
-                    Some(c) => {
-                        let other = if s.from_key == me_key {
-                            s.to.clone().unwrap_or_default()
-                        } else {
-                            s.from_key.clone()
-                        };
-                        f.encs
-                            .get(&other)
-                            .and_then(|enc| {
-                                open_whisper(
-                                    &self.identity.secret_bytes(),
-                                    &s.from_key,
-                                    s.to.as_deref().unwrap_or(""),
-                                    enc,
-                                    c,
-                                )
-                            })
-                            .unwrap_or_else(|| "(sealed — could not open)".into())
+        let my_enc = self.enc(&age);
+        let my_name = me
+            .and_then(|id| f.world.communities.get(&id))
+            .map(|c| c.name.to_lowercase());
+        let (mut unread, mut unread_private, mut unread_mentions) = (0, 0, 0);
+        let mut said: Vec<Value> = Vec::new();
+        for s in &f.said {
+            let mine = s.from_key == me_key;
+            let member = mine || s.group.contains(&me_key);
+            // Public talk; (rules-1) messages addressed to me; private talk I'm in, or opened with the archive.
+            let (text, archived) = match &s.cipher {
+                None if s.to.is_none() || s.to.as_deref() == Some(me_key.as_str()) || mine => (s.text.clone(), false),
+                None => continue,
+                Some(c) => {
+                    let from_enc = f.encs.get(&s.from_key).cloned().unwrap_or_default();
+                    let opened = if member {
+                        open_message(&my_enc, &me_key, &s.from_key, &from_enc, &s.group, c, &s.wraps)
+                            .map(|t| (t, false))
+                    } else {
+                        std::iter::once(&s.from_key)
+                            .chain(s.group.iter())
+                            .find_map(|k| f.disclosed.get(k).map(|sec| (k, sec)))
+                            .and_then(|(k, sec)| open_message(sec, k, &s.from_key, &from_enc, &s.group, c, &s.wraps))
+                            .map(|t| (t, true))
+                    };
+                    match opened {
+                        Some(x) => x,
+                        None if member => ("(sealed — could not open)".into(), false),
+                        None => continue,
                     }
-                };
-                json!({
-                    "from": name_of(s.from).unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
-                    "to": if s.to.is_some() { to_name.or(Some("someone".into())) } else { None },
-                    "text": text, "mine": s.from_key == me_key, "private": s.cipher.is_some(),
+                }
+            };
+            let mention = !mine && my_name.as_ref().is_some_and(|n| mentions(&text, n));
+            let fresh = !mine && s.slot > self.state.read_slot;
+            if fresh {
+                unread += 1;
+                if s.cipher.is_some() && member {
+                    unread_private += 1;
+                }
+                if mention {
+                    unread_mentions += 1;
+                }
+            }
+            let names = |keys: &mut dyn Iterator<Item = &String>| {
+                keys.map(|k| {
+                    f.players
+                        .get(k)
+                        .and_then(|i| name_of(Some(*i)))
+                        .unwrap_or_else(|| fingerprint(k))
                 })
-            })
-            .collect();
+                .collect::<Vec<_>>()
+            };
+            let to_names = if s.cipher.is_some() {
+                names(&mut s.group.iter())
+            } else {
+                names(&mut s.to.iter())
+            };
+            // Conversation: the table, or the set of people in it (sender + recipients).
+            let conv = if s.cipher.is_some() {
+                let mut ks: Vec<&String> = s.group.iter().chain([&s.from_key]).collect();
+                ks.sort();
+                ks.dedup();
+                ks.iter().map(|k| &k[..8.min(k.len())]).collect::<Vec<_>>().join("+")
+            } else {
+                "table".to_string()
+            };
+            let mut people: Vec<String> = names(&mut s.group.iter().chain([&s.from_key]).filter(|k| **k != me_key));
+            people.sort();
+            said.push(json!({
+                "from": name_of(s.from).unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
+                "to": if to_names.is_empty() { None } else { Some(to_names.join(", ")) },
+                "text": text, "mine": mine, "private": s.cipher.is_some(), "archived": archived,
+                "mention": mention, "unread": fresh, "conv": conv, "people": people,
+                "group_keys": s.group.iter().chain([&s.from_key]).filter(|k| **k != me_key).collect::<Vec<_>>(),
+            }));
+        }
         said.reverse();
-        said.truncate(60);
+        said.truncate(150);
         let pending_turns: i64 = self.state.pending.iter().map(|o| o.turn_cost()).sum();
         let check = match me {
             Some(id) if f.world.outcome.is_none() => preview(&f.world, id, &self.state.pending),
@@ -1024,6 +1136,23 @@ impl<L: WorldLog> Net<L> {
                 "Press S to seal today's orders — or they're sealed automatically {}s before the window closes.", AUTO_SEAL_SECS)),
             _ => {}
         }
+        // Notices for talk: mentions first, then private messages (no counts: the key must stay stable).
+        let first = |pred: &dyn Fn(&Value) -> bool| {
+            said.iter()
+                .find(|m| m["unread"] == true && pred(m))
+                .map(|m| m["from"].as_str().unwrap_or("").to_string())
+        };
+        if let Some(who) = first(&|m| m["mention"] == true) {
+            advice.insert(
+                0,
+                json!({"level": "warn", "text": format!("{who} mentioned you at the table — open TALK (7).")}),
+            );
+        } else if let Some(who) = first(&|m| m["private"] == true) {
+            advice.insert(
+                0,
+                json!({"level": "tip", "text": format!("New private message from {who} — open TALK (7).")}),
+            );
+        }
         if keepers_on && me.is_some() && my_keepers.is_empty() && f.players.len() > 1 && phase_name == "orders" {
             advice.push(json!({"level": "tip", "text": "No keepers yet: if your Basecamp is off in the reveal window, your orders are lost. Pick a trusted player as keeper on Diplomacy (4)."}));
         }
@@ -1066,6 +1195,9 @@ impl<L: WorldLog> Net<L> {
                 "players": players,
                 "keepers_on": keepers_on,
                 "private_talk": keepers_on,
+                "unread": unread,
+                "unread_private": unread_private,
+                "unread_mentions": unread_mentions,
                 "delivery": self.log.gossip_status(),
                 "heard": self.log.heard_count(),
                 "hub_error": self.log.hub_error(),
@@ -1077,6 +1209,23 @@ impl<L: WorldLog> Net<L> {
             },
         })
     }
+}
+
+/// Does `text` mention a community called `name` (lower case)? `@word` where the
+/// word (3+ letters) is part of the name: "@lantern" mentions "The Lantern Co-op".
+pub fn mentions(text: &str, name: &str) -> bool {
+    let words: Vec<&str> = name
+        .split(|c: char| !c.is_alphanumeric())
+        .filter(|w| w.len() >= 3 && *w != "the")
+        .collect();
+    text.split('@').skip(1).any(|rest| {
+        let tag: String = rest
+            .chars()
+            .take_while(|c| c.is_alphanumeric())
+            .collect::<String>()
+            .to_lowercase();
+        tag.len() >= 3 && (words.contains(&tag.as_str()) || name.replace(' ', "").starts_with(&tag))
+    })
 }
 
 /// The commits of `day` that name `keeper` (the last valid commit per author,
@@ -1223,7 +1372,7 @@ mod tests {
         pb.join("Beta", vec![Focus::Weavers]).unwrap();
         assert!(pa.join("Again", vec![Focus::Growers]).is_err());
         assert_eq!(pa.snapshot()["net"]["status"], "player"); // joined before the start
-        pa.say(None, "hello table").unwrap();
+        pa.say(vec![], "hello table").unwrap();
         assert_eq!(pb.snapshot()["said"][0]["text"], "hello table");
 
         clock.store(1015, Ordering::SeqCst);
@@ -1304,7 +1453,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 2);
+        assert_eq!(age.rules_level(), 3);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {
@@ -1434,7 +1583,7 @@ mod tests {
         let bkey = b.identity.public_key();
 
         // A whisper: B reads it, C sees nothing of it, A sees their own.
-        a.say(Some(bkey.clone()), "meet me in Coldwater").unwrap();
+        a.say(vec![bkey.clone()], "meet me in Coldwater").unwrap();
         let sb = b.snapshot();
         assert_eq!(sb["said"][0]["text"], "meet me in Coldwater");
         assert_eq!(sb["said"][0]["private"], true);
@@ -1443,7 +1592,7 @@ mod tests {
 
         // The hub goes down for A: A still talks (over gossip) …
         a_down.store(true, Ordering::SeqCst);
-        a.say(None, "my hub is down").unwrap();
+        a.say(vec![], "my hub is down").unwrap();
         assert!(b.snapshot()["said"].to_string().contains("my hub is down"));
         assert!(a.snapshot()["net"]["hub_error"].is_string());
 
@@ -1461,6 +1610,74 @@ mod tests {
             .filter(|l| matches!(l.entry.body, Body::Commit { .. }))
             .count();
         assert_eq!(commits, 1);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn groups_mentions_unread_and_the_archive_opens_private_talk() {
+        let dir = std::env::temp_dir().join(format!("ug-net-groups-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"days": 2, "seed": 5, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mk = || {
+            let log = TestLog {
+                dir: dir.clone(),
+                clock: clock.clone(),
+            };
+            Net::open(log, Identity::new(), "x").unwrap()
+        };
+        let (mut a, mut b, mut c, mut d) = (mk(), mk(), mk(), mk());
+        a.join("Alpha", vec![Focus::Growers]).unwrap();
+        b.join("Beta Lanterns", vec![Focus::Weavers]).unwrap();
+        c.join("Gamma", vec![Focus::Makers]).unwrap();
+        d.join("Delta", vec![Focus::Makers]).unwrap();
+        let (bk, ck) = (b.identity.public_key(), c.identity.public_key());
+        a.say(
+            vec![bk.clone(), ck.clone()],
+            "@lanterns hold Coldwater, Gamma take the mill",
+        )
+        .unwrap();
+        a.say(vec![], "hello all").unwrap();
+
+        let sb = b.snapshot();
+        assert_eq!(sb["net"]["unread"], 2);
+        assert_eq!(sb["net"]["unread_private"], 1);
+        assert_eq!(sb["net"]["unread_mentions"], 1);
+        let group = sb["said"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|m| m["private"] == true)
+            .unwrap()
+            .clone();
+        assert_eq!(group["people"], json!(["Alpha", "Gamma"]));
+        assert!(group["text"].as_str().unwrap().contains("Coldwater"));
+        b.mark_read().unwrap();
+        assert_eq!(b.snapshot()["net"]["unread"], 0);
+        assert_eq!(c.snapshot()["net"]["unread_mentions"], 0);
+        // D is not in the group: sees only the public message.
+        assert!(!d.snapshot()["said"].to_string().contains("Coldwater"));
+
+        // The age ends: clients disclose their keys and the archive opens the group talk.
+        clock.store(age.end_slot() + 1, Ordering::SeqCst);
+        b.tick().unwrap();
+        let sd = d.snapshot();
+        let opened = sd["said"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|m| m["private"] == true)
+            .unwrap();
+        assert_eq!(opened["archived"], true);
+        assert!(opened["text"].as_str().unwrap().contains("Coldwater"));
+        assert!(mentions("ping @lantern", "the lantern co-op"));
+        assert!(!mentions("ping @la", "the lantern co-op"));
+        assert!(!mentions("lantern without at", "the lantern co-op"));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

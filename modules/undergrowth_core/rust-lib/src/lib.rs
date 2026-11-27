@@ -59,6 +59,9 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Seal today's pending orders into the world log (networked mode).
     fn seal_orders(&mut self) -> String;
 
+    /// Mark all table talk and private messages as read.
+    fn net_read(&mut self) -> String;
+
     /// Choose keepers (rules-2): `keys` = JSON array of player public keys. Applies from the next seal.
     fn set_keepers(&mut self, keys: String) -> String;
 
@@ -324,7 +327,12 @@ impl UndergrowthCoreModule for Core {
             return err("Open a world first.");
         };
         let v: serde_json::Value = serde_json::from_str(&spec).unwrap_or_default();
-        let to = v["to"].as_str().map(String::from);
+        // "to": null (everyone), one key, or a list of keys (a group).
+        let to: Vec<String> = match &v["to"] {
+            serde_json::Value::String(k) => vec![k.clone()],
+            serde_json::Value::Array(ks) => ks.iter().filter_map(|k| k.as_str().map(String::from)).collect(),
+            _ => Vec::new(),
+        };
         match n.say(to, v["text"].as_str().unwrap_or("")) {
             Ok(()) => self.publish(),
             Err(e) => err(e),
@@ -348,6 +356,20 @@ impl UndergrowthCoreModule for Core {
                     None => "Queued: your orders will be sealed as soon as the order window opens.".to_string(),
                 });
                 v.to_string()
+            }
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_read(&mut self) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else {
+            return err("You are not in a networked world.");
+        };
+        match n.mark_read() {
+            Ok(()) => {
+                self.save_net();
+                self.publish()
             }
             Err(e) => err(e),
         }

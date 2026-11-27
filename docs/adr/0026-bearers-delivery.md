@@ -25,10 +25,20 @@ commit/reveal windows are what keep the game fair.
   they are in the timestamped log. A client that hears one over Delivery that the log lacks
   **relays it to the log** (signatures make that safe), so a player who can reach peers but not
   the hub still gets their seal in. LEZ replaces the timestamping log later (ADR-0018 §1–3).
-- **Whispers (rules-2):** `Whisper{to, cipher}` — encrypted to the recipient's X25519 key from
-  their Join (static DH + per-message random nonce key), so only the two players can read it.
-  Recipients are visible; contents are not. In rules-2 ages, a message addressed to one player
-  is always a whisper; in rules-1 ages addressed messages stay public as before.
+- **Private messages and groups (rules-2):** `Whisper{to: [keys], cipher, wraps}` — the text is
+  encrypted once under a fresh key, which is wrapped for each recipient and for the sender
+  (static X25519 DH, bound to the ciphertext). Up to 12 recipients, so a group is just a
+  message to several players; conversations are the sets of people in them. Recipients are
+  visible; contents are not. In rules-1 ages addressed messages stay public as before.
+- **Encryption keys are per age:** derived from the identity secret *and the world id*, so a
+  player's key for one age says nothing about another.
+- **Private talk opens with the archive:** when the age ends each client publishes its enc
+  secret for that age (`Disclose{enc}`, checked against the player's Join), and anyone can read
+  every private message that player was in — in keeping with the open archive (ADR-0016).
+  The Talk page says so up front: for anything that must never be public, use another channel.
+- **Notifications:** unread talk, `@Name` mentions (any 3+ letter word of a community's name)
+  and private messages show as badges on TALK and a SPORE notice; pact offers to you badge
+  DIPLOMACY.
 - **Budget:** a player sends a handful of messages per game day (seal, reveal, talk), far under
   RLN's 100 per 10 minutes; no catch-up is broadcast — late joiners read the hub log (and, later,
   Storage snapshots).

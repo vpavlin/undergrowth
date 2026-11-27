@@ -4,6 +4,8 @@
 //! always produces the same next world and the same state root (ADR-0005,
 //! ADR-0006). No floats, no OS randomness, ordered collections only.
 
+#![recursion_limit = "256"]
+
 pub mod bots;
 pub mod config;
 pub mod content;
