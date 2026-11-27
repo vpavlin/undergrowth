@@ -130,11 +130,16 @@ Rectangle {
         })
     }
     // Every action: one in flight, both outcomes visible.
+    // Actions that go over the network say so at once (local edits answer instantly).
+    property string inFlight: ""
+    readonly property var networkActions: ({ seal_orders: "Sealing your orders…", net_say: "Sending…", net_join: "Joining the age…", net_open: "Opening the world…", set_keepers: "Updating keepers…" })
     function act(method, args, okMsg) {
-        if (root.busy) { say("Still working on the last action…", pal.amber); return }
+        if (root.busy) { say(root.inFlight ? root.networkActions[root.inFlight] || "Working…" : "Still working on the last action…", pal.amber); return }
         root.busy = true
+        if (root.networkActions[method]) { root.inFlight = method; say(root.networkActions[method], pal.dim) }
         callVia(method, args, function (raw) {
             root.busy = false
+            root.inFlight = ""
             var o = parse(raw)
             if (!o) { say("No answer from the game core — is undergrowth_core loaded?", pal.red); return }
             if (o.ok === false) { say(o.error || "That didn't work.", pal.red); return }
@@ -671,7 +676,7 @@ Rectangle {
                                     delegate: Btn { required property string modelData; label: modelData.toUpperCase(); c: root.pickedFocus.indexOf(modelData) >= 0 ? pal.magenta : pal.dim; onHit: root.toggleFocus(modelData) }
                                 }
                             }
-                            Btn { label: "JOIN THE AGE"; c: pal.green; onHit: root.joinWorld() }
+                            Btn { label: root.inFlight === "net_join" ? "JOINING…" : "JOIN THE AGE"; c: pal.green; enabledBtn: root.inFlight !== "net_join"; onHit: root.joinWorld() }
                         }
                         Rule { width: 640; c: pal.amber }
                         T { text: "AT THE TABLE"; color: pal.amber; font.bold: true; font.letterSpacing: 2 }
@@ -1316,7 +1321,7 @@ Rectangle {
                                 Keys.onReturnPressed: root.sayIt()
                                 Keys.onEscapePressed: root.forceActiveFocus()
                             }
-                            Btn { label: root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; onHit: root.sayIt() }
+                            Btn { label: root.inFlight === "net_say" ? "SENDING…" : root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; enabledBtn: root.inFlight !== "net_say"; onHit: root.sayIt() }
                         }
                         Flickable {
                             Layout.fillWidth: true
@@ -1421,7 +1426,7 @@ Rectangle {
                 T { text: root.misses > 3 ? "⚠ can't reach undergrowth_core" : (root.busy ? "… working" : "●"); color: root.misses > 3 ? pal.red : (root.busy ? pal.amber : pal.green); font.pixelSize: 12 }
                 T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–7 screens · ? help · E end day · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
                 Btn { visible: !!v && !v.outcome && !root.isNet; label: root.confirmEnd ? "CONFIRM END DAY" : "END DAY"; hint: "E"; c: root.confirmEnd ? pal.magenta : pal.red; onHit: root.endDay() }
-                Btn { visible: !!v && !v.outcome && root.isNet; label: root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders"; onHit: root.sealOrders() }
+                Btn { visible: !!v && !v.outcome && root.isNet; label: root.inFlight === "seal_orders" ? "SEALING…" : root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders" && root.inFlight !== "seal_orders"; onHit: root.sealOrders() }
                 Btn { visible: !!v && !!v.outcome; label: root.isNet ? "LEAVE WORLD" : "NEW AGE"; c: pal.green; onHit: root.act("abandon", [], "The world is cleared.") }
                 T { text: snap.engine ? "engine " + snap.engine : ""; color: pal.faint; font.pixelSize: 11 }
             }
