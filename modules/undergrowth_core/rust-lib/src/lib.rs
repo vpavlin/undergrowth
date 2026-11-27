@@ -310,6 +310,12 @@ impl UndergrowthCoreModule for Core {
     }
 
     fn snapshot(&mut self) -> String {
+        // The poll is what reads the network (every few seconds); clicks only use
+        // what we already know, so they never wait for the server.
+        self.load_net();
+        if let Some(n) = self.net.as_ref() {
+            let _ = n.refresh(std::time::Duration::from_secs(4));
+        }
         let mut v = self.snap();
         v["identity"] = serde_json::json!({
             "public_key": self.identity_obj().public_key(),

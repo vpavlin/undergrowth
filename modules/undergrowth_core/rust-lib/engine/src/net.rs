@@ -96,7 +96,17 @@ pub struct HttpLog {
     /// Entries already fetched, by file name.
     cache: Mutex<BTreeMap<String, Entry>>,
     age: Mutex<Option<AgeConfig>>,
+    /// Server clock minus ours (seconds), and when we last measured it.
+    clock: Mutex<Option<(std::time::Instant, i64)>>,
+    /// The last full read, reused for a moment: one click runs several reads in a row,
+    /// and each would otherwise be a round trip to the server.
+    listing: Mutex<Option<(std::time::Instant, Vec<Logged>)>>,
 }
+
+/// How long a log listing is reused (writes through this client refresh it at once).
+const LISTING_TTL: std::time::Duration = std::time::Duration::from_millis(1500);
+/// How often the server's clock offset is re-measured.
+const CLOCK_TTL: std::time::Duration = std::time::Duration::from_secs(60);
 
 #[derive(Deserialize)]
 struct Listing {
@@ -131,7 +141,58 @@ impl HttpLog {
                 .build(),
             cache: Mutex::new(BTreeMap::new()),
             age: Mutex::new(None),
+            clock: Mutex::new(None),
+            listing: Mutex::new(None),
         }
+    }
+
+    fn server_time(&self) -> Result<u64, String> {
+        let r = self
+            .agent
+            .head(&format!("{}/", self.base))
+            .call()
+            .map_err(|e| format!("could not reach the world server: {e}"))?;
+        let date = r.header("date").ok_or("the world server sent no time")?;
+        httpdate::parse_http_date(date)
+            .map_err(|e| format!("bad server time: {e}"))?
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .map_err(|e| e.to_string())
+    }
+
+    fn read_uncached(&self) -> Result<Vec<Logged>, String> {
+        let listing: Listing = match self.agent.get(&format!("{}/entries/?json", self.base)).call() {
+            Ok(r) => r.into_json().map_err(|e| format!("bad listing: {e}"))?,
+            // No entries folder yet: an empty log. Anything else means we can't see the log.
+            Err(ureq::Error::Status(404, _)) => Listing { paths: Vec::new() },
+            Err(e) => return Err(format!("could not reach the world server: {e}")),
+        };
+        let mut files: Vec<ListedFile> = listing
+            .paths
+            .into_iter()
+            .filter(|f| f.path_type == "File" && f.name.ends_with(".json"))
+            .collect();
+        files.sort_by(|a, b| (a.mtime, &a.name).cmp(&(b.mtime, &b.name)));
+        let mut out = Vec::with_capacity(files.len());
+        for f in files {
+            let cached = self.cache.lock().unwrap().get(&f.name).cloned();
+            let entry = match cached {
+                Some(e) => e,
+                None => {
+                    let Ok(resp) = self.get(&format!("{}/entries/{}", self.base, f.name)) else {
+                        continue;
+                    };
+                    let Ok(e) = resp.into_json::<Entry>() else { continue };
+                    self.cache.lock().unwrap().insert(f.name.clone(), e.clone());
+                    e
+                }
+            };
+            out.push(Logged {
+                slot: f.mtime / 1000,
+                entry,
+            });
+        }
+        Ok(out)
     }
 
     pub fn publish_age(&self, age: &AgeConfig) -> Result<(), String> {
@@ -174,38 +235,14 @@ impl WorldLog for HttpLog {
     }
 
     fn read(&self) -> Result<Vec<Logged>, String> {
-        let listing: Listing = match self.agent.get(&format!("{}/entries/?json", self.base)).call() {
-            Ok(r) => r.into_json().map_err(|e| format!("bad listing: {e}"))?,
-            // No entries folder yet: an empty log. Anything else means we can't see the log.
-            Err(ureq::Error::Status(404, _)) => Listing { paths: Vec::new() },
-            Err(e) => return Err(format!("could not reach the world server: {e}")),
-        };
-        let mut files: Vec<ListedFile> = listing
-            .paths
-            .into_iter()
-            .filter(|f| f.path_type == "File" && f.name.ends_with(".json"))
-            .collect();
-        files.sort_by(|a, b| (a.mtime, &a.name).cmp(&(b.mtime, &b.name)));
-        let mut out = Vec::with_capacity(files.len());
-        for f in files {
-            let cached = self.cache.lock().unwrap().get(&f.name).cloned();
-            let entry = match cached {
-                Some(e) => e,
-                None => {
-                    let Ok(resp) = self.get(&format!("{}/entries/{}", self.base, f.name)) else {
-                        continue;
-                    };
-                    let Ok(e) = resp.into_json::<Entry>() else { continue };
-                    self.cache.lock().unwrap().insert(f.name.clone(), e.clone());
-                    e
-                }
-            };
-            out.push(Logged {
-                slot: f.mtime / 1000,
-                entry,
-            });
+        if let Some((at, l)) = self.listing.lock().unwrap().as_ref() {
+            if at.elapsed() < LISTING_TTL {
+                return Ok(l.clone());
+            }
         }
-        Ok(out)
+        let l = self.read_uncached()?;
+        *self.listing.lock().unwrap() = Some((std::time::Instant::now(), l.clone()));
+        Ok(l)
     }
 
     fn append(&self, entry: &Entry) -> Result<(), String> {
@@ -215,21 +252,24 @@ impl WorldLog for HttpLog {
             &entry.key[..12.min(entry.key.len())],
             &hex::encode(sha2::Sha256::digest(&body))[..16]
         );
-        self.put(&format!("{}/entries/{}", self.base, name), &body)
+        let r = self.put(&format!("{}/entries/{}", self.base, name), &body);
+        // Our own write must show up at once.
+        *self.listing.lock().unwrap() = None;
+        r
     }
 
     fn now_slot(&self) -> Result<u64, String> {
-        let r = self
-            .agent
-            .head(&format!("{}/", self.base))
-            .call()
-            .map_err(|e| format!("could not reach the world server: {e}"))?;
-        let date = r.header("date").ok_or("the world server sent no time")?;
-        httpdate::parse_http_date(date)
-            .map_err(|e| format!("bad server time: {e}"))?
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .map_err(|e| e.to_string())
+        // The server's clock (it stamps the entries), measured once a minute and
+        // followed with ours in between — not a round trip on every call.
+        if let Some((at, offset)) = *self.clock.lock().unwrap() {
+            if at.elapsed() < CLOCK_TTL {
+                return Ok((unix_now() as i64 + offset).max(0) as u64);
+            }
+        }
+        let server = self.server_time()?;
+        let offset = server as i64 - unix_now() as i64;
+        *self.clock.lock().unwrap() = Some((std::time::Instant::now(), offset));
+        Ok(server)
     }
 }
 
@@ -374,7 +414,20 @@ pub struct Net<L: WorldLog> {
     /// The last fold and what it was computed from: the world only changes when the log
     /// grows or a day becomes foldable, so most polls reuse it (big worlds fold slowly).
     fold_cache: Mutex<Option<(FoldKey, Fold)>>,
+    /// The log as last read, with when and in which phase. Clicks work on this copy;
+    /// the network is read by `refresh` (the background poll), when a phase boundary
+    /// passes, and right after we write.
+    seen: Mutex<Option<Seen>>,
 }
+
+struct Seen {
+    at: std::time::Instant,
+    phase: Option<Phase>,
+    log: Vec<Logged>,
+}
+
+/// A log copy older than this is re-read even without a poll.
+const SEEN_STALE: std::time::Duration = std::time::Duration::from_secs(30);
 
 // ----------------------------------------------------------------- bearers
 
@@ -449,6 +502,20 @@ impl<L: WorldLog> Bearers<L> {
         r
     }
 
+    /// Add the talk heard over gossip (local — no network) to a copy of the log.
+    pub fn with_heard(&self, mut log: Vec<Logged>) -> Vec<Logged> {
+        self.pump(Some(&log));
+        let heard = self.heard.lock().unwrap();
+        let extra: Vec<Logged> = heard
+            .iter()
+            .filter(|h| matches!(h.entry.body, Body::Say { .. } | Body::Whisper { .. }))
+            .filter(|h| !log.iter().any(|l| l.entry.sig == h.entry.sig))
+            .cloned()
+            .collect();
+        log.extend(extra);
+        log
+    }
+
     /// Take in what gossip brought: verify, dedup, keep talk, relay the rest.
     fn pump(&self, hub_log: Option<&[Logged]>) {
         let Some(g) = &self.gossip else { return };
@@ -501,7 +568,7 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
 
     fn read(&self) -> Result<Vec<Logged>, String> {
         let fresh = self.note(self.hub.read());
-        let mut log = match fresh {
+        let log = match fresh {
             Ok(l) => {
                 let mut cache = self.cache.lock().unwrap();
                 let changed = cache.as_ref().map(|c| c.len()) != Some(l.len());
@@ -515,16 +582,7 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
             }
             Err(e) => self.cache.lock().unwrap().clone().ok_or(e)?,
         };
-        self.pump(Some(&log));
-        let heard = self.heard.lock().unwrap();
-        let extra: Vec<Logged> = heard
-            .iter()
-            .filter(|h| matches!(h.entry.body, Body::Say { .. } | Body::Whisper { .. }))
-            .filter(|h| !log.iter().any(|l| l.entry.sig == h.entry.sig))
-            .cloned()
-            .collect();
-        log.extend(extra);
-        Ok(log)
+        Ok(self.with_heard(log))
     }
 
     fn append(&self, e: &Entry) -> Result<(), String> {
@@ -603,13 +661,58 @@ impl<L: WorldLog> Net<L> {
             },
             identity,
             fold_cache: Mutex::new(None),
+            seen: Mutex::new(None),
         })
+    }
+
+    /// Re-read the log from the network if our copy is older than `max_age`.
+    pub fn refresh(&self, max_age: std::time::Duration) -> Result<(), String> {
+        if let Some(seen) = self.seen.lock().unwrap().as_ref() {
+            if seen.at.elapsed() < max_age {
+                return Ok(());
+            }
+        }
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        let log = self.log.read()?;
+        *self.seen.lock().unwrap() = Some(Seen {
+            at: std::time::Instant::now(),
+            phase: age.phase(now),
+            log,
+        });
+        Ok(())
+    }
+
+    /// The log as we know it: our copy, unless it is stale or a phase boundary has passed.
+    fn known_log(&self) -> Result<Vec<Logged>, String> {
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        if let Some(seen) = self.seen.lock().unwrap().as_ref() {
+            if seen.at.elapsed() < SEEN_STALE && seen.phase == age.phase(now) {
+                return Ok(self.log.with_heard(seen.log.clone()));
+            }
+        }
+        self.refresh(std::time::Duration::ZERO)?;
+        Ok(self
+            .seen
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|s| s.log.clone())
+            .unwrap_or_default())
+    }
+
+    /// Write an entry; the next look at the log re-reads it so our write shows.
+    fn post(&self, e: &Entry) -> Result<(), String> {
+        let r = self.log.append(e);
+        *self.seen.lock().unwrap() = None;
+        r
     }
 
     fn current(&self) -> Result<(AgeConfig, Fold, u64), String> {
         let age = self.log.age()?;
         let now = self.log.now_slot()?;
-        let log = self.log.read()?;
+        let log = self.known_log()?;
         // Days whose reveal window is over (the fold only advances when this grows).
         let foldable = (0..age.config.max_days)
             .take_while(|d| now >= age.fold_slot(*d))
@@ -672,7 +775,7 @@ impl<L: WorldLog> Net<L> {
                 enc,
             },
         );
-        self.log.append(&e)
+        self.post(&e)
     }
 
     /// Talk: to everyone (`to` empty) or privately to one player or a group.
@@ -714,7 +817,7 @@ impl<L: WorldLog> Net<L> {
             return Err("Group messages need an age with rules-2.".into());
         };
         let e = self.sign(&age, body);
-        self.log.append(&e)
+        self.post(&e)
     }
 
     pub fn set_orders(&mut self, orders: Vec<Order>) -> Result<(), String> {
@@ -780,7 +883,7 @@ impl<L: WorldLog> Net<L> {
         self.state.keys.insert(day, hex::encode(key));
         self.state.sealed = Some((day, self.state.pending.clone()));
         self.state.seal_when_open = false;
-        self.log.append(&e)?;
+        self.post(&e)?;
         Ok(day)
     }
 
@@ -911,7 +1014,7 @@ impl<L: WorldLog> Net<L> {
                 enc: hex::encode(self.enc(age)),
             },
         );
-        self.log.append(&e)?;
+        self.post(&e)?;
         self.state.disclosed = true;
         Ok(())
     }
@@ -926,7 +1029,7 @@ impl<L: WorldLog> Net<L> {
         let Some(target) = day.checked_sub(1) else {
             return Ok(None);
         };
-        let log = self.log.read()?;
+        let log = self.known_log()?;
         if age.rules_level() >= 2 {
             self.keep_seals(&age, &log, target)?;
         }
@@ -948,7 +1051,7 @@ impl<L: WorldLog> Net<L> {
                 owner: None,
             },
         );
-        let posted = self.log.append(&e);
+        let posted = self.post(&e);
         // Over Delivery a peer relays it; don't re-post every poll.
         if posted.is_ok() || self.log.gossip.is_some() {
             self.state.revealed.push(target);
@@ -1000,7 +1103,7 @@ impl<L: WorldLog> Net<L> {
                 },
                 None => Body::Unopenable { owner, day },
             };
-            self.log.append(&self.sign(age, body))?;
+            self.post(&self.sign(age, body))?;
             posted += 1;
         }
         Ok(posted)
@@ -1042,7 +1145,7 @@ impl<L: WorldLog> Net<L> {
                 }
             }
         };
-        let log = self.log.read().unwrap_or_default();
+        let log = self.known_log().unwrap_or_default();
         let keepers_on = age.rules_level() >= 2;
         // Wards: whose seals I keep (today's commits, and yesterday's while they're being revealed).
         let mut wards: Vec<String> = Vec::new();
