@@ -78,7 +78,7 @@ Rectangle {
         root.pollBusy = true
         callVia("snapshot", [], function (raw) {
             var o = parse(raw)
-            if (o && o.ok !== false) { root.snap = o; root.misses = 0; root.seedPlayers() } else { root.misses++ }
+            if (o && o.ok !== false) { root.snap = o; root.misses = 0 } else { root.misses++ }
             root.pollBusy = false
             if (root.pollAgain) { root.pollAgain = false; root.refresh() }
         })
@@ -170,7 +170,9 @@ Rectangle {
     }
 
     // ---------------------------------------------------------------- navigation
-    property int page: 1         // 1 overview … 6 codex
+    property int page: 1         // 1 overview … 6 codex, 7 talk
+    // Opening TALK puts the cursor in the input, so typing never hits the shortcuts.
+    onPageChanged: if (page === 7 && isNet) Qt.callLater(function () { talkInput.forceActiveFocus() })
     property int regionSel: 0
     property int issueSel: 0
     property int orderSel: 0
@@ -182,7 +184,8 @@ Rectangle {
         { n: 3, label: "ORDERS", c: pal.amber },
         { n: 4, label: "DIPLOMACY", c: pal.magenta },
         { n: 5, label: "CHRONICLE", c: pal.violet },
-        { n: 6, label: "CODEX", c: pal.dim }
+        { n: 6, label: "CODEX", c: pal.dim },
+        { n: 7, label: "TALK", c: pal.amber }
     ]
     function selRegion() { return v && v.regions.length ? v.regions[Math.min(root.regionSel, v.regions.length - 1)] : null }
     function selIssue() { var r = selRegion(); return r && r.issues.length ? r.issues[Math.min(root.issueSel, r.issues.length - 1)] : null }
@@ -222,9 +225,9 @@ Rectangle {
     Timer { id: leaveTimer; interval: 5000; onTriggered: root.confirmLeave = false }
 
     Keys.onPressed: function (e) {
-        if (newWorldName.activeFocus || netDir.activeFocus || netPlayers.activeFocus || netDay.activeFocus || joinDir.activeFocus || pubKeyField.activeFocus) return
+        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus) return
         var k = e.key
-        if (k >= Qt.Key_1 && k <= Qt.Key_6) { root.page = k - Qt.Key_0; e.accepted = true; return }
+        if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
         if (k === Qt.Key_Question || k === Qt.Key_F1) { root.page = 6; e.accepted = true; return }
         if (!v) { if (k === Qt.Key_Return || k === Qt.Key_Enter) { startWorld(); e.accepted = true } return }
         var up = k === Qt.Key_Up || k === Qt.Key_K, down = k === Qt.Key_Down || k === Qt.Key_J
@@ -489,51 +492,79 @@ Rectangle {
                         Btn { label: "BEGIN THE AGE"; hint: "ENTER"; c: pal.green; onHit: root.startWorld() }
                         Item { width: 1; height: 8 }
                         Rule { width: 640; c: pal.magenta }
-                        T { text: "OR PLAY WITH OTHERS · no server, everyone folds the same world log"; color: pal.magenta; font.bold: true; font.letterSpacing: 2 }
+                        T { text: "OR PLAY THE TEST FLIGHT · one shared world, everyone folds the same log"; color: pal.magenta; font.bold: true; font.letterSpacing: 2 }
+                        T { text: "world address (test flight server; later: the chain) ›"; color: pal.dim; font.pixelSize: 12 }
                         Row {
                             spacing: 10
-                            T { text: "your key ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter }
                             TextField {
-                                id: pubKeyField
-                                width: 600; readOnly: true; selectByMouse: true
-                                text: root.snap.identity ? root.snap.identity.public_key : ""
-                                color: pal.cyan; font.family: pal.mono; font.pixelSize: 12
-                                background: Rectangle { color: pal.panel2; border.color: pal.faint; border.width: 1 }
+                                id: worldAddr
+                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-1"
+                                color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
+                                background: Rectangle { color: pal.panel2; border.color: worldAddr.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
+                                Keys.onReturnPressed: root.act("net_open", [worldAddr.text], "World opened.")
+                                Keys.onEscapePressed: root.forceActiveFocus()
                             }
-                            T { text: root.snap.identity ? root.snap.identity.fingerprint : ""; color: pal.amber; anchors.verticalCenter: parent.verticalCenter; font.bold: true }
+                            Btn { label: "OPEN"; c: pal.magenta; onHit: root.act("net_open", [worldAddr.text], "World opened.") }
                         }
-                        Row {
-                            spacing: 24
-                            Column {
-                                spacing: 8
-                                T { text: "FOUND A WORLD"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
-                                T { text: "players, one per line:  name, Focus/Focus, public key"; color: pal.dim; font.pixelSize: 11 }
-                                TextArea {
-                                    id: netPlayers
-                                    width: 560; height: 90
-                                    color: pal.text; font.family: pal.mono; font.pixelSize: 12; wrapMode: TextEdit.NoWrap
-                                    // Not bound to polled state (a poll would wipe what the user typed):
-                                    // filled once with your own line, then it belongs to the user.
-                                    property bool seeded: false
-                                    background: Rectangle { color: pal.panel2; border.color: netPlayers.activeFocus ? pal.cyan : pal.faint; border.width: 1 }
+                        T { text: root.snap.identity ? "you are key " + root.snap.identity.fingerprint + " on this machine" : ""; color: pal.amber; font.pixelSize: 12 }
+                    }
+                }
+
+                // ---------- Lobby: in a networked world but not (yet) playing
+                Item {
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    visible: root.isNet && !v
+                    Column {
+                        spacing: 14
+                        T { text: root.net ? "▓▒░ " + root.net.age + " ░▒▓" : ""; color: pal.magenta; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2 }
+                        T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red }
+                        T {
+                            text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.net.starts_in) + ". Join now to be there from day 1."
+                                  : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.net.seconds_to_next_phase) + " left"
+                            color: pal.cyan; font.pixelSize: 15
+                        }
+                        T { text: root.net ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
+                        Rule { width: 640; c: pal.cyan }
+                        // joining
+                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world at the next day boundary (" + (root.net ? root.clock(root.net.phase === "waiting" ? root.net.starts_in : root.net.seconds_to_next_phase) : "") + " or so)."; color: pal.green; font.pixelSize: 14 }
+                        // visitor: join form
+                        Column {
+                            spacing: 10
+                            visible: !!root.net && root.net.status === "visitor"
+                            T { text: "FOUND YOUR COMMUNITY"; color: pal.green; font.bold: true; font.letterSpacing: 2 }
+                            Row {
+                                spacing: 10
+                                T { text: "name ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter }
+                                TextField {
+                                    id: joinName
+                                    width: 320; text: "The Lantern Co-op"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 14; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: joinName.activeFocus ? pal.green : pal.faint; border.width: 1 }
+                                    Keys.onReturnPressed: root.joinWorld()
+                                    Keys.onEscapePressed: root.forceActiveFocus()
                                 }
-                                Row {
-                                    spacing: 8
-                                    T { text: "log folder ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12 }
-                                    TextField { id: netDir; width: 260; text: "/tmp/undergrowth-world"; color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true; background: Rectangle { color: pal.panel2; border.color: netDir.activeFocus ? pal.cyan : pal.faint } }
-                                    T { text: "day (s) ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12 }
-                                    TextField { id: netDay; width: 80; text: "120"; color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true; background: Rectangle { color: pal.panel2; border.color: netDay.activeFocus ? pal.cyan : pal.faint } }
-                                }
-                                Btn { label: "FOUND THE WORLD"; c: pal.cyan; onHit: root.foundWorld() }
                             }
-                            Column {
-                                spacing: 8
-                                T { text: "JOIN A WORLD"; color: pal.green; font.bold: true; font.letterSpacing: 2 }
-                                T { text: "the founder adds your key, then you open the log"; color: pal.dim; font.pixelSize: 11 }
-                                TextField { id: joinDir; width: 300; text: "/tmp/undergrowth-world"; color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true; background: Rectangle { color: pal.panel2; border.color: joinDir.activeFocus ? pal.green : pal.faint } }
-                                Btn { label: "JOIN"; c: pal.green; onHit: root.act("net_join", [joinDir.text], "Joined. Plan, then SEAL ORDERS [S] before the window closes.") }
+                            Flow {
+                                width: 760; spacing: 8
+                                Repeater {
+                                    model: root.focuses
+                                    delegate: Btn { required property string modelData; label: modelData.toUpperCase(); c: root.pickedFocus.indexOf(modelData) >= 0 ? pal.magenta : pal.dim; onHit: root.toggleFocus(modelData) }
+                                }
+                            }
+                            Btn { label: "JOIN THE AGE"; c: pal.green; onHit: root.joinWorld() }
+                        }
+                        Rule { width: 640; c: pal.amber }
+                        T { text: "AT THE TABLE"; color: pal.amber; font.bold: true; font.letterSpacing: 2 }
+                        Flow {
+                            width: 760; spacing: 16
+                            Repeater {
+                                model: root.net ? root.net.players : []
+                                delegate: T { required property var modelData; text: "● " + modelData.name + "  " + modelData.fingerprint; color: modelData.me ? pal.cyan : pal.text; font.pixelSize: 12 }
                             }
                         }
+                        T { visible: !!root.net && root.net.players.length === 0; text: "Nobody yet. Be the first."; color: pal.dim; font.pixelSize: 12 }
+                        Btn { label: "BACK"; c: pal.dim; onHit: root.act("abandon", [], "") }
                     }
                 }
 
@@ -1011,6 +1042,55 @@ Rectangle {
                     }
                 }
 
+                // ---------- Talk
+                Panel {
+                    anchors.fill: parent
+                    anchors.margins: 20
+                    visible: !!v && root.page === 7
+                    title: root.isNet ? "TABLE TALK · public in the test flight" : "TABLE TALK · only in shared worlds"
+                    accent: pal.amber
+                    ColumnLayout {
+                        anchors.fill: parent
+                        spacing: 10
+                        RowLayout {
+                            Layout.fillWidth: true
+                            visible: root.isNet
+                            spacing: 10
+                            TextField {
+                                id: talkInput
+                                Layout.fillWidth: true
+                                placeholderText: "say something to the table…"
+                                color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
+                                background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? pal.amber : pal.faint; border.width: 1 }
+                                Keys.onReturnPressed: root.sayIt()
+                                Keys.onEscapePressed: root.forceActiveFocus()
+                            }
+                            Btn { label: "SAY"; c: pal.amber; onHit: root.sayIt() }
+                        }
+                        Flickable {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            contentHeight: talkCol.height
+                            clip: true
+                            Column {
+                                id: talkCol
+                                width: parent.width
+                                spacing: 6
+                                T { visible: !snap.said || snap.said.length === 0; text: "Silence at the table."; color: pal.dim }
+                                Repeater {
+                                    model: snap.said || []
+                                    delegate: T {
+                                        required property var modelData
+                                        width: talkCol.width; wrapMode: Text.WordWrap; font.pixelSize: 13
+                                        text: modelData.from + (modelData.to ? " → " + modelData.to : "") + ":  " + modelData.text
+                                        color: modelData.mine ? pal.cyan : pal.text
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
                 // ---------- Codex
                 Panel {
                     anchors.fill: parent
@@ -1028,7 +1108,7 @@ Rectangle {
                             wrapMode: Text.WordWrap
                             lineHeight: 1.25
                             text: [
-                                "KEYS   1–6 screens · ? codex · E end day (twice) · P produce · G gather · L lie low · X trade",
+                                "KEYS   1–7 screens (7 = table talk) · ? codex · E end day (twice) · P produce · G gather · L lie low · X trade",
                                 "       REGIONS: ↑↓ region · ←→ issue · T tackle · R recruit · C campaign the strongest house",
                                 "       ORDERS: ↑↓ select · + / − turns · DEL remove      DIPLOMACY: ↑↓ community",
                                 "",
@@ -1067,7 +1147,7 @@ Rectangle {
                 anchors.rightMargin: 12
                 spacing: 16
                 T { text: root.misses > 3 ? "⚠ can't reach undergrowth_core" : (root.busy ? "… working" : "●"); color: root.misses > 3 ? pal.red : (root.busy ? pal.amber : pal.green); font.pixelSize: 12 }
-                T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–6 screens · ? help · E end day · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
+                T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–7 screens · ? help · E end day · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
                 Btn { visible: !!v && !v.outcome && !root.isNet; label: root.confirmEnd ? "CONFIRM END DAY" : "END DAY"; hint: "E"; c: root.confirmEnd ? pal.magenta : pal.red; onHit: root.endDay() }
                 Btn { visible: !!v && !v.outcome && root.isNet; label: root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders"; onHit: root.sealOrders() }
                 Btn { visible: !!v && !!v.outcome; label: root.isNet ? "LEAVE WORLD" : "NEW AGE"; c: pal.green; onHit: root.act("abandon", [], "The world is cleared.") }
@@ -1084,23 +1164,14 @@ Rectangle {
         else { if (a.length >= 2) a.shift(); a.push(f) }
         root.pickedFocus = a
     }
-    function seedPlayers() {
-        if (netPlayers.seeded || netPlayers.activeFocus || !root.snap.identity) return
-        netPlayers.seeded = true
-        if (netPlayers.text === "") netPlayers.text = (newWorldName.text || "Me") + ", " + root.pickedFocus.join("/") + ", " + root.snap.identity.public_key
+    function joinWorld() {
+        if (root.pickedFocus.length === 0) { say("Pick one or two focuses.", pal.red); return }
+        act("net_join", [JSON.stringify({ name: joinName.text, focus: root.pickedFocus })], "Joined! You enter the world at the next day boundary.")
     }
-    function foundWorld() {
-        var players = [], lines = netPlayers.text.split(/\r\n|\r|\n|\u2029/)
-        for (var i = 0; i < lines.length; i++) {
-            var l = lines[i].trim(); if (!l) continue
-            var parts = l.split(",").map(function (x) { return x.trim() })
-            if (parts.length < 3) { say("Line " + (i + 1) + ": use  name, Focus/Focus, key", pal.red); return }
-            players.push({ name: parts[0], focus: parts[1].split("/").filter(function (f) { return root.focuses.indexOf(f) >= 0 }), key: parts[2] })
-        }
-        var day = parseInt(netDay.text) || 120
-        var spec = { log_dir: netDir.text, players: players, npcs: 3, days: 30, day_secs: day, reveal_secs: Math.max(10, Math.round(day / 6)), start_in_secs: 0 }
-        root.page = 1
-        act("net_create", [JSON.stringify(spec)], "World founded. Share the log folder; others JOIN with it.")
+    function sayIt() {
+        var t = talkInput.text.trim(); if (!t) return
+        act("net_say", [JSON.stringify({ to: null, text: t })], "Said.")
+        talkInput.text = ""
     }
     function startWorld() {
         var spec = { name: newWorldName.text, focus: root.pickedFocus.length ? root.pickedFocus : ["Weavers"], days: 40, regions: 5, communities: 8 }

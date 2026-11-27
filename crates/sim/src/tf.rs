@@ -3,7 +3,7 @@
 //!
 //!   ug-sim tf key     --id FILE
 //!   ug-sim tf join    --world URL --id FILE --name NAME --focus Growers,Envoys
-//!   ug-sim tf brief   --world URL --id FILE        (also reveals yesterday's orders when due)
+//!   ug-sim tf brief   --world URL --id FILE [--rules]   (also reveals yesterday's orders when due)
 //!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
@@ -137,7 +137,7 @@ pub fn main(args: Vec<String>) {
                 println!("(revealed your orders for day {})", d + 1);
             }
             save(&a, &net);
-            print!("{}", render(&net.snapshot()));
+            print!("{}", render(&net.snapshot(), a.get("rules").is_some()));
         }
         "status" => {
             let net = Net::open(open_source(a.need("world")), Identity::new(), a.need("world")).unwrap_or_else(|e| die(&e));
@@ -189,7 +189,7 @@ fn s(v: &Value) -> String {
 }
 
 /// Text briefing from a networked snapshot.
-fn render(snap: &Value) -> String {
+fn render(snap: &Value, with_rules: bool) -> String {
     let mut o = String::new();
     let mut line = |t: String| {
         o.push_str(&t);
@@ -299,7 +299,10 @@ fn render(snap: &Value) -> String {
             line(format!("  {}{}: {}", s(&m["from"]), if m["to"].is_null() { String::new() } else { format!(" → {}", s(&m["to"])) }, s(&m["text"])));
         }
     }
-    if !snap["view"].is_null() {
+    if !with_rules {
+        line(String::new());
+        line("(rules and the order format: add --rules)".into());
+    } else {
         line(String::new());
         line(crate::step::rules(&ug_engine::Config::default()).replace(
             "  • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text \"...\"",

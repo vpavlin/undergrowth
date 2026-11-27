@@ -45,11 +45,16 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// This client's player identity: {"public_key", "fingerprint"}. Created on first use.
     fn identity(&mut self) -> String;
 
-    /// Found a networked world. `spec` = {"log_dir", "players": [{"name","focus","key"}], "npcs", "days", "day_secs", "reveal_secs", "start_in_secs", "seed"}.
-    fn net_create(&mut self, spec: String) -> String;
+    /// Open a networked world (an age): an http(s) URL of a test-flight server, or a folder.
+    /// You start as a visitor; `net_join` registers your community.
+    fn net_open(&mut self, source: String) -> String;
 
-    /// Join the networked world whose log lives in `log_dir` (your key must be in its genesis).
-    fn net_join(&mut self, log_dir: String) -> String;
+    /// Register your community in the open world: `spec` = {"name", "focus": [..]}.
+    /// You enter at the next day boundary (or at the start).
+    fn net_join(&mut self, spec: String) -> String;
+
+    /// Say something at the table: `spec` = {"to": public key or null, "text"}. Public in test flights.
+    fn net_say(&mut self, spec: String) -> String;
 
     /// Seal today's pending orders into the world log (networked mode).
     fn seal_orders(&mut self) -> String;
@@ -70,11 +75,11 @@ use ug_engine::practice;
 struct Core {
     practice: practice::Practice,
     dir: String,
-    net: Option<Net<DirLog>>,
+    net: Option<Net<Box<dyn WorldLog + Send>>>,
     net_loaded: bool,
 }
 
-use ug_engine::net::{read_identity, DirLog, Identity, Net, NetState, WorldLog};
+use ug_engine::net::{open_source, read_identity, Identity, Net, NetState, WorldLog};
 
 impl Core {
     fn base(&self) -> std::path::PathBuf {
@@ -96,7 +101,7 @@ impl Core {
             .ok()
             .and_then(|s| serde_json::from_str(&s).ok());
         if let Some(st) = saved {
-            if let Ok(mut n) = Net::join(DirLog::new(&st.log_dir), self.identity_obj(), &st.log_dir) {
+            if let Ok(mut n) = Net::open(open_source(&st.source), self.identity_obj(), &st.source) {
                 n.state = st;
                 self.net = Some(n);
             }
@@ -247,32 +252,43 @@ impl UndergrowthCoreModule for Core {
         serde_json::json!({ "ok": true, "public_key": id.public_key(), "fingerprint": id.fingerprint() }).to_string()
     }
 
-    fn net_create(&mut self, spec: String) -> String {
-        let mut run = || -> Result<(), String> {
-            let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| format!("bad world spec: {e}"))?;
-            let dir = v["log_dir"].as_str().filter(|s| !s.is_empty()).ok_or("Choose a folder for the world log.")?.to_string();
-            let now = DirLog::new(&dir).now_slot();
-            let g = ug_engine::net::genesis_from_spec(&v, now)?;
-            DirLog::new(&dir).create(&g)?;
-            self.net = Some(Net::join(DirLog::new(&dir), self.identity_obj(), &dir)?);
-            self.net_loaded = true;
-            self.save_net();
-            Ok(())
-        };
-        match run() {
-            Ok(()) => self.publish(),
-            Err(e) => err(e),
+    fn net_open(&mut self, source: String) -> String {
+        let source = source.trim().to_string();
+        if source.is_empty() {
+            return err("Enter the world's address.");
         }
-    }
-
-    fn net_join(&mut self, log_dir: String) -> String {
-        match Net::join(DirLog::new(&log_dir), self.identity_obj(), &log_dir) {
+        match Net::open(open_source(&source), self.identity_obj(), &source) {
             Ok(n) => {
                 self.net = Some(n);
                 self.net_loaded = true;
                 self.save_net();
                 self.publish()
             }
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_join(&mut self, spec: String) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else { return err("Open a world first.") };
+        let run = |n: &mut Net<Box<dyn WorldLog + Send>>| -> Result<(), String> {
+            let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| format!("bad join spec: {e}"))?;
+            let focus: Vec<Focus> = serde_json::from_value(v["focus"].clone()).map_err(|e| format!("focus: {e}"))?;
+            n.join(v["name"].as_str().unwrap_or(""), focus)
+        };
+        match run(n) {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_say(&mut self, spec: String) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else { return err("Open a world first.") };
+        let v: serde_json::Value = serde_json::from_str(&spec).unwrap_or_default();
+        let to = v["to"].as_str().map(String::from);
+        match n.say(to, v["text"].as_str().unwrap_or("")) {
+            Ok(()) => self.publish(),
             Err(e) => err(e),
         }
     }
