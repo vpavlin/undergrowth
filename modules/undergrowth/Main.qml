@@ -560,7 +560,7 @@ Rectangle {
                             TextField {
                                 id: worldAddr
                                 cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: worldAddr.activeFocus }
-                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-1"
+                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-3"
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: worldAddr.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
                                 Keys.onReturnPressed: root.act("net_open", [worldAddr.text], "World opened.")
