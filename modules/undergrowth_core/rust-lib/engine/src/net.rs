@@ -166,9 +166,11 @@ impl WorldLog for HttpLog {
     }
 
     fn read(&self) -> Result<Vec<Logged>, String> {
-        let listing: Listing = match self.get(&format!("{}/entries/?json", self.base)) {
+        let listing: Listing = match self.agent.get(&format!("{}/entries/?json", self.base)).call() {
             Ok(r) => r.into_json().map_err(|e| format!("bad listing: {e}"))?,
-            Err(_) => Listing { paths: Vec::new() }, // no entries yet
+            // No entries folder yet: an empty log. Anything else means we can't see the log.
+            Err(ureq::Error::Status(404, _)) => Listing { paths: Vec::new() },
+            Err(e) => return Err(format!("could not reach the world server: {e}")),
         };
         let mut files: Vec<ListedFile> = listing
             .paths
@@ -308,15 +310,200 @@ pub struct NetState {
     /// rules-2: players (keys) who get a copy of my one-time key (ADR-0025).
     #[serde(default)]
     pub keepers: Vec<String>,
+    /// Days whose reveal we already published (to the hub or, failing that, to peers).
+    #[serde(default)]
+    pub revealed: Vec<u32>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
 pub const AUTO_SEAL_SECS: u64 = 45;
 
 pub struct Net<L: WorldLog> {
-    pub log: L,
+    pub log: Bearers<L>,
     pub state: NetState,
     pub identity: Identity,
+}
+
+// ----------------------------------------------------------------- bearers
+
+/// A second bearer for entries, e.g. Logos Delivery (ADR-0026). Best effort:
+/// publishing never fails loudly, receiving is a drain of what arrived.
+pub trait Gossip: Send {
+    fn publish(&self, e: &Entry);
+    fn drain(&self) -> Vec<Entry>;
+    /// Short human status ("connected", "starting", "off: …").
+    fn status(&self) -> String;
+}
+
+/// Most entries heard over gossip kept in memory.
+pub const MAX_HEARD: usize = 4000;
+
+/// The hub log plus gossip, seen as one log (ADR-0026):
+/// * the age config is cached (it never changes) and the last good read is
+///   reused while the hub is unreachable;
+/// * every append goes to the hub and to gossip;
+/// * talk and whispers heard over gossip are merged in (first-seen time);
+/// * fold entries heard over gossip that the hub lacks are relayed to it.
+pub struct Bearers<L: WorldLog> {
+    pub hub: L,
+    pub gossip: Option<Box<dyn Gossip>>,
+    age: Mutex<Option<AgeConfig>>,
+    cache: Mutex<Option<Vec<Logged>>>,
+    heard: Mutex<Vec<Logged>>,
+    hub_error: Mutex<Option<String>>,
+    heard_in: Mutex<usize>,
+    cache_file: Option<PathBuf>,
+}
+
+impl<L: WorldLog> Bearers<L> {
+    /// Keep the last good log on disk too, so the world opens with its hub down.
+    pub fn set_cache_file(&mut self, path: PathBuf) {
+        if self.cache.lock().unwrap().is_none() {
+            let saved: Option<Vec<Logged>> = std::fs::read(&path).ok().and_then(|b| serde_json::from_slice(&b).ok());
+            *self.cache.lock().unwrap() = saved;
+        }
+        self.cache_file = Some(path);
+    }
+
+    pub fn new(hub: L) -> Self {
+        Bearers {
+            hub,
+            gossip: None,
+            age: Mutex::new(None),
+            cache: Mutex::new(None),
+            heard: Mutex::new(Vec::new()),
+            hub_error: Mutex::new(None),
+            heard_in: Mutex::new(0),
+            cache_file: None,
+        }
+    }
+
+    /// The last hub error, if the latest hub call failed.
+    pub fn hub_error(&self) -> Option<String> {
+        self.hub_error.lock().unwrap().clone()
+    }
+
+    /// Entries received over gossip (not counting our own).
+    pub fn heard_count(&self) -> usize {
+        self.heard_in.lock().map(|n| *n).unwrap_or(0)
+    }
+
+    pub fn gossip_status(&self) -> Option<String> {
+        self.gossip.as_ref().map(|g| g.status())
+    }
+
+    fn note<T>(&self, r: Result<T, String>) -> Result<T, String> {
+        *self.hub_error.lock().unwrap() = r.as_ref().err().cloned();
+        r
+    }
+
+    /// Take in what gossip brought: verify, dedup, keep talk, relay the rest.
+    fn pump(&self, hub_log: Option<&[Logged]>) {
+        let Some(g) = &self.gossip else { return };
+        let incoming = g.drain();
+        if incoming.is_empty() {
+            return;
+        }
+        let Ok(age) = self.age() else { return };
+        let wid = age.world_id();
+        let now = self.now_slot().unwrap_or_else(|_| unix_now());
+        let mut heard = self.heard.lock().unwrap();
+        for e in incoming {
+            if heard.iter().any(|l| l.entry.sig == e.sig) || !verify(&wid, &e) {
+                continue;
+            }
+            let in_hub = hub_log.is_some_and(|log| log.iter().any(|l| l.entry.sig == e.sig));
+            let talk = matches!(e.body, Body::Say { .. } | Body::Whisper { .. });
+            if !talk && !in_hub && relay_worthy(&age, &e.body, now) {
+                let _ = self.hub.append(&e);
+            }
+            heard.push(Logged { slot: now, entry: e });
+            *self.heard_in.lock().unwrap() += 1;
+        }
+        let n = heard.len();
+        if n > MAX_HEARD {
+            heard.drain(..n - MAX_HEARD);
+        }
+    }
+}
+
+/// Is a fold entry heard over gossip still inside a window where it counts?
+fn relay_worthy(age: &AgeConfig, body: &Body, now: u64) -> bool {
+    match (body, age.phase(now)) {
+        (Body::Join { .. }, _) => now < age.end_slot(),
+        (Body::Commit { day, .. }, Some(Phase::Orders { day: d })) => *day == d,
+        (Body::Reveal { day, .. } | Body::Unopenable { day, .. }, Some(Phase::Reveal { day: d })) => *day + 1 == d,
+        _ => false,
+    }
+}
+
+impl<L: WorldLog> WorldLog for Bearers<L> {
+    fn age(&self) -> Result<AgeConfig, String> {
+        if let Some(a) = self.age.lock().unwrap().clone() {
+            return Ok(a);
+        }
+        let a = self.note(self.hub.age())?;
+        *self.age.lock().unwrap() = Some(a.clone());
+        Ok(a)
+    }
+
+    fn read(&self) -> Result<Vec<Logged>, String> {
+        let fresh = self.note(self.hub.read());
+        let mut log = match fresh {
+            Ok(l) => {
+                let mut cache = self.cache.lock().unwrap();
+                let changed = cache.as_ref().map(|c| c.len()) != Some(l.len());
+                if changed {
+                    if let (Some(path), Ok(bytes)) = (&self.cache_file, serde_json::to_vec(&l)) {
+                        let _ = std::fs::write(path, bytes);
+                    }
+                }
+                *cache = Some(l.clone());
+                l
+            }
+            Err(e) => self.cache.lock().unwrap().clone().ok_or(e)?,
+        };
+        self.pump(Some(&log));
+        let heard = self.heard.lock().unwrap();
+        let extra: Vec<Logged> = heard
+            .iter()
+            .filter(|h| matches!(h.entry.body, Body::Say { .. } | Body::Whisper { .. }))
+            .filter(|h| !log.iter().any(|l| l.entry.sig == h.entry.sig))
+            .cloned()
+            .collect();
+        log.extend(extra);
+        Ok(log)
+    }
+
+    fn append(&self, e: &Entry) -> Result<(), String> {
+        let r = self.note(self.hub.append(e));
+        if let Some(g) = &self.gossip {
+            g.publish(e);
+            let now = self.now_slot().unwrap_or_else(|_| unix_now());
+            let mut heard = self.heard.lock().unwrap();
+            if !heard.iter().any(|l| l.entry.sig == e.sig) {
+                heard.push(Logged {
+                    slot: now,
+                    entry: e.clone(),
+                });
+            }
+            // Talk only needs one bearer; fold entries need the timestamping hub.
+            if r.is_err() && matches!(e.body, Body::Say { .. } | Body::Whisper { .. }) {
+                return Ok(());
+            }
+        }
+        r.map_err(|err| match &self.gossip {
+            Some(_) => format!(
+                "{err} — sent to peers over Delivery; it counts if one of them can reach the world log in time."
+            ),
+            None => err,
+        })
+    }
+
+    fn now_slot(&self) -> Result<u64, String> {
+        // The hub's clock while it answers; our own clock when it doesn't.
+        Ok(self.hub.now_slot().unwrap_or_else(|_| unix_now()))
+    }
 }
 
 /// Open a world by its source string: an http(s) URL or a folder.
@@ -345,6 +532,16 @@ impl WorldLog for Box<dyn WorldLog + Send> {
 
 impl<L: WorldLog> Net<L> {
     pub fn open(log: L, identity: Identity, source: &str) -> Result<Self, String> {
+        Self::open_cached(log, identity, source, None)
+    }
+
+    /// Open with a cached age config, so a world whose hub is down still opens
+    /// (talk keeps flowing over gossip).
+    pub fn open_cached(log: L, identity: Identity, source: &str, age: Option<AgeConfig>) -> Result<Self, String> {
+        let log = Bearers::new(log);
+        if let Some(a) = age {
+            *log.age.lock().unwrap() = Some(a);
+        }
         log.age()?; // must exist
         Ok(Net {
             log,
@@ -404,13 +601,19 @@ impl<L: WorldLog> Net<L> {
             return Err("Say something.".into());
         }
         let age = self.log.age()?;
-        let e = self.sign(
-            &age,
-            Body::Say {
-                to,
-                text: text.chars().take(MAX_SAY).collect(),
-            },
-        );
+        let text: String = text.chars().take(MAX_SAY).collect();
+        // rules-2: a message to one player is private (ADR-0026).
+        let body = match to {
+            Some(to) if age.rules_level() >= 2 => {
+                let (_, f, _) = self.current()?;
+                let enc = f.encs.get(&to).ok_or("That player has no key for private messages.")?;
+                let cipher = seal_whisper(&self.identity.secret_bytes(), &to, enc, &text)
+                    .ok_or("Could not encrypt the message.")?;
+                Body::Whisper { to, cipher }
+            }
+            to => Body::Say { to, text },
+        };
+        let e = self.sign(&age, body);
         self.log.append(&e)
     }
 
@@ -472,10 +675,12 @@ impl<L: WorldLog> Net<L> {
                 keepers,
             },
         );
-        self.log.append(&e)?;
+        // Keep the key first: if the hub is unreachable a peer may still relay the seal,
+        // and then we must be able to reveal it.
         self.state.keys.insert(day, hex::encode(key));
         self.state.sealed = Some((day, self.state.pending.clone()));
         self.state.seal_when_open = false;
+        self.log.append(&e)?;
         Ok(day)
     }
 
@@ -589,7 +794,7 @@ impl<L: WorldLog> Net<L> {
         let already = log.iter().any(|l| {
             l.entry.key == me && matches!(&l.entry.body, Body::Reveal { day: d, owner: None, .. } if *d == target)
         });
-        if already {
+        if already || self.state.revealed.contains(&target) {
             return Ok(None);
         }
         let e = self.sign(
@@ -600,7 +805,15 @@ impl<L: WorldLog> Net<L> {
                 owner: None,
             },
         );
-        self.log.append(&e)?;
+        let posted = self.log.append(&e);
+        // Over Delivery a peer relays it; don't re-post every poll.
+        if posted.is_ok() || self.log.gossip.is_some() {
+            self.state.revealed.push(target);
+            self.state.revealed.retain(|d| d + 3 > target);
+        }
+        if self.log.gossip.is_none() {
+            posted?;
+        }
         self.state.pending.clear();
         self.state.sealed = None;
         Ok(Some(target))
@@ -735,10 +948,32 @@ impl<L: WorldLog> Net<L> {
                     s.to.as_ref()
                         .and_then(|k| f.players.get(k).copied())
                         .and_then(|i| name_of(Some(i)));
+                let text = match &s.cipher {
+                    None => s.text.clone(),
+                    Some(c) => {
+                        let other = if s.from_key == me_key {
+                            s.to.clone().unwrap_or_default()
+                        } else {
+                            s.from_key.clone()
+                        };
+                        f.encs
+                            .get(&other)
+                            .and_then(|enc| {
+                                open_whisper(
+                                    &self.identity.secret_bytes(),
+                                    &s.from_key,
+                                    s.to.as_deref().unwrap_or(""),
+                                    enc,
+                                    c,
+                                )
+                            })
+                            .unwrap_or_else(|| "(sealed — could not open)".into())
+                    }
+                };
                 json!({
                     "from": name_of(s.from).unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
                     "to": if s.to.is_some() { to_name.or(Some("someone".into())) } else { None },
-                    "text": s.text, "mine": s.from_key == me_key,
+                    "text": text, "mine": s.from_key == me_key, "private": s.cipher.is_some(),
                 })
             })
             .collect();
@@ -830,6 +1065,10 @@ impl<L: WorldLog> Net<L> {
                 "seal_when_open": self.state.seal_when_open,
                 "players": players,
                 "keepers_on": keepers_on,
+                "private_talk": keepers_on,
+                "delivery": self.log.gossip_status(),
+                "heard": self.log.heard_count(),
+                "hub_error": self.log.hub_error(),
                 "keepers": my_keepers,
                 "wards": wards,
                 "joining": f.joining.len(),
@@ -1111,6 +1350,117 @@ mod tests {
         let ev = s["chronicle"][0]["events"].to_string();
         assert!(!ev.contains("never revealed") && !ev.contains("seal"), "{ev}");
         assert_eq!(s["root"], owner.snapshot()["root"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// An in-memory "Delivery": every client's publish reaches every other client.
+    #[derive(Clone, Default)]
+    struct Mesh(Arc<Mutex<Vec<(usize, Entry)>>>, usize, Arc<Mutex<usize>>);
+    impl Gossip for Mesh {
+        fn publish(&self, e: &Entry) {
+            self.0.lock().unwrap().push((self.1, e.clone()));
+        }
+        fn drain(&self) -> Vec<Entry> {
+            let all = self.0.lock().unwrap();
+            let mut at = self.2.lock().unwrap();
+            let out = all[*at..]
+                .iter()
+                .filter(|(from, _)| *from != self.1)
+                .map(|(_, e)| e.clone())
+                .collect();
+            *at = all.len();
+            out
+        }
+        fn status(&self) -> String {
+            "connected".into()
+        }
+    }
+
+    /// A hub that can be "down" for one client.
+    struct FlakyLog {
+        inner: TestLog,
+        down: Arc<std::sync::atomic::AtomicBool>,
+    }
+    impl WorldLog for FlakyLog {
+        fn age(&self) -> Result<AgeConfig, String> {
+            self.inner.age()
+        }
+        fn read(&self) -> Result<Vec<Logged>, String> {
+            if self.down.load(Ordering::SeqCst) {
+                return Err("hub unreachable".into());
+            }
+            self.inner.read()
+        }
+        fn append(&self, e: &Entry) -> Result<(), String> {
+            if self.down.load(Ordering::SeqCst) {
+                return Err("hub unreachable".into());
+            }
+            self.inner.append(e)
+        }
+        fn now_slot(&self) -> Result<u64, String> {
+            self.inner.now_slot()
+        }
+    }
+
+    #[test]
+    fn talk_and_whispers_over_gossip_and_relay_when_the_hub_is_down() {
+        let dir = std::env::temp_dir().join(format!("ug-net-gossip-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"days": 5, "seed": 4, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let wire: Arc<Mutex<Vec<(usize, Entry)>>> = Arc::default();
+        let mk = |i: usize| {
+            let down = Arc::new(std::sync::atomic::AtomicBool::new(false));
+            let log = FlakyLog {
+                inner: TestLog {
+                    dir: dir.clone(),
+                    clock: clock.clone(),
+                },
+                down: down.clone(),
+            };
+            let mut n = Net::open(log, Identity::new(), "x").unwrap();
+            n.log.gossip = Some(Box::new(Mesh(wire.clone(), i, Arc::default())));
+            (n, down)
+        };
+        let ((mut a, a_down), (mut b, _), (mut c, _)) = (mk(0), mk(1), mk(2));
+        a.join("Alpha", vec![Focus::Growers]).unwrap();
+        b.join("Beta", vec![Focus::Weavers]).unwrap();
+        c.join("Gamma", vec![Focus::Makers]).unwrap();
+        let bkey = b.identity.public_key();
+
+        // A whisper: B reads it, C sees nothing of it, A sees their own.
+        a.say(Some(bkey.clone()), "meet me in Coldwater").unwrap();
+        let sb = b.snapshot();
+        assert_eq!(sb["said"][0]["text"], "meet me in Coldwater");
+        assert_eq!(sb["said"][0]["private"], true);
+        assert!(!c.snapshot()["said"].to_string().contains("Coldwater"));
+        assert_eq!(a.snapshot()["said"][0]["text"], "meet me in Coldwater");
+
+        // The hub goes down for A: A still talks (over gossip) …
+        a_down.store(true, Ordering::SeqCst);
+        a.say(None, "my hub is down").unwrap();
+        assert!(b.snapshot()["said"].to_string().contains("my hub is down"));
+        assert!(a.snapshot()["net"]["hub_error"].is_string());
+
+        // … and A's seal reaches the log through B, who relays it.
+        clock.store(1015, Ordering::SeqCst);
+        a.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
+        let err = a.commit().unwrap_err();
+        assert!(err.contains("sent to peers"), "{err}");
+        assert!(a.state.keys.contains_key(&0));
+        let _ = b.snapshot(); // B pumps gossip and relays
+        let commits = DirLog::new(&dir)
+            .read()
+            .unwrap()
+            .iter()
+            .filter(|l| matches!(l.entry.body, Body::Commit { .. }))
+            .count();
+        assert_eq!(commits, 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

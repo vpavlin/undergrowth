@@ -7,7 +7,7 @@
   "category": "game",
   "description": "Undergrowth game core: the deterministic engine (every client folds the world itself), order checking and the daily recalculation. Every method takes and returns JSON.",
   "main": "undergrowth_core_plugin",
-  "dependencies": [],
+  "dependencies": ["loam_core"],
 
   "codegen": {
     "rust": { "crate": "rust-lib", "trait": "UndergrowthCoreModule" }

@@ -631,6 +631,7 @@ dependencies = [
 name = "undergrowth_core"
 version = "0.6.0"
 dependencies = [
+ "base64",
  "logos-rust-sdk",
  "serde_json",
  "ug-engine",

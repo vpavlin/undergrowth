@@ -174,6 +174,9 @@ pub enum Body {
     Say { to: Option<String>, text: String },
     /// rules-2: a keeper's copy for `owner`'s commit of `day` did not open.
     Unopenable { owner: String, day: u32 },
+    /// rules-2: a private message to one player (key), readable only by the two of
+    /// them (ADR-0026). Not part of the fold.
+    Whisper { to: String, cipher: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -329,6 +332,50 @@ pub fn open_keeper_copy(
     (plain.len() == 32).then(|| hex::encode(plain))
 }
 
+fn whisper_key(my: &[u8; 32], their_enc: &str, from: &str, to: &str) -> Option<[u8; 32]> {
+    let pk = <[u8; 32]>::try_from(hex::decode(their_enc).ok()?.as_slice()).ok()?;
+    let shared = enc_secret(my).diffie_hellman(&x25519_dalek::PublicKey::from(pk));
+    if !shared.was_contributory() {
+        return None;
+    }
+    let mut h = Sha256::new();
+    h.update(b"undergrowth-whisper-v1");
+    h.update(shared.as_bytes());
+    h.update(from.as_bytes());
+    h.update(to.as_bytes());
+    Some(h.finalize().into())
+}
+
+/// Encrypt a whisper from `my_secret` to `to` (whose `enc` key is `to_enc`):
+/// hex of nonce(12) ‖ ciphertext.
+pub fn seal_whisper(my_secret: &[u8; 32], to: &str, to_enc: &str, text: &str) -> Option<String> {
+    let from = public_key_hex(my_secret);
+    let k = whisper_key(my_secret, to_enc, &from, to)?;
+    let mut nonce = [0u8; 12];
+    getrandom::getrandom(&mut nonce).ok()?;
+    let c = ChaCha20Poly1305::new((&k).into())
+        .encrypt(Nonce::from_slice(&nonce), text.as_bytes())
+        .ok()?;
+    Some(hex::encode([nonce.as_slice(), &c].concat()))
+}
+
+/// Open a whisper between `from` and `to` (either of whom I am); `other_enc` is the
+/// other party's enc key.
+pub fn open_whisper(my_secret: &[u8; 32], from: &str, to: &str, other_enc: &str, cipher: &str) -> Option<String> {
+    let bytes = hex::decode(cipher).ok()?;
+    if bytes.len() < 12 {
+        return None;
+    }
+    let k = whisper_key(my_secret, other_enc, from, to)?;
+    let plain = ChaCha20Poly1305::new((&k).into())
+        .decrypt(Nonce::from_slice(&bytes[..12]), &bytes[12..])
+        .ok()?;
+    String::from_utf8(plain).ok()
+}
+
+/// Upper bound on a whisper's ciphertext (hex), so nobody floods the log.
+pub const MAX_WHISPER_HEX: usize = 2 * (12 + 16 + 4 * MAX_SAY);
+
 /// A public message from the log.
 #[derive(Debug, Clone, Serialize)]
 pub struct Said {
@@ -337,6 +384,9 @@ pub struct Said {
     pub from_key: String,
     pub to: Option<String>,
     pub text: String,
+    /// rules-2 whisper: the ciphertext (text is empty).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cipher: Option<String>,
 }
 
 /// The result of folding a log.
@@ -443,7 +493,23 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 true
             }
             (Body::Say { to, text }, _) => {
-                says.push((l.slot, e.key.clone(), to.clone(), text.chars().take(MAX_SAY).collect()));
+                says.push((
+                    l.slot,
+                    e.key.clone(),
+                    to.clone(),
+                    text.chars().take(MAX_SAY).collect(),
+                    None,
+                ));
+                true
+            }
+            (Body::Whisper { to, cipher }, _) if cipher.len() <= MAX_WHISPER_HEX && *to != e.key => {
+                says.push((
+                    l.slot,
+                    e.key.clone(),
+                    Some(to.clone()),
+                    String::new(),
+                    Some(cipher.clone()),
+                ));
                 true
             }
             (body, phase) => {
@@ -561,14 +627,17 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         reports.push(rep);
     }
     let joining = pending_joins.map(|(_, k, _, _)| k).collect();
+    // Talk heard over gossip comes after the log; show it in time order.
+    says.sort_by_key(|s| s.0);
     let said = says
         .into_iter()
-        .map(|(slot, key, to, text)| Said {
+        .map(|(slot, key, to, text, cipher)| Said {
             slot,
             from: players.get(&key).copied(),
             from_key: key,
             to,
             text,
+            cipher,
         })
         .collect();
     Fold {
@@ -590,6 +659,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Reveal { owner, .. } => owner.is_some(),
         Body::Unopenable { .. } => true,
         Body::Say { .. } => false,
+        Body::Whisper { .. } => true,
     }
 }
 
@@ -662,6 +732,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Reveal { .. } => "Reveal",
         Body::Say { .. } => "Say",
         Body::Unopenable { .. } => "Unopenable",
+        Body::Whisper { .. } => "Whisper",
     }
 }
 

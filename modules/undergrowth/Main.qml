@@ -1143,7 +1143,7 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: 20
                     visible: !!v && root.page === 7
-                    title: root.isNet ? "TABLE TALK · public · everyone at the table reads it" : "TABLE TALK · only in shared worlds"
+                    title: !root.isNet ? "TABLE TALK · only in shared worlds" : root.talkTo ? "PRIVATE · only you and " + root.talkToName() + " can read it" : "TABLE TALK · public · everyone at the table reads it"
                     accent: pal.amber
                     ColumnLayout {
                         anchors.fill: parent
@@ -1154,6 +1154,29 @@ Rectangle {
                             wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 12
                             text: "Use it to coordinate: which region to free next, who pledges to a commons, pact offers, warnings. Some players here are AIs playing like people — they read and answer. The bot communities never talk."
                         }
+                        T {
+                            Layout.fillWidth: true
+                            visible: root.isNet && !!snap.net
+                            font.pixelSize: 12
+                            color: snap.net && snap.net.hub_error ? pal.amber : pal.dim
+                            text: !snap.net ? "" : "delivery: " + (snap.net.delivery || "off") + (snap.net.delivery ? " (" + (snap.net.heard || 0) + " heard)" : "") + "   ·   world log: " + (snap.net.hub_error ? "unreachable — talk still flows over Delivery; seals are relayed by peers" : "ok")
+                        }
+                        Flow {
+                            Layout.fillWidth: true
+                            visible: root.isNet && !!snap.net && snap.net.private_talk
+                            spacing: 8
+                            T { text: "to ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
+                            Btn { label: "EVERYONE"; c: root.talkTo ? pal.dim : pal.amber; onHit: root.talkTo = "" }
+                            Repeater {
+                                model: snap.net ? snap.net.players.filter(function (p) { return !p.me && p.can_keep }) : []
+                                delegate: Btn {
+                                    required property var modelData
+                                    label: "🔒 " + modelData.name.toUpperCase()
+                                    c: root.talkTo === modelData.key ? pal.violet : pal.dim
+                                    onHit: { root.talkTo = modelData.key; talkInput.forceActiveFocus() }
+                                }
+                            }
+                        }
                         RowLayout {
                             Layout.fillWidth: true
                             visible: root.isNet
@@ -1162,7 +1185,7 @@ Rectangle {
                                 id: talkInput
                                 cursorDelegate: Rectangle { width: 2; color: pal.amber; visible: talkInput.activeFocus }
                                 Layout.fillWidth: true
-                                placeholderText: "say something to the table…"
+                                placeholderText: root.talkTo ? "whisper to " + root.talkToName() + "…" : "say something to the table…"
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? pal.amber : pal.faint; border.width: 1 }
                                 Keys.onReturnPressed: root.sayIt()
@@ -1186,15 +1209,15 @@ Rectangle {
                                         required property var modelData
                                         width: talkCol.width
                                         height: msgText.implicitHeight + 14
-                                        color: modelData.mine ? Qt.rgba(0, 0.9, 1, 0.07) : pal.panel2
-                                        border.color: modelData.mine ? Qt.rgba(0, 0.9, 1, 0.35) : pal.faint
+                                        color: modelData.private ? Qt.rgba(0.6, 0.3, 1, 0.10) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.07) : pal.panel2
+                                        border.color: modelData.private ? Qt.rgba(0.6, 0.3, 1, 0.5) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.35) : pal.faint
                                         T {
                                             id: who
                                             x: 10; y: 7; width: 210
                                             elide: Text.ElideRight
                                             font.bold: true; font.pixelSize: 13
-                                            color: modelData.mine ? pal.cyan : pal.amber
-                                            text: modelData.from + (modelData.to ? " → " + modelData.to : "")
+                                            color: modelData.private ? pal.violet : modelData.mine ? pal.cyan : pal.amber
+                                            text: (modelData.private ? "🔒 " : "") + modelData.from + (modelData.to ? " → " + modelData.to : "")
                                         }
                                         T {
                                             id: msgText
@@ -1286,9 +1309,11 @@ Rectangle {
         if (root.pickedFocus.length === 0) { say("Pick one or two focuses.", pal.red); return }
         act("net_join", [JSON.stringify({ name: joinName.text, focus: root.pickedFocus })], "Joined! You enter the world at the next day boundary.")
     }
+    property string talkTo: ""
+    function talkToName() { var ps = snap.net ? snap.net.players : []; for (var i = 0; i < ps.length; i++) if (ps[i].key === root.talkTo) return ps[i].name; return "?" }
     function sayIt() {
         var t = talkInput.text.trim(); if (!t) return
-        act("net_say", [JSON.stringify({ to: null, text: t })], "Said.")
+        act("net_say", [JSON.stringify({ to: root.talkTo ? root.talkTo : null, text: t })], root.talkTo ? "Whispered to " + talkToName() + "." : "Said.")
         talkInput.text = ""
     }
     function startWorld() {

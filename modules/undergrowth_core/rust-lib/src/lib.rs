@@ -72,6 +72,8 @@ pub trait UndergrowthCoreModuleEvents {
 
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/generated/provider_gen.rs"));
 
+mod loam;
+
 use ug_engine::practice;
 
 #[derive(Default)]
@@ -104,9 +106,36 @@ impl Core {
             .ok()
             .and_then(|s| serde_json::from_str(&s).ok());
         if let Some(st) = saved {
-            if let Ok(mut n) = Net::open(open_source(&st.source), self.identity_obj(), &st.source) {
+            let cached: Option<ug_engine::protocol::AgeConfig> =
+                std::fs::read_to_string(self.base().join("age-cache.json"))
+                    .ok()
+                    .and_then(|s| serde_json::from_str(&s).ok());
+            let cached = cached.filter(|_| st.source == self.cached_source());
+            if let Ok(mut n) = Net::open_cached(open_source(&st.source), self.identity_obj(), &st.source, cached) {
                 n.state = st;
+                self.attach(&mut n);
                 self.net = Some(n);
+            }
+        }
+    }
+    fn cached_source(&self) -> String {
+        std::fs::read_to_string(self.base().join("age-cache.source")).unwrap_or_default()
+    }
+    /// Remember the age config (it never changes) and add the Delivery bearer.
+    fn attach(&self, n: &mut Net<Box<dyn WorldLog + Send>>) {
+        if let Ok(age) = n.log.age() {
+            let _ = std::fs::create_dir_all(self.base());
+            let _ = std::fs::write(
+                self.base().join("age-cache.json"),
+                serde_json::to_vec(&age).unwrap_or_default(),
+            );
+            if self.cached_source() != n.state.source {
+                let _ = std::fs::remove_file(self.base().join("log-cache.json"));
+            }
+            let _ = std::fs::write(self.base().join("age-cache.source"), &n.state.source);
+            n.log.set_cache_file(self.base().join("log-cache.json"));
+            if std::env::var("UNDERGROWTH_NO_DELIVERY").is_err() {
+                n.log.gossip = Some(Box::new(loam::LoamGossip::new(&age.world_id())));
             }
         }
     }
@@ -262,7 +291,8 @@ impl UndergrowthCoreModule for Core {
             return err("Enter the world's address.");
         }
         match Net::open(open_source(&source), self.identity_obj(), &source) {
-            Ok(n) => {
+            Ok(mut n) => {
+                self.attach(&mut n);
                 self.net = Some(n);
                 self.net_loaded = true;
                 self.save_net();

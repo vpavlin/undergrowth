@@ -29,3 +29,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0023](0023-one-world-per-age-open-registration.md) | One world per age, open registration, test flights on a file server | Accepted |
 | [0024](0024-issues-as-content.md) | Issues are content; catalogs per age | Accepted |
 | [0025](0025-keepers.md) | Keepers and the broken seal | Accepted |
+| [0026](0026-bearers-delivery.md) | Bearers: hub is one of several; Delivery for talk, whispers, gossip | Accepted |
