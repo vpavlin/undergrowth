@@ -1,0 +1,11 @@
+[package]
+name = "undergrowth_age_core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+lee_core.workspace = true
+borsh.workspace = true
+sha2.workspace = true
+risc0-zkvm.workspace = true

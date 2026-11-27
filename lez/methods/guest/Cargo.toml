@@ -1,0 +1,17 @@
+# Detached from the host workspace: cross-built for the risc0 target by ../build.rs.
+[workspace]
+
+[package]
+name = "undergrowth-age-guest"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "undergrowth_age"
+path = "src/bin/undergrowth_age.rs"
+
+[dependencies]
+undergrowth_age_core = { path = "../../age_core" }
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.0" }
+risc0-zkvm = { version = "3.1.0", default-features = false }
+borsh = { version = "1.5", features = ["derive"] }

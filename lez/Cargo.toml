@@ -1,0 +1,12 @@
+# The Undergrowth age program for LEZ v0.4 (ADR-0018, ADR-0029): the chain as the game's clock
+# and ordered public log. Its own workspace: it pins the LEZ toolchain, not the game's.
+[workspace]
+resolver = "2"
+members = ["age_core", "methods"]
+
+[workspace.dependencies]
+risc0-zkvm = { version = "3.1.0", default-features = false, features = ["std"] }
+risc0-build = "3.0.7"
+lee_core = { git = "https://github.com/logos-blockchain/logos-execution-zone.git", tag = "v0.4.0" }
+borsh = { version = "1.5", features = ["derive"] }
+sha2 = "0.10"
