@@ -1,0 +1,310 @@
+//! Test-flight client: play a networked age from the command line (for people
+//! and AI agents). Same protocol and engine as the Basecamp app.
+//!
+//!   ug-sim tf key     --id FILE
+//!   ug-sim tf join    --world URL --id FILE --name NAME --focus Growers,Envoys
+//!   ug-sim tf brief   --world URL --id FILE        (also reveals yesterday's orders when due)
+//!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
+//!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
+//!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
+//!   ug-sim tf status  --world URL
+//!   ug-sim tf age-new --world URL --name NAME [--days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N]
+
+use crate::die;
+use serde_json::{json, Value};
+use std::collections::BTreeMap;
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+use ug_engine::net::*;
+use ug_engine::*;
+
+struct Args(BTreeMap<String, String>);
+
+impl Args {
+    fn parse(it: impl Iterator<Item = String>) -> Args {
+        let mut m = BTreeMap::new();
+        let mut it = it.peekable();
+        while let Some(a) = it.next() {
+            if let Some(k) = a.strip_prefix("--") {
+                let v = if it.peek().is_some_and(|n| !n.starts_with("--")) { it.next().unwrap() } else { "true".into() };
+                m.insert(k.to_string(), v);
+            }
+        }
+        Args(m)
+    }
+    fn get(&self, k: &str) -> Option<&str> {
+        self.0.get(k).map(String::as_str)
+    }
+    fn need(&self, k: &str) -> &str {
+        self.get(k).unwrap_or_else(|| die(&format!("--{k} is required")))
+    }
+    fn num(&self, k: &str) -> Option<u64> {
+        self.get(k).map(|v| v.parse().unwrap_or_else(|_| die(&format!("--{k} must be a number"))))
+    }
+}
+
+fn state_path(id: &str) -> PathBuf {
+    PathBuf::from(format!("{id}.state.json"))
+}
+
+fn session(a: &Args) -> Net<Box<dyn WorldLog + Send>> {
+    let world = a.need("world");
+    let id = a.need("id");
+    let mut net = Net::open(open_source(world), read_identity(&PathBuf::from(id)), world).unwrap_or_else(|e| die(&e));
+    if let Some(st) = std::fs::read_to_string(state_path(id)).ok().and_then(|s| serde_json::from_str::<NetState>(&s).ok()) {
+        if st.source == world {
+            net.state = st;
+        }
+    }
+    net
+}
+
+fn save(a: &Args, net: &Net<Box<dyn WorldLog + Send>>) {
+    let _ = std::fs::write(state_path(a.need("id")), serde_json::to_vec_pretty(&net.state).unwrap());
+}
+
+pub fn main(args: Vec<String>) {
+    let mut it = args.into_iter();
+    let cmd = it.next().unwrap_or_else(|| die("tf needs a command: key, join, brief, orders, say, wait, status, age-new"));
+    let a = Args::parse(it);
+    match cmd.as_str() {
+        "key" => {
+            let id = read_identity(&PathBuf::from(a.need("id")));
+            println!("public key  {}\nfingerprint {}", id.public_key(), id.fingerprint());
+        }
+        "age-new" => {
+            let world = a.need("world");
+            let log = open_source(world);
+            let now = log.now_slot().or_else(|_| Ok::<u64, String>(unix_now())).unwrap();
+            let spec = json!({
+                "name": a.get("name").unwrap_or("Test flight"),
+                "days": a.num("days").unwrap_or(30), "day_secs": a.num("day-secs").unwrap_or(600),
+                "reveal_secs": a.num("reveal-secs").unwrap_or(120), "npcs": a.num("npcs").unwrap_or(4),
+                "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
+                "max_players": a.num("max-players").unwrap_or(64),
+                "start_at": now + a.num("start-in").unwrap_or(0),
+            });
+            let age = age_from_spec(&spec, now).unwrap_or_else(|e| die(&e));
+            let r = if world.starts_with("http") { HttpLog::new(world).publish_age(&age) } else { DirLog::new(world).publish_age(&age) };
+            r.unwrap_or_else(|e| die(&e));
+            println!("Age \"{}\" published at {world}\nworld id {}\nstarts at slot {} ({}s from now), {} days of {}s (reveal window {}s)",
+                age.name, age.world_id(), age.start_slot, age.start_slot.saturating_sub(now), age.config.max_days, age.day_slots, age.reveal_slots);
+        }
+        "join" => {
+            let mut net = session(&a);
+            let focus: Vec<Focus> = a
+                .need("focus")
+                .split(',')
+                .map(|f| serde_json::from_value(json!(f.trim())).unwrap_or_else(|_| die(&format!("unknown focus {f}"))))
+                .collect();
+            net.join(a.need("name"), focus).unwrap_or_else(|e| die(&e));
+            save(&a, &net);
+            println!("Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).");
+        }
+        "say" => {
+            let mut net = session(&a);
+            let to = a.get("to").filter(|t| *t != "all").map(|t| {
+                let snap = net.snapshot();
+                snap["net"]["players"]
+                    .as_array()
+                    .and_then(|ps| ps.iter().find(|p| p["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(t))))
+                    .and_then(|p| p["key"].as_str().map(String::from))
+                    .unwrap_or_else(|| die(&format!("no player named {t}")))
+            });
+            net.say(to, a.need("text")).unwrap_or_else(|e| die(&e));
+            println!("Said.");
+        }
+        "orders" => {
+            let mut net = session(&a);
+            let _ = net.tick();
+            let raw = match a.get("orders") {
+                None | Some("-") => std::io::read_to_string(std::io::stdin()).unwrap(),
+                Some(p) => std::fs::read_to_string(p).unwrap_or_else(|_| die(&format!("cannot read {p}"))),
+            };
+            let orders: Vec<Order> = serde_json::from_str(&raw).unwrap_or_else(|e| die(&format!("orders must be a JSON array: {e}")));
+            net.set_orders(orders).unwrap_or_else(|e| die(&e));
+            let day = net.commit().unwrap_or_else(|e| die(&e));
+            save(&a, &net);
+            let snap = net.snapshot();
+            println!("Sealed orders for day {} ({} turns). You can re-seal until the window closes; your client reveals them automatically when you next run brief/wait/orders in the reveal window.", day + 1, snap["pending_turns"]);
+            for m in snap["check"].as_array().into_iter().flatten() {
+                println!("  ⚠ {}", m.as_str().unwrap_or(""));
+            }
+        }
+        "brief" => {
+            let mut net = session(&a);
+            if let Ok(Some(d)) = net.tick() {
+                println!("(revealed your orders for day {})", d + 1);
+            }
+            save(&a, &net);
+            print!("{}", render(&net.snapshot()));
+        }
+        "status" => {
+            let net = Net::open(open_source(a.need("world")), Identity::new(), a.need("world")).unwrap_or_else(|e| die(&e));
+            let snap = net.snapshot();
+            let n = &snap["net"];
+            println!("{} · day {} of {} · {} ({}s to next phase) · {} players, {} joining",
+                s(&n["age"]), n["day"], n["max_days"], s(&n["phase"]), n["seconds_to_next_phase"], n["players"].as_array().map_or(0, |p| p.len()), n["joining"]);
+            for p in n["players"].as_array().into_iter().flatten() {
+                println!("  {} {}  {}", if p["sealed"] == true { "■" } else { "□" }, p["name"].as_str().unwrap_or(""), p["fingerprint"].as_str().unwrap_or(""));
+            }
+        }
+        "wait" => {
+            let mut net = session(&a);
+            let start = Instant::now();
+            let timeout = Duration::from_secs(a.num("timeout").unwrap_or(90));
+            let first = net.snapshot();
+            let (p0, d0) = (first["net"]["phase"].clone(), first["net"]["phase_day"].clone());
+            loop {
+                if let Ok(Some(d)) = net.tick() {
+                    println!("(revealed your orders for day {})", d + 1);
+                }
+                save(&a, &net);
+                let s = net.snapshot();
+                if s["net"]["phase"] != p0 || s["net"]["phase_day"] != d0 {
+                    println!("Phase changed: now {} of day {} ({}s left).", s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]);
+                    return;
+                }
+                if start.elapsed() > timeout {
+                    println!("Still {} of day {} ({}s left). Call wait again.", s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]);
+                    std::process::exit(3);
+                }
+                std::thread::sleep(Duration::from_secs(3));
+            }
+        }
+        c => die(&format!("unknown tf command {c}")),
+    }
+}
+
+fn unix_now() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn s(v: &Value) -> String {
+    match v {
+        Value::String(x) => x.clone(),
+        Value::Null => String::new(),
+        x => x.to_string(),
+    }
+}
+
+/// Text briefing from a networked snapshot.
+fn render(snap: &Value) -> String {
+    let mut o = String::new();
+    let mut line = |t: String| {
+        o.push_str(&t);
+        o.push('\n');
+    };
+    let n = &snap["net"];
+    if !n["error"].is_null() {
+        line(format!("Cannot reach the world: {}", s(&n["error"])));
+        return o;
+    }
+    line(format!("=== {} · world {} ===", s(&n["age"]), &s(&n["world_id"])[..8.min(s(&n["world_id"]).len())]));
+    let phase = s(&n["phase"]);
+    line(match phase.as_str() {
+        "waiting" => format!("The age has not started: {}s to go. Join now to be there from day 1.", n["starts_in"]),
+        "reveal" => format!("Day {} — REVEAL window ({}s left). Orders for today open after it.", n["phase_day"], n["seconds_to_next_phase"]),
+        _ => format!(
+            "Day {} of {} — ORDER window, {}s left. You have {}sealed orders today.",
+            n["phase_day"], n["max_days"], n["seconds_to_next_phase"], if n["sealed_today"] == true { "" } else { "NOT " }
+        ),
+    });
+    line(format!("Your status: {} · state root {}", s(&n["status"]), &s(&snap["root"])[..12.min(s(&snap["root"]).len())]));
+    let v = &snap["view"];
+    if v.is_null() {
+        line(if s(&n["status"]) == "joining" {
+            "You have joined; you enter the world at the next day boundary.".into()
+        } else {
+            "You are not in this age yet: ug-sim tf join --world URL --id FILE --name NAME --focus A,B".into()
+        });
+    } else {
+        let me = &v["me"];
+        line(format!("You are {} (id {}) · focus {} · score {}", s(&me["name"]), me["id"], me["focus"], me["score"]));
+        if !v["outcome"].is_null() {
+            line(format!("THE AGE IS OVER: {} — Accord authors: {}", v["outcome"], v["authors"]));
+        }
+        let r = &me["res"];
+        line(format!(
+            "Turns {} (+{}/day, cap {}) · People {} · Trust {} · Supplies {} (eat {}/day, {} days of food) · Credit {} · Knowledge {}",
+            me["turns"], me["allowance"], me["bank_cap"], r["people"], r["trust"], r["supplies"], me["upkeep"], me["days_food"], r["credit"], r["knowledge"]
+        ));
+        line(format!(
+            "Exposure {} · Morale {} · {} · raids: {} houses likely, ~{}% each",
+            me["exposure"], me["morale"],
+            if me["protected"] == true { format!("protected until day {}", me["protected_until"]) } else { "not protected".into() },
+            me["raid"]["houses"].as_array().map_or(0, |h| h.len()), me["raid"]["chance_pct"]
+        ));
+        line(format!(
+            "Per turn: Produce → {}s {}c {}k · issue progress {} (×2 with matching focus) · campaign grip {}",
+            me["yield"]["supplies"], me["yield"]["credit"], me["yield"]["knowledge"], me["issue_per_turn"],
+            me["campaign_per_turn"].as_array().into_iter().flatten().map(|c| format!("{} -{}", s(&c["house"]), c["grip"])).collect::<Vec<_>>().join(", ")
+        ));
+        for w in me["warnings"].as_array().into_iter().flatten() {
+            line(format!("⚠ {}", s(w)));
+        }
+        let ac = &v["accord"];
+        line(format!("Concord legitimacy {} · Accord: {}/{} regions freed (need {}, avg grip < {}), held {}/{} days",
+            v["legitimacy"], ac["freed"], ac["total"], ac["need"], ac["threshold"], ac["held"], ac["hold_days"]));
+        line(String::new());
+        line("REGIONS (grip Creditor/Watch/Patronage/Ministry)".into());
+        for r in v["regions"].as_array().into_iter().flatten() {
+            let g = &r["grip"];
+            line(format!(
+                "[{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
+                r["id"], s(&r["name"]), g[0], g[1], g[2], g[3], r["avg_grip"],
+                if r["freed"] == true { "FREED".to_string() } else { format!("(needs -{})", r["to_free"]) },
+                r["compliance"], r["my_influence"],
+                r["commons"].as_array().into_iter().flatten().map(|c| format!("{}{}", s(&c["kind"]), if c["built"] == true { format!("♥{}", c["health"]) } else { format!(" {}/{}", c["pledges"], c["needed"]) })).collect::<Vec<_>>().join(" ")
+            ));
+            for i in r["issues"].as_array().into_iter().flatten() {
+                line(format!("    issue #{} tier {} needs {} · {}/{} ({} to go){}", i["id"], i["tier"], s(&i["need"]), i["progress"], i["required"], i["remaining"], if i["my_focus"] == true { " · YOUR FOCUS" } else { "" }));
+            }
+        }
+        line(String::new());
+        line("COMMUNITIES (by score; ≈ = rough)".into());
+        for c in v["communities"].as_array().into_iter().flatten() {
+            line(format!(
+                "  [{}] {:<22} {:<26} score {:>5} · people {}{} · morale {}{}{}{}",
+                c["id"], s(&c["name"]), s(&c["focus"]), c["score"], if c["exact"] == true { "" } else { "≈" }, c["people"], s(&c["morale_word"]),
+                if c["me"] == true { "  ← you" } else { "" },
+                if c["betrayals"].as_u64().unwrap_or(0) > 0 { format!("  BETRAYED {}", c["betrayals"]) } else { String::new() },
+                if c["shattered"] == true { "  SHATTERED" } else { "" }
+            ));
+        }
+        for p in v["pacts"].as_array().into_iter().flatten() {
+            line(format!("  pact #{} {} {} ↔ {} bond {} ({}{})", p["id"], s(&p["kind"]), s(&p["a_name"]), s(&p["b_name"]), p["bond"], s(&p["status"]), if p["to_me"] == true { " — OFFER TO YOU: AcceptPact" } else { "" }));
+        }
+    }
+    line(String::new());
+    line("THE TABLE (■ sealed today)".into());
+    for p in n["players"].as_array().into_iter().flatten() {
+        line(format!("  {} [{}] {}{}", if p["sealed"] == true { "■" } else { "□" }, p["id"], s(&p["name"]), if p["me"] == true { " (you)" } else { "" }));
+    }
+    if let Some(ch) = snap["chronicle"].as_array().and_then(|c| c.first()) {
+        line(String::new());
+        line(format!("YESTERDAY'S CHRONICLE (day {})", ch["day"]));
+        for e in ch["events"].as_array().into_iter().flatten() {
+            line(format!("  • {}", s(e)));
+        }
+        for e in ch["private"].as_array().into_iter().flatten() {
+            line(format!("  ⌁ for your eyes only: {}", s(e)));
+        }
+    }
+    let said: Vec<&Value> = snap["said"].as_array().map(|a| a.iter().take(15).collect()).unwrap_or_default();
+    if !said.is_empty() {
+        line(String::new());
+        line("TABLE TALK (newest first; messages are public in the test flight)".into());
+        for m in said {
+            line(format!("  {}{}: {}", s(&m["from"]), if m["to"].is_null() { String::new() } else { format!(" → {}", s(&m["to"])) }, s(&m["text"])));
+        }
+    }
+    if !snap["view"].is_null() {
+        line(String::new());
+        line(crate::step::rules(&ug_engine::Config::default()).replace(
+            "  • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text \"...\"",
+            "  • Seal orders: ug-sim tf orders --world URL --id FILE --orders - (JSON array on stdin). Talk: ug-sim tf say --world URL --id FILE [--to NAME] --text \"...\"",
+        ));
+    }
+    o
+}

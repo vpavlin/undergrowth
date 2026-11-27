@@ -122,3 +122,37 @@ impl World {
         }
     }
 }
+
+impl World {
+    /// Add a community to a running world (open registration). It settles in
+    /// the region where the parallel side is thinnest and gets the newcomer
+    /// protection from today.
+    pub fn add_community(&mut self, name: &str, focus: Vec<Focus>) -> CommunityId {
+        let id = self.communities.keys().next_back().map(|k| k + 1).unwrap_or(0);
+        let home = self
+            .regions
+            .iter()
+            .min_by_key(|r| (r.influence.values().sum::<i64>(), r.id))
+            .map(|r| r.id)
+            .unwrap_or(0);
+        let mut c = Community {
+            id,
+            name: name.chars().take(32).collect(),
+            focus,
+            home,
+            res: starting_resources(),
+            exposure: 100,
+            morale: 700,
+            turns: 0,
+            protected_until: self.day + self.config.protection_days,
+            shattered: false,
+            score: 0,
+            yesterday: Snapshot::default(),
+            betrayals: 0,
+        };
+        c.turns = daily_allowance(&self.config, &c);
+        self.regions[home as usize].influence.insert(id, STARTING_INFLUENCE);
+        self.communities.insert(id, c);
+        id
+    }
+}

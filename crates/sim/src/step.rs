@@ -850,7 +850,7 @@ fn brief(dir: &Path, id: CommunityId) -> String {
     s
 }
 
-fn rules(cfg: &Config) -> String {
+pub(crate) fn rules(cfg: &Config) -> String {
     format!(
         r#"ORDERS — submit a JSON array; the sum of turns must not exceed your turns. Unspent turns are banked. Orders apply in this order: produce, trade, aid, gather, lie low, recruit, issues, commons, campaigns, conflict; then the Concord acts, then upkeep.
   {{"Produce": {{"turns": 4}}}}                          see "Per turn" above for your yields; more members → higher yields

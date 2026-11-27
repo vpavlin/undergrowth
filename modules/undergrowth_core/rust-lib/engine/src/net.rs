@@ -1,9 +1,11 @@
-//! A networked session: you are one player in a world folded from a shared log.
+//! A networked session: you are one player in the world folded from a shared log.
 //!
-//! The log backend is a trait. `DirLog` (a directory with `genesis.json` and an
-//! append-only `log.jsonl`, slots = Unix seconds) lets several clients on one
-//! machine or a shared folder play now; the Bedrock channel backend (ADR-0022)
-//! implements the same trait.
+//! The log backend is a trait:
+//! * `DirLog` — a folder with `age.json` + `log.jsonl` (tests, LAN play); slot = Unix seconds.
+//! * `HttpLog` — an HTTP file server (dufs) with `age.json` + one file per entry in
+//!   `entries/`; slot = the server's file time, "now" = the server's `Date` header,
+//!   so players' clocks don't matter. A **test-flight backend only**: the server is
+//!   a hub that could drop or reorder files (ADR-0023). The chain backend replaces it.
 
 use crate::protocol::*;
 use crate::view::player_view;
@@ -13,16 +15,24 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::sync::Mutex;
 
 pub trait WorldLog {
-    fn genesis(&self) -> Result<Genesis, String>;
+    fn age(&self) -> Result<AgeConfig, String>;
     fn read(&self) -> Result<Vec<Logged>, String>;
     fn append(&self, entry: &Entry) -> Result<(), String>;
-    fn now_slot(&self) -> u64;
+    fn now_slot(&self) -> Result<u64, String>;
 }
 
-/// A world in a directory: `genesis.json` + `log.jsonl`. Slot = Unix time in seconds
-/// (or a fixed slot, for tests).
+fn unix_now() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+// ------------------------------------------------------------------ DirLog
+
 pub struct DirLog {
     pub dir: PathBuf,
     pub fixed_slot: Option<u64>,
@@ -36,33 +46,32 @@ impl DirLog {
         }
     }
 
-    pub fn create(&self, g: &Genesis) -> Result<(), String> {
+    pub fn publish_age(&self, age: &AgeConfig) -> Result<(), String> {
         std::fs::create_dir_all(&self.dir).map_err(|e| format!("cannot create {}: {e}", self.dir.display()))?;
-        let gp = self.dir.join("genesis.json");
-        if gp.exists() {
-            return Err(format!("a world already exists in {}", self.dir.display()));
+        let p = self.dir.join("age.json");
+        if p.exists() {
+            return Err(format!("an age already exists in {}", self.dir.display()));
         }
-        std::fs::write(&gp, serde_json::to_vec_pretty(g).unwrap()).map_err(|e| e.to_string())?;
+        std::fs::write(&p, serde_json::to_vec_pretty(age).unwrap()).map_err(|e| e.to_string())?;
         std::fs::write(self.dir.join("log.jsonl"), b"").map_err(|e| e.to_string())
     }
 }
 
 impl WorldLog for DirLog {
-    fn genesis(&self) -> Result<Genesis, String> {
-        let s = std::fs::read_to_string(self.dir.join("genesis.json"))
-            .map_err(|_| format!("no world in {}", self.dir.display()))?;
-        serde_json::from_str(&s).map_err(|e| format!("genesis.json is corrupt: {e}"))
+    fn age(&self) -> Result<AgeConfig, String> {
+        let s = std::fs::read_to_string(self.dir.join("age.json"))
+            .map_err(|_| format!("no age in {}", self.dir.display()))?;
+        serde_json::from_str(&s).map_err(|e| format!("age.json is corrupt: {e}"))
     }
 
     fn read(&self) -> Result<Vec<Logged>, String> {
         let s = std::fs::read_to_string(self.dir.join("log.jsonl")).unwrap_or_default();
-        // A torn last line (concurrent writer) is skipped, not fatal.
         Ok(s.lines().filter_map(|l| serde_json::from_str(l).ok()).collect())
     }
 
     fn append(&self, entry: &Entry) -> Result<(), String> {
         let line = serde_json::to_string(&Logged {
-            slot: self.now_slot(),
+            slot: self.now_slot()?,
             entry: entry.clone(),
         })
         .unwrap();
@@ -73,15 +82,150 @@ impl WorldLog for DirLog {
         writeln!(f, "{line}").map_err(|e| e.to_string())
     }
 
-    fn now_slot(&self) -> u64 {
-        self.fixed_slot.unwrap_or_else(|| {
-            std::time::SystemTime::now()
-                .duration_since(std::time::UNIX_EPOCH)
-                .map(|d| d.as_secs())
-                .unwrap_or(0)
-        })
+    fn now_slot(&self) -> Result<u64, String> {
+        Ok(self.fixed_slot.unwrap_or_else(unix_now))
     }
 }
+
+// ----------------------------------------------------------------- HttpLog
+
+pub struct HttpLog {
+    /// Base URL of the age folder, ending without a slash, e.g. http://host/undergrowth-tf/age-1
+    pub base: String,
+    agent: ureq::Agent,
+    /// Entries already fetched, by file name.
+    cache: Mutex<BTreeMap<String, Entry>>,
+    age: Mutex<Option<AgeConfig>>,
+}
+
+#[derive(Deserialize)]
+struct Listing {
+    #[serde(default)]
+    paths: Vec<ListedFile>,
+}
+
+#[derive(Deserialize)]
+struct ListedFile {
+    name: String,
+    #[serde(default)]
+    mtime: u64,
+    #[serde(default)]
+    path_type: String,
+}
+
+impl HttpLog {
+    pub fn new(base: &str) -> Self {
+        HttpLog {
+            base: base.trim_end_matches('/').to_string(),
+            agent: ureq::AgentBuilder::new()
+                .timeout_connect(std::time::Duration::from_secs(4))
+                .timeout(std::time::Duration::from_secs(8))
+                .build(),
+            cache: Mutex::new(BTreeMap::new()),
+            age: Mutex::new(None),
+        }
+    }
+
+    pub fn publish_age(&self, age: &AgeConfig) -> Result<(), String> {
+        if self.age().is_ok() {
+            return Err(format!("an age already exists at {}", self.base));
+        }
+        self.put(
+            &format!("{}/age.json", self.base),
+            &serde_json::to_vec_pretty(age).unwrap(),
+        )
+    }
+
+    fn put(&self, url: &str, body: &[u8]) -> Result<(), String> {
+        self.agent
+            .put(url)
+            .send_bytes(body)
+            .map(|_| ())
+            .map_err(|e| format!("could not reach the world server: {e}"))
+    }
+
+    fn get(&self, url: &str) -> Result<ureq::Response, String> {
+        self.agent
+            .get(url)
+            .call()
+            .map_err(|e| format!("could not reach the world server: {e}"))
+    }
+}
+
+impl WorldLog for HttpLog {
+    fn age(&self) -> Result<AgeConfig, String> {
+        if let Some(a) = self.age.lock().unwrap().clone() {
+            return Ok(a);
+        }
+        let a: AgeConfig = self
+            .get(&format!("{}/age.json", self.base))?
+            .into_json()
+            .map_err(|e| format!("age.json is corrupt: {e}"))?;
+        *self.age.lock().unwrap() = Some(a.clone());
+        Ok(a)
+    }
+
+    fn read(&self) -> Result<Vec<Logged>, String> {
+        let listing: Listing = match self.get(&format!("{}/entries/?json", self.base)) {
+            Ok(r) => r.into_json().map_err(|e| format!("bad listing: {e}"))?,
+            Err(_) => Listing { paths: Vec::new() }, // no entries yet
+        };
+        let mut files: Vec<ListedFile> = listing
+            .paths
+            .into_iter()
+            .filter(|f| f.path_type == "File" && f.name.ends_with(".json"))
+            .collect();
+        files.sort_by(|a, b| (a.mtime, &a.name).cmp(&(b.mtime, &b.name)));
+        let mut out = Vec::with_capacity(files.len());
+        for f in files {
+            let cached = self.cache.lock().unwrap().get(&f.name).cloned();
+            let entry = match cached {
+                Some(e) => e,
+                None => {
+                    let Ok(resp) = self.get(&format!("{}/entries/{}", self.base, f.name)) else {
+                        continue;
+                    };
+                    let Ok(e) = resp.into_json::<Entry>() else { continue };
+                    self.cache.lock().unwrap().insert(f.name.clone(), e.clone());
+                    e
+                }
+            };
+            out.push(Logged {
+                slot: f.mtime / 1000,
+                entry,
+            });
+        }
+        Ok(out)
+    }
+
+    fn append(&self, entry: &Entry) -> Result<(), String> {
+        let body = serde_json::to_vec(entry).unwrap();
+        let name = format!(
+            "{}-{}.json",
+            &entry.key[..12.min(entry.key.len())],
+            &hex::encode(sha2::Sha256::digest(&body))[..16]
+        );
+        self.put(&format!("{}/entries/{}", self.base, name), &body)
+    }
+
+    fn now_slot(&self) -> Result<u64, String> {
+        let r = self
+            .agent
+            .head(&format!("{}/", self.base))
+            .call()
+            .map_err(|e| format!("could not reach the world server: {e}"))?;
+        let date = r.header("date").ok_or("the world server sent no time")?;
+        httpdate::parse_http_date(date)
+            .map_err(|e| format!("bad server time: {e}"))?
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .map_err(|e| e.to_string())
+    }
+}
+
+use sha2::Digest as _;
+
+// ---------------------------------------------------------------- identity
 
 /// This client's identity: an Ed25519 key, kept locally.
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -101,7 +245,6 @@ impl Identity {
     pub fn public_key(&self) -> String {
         public_key_hex(&self.secret_bytes())
     }
-    /// Short, human-comparable fingerprint of the public key.
     pub fn fingerprint(&self) -> String {
         fingerprint(&self.public_key())
     }
@@ -123,254 +266,6 @@ pub fn fingerprint(public_key_hex: &str) -> String {
     )
 }
 
-/// The persisted part of a networked session.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NetState {
-    pub log_dir: String,
-    pub me: CommunityId,
-    pub pending: Vec<Order>,
-    /// One-time keys of my commits, by day (needed to reveal).
-    pub keys: BTreeMap<u32, String>,
-}
-
-pub struct Net<L: WorldLog> {
-    pub log: L,
-    pub state: NetState,
-    pub identity: Identity,
-}
-
-impl<L: WorldLog> Net<L> {
-    /// Find this identity among the world's players.
-    pub fn join(log: L, identity: Identity, log_dir: &str) -> Result<Self, String> {
-        let g = log.genesis()?;
-        let pk = identity.public_key();
-        let me = g
-            .players
-            .iter()
-            .position(|p| p.key == pk)
-            .ok_or("Your key is not one of this world's players. Send your public key to the founder.")?;
-        Ok(Net {
-            log,
-            state: NetState {
-                log_dir: log_dir.to_string(),
-                me: me as CommunityId,
-                pending: Vec::new(),
-                keys: BTreeMap::new(),
-            },
-            identity,
-        })
-    }
-
-    fn sign(&self, g: &Genesis, body: Body) -> Entry {
-        sign(
-            &g.world_id(),
-            self.state.me,
-            body,
-            &signing_key(&self.identity.secret_bytes()),
-        )
-    }
-
-    pub fn set_orders(&mut self, orders: Vec<Order>) -> Result<(), String> {
-        let g = self.log.genesis()?;
-        let f = fold(&g, &self.log.read()?, self.log.now_slot());
-        let turns = f.world.communities[&self.state.me].turns;
-        let total: i64 = orders.iter().map(|o| o.turn_cost()).sum();
-        if total > turns {
-            return Err(format!("These orders cost {total} turns but you have {turns}."));
-        }
-        self.state.pending = orders;
-        Ok(())
-    }
-
-    /// Seal today's pending orders into the log (replaces an earlier commit today).
-    pub fn commit(&mut self) -> Result<u32, String> {
-        let g = self.log.genesis()?;
-        let Some(Phase::Orders { day }) = g.phase(self.log.now_slot()) else {
-            return Err("Orders can only be sealed in the order window — wait for the reveals to finish.".into());
-        };
-        if day >= g.config.max_days {
-            return Err("The age is over.".into());
-        }
-        let key = random_secret();
-        let (cipher, digest) = seal_orders(&self.state.pending, &key);
-        let e = self.sign(&g, Body::Commit { day, cipher, digest });
-        self.log.append(&e)?;
-        self.state.keys.insert(day, hex::encode(key));
-        Ok(day)
-    }
-
-    /// Reveal yesterday's commit when its reveal window is open. Returns the day revealed.
-    pub fn tick(&mut self) -> Result<Option<u32>, String> {
-        let g = self.log.genesis()?;
-        let Some(Phase::Reveal { day }) = g.phase(self.log.now_slot()) else {
-            return Ok(None);
-        };
-        let Some(target) = day.checked_sub(1) else {
-            return Ok(None);
-        };
-        let Some(key) = self.state.keys.get(&target).cloned() else {
-            return Ok(None);
-        };
-        let log = self.log.read()?;
-        let wid = g.world_id();
-        let already = log.iter().any(|l| {
-            l.entry.author == self.state.me
-                && matches!(&l.entry.body, Body::Reveal { day: d, .. } if *d == target)
-                && verify(&g, &wid, &l.entry)
-        });
-        if already {
-            return Ok(None);
-        }
-        let e = self.sign(&g, Body::Reveal { day: target, key });
-        self.log.append(&e)?;
-        self.state.pending.clear();
-        Ok(Some(target))
-    }
-
-    pub fn snapshot(&self) -> Value {
-        let (g, log) = match (self.log.genesis(), self.log.read()) {
-            (Ok(g), Ok(l)) => (g, l),
-            (Err(e), _) | (_, Err(e)) => return json!({"ok": false, "error": e}),
-        };
-        let now = self.log.now_slot();
-        let f = fold(&g, &log, now);
-        let wid = g.world_id();
-        let phase = g.phase(now);
-        let (phase_name, phase_day) = match phase {
-            None => ("waiting", 0),
-            Some(Phase::Reveal { day }) => ("reveal", day),
-            Some(Phase::Orders { day }) => ("orders", day),
-        };
-        let since = now.saturating_sub(g.start_slot);
-        let into_day = if g.day_slots > 0 { since % g.day_slots } else { 0 };
-        let next_change = if phase.is_none() {
-            g.start_slot.saturating_sub(now)
-        } else if into_day < g.reveal_slots {
-            g.reveal_slots - into_day
-        } else {
-            g.day_slots - into_day
-        };
-        // Who has sealed orders for the current order day (commits are public, contents are not).
-        let committed: Vec<CommunityId> = log
-            .iter()
-            .filter(|l| {
-                matches!(&l.entry.body, Body::Commit { day, .. } if *day == phase_day)
-                    && matches!(g.phase(l.slot), Some(Phase::Orders { day }) if day == phase_day)
-                    && verify(&g, &wid, &l.entry)
-            })
-            .map(|l| l.entry.author)
-            .collect();
-        let mut chronicle: Vec<Value> = f
-            .reports
-            .iter()
-            .map(|r| {
-                json!({
-                    "day": r.day + 1, "root": r.root, "events": r.events,
-                    "private": r.private.iter().filter(|(id, _)| *id == self.state.me).map(|(_, m)| m).collect::<Vec<_>>(),
-                })
-            })
-            .collect();
-        chronicle.reverse();
-        chronicle.truncate(40);
-        let pending_turns: i64 = self.state.pending.iter().map(|o| o.turn_cost()).sum();
-        let check = if f.world.outcome.is_none() {
-            preview(&f.world, self.state.me, &self.state.pending)
-        } else {
-            Vec::new()
-        };
-        json!({
-            "ok": true,
-            "mode": "net",
-            "engine": env!("CARGO_PKG_VERSION"),
-            "root": hash_world(&f.world),
-            "view": player_view(&f.world, self.state.me),
-            "pending": self.state.pending,
-            "pending_turns": pending_turns,
-            "check": check,
-            "chronicle": chronicle,
-            "net": {
-                "world_id": wid,
-                "log_dir": self.state.log_dir,
-                "me": self.state.me,
-                "fingerprint": self.identity.fingerprint(),
-                "phase": phase_name,
-                "phase_day": phase_day + 1,
-                "seconds_to_next_phase": next_change,
-                "day_slots": g.day_slots,
-                "reveal_slots": g.reveal_slots,
-                "sealed_today": self.state.keys.contains_key(&phase_day) && phase_name == "orders",
-                "players": g.players.iter().enumerate().map(|(i, p)| json!({
-                    "id": i, "name": p.name, "fingerprint": fingerprint(&p.key),
-                    "sealed": committed.contains(&(i as CommunityId)), "me": i as CommunityId == self.state.me,
-                })).collect::<Vec<_>>(),
-                "log_entries": log.len(),
-                "rejected": f.rejected.len(),
-            },
-        })
-    }
-}
-
-/// Build a genesis for a new world. `spec`:
-/// `{"players":[{"name","focus":[..],"key"}], "npcs": n, "days", "seed", "day_secs", "reveal_secs", "start_in_secs", "regions": n}`
-pub fn genesis_from_spec(spec: &Value, now: u64) -> Result<Genesis, String> {
-    const REGIONS: [&str; 8] = [
-        "Ashford",
-        "Brinemouth",
-        "Coldwater",
-        "Dunmere",
-        "Eastvale",
-        "Fernhollow",
-        "Greyport",
-        "Harrowgate",
-    ];
-    const NPCS: [&str; 8] = [
-        "Saltroad Commune",
-        "Hearthkeepers",
-        "The Quiet Mill",
-        "Seedbank Circle",
-        "The Tinkers' Hall",
-        "Riverwatch",
-        "Oak & Wire",
-        "Free Kitchen",
-    ];
-    let players: Vec<PlayerInfo> =
-        serde_json::from_value(spec["players"].clone()).map_err(|e| format!("players: {e}"))?;
-    if players.is_empty() {
-        return Err("A world needs at least one player.".into());
-    }
-    for p in &players {
-        if hex::decode(&p.key).map(|k| k.len()) != Ok(32) {
-            return Err(format!("{}: the public key must be 64 hex characters.", p.name));
-        }
-    }
-    let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(NPCS.len() as u64) as usize;
-    let n_regions = spec["regions"].as_u64().unwrap_or(5).clamp(3, REGIONS.len() as u64) as usize;
-    let day_secs = spec["day_secs"].as_u64().unwrap_or(86_400).max(20);
-    let reveal_secs = spec["reveal_secs"]
-        .as_u64()
-        .unwrap_or(day_secs / 6)
-        .clamp(5, day_secs / 2);
-    Ok(Genesis {
-        config: Config {
-            seed: spec["seed"].as_u64().unwrap_or(now),
-            max_days: spec["days"].as_u64().unwrap_or(30).clamp(5, 120) as u32,
-            ..Config::default()
-        },
-        regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
-        players,
-        npcs: (0..n_npcs)
-            .map(|i| NpcInfo {
-                name: NPCS[i].into(),
-                focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
-            })
-            .collect(),
-        npc_raiders: 150,
-        start_slot: now + spec["start_in_secs"].as_u64().unwrap_or(0),
-        day_slots: day_secs,
-        reveal_slots: reveal_secs,
-    })
-}
-
 pub fn read_identity(path: &Path) -> Identity {
     std::fs::read_to_string(path)
         .ok()
@@ -385,105 +280,442 @@ pub fn read_identity(path: &Path) -> Identity {
         })
 }
 
+// ----------------------------------------------------------------- session
+
+/// The persisted part of a networked session.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct NetState {
+    /// Where the world lives: a folder path or an http(s) URL.
+    pub source: String,
+    pub pending: Vec<Order>,
+    /// One-time keys of my commits, by day (needed to reveal).
+    pub keys: BTreeMap<u32, String>,
+}
+
+pub struct Net<L: WorldLog> {
+    pub log: L,
+    pub state: NetState,
+    pub identity: Identity,
+}
+
+/// Open a world by its source string: an http(s) URL or a folder.
+pub fn open_source(source: &str) -> Box<dyn WorldLog + Send> {
+    if source.starts_with("http://") || source.starts_with("https://") {
+        Box::new(HttpLog::new(source))
+    } else {
+        Box::new(DirLog::new(source))
+    }
+}
+
+impl WorldLog for Box<dyn WorldLog + Send> {
+    fn age(&self) -> Result<AgeConfig, String> {
+        (**self).age()
+    }
+    fn read(&self) -> Result<Vec<Logged>, String> {
+        (**self).read()
+    }
+    fn append(&self, e: &Entry) -> Result<(), String> {
+        (**self).append(e)
+    }
+    fn now_slot(&self) -> Result<u64, String> {
+        (**self).now_slot()
+    }
+}
+
+impl<L: WorldLog> Net<L> {
+    pub fn open(log: L, identity: Identity, source: &str) -> Result<Self, String> {
+        log.age()?; // must exist
+        Ok(Net {
+            log,
+            state: NetState {
+                source: source.to_string(),
+                ..NetState::default()
+            },
+            identity,
+        })
+    }
+
+    fn current(&self) -> Result<(AgeConfig, Fold, u64), String> {
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        let f = fold(&age, &self.log.read()?, now);
+        Ok((age, f, now))
+    }
+
+    fn me(&self, f: &Fold) -> Option<CommunityId> {
+        f.players.get(&self.identity.public_key()).copied()
+    }
+
+    fn sign(&self, age: &AgeConfig, body: Body) -> Entry {
+        sign(&age.world_id(), body, &self.identity.secret_bytes())
+    }
+
+    /// Register a community (takes effect at the next day boundary).
+    pub fn join(&mut self, name: &str, focus: Vec<Focus>) -> Result<(), String> {
+        let (age, f, now) = self.current()?;
+        if self.me(&f).is_some() || f.joining.contains(&self.identity.public_key()) {
+            return Err("You have already joined this age.".into());
+        }
+        if now >= age.end_slot() {
+            return Err("This age is over.".into());
+        }
+        if name.trim().is_empty() || focus.is_empty() || focus.len() > 2 {
+            return Err("Pick a name and one or two focuses.".into());
+        }
+        if f.players.len() >= age.max_players {
+            return Err("This age is full.".into());
+        }
+        let e = self.sign(
+            &age,
+            Body::Join {
+                name: name.trim().chars().take(32).collect(),
+                focus,
+            },
+        );
+        self.log.append(&e)
+    }
+
+    pub fn say(&mut self, to: Option<String>, text: &str) -> Result<(), String> {
+        let text = text.trim();
+        if text.is_empty() {
+            return Err("Say something.".into());
+        }
+        let age = self.log.age()?;
+        let e = self.sign(
+            &age,
+            Body::Say {
+                to,
+                text: text.chars().take(MAX_SAY).collect(),
+            },
+        );
+        self.log.append(&e)
+    }
+
+    pub fn set_orders(&mut self, orders: Vec<Order>) -> Result<(), String> {
+        let (_, f, _) = self.current()?;
+        let me = self
+            .me(&f)
+            .ok_or("You are not playing yet — join first (you enter at the next day).")?;
+        let turns = f.world.communities[&me].turns;
+        let total: i64 = orders.iter().map(|o| o.turn_cost()).sum();
+        if total > turns {
+            return Err(format!("These orders cost {total} turns but you have {turns}."));
+        }
+        self.state.pending = orders;
+        Ok(())
+    }
+
+    /// Seal the pending orders into the log (replaces an earlier commit today).
+    pub fn commit(&mut self) -> Result<u32, String> {
+        let (age, f, now) = self.current()?;
+        self.me(&f)
+            .ok_or("You are not playing yet — you enter at the next day.")?;
+        let Some(Phase::Orders { day }) = age.phase(now) else {
+            return Err("Orders can only be sealed in the order window — wait for the reveals to finish.".into());
+        };
+        if day >= age.config.max_days || f.world.outcome.is_some() {
+            return Err("The age is over.".into());
+        }
+        let key = random_secret();
+        let (cipher, digest) = seal_orders(&self.state.pending, &key);
+        let e = self.sign(&age, Body::Commit { day, cipher, digest });
+        self.log.append(&e)?;
+        self.state.keys.insert(day, hex::encode(key));
+        Ok(day)
+    }
+
+    /// Reveal yesterday's commit when its reveal window is open. Returns the day revealed.
+    pub fn tick(&mut self) -> Result<Option<u32>, String> {
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        let Some(Phase::Reveal { day }) = age.phase(now) else {
+            return Ok(None);
+        };
+        let Some(target) = day.checked_sub(1) else {
+            return Ok(None);
+        };
+        let Some(key) = self.state.keys.get(&target).cloned() else {
+            return Ok(None);
+        };
+        let me = self.identity.public_key();
+        let already = self
+            .log
+            .read()?
+            .iter()
+            .any(|l| l.entry.key == me && matches!(&l.entry.body, Body::Reveal { day: d, .. } if *d == target));
+        if already {
+            return Ok(None);
+        }
+        let e = self.sign(&age, Body::Reveal { day: target, key });
+        self.log.append(&e)?;
+        self.state.pending.clear();
+        Ok(Some(target))
+    }
+
+    pub fn snapshot(&self) -> Value {
+        let (age, f, now) = match self.current() {
+            Ok(x) => x,
+            Err(e) => return json!({"ok": true, "mode": "net", "net": {"source": self.state.source, "error": e}}),
+        };
+        let wid = age.world_id();
+        let me_key = self.identity.public_key();
+        let me = self.me(&f);
+        let phase = age.phase(now);
+        let (phase_name, phase_day) = match phase {
+            None => ("waiting", 0),
+            Some(Phase::Reveal { day }) => ("reveal", day),
+            Some(Phase::Orders { day }) => ("orders", day),
+        };
+        let next_change = match phase {
+            None => age.start_slot.saturating_sub(now),
+            Some(_) => {
+                let into = (now - age.start_slot) % age.day_slots;
+                if into < age.reveal_slots {
+                    age.reveal_slots - into
+                } else {
+                    age.day_slots - into
+                }
+            }
+        };
+        let sealed: Vec<String> = self
+            .log
+            .read()
+            .unwrap_or_default()
+            .iter()
+            .filter(|l| {
+                matches!(&l.entry.body, Body::Commit { day, .. } if *day == phase_day)
+                    && matches!(age.phase(l.slot), Some(Phase::Orders { day }) if day == phase_day)
+            })
+            .map(|l| l.entry.key.clone())
+            .collect();
+        let mut chronicle: Vec<Value> = f
+            .reports
+            .iter()
+            .map(|r| {
+                json!({
+                    "day": r.day + 1, "root": r.root, "events": r.events,
+                    "private": r.private.iter().filter(|(id, _)| Some(*id) == me).map(|(_, m)| m).collect::<Vec<_>>(),
+                })
+            })
+            .collect();
+        chronicle.reverse();
+        chronicle.truncate(40);
+        let name_of = |id: Option<CommunityId>| id.and_then(|i| f.world.communities.get(&i)).map(|c| c.name.clone());
+        let mut said: Vec<Value> = f
+            .said
+            .iter()
+            .filter(|s| s.to.is_none() || s.to.as_deref() == Some(me_key.as_str()) || s.from_key == me_key)
+            .map(|s| {
+                let to_name =
+                    s.to.as_ref()
+                        .and_then(|k| f.players.get(k).copied())
+                        .and_then(|i| name_of(Some(i)));
+                json!({
+                    "from": name_of(s.from).unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
+                    "to": if s.to.is_some() { to_name.or(Some("someone".into())) } else { None },
+                    "text": s.text, "mine": s.from_key == me_key,
+                })
+            })
+            .collect();
+        said.reverse();
+        said.truncate(60);
+        let pending_turns: i64 = self.state.pending.iter().map(|o| o.turn_cost()).sum();
+        let check = match me {
+            Some(id) if f.world.outcome.is_none() => preview(&f.world, id, &self.state.pending),
+            _ => Vec::new(),
+        };
+        let status = if me.is_some() {
+            "player"
+        } else if f.joining.contains(&me_key) {
+            "joining"
+        } else {
+            "visitor"
+        };
+        let mut players: Vec<Value> = f
+            .players
+            .iter()
+            .map(|(k, id)| {
+                json!({
+                    "id": id, "name": f.world.communities[id].name, "fingerprint": fingerprint(k), "key": k,
+                    "sealed": sealed.contains(k), "me": *k == me_key,
+                })
+            })
+            .collect();
+        players.sort_by_key(|p| p["id"].as_u64());
+        json!({
+            "ok": true,
+            "mode": "net",
+            "engine": env!("CARGO_PKG_VERSION"),
+            "root": hash_world(&f.world),
+            "view": me.map(|id| player_view(&f.world, id)),
+            "pending": self.state.pending,
+            "pending_turns": pending_turns,
+            "check": check,
+            "chronicle": chronicle,
+            "said": said,
+            "net": {
+                "source": self.state.source,
+                "age": age.name,
+                "world_id": wid,
+                "status": status,
+                "day": (f.world.day + 1).min(age.config.max_days),
+                "max_days": age.config.max_days,
+                "outcome": f.world.outcome,
+                "phase": phase_name,
+                "phase_day": phase_day + 1,
+                "seconds_to_next_phase": next_change,
+                "starts_in": age.start_slot.saturating_sub(now),
+                "day_slots": age.day_slots,
+                "reveal_slots": age.reveal_slots,
+                "sealed_today": phase_name == "orders" && self.state.keys.contains_key(&phase_day) && sealed.contains(&me_key),
+                "players": players,
+                "joining": f.joining.len(),
+                "max_players": age.max_players,
+                "rejected": f.rejected.len(),
+            },
+        })
+    }
+}
+
+/// Build an age config. `spec`:
+/// `{"name", "npcs": n, "regions": n, "days", "seed", "day_secs", "reveal_secs", "start_at", "max_players"}`
+pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
+    const REGIONS: [&str; 12] = [
+        "Ashford",
+        "Brinemouth",
+        "Coldwater",
+        "Dunmere",
+        "Eastvale",
+        "Fernhollow",
+        "Greyport",
+        "Harrowgate",
+        "Ironbridge",
+        "Juniper Flats",
+        "Kettlemoor",
+        "Lowmarket",
+    ];
+    const NPCS: [&str; 8] = [
+        "Saltroad Commune",
+        "Hearthkeepers",
+        "The Quiet Mill",
+        "Seedbank Circle",
+        "The Tinkers' Hall",
+        "Riverwatch",
+        "Oak & Wire",
+        "Free Kitchen",
+    ];
+    let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(NPCS.len() as u64) as usize;
+    let n_regions = spec["regions"].as_u64().unwrap_or(6).clamp(3, REGIONS.len() as u64) as usize;
+    let day_secs = spec["day_secs"].as_u64().unwrap_or(86_400).max(30);
+    let reveal_secs = spec["reveal_secs"]
+        .as_u64()
+        .unwrap_or(day_secs / 5)
+        .clamp(10, day_secs / 2);
+    Ok(AgeConfig {
+        name: spec["name"].as_str().unwrap_or("An age").to_string(),
+        config: Config {
+            seed: spec["seed"].as_u64().unwrap_or(now),
+            max_days: spec["days"].as_u64().unwrap_or(30).clamp(5, 150) as u32,
+            ..Config::default()
+        },
+        regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
+        npcs: (0..n_npcs)
+            .map(|i| NpcInfo {
+                name: NPCS[i].into(),
+                focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
+            })
+            .collect(),
+        npc_raiders: 150,
+        max_players: spec["max_players"].as_u64().unwrap_or(64) as usize,
+        start_slot: spec["start_at"].as_u64().unwrap_or(now),
+        day_slots: day_secs,
+        reveal_slots: reveal_secs,
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::cell::Cell;
-    use std::rc::Rc;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    use std::sync::Arc;
 
-    /// DirLog with a shared, controllable clock.
     struct TestLog {
-        inner: DirLog,
-        clock: Rc<Cell<u64>>,
+        dir: PathBuf,
+        clock: Arc<AtomicU64>,
     }
     impl WorldLog for TestLog {
-        fn genesis(&self) -> Result<Genesis, String> {
-            self.inner.genesis()
+        fn age(&self) -> Result<AgeConfig, String> {
+            DirLog::new(&self.dir).age()
         }
         fn read(&self) -> Result<Vec<Logged>, String> {
-            self.inner.read()
+            DirLog::new(&self.dir).read()
         }
         fn append(&self, e: &Entry) -> Result<(), String> {
-            let d = DirLog {
-                dir: self.inner.dir.clone(),
-                fixed_slot: Some(self.clock.get()),
-            };
-            d.append(e)
+            DirLog {
+                dir: self.dir.clone(),
+                fixed_slot: Some(self.clock.load(Ordering::SeqCst)),
+            }
+            .append(e)
         }
-        fn now_slot(&self) -> u64 {
-            self.clock.get()
+        fn now_slot(&self) -> Result<u64, String> {
+            Ok(self.clock.load(Ordering::SeqCst))
         }
     }
 
     #[test]
-    fn two_players_share_a_world_and_agree() {
-        let dir = std::env::temp_dir().join(format!("ug-net-{}", std::process::id()));
+    fn players_join_seal_reveal_and_agree() {
+        let dir = std::env::temp_dir().join(format!("ug-net2-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        let clock = Rc::new(Cell::new(1000));
-        let (a, b) = (Identity::new(), Identity::new());
-        let spec = json!({
-            "players": [
-                {"name": "Alpha", "focus": ["Growers"], "key": a.public_key()},
-                {"name": "Beta", "focus": ["Weavers"], "key": b.public_key()},
-            ],
-            "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10,
-        });
-        let g = genesis_from_spec(&spec, 1000).unwrap();
-        DirLog::new(&dir).create(&g).unwrap();
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
-            Net::join(
+            Net::open(
                 TestLog {
-                    inner: DirLog::new(&dir),
+                    dir: dir.clone(),
                     clock: clock.clone(),
                 },
                 id,
-                dir.to_str().unwrap(),
+                "x",
             )
             .unwrap()
         };
-        let mut pa = mk(a);
-        let mut pb = mk(b);
-        assert_eq!((pa.state.me, pb.state.me), (0, 1));
+        let (mut pa, mut pb) = (mk(Identity::new()), mk(Identity::new()));
+        assert_eq!(pa.snapshot()["net"]["status"], "visitor");
+        pa.join("Alpha", vec![Focus::Growers]).unwrap();
+        pb.join("Beta", vec![Focus::Weavers]).unwrap();
+        assert!(pa.join("Again", vec![Focus::Growers]).is_err());
+        assert_eq!(pa.snapshot()["net"]["status"], "player"); // joined before the start
+        pa.say(None, "hello table").unwrap();
+        assert_eq!(pb.snapshot()["said"][0]["text"], "hello table");
 
-        // Day 1 order window.
-        clock.set(1015);
-        assert!(pa.commit().is_ok()); // empty orders are fine
+        clock.store(1015, Ordering::SeqCst);
+        pa.commit().unwrap();
         pb.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
         pb.commit().unwrap();
         assert_eq!(pa.snapshot()["net"]["players"][1]["sealed"], true);
 
-        // Day 2 reveal window: both reveal automatically.
-        clock.set(1062);
+        clock.store(1062, Ordering::SeqCst);
         assert_eq!(pa.tick().unwrap(), Some(0));
         assert_eq!(pb.tick().unwrap(), Some(0));
-        assert_eq!(pb.tick().unwrap(), None, "reveals once");
+        assert_eq!(pb.tick().unwrap(), None);
 
-        // After the reveal window both fold the same day.
-        clock.set(1071);
+        clock.store(1071, Ordering::SeqCst);
         let (sa, sb) = (pa.snapshot(), pb.snapshot());
         assert_eq!(sa["root"], sb["root"]);
         assert_eq!(sa["view"]["day"], 2);
         assert_eq!(sa["net"]["rejected"], 0);
-        assert!(pb.snapshot()["view"]["me"]["res"]["supplies"].as_i64().unwrap() > 0);
 
-        // Committing in the reveal window is refused up front.
-        clock.set(1121);
-        assert!(pa.commit().is_err());
-        let _ = std::fs::remove_dir_all(&dir);
-    }
-
-    #[test]
-    fn strangers_cannot_join() {
-        let dir = std::env::temp_dir().join(format!("ug-net-stranger-{}", std::process::id()));
-        let _ = std::fs::remove_dir_all(&dir);
-        let a = Identity::new();
-        let g = genesis_from_spec(
-            &json!({"players": [{"name": "A", "focus": ["Growers"], "key": a.public_key()}]}),
-            0,
-        )
-        .unwrap();
-        DirLog::new(&dir).create(&g).unwrap();
-        assert!(Net::join(DirLog::new(&dir), Identity::new(), "x").is_err());
+        // A late joiner watches as a visitor until the next day.
+        let mut pc = mk(Identity::new());
+        pc.join("Gamma", vec![Focus::Makers]).unwrap();
+        assert_eq!(pc.snapshot()["net"]["status"], "joining");
+        clock.store(1131, Ordering::SeqCst);
+        assert_eq!(pc.snapshot()["net"]["status"], "player");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

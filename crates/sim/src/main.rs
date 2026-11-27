@@ -13,6 +13,8 @@
 //!   ug-sim status  --world DIR                           day, outcome, who has submitted
 //!   ug-sim archive --world DIR                           after the age: every secret, verified against its seal
 //!
+//! Test flight (networked, same protocol as the Basecamp app): ug-sim tf help-text in crates/sim/src/tf.rs
+//!
 //! Options:
 //!   --seed N          world seed (run) / first seed (batch)      [1]
 //!   --runs N          number of worlds in batch mode             [100]
@@ -26,6 +28,7 @@
 
 use ug_engine::bots;
 mod step;
+mod tf;
 
 use std::collections::BTreeMap;
 use ug_engine::*;
@@ -330,6 +333,11 @@ fn batch(o: &Opts) {
 }
 
 fn main() {
+    let raw: Vec<String> = std::env::args().skip(1).collect();
+    if raw.first().map(String::as_str) == Some("tf") {
+        tf::main(raw[1..].to_vec());
+        return;
+    }
     let (mode, o) = parse();
     match mode.as_str() {
         "run" => run(&o),
