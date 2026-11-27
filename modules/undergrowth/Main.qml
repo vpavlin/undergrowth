@@ -48,7 +48,24 @@ Rectangle {
     property var pending: snap && snap.pending ? snap.pending : []
     property bool isNet: snap.mode === "net"
     property var net: isNet ? snap.net : null
-    function clock(secs) { var m = Math.floor(secs / 60), s2 = secs % 60; return (m > 0 ? m + "m " : "") + s2 + "s" }
+    // Minutes while more than a minute is left, seconds only in the last minute:
+    // the text then changes once a minute, so the window isn't repainted every second.
+    function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
+    // Countdowns tick locally from deadlines, so the polled state doesn't change
+    // every second (replacing it re-renders every list on screen — CPU).
+    property double phaseDeadline: 0
+    property double startDeadline: 0
+    property double nowMs: Date.now()
+    Timer {
+        // tick every second only in the last minute of a phase, otherwise every 15 s
+        interval: (root.phaseLeft() <= 70 || (root.startLeft() > 0 && root.startLeft() <= 70)) ? 1000 : 15000
+        repeat: true
+        running: root.isNet && root.visible
+        onTriggered: root.nowMs = Date.now()
+    }
+    function phaseLeft() { return Math.max(0, Math.round((root.phaseDeadline - root.nowMs) / 1000)) }
+    function startLeft() { return Math.max(0, Math.round((root.startDeadline - root.nowMs) / 1000)) }
+    property string snapKey: ""
     function sealOrders() { act("seal_orders", [], "") }
     property bool busy: false
     property bool pollBusy: false
@@ -72,13 +89,31 @@ Rectangle {
         if (s.charAt(0) !== "{") return null
         try { return JSON.parse(s) } catch (e) { return null }
     }
+    // Take a new snapshot. The clock fields only move the local deadlines; the
+    // rest replaces `snap` only if it actually changed.
+    function applySnap(o) {
+        if (o.net) {
+            // move the deadlines only on real drift: each change re-renders the clock
+            var now = Date.now()
+            var pd = now + (o.net.seconds_to_next_phase || 0) * 1000, sd = now + (o.net.starts_in || 0) * 1000
+            if (Math.abs(pd - root.phaseDeadline) > 1500) root.phaseDeadline = pd
+            if (Math.abs(sd - root.startDeadline) > 1500) root.startDeadline = sd
+        }
+        var copy = JSON.parse(JSON.stringify(o))
+        if (copy.net) { delete copy.net.seconds_to_next_phase; delete copy.net.starts_in }
+        delete copy.notice
+        var key = JSON.stringify(copy)
+        if (key === root.snapKey) return
+        root.snapKey = key
+        root.snap = o
+    }
     function say(msg, color) { root.toast = msg; root.toastColor = color || pal.green; toastTimer.restart() }
     function refresh() {
         if (root.pollBusy) { root.pollAgain = true; return }
         root.pollBusy = true
         callVia("snapshot", [], function (raw) {
             var o = parse(raw)
-            if (o && o.ok !== false) { root.snap = o; root.misses = 0 } else { root.misses++ }
+            if (o && o.ok !== false) { root.applySnap(o); root.misses = 0 } else { root.misses++ }
             root.pollBusy = false
             if (root.pollAgain) { root.pollAgain = false; root.refresh() }
         })
@@ -92,12 +127,12 @@ Rectangle {
             var o = parse(raw)
             if (!o) { say("No answer from the game core — is undergrowth_core loaded?", pal.red); return }
             if (o.ok === false) { say(o.error || "That didn't work.", pal.red); return }
-            root.snap = o
+            root.applySnap(o)
             if (o.notice) say(o.notice, pal.green)
             else if (okMsg) say(okMsg, pal.green)
         })
     }
-    Timer { interval: root.isNet ? 1000 : 2500; running: true; repeat: true; onTriggered: root.refresh() }
+    Timer { interval: root.isNet ? 2000 : 2500; running: true; repeat: true; onTriggered: root.refresh() }
     Timer { id: toastTimer; interval: 6000; onTriggered: root.toast = "" }
     Component.onCompleted: { root.refresh(); root.forceActiveFocus() }
 
@@ -122,6 +157,14 @@ Rectangle {
     // Add turns to an order (merging with an existing one of the same kind/target).
     function addOrder(o, msg) {
         if (!v) return
+        o = JSON.parse(JSON.stringify(o))
+        var free = turnsLeft(), body = orderBody(o)
+        if (body.turns !== undefined) {
+            if (free <= 0) { say("No turns left today — lower another order on ORDERS [3] first.", pal.amber); return }
+            if (body.turns > free) { body.turns = free; msg = msg.replace(/\+\d+/, "+" + free) }
+        } else if (orderCost(o) > free) {
+            say("That needs " + orderCost(o) + " turn(s) and you have " + free + " left — lower another order on ORDERS [3] first.", pal.amber); return
+        }
         var list = JSON.parse(JSON.stringify(root.pending)), merged = false
         for (var i = 0; i < list.length; i++) {
             if (sameTarget(list[i], o)) {
@@ -234,9 +277,9 @@ Rectangle {
         var up = k === Qt.Key_Up || k === Qt.Key_K, down = k === Qt.Key_Down || k === Qt.Key_J
         if (k === Qt.Key_E) { endDay(); e.accepted = true; return }
         if (k === Qt.Key_S && root.isNet) { root.sealOrders(); e.accepted = true; return }
-        if (k === Qt.Key_P) { addOrder({ Produce: { turns: 2 } }, "+2 Produce"); e.accepted = true; return }
+        if (k === Qt.Key_P) { addOrder({ Produce: { turns: 1 } }, "+1 Produce"); e.accepted = true; return }
         if (k === Qt.Key_G) { addOrder({ Gather: { turns: 1 } }, "+1 Gather"); e.accepted = true; return }
-        if (k === Qt.Key_L) { addOrder({ LieLow: { turns: 2 } }, "+2 Lie low"); e.accepted = true; return }
+        if (k === Qt.Key_L) { addOrder({ LieLow: { turns: 1 } }, "+1 Lie low"); e.accepted = true; return }
         if (k === Qt.Key_X) { addOrder({ Trade: { credit: 10 } }, "+10 credit to trade"); e.accepted = true; return }
         if (root.page === 2) {
             var r = selRegion()
@@ -244,9 +287,9 @@ Rectangle {
             else if (down) { root.regionSel = Math.min(v.regions.length - 1, root.regionSel + 1); root.issueSel = 0 }
             else if (k === Qt.Key_Left || k === Qt.Key_H) root.issueSel = Math.max(0, root.issueSel - 1)
             else if (k === Qt.Key_Right) root.issueSel = Math.min((r ? r.issues.length : 1) - 1, root.issueSel + 1)
-            else if (k === Qt.Key_T && selIssue()) addOrder({ TackleIssue: { region: r.id, issue: selIssue().id, turns: 2, knowledge: 0 } }, "+2 Tackle #" + selIssue().id)
-            else if (k === Qt.Key_R && r) addOrder({ Recruit: { region: r.id, turns: 2 } }, "+2 Recruit in " + r.name)
-            else if (k === Qt.Key_C && r) { var best = 0; for (var h = 1; h < 4; h++) if (r.grip[h] > r.grip[best]) best = h; addOrder({ Campaign: { region: r.id, house: root.houses[best], turns: 2 } }, "+2 Campaign vs " + root.houses[best]) }
+            else if (k === Qt.Key_T && selIssue()) addOrder({ TackleIssue: { region: r.id, issue: selIssue().id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + selIssue().id)
+            else if (k === Qt.Key_R && r) addOrder({ Recruit: { region: r.id, turns: 1 } }, "+1 Recruit in " + r.name)
+            else if (k === Qt.Key_C && r) { var best = 0; for (var h = 1; h < 4; h++) if (r.grip[h] > r.grip[best]) best = h; addOrder({ Campaign: { region: r.id, house: root.houses[best], turns: 1 } }, "+1 Campaign vs " + root.houses[best]) }
             else return
             e.accepted = true; return
         }
@@ -359,8 +402,8 @@ Rectangle {
                     T { text: v ? (v.outcome ? "THE AGE IS OVER" : "turns " + turnsLeft() + " left of " + v.me.turns) : ""; color: v && v.outcome ? pal.magenta : pal.dim; font.pixelSize: 11 }
                     T {
                         visible: root.isNet && !!v && !v.outcome
-                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.net.seconds_to_next_phase) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed")
-                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.net.seconds_to_next_phase) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.net.seconds_to_next_phase)) : "starts in " + root.clock(root.net.seconds_to_next_phase)
+                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed")
+                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft())) : "starts in " + root.clock(root.phaseLeft())
                         color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today ? pal.green : pal.amber) : pal.violet
                         font.pixelSize: 11; font.bold: true
                     }
@@ -466,6 +509,7 @@ Rectangle {
                             T { text: "name ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter }
                             TextField {
                                 id: newWorldName
+                                cursorDelegate: Rectangle { width: 2; color: pal.cyan; visible: newWorldName.activeFocus }
                                 width: 320
                                 text: "The Lantern Co-op"
                                 color: pal.text
@@ -500,6 +544,7 @@ Rectangle {
                             spacing: 10
                             TextField {
                                 id: worldAddr
+                                cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: worldAddr.activeFocus }
                                 width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-1"
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: worldAddr.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
@@ -522,14 +567,14 @@ Rectangle {
                         T { text: root.net ? "▓▒░ " + root.net.age + " ░▒▓" : ""; color: pal.magenta; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2 }
                         T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red }
                         T {
-                            text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.net.starts_in) + ". Join now to be there from day 1."
-                                  : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.net.seconds_to_next_phase) + " left"
+                            text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.startLeft()) + ". Join now to be there from day 1."
+                                  : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.phaseLeft()) + " left"
                             color: pal.cyan; font.pixelSize: 15
                         }
                         T { text: root.net ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                         Rule { width: 640; c: pal.cyan }
                         // joining
-                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world at the next day boundary (" + (root.net ? root.clock(root.net.phase === "waiting" ? root.net.starts_in : root.net.seconds_to_next_phase) : "") + " or so)."; color: pal.green; font.pixelSize: 14 }
+                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world at the next day boundary (" + (root.net ? root.clock(root.net.phase === "waiting" ? root.startLeft() : root.phaseLeft()) : "") + " or so)."; color: pal.green; font.pixelSize: 14 }
                         // visitor: join form
                         Column {
                             spacing: 10
@@ -540,6 +585,7 @@ Rectangle {
                                 T { text: "name ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter }
                                 TextField {
                                     id: joinName
+                                cursorDelegate: Rectangle { width: 2; color: pal.green; visible: joinName.activeFocus }
                                     width: 320; text: "The Lantern Co-op"
                                     color: pal.text; font.family: pal.mono; font.pixelSize: 14; selectByMouse: true
                                     background: Rectangle { color: pal.panel2; border.color: joinName.activeFocus ? pal.green : pal.faint; border.width: 1 }
@@ -759,6 +805,10 @@ Rectangle {
                                 spacing: 10
                                 T { visible: !!selRegion() && !!selRegion().blurb; text: selRegion() ? selRegion().blurb : ""; color: pal.cyan; font.pixelSize: 13; font.italic: true; width: parent.width; wrapMode: Text.WordWrap }
                                 T { text: "THE CONCORD'S GRIP"; color: pal.dim; font.pixelSize: 12; font.letterSpacing: 2 }
+                                T {
+                                    width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
+                                    text: "How tightly each of the four houses controls this region (0–1000). Solving issues here lowers all four; a campaign lowers one. Grip creeps back every day — unless a campaign gave that house RESPITE (no recovery for 3 days). When the average drops below " + (v ? v.accord.threshold : 350) + ", the region is FREED; free enough regions for long enough and the Accord is won."
+                                }
                                 Repeater {
                                     model: root.houses
                                     delegate: Row {
@@ -770,10 +820,10 @@ Rectangle {
                                         T { text: selRegion() ? String(selRegion().grip[index]) : ""; width: 40 }
                                         T { visible: !!selRegion() && selRegion().respite.indexOf(modelData) >= 0; text: "respite"; color: pal.green; font.pixelSize: 12 }
                                         Btn {
-                                            label: "CAMPAIGN +2"
+                                            label: "CAMPAIGN +1"
                                             c: root.houseColor(modelData)
                                             enabledBtn: !!v && !v.outcome
-                                            onHit: root.addOrder({ Campaign: { region: selRegion().id, house: modelData, turns: 2 } }, "+2 Campaign vs " + modelData)
+                                            onHit: root.addOrder({ Campaign: { region: selRegion().id, house: modelData, turns: 1 } }, "+1 Campaign vs " + modelData)
                                         }
                                         T { text: v ? "−" + v.me.campaign_per_turn[index].grip + "/turn" : ""; color: pal.dim; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
                                     }
@@ -781,7 +831,7 @@ Rectangle {
                                 T { text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + selRegion().influence.map(function (i) { return (i.me ? "YOU" : i.name) + " " + i.value }).join(", ") : ""; color: pal.dim; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap }
                                 Row {
                                     spacing: 8
-                                    Btn { label: "RECRUIT +2"; hint: "R"; c: pal.green; enabledBtn: !!v && !v.outcome; onHit: root.addOrder({ Recruit: { region: selRegion().id, turns: 2 } }, "+2 Recruit in " + selRegion().name) }
+                                    Btn { label: "RECRUIT +1"; hint: "R"; c: pal.green; enabledBtn: !!v && !v.outcome; onHit: root.addOrder({ Recruit: { region: selRegion().id, turns: 1 } }, "+1 Recruit in " + selRegion().name) }
                                     Repeater {
                                         model: ["Mesh", "Vault", "Ledger"]
                                         delegate: Btn {
@@ -790,12 +840,12 @@ Rectangle {
                                             label: (cm && cm.built ? "MAINTAIN " : "BUILD ") + modelData.toUpperCase() + (cm ? (cm.built ? " ♥" + cm.health : " " + cm.pledges + "/" + cm.needed) : "")
                                             c: cm && cm.built ? pal.green : pal.violet
                                             enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
-                                            onHit: cm && cm.built ? root.addOrder({ Maintain: { region: selRegion().id, kind: modelData, turns: 2 } }, "+2 Maintain " + modelData) : root.addOrder({ BuildCommons: { region: selRegion().id, kind: modelData } }, "Pledge to a " + modelData)
+                                            onHit: cm && cm.built ? root.addOrder({ Maintain: { region: selRegion().id, kind: modelData, turns: 1 } }, "+1 Maintain " + modelData) : root.addOrder({ BuildCommons: { region: selRegion().id, kind: modelData } }, "Pledge to a " + modelData)
                                         }
                                     }
                                 }
                                 Rule { width: parent.width; c: pal.amber }
-                                T { text: "LOCAL ISSUES  ←→ select · [T] +2 turns"; color: pal.dim; font.pixelSize: 12; font.letterSpacing: 2 }
+                                T { text: "LOCAL ISSUES  ←→ select · [T] +1 turn"; color: pal.dim; font.pixelSize: 12; font.letterSpacing: 2 }
                                 Repeater {
                                     model: selRegion() ? selRegion().issues : []
                                     delegate: Rectangle {
@@ -814,9 +864,9 @@ Rectangle {
                                         }
                                         Btn {
                                             anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                                            label: "TACKLE +2"; c: pal.amber
+                                            label: "TACKLE +1"; c: pal.amber
                                             enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
-                                            onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 2, knowledge: 0 } }, "+2 Tackle #" + modelData.id)
+                                            onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + modelData.id)
                                         }
                                     }
                                 }
@@ -883,11 +933,11 @@ Rectangle {
                         accent: pal.green
                         Column {
                             spacing: 10
-                            Btn { width: 270; label: "PRODUCE +2"; hint: "P"; c: pal.green; onHit: root.addOrder({ Produce: { turns: 2 } }, "+2 Produce") }
+                            Btn { width: 270; label: "PRODUCE +1"; hint: "P"; c: pal.green; onHit: root.addOrder({ Produce: { turns: 1 } }, "+1 Produce") }
                             T { text: v ? "  → " + v.me.yield.supplies + "s " + v.me.yield.credit + "c " + v.me.yield.knowledge + "k per turn" : ""; color: pal.dim; font.pixelSize: 12 }
                             Btn { width: 270; label: "GATHER +1"; hint: "G"; c: pal.cyan; onHit: root.addOrder({ Gather: { turns: 1 } }, "+1 Gather") }
                             T { text: v ? "  → +" + v.costs.gather_morale + " morale for " + v.costs.gather_supplies + " supplies" : ""; color: pal.dim; font.pixelSize: 12 }
-                            Btn { width: 270; label: "LIE LOW +2"; hint: "L"; c: pal.violet; onHit: root.addOrder({ LieLow: { turns: 2 } }, "+2 Lie low") }
+                            Btn { width: 270; label: "LIE LOW +1"; hint: "L"; c: pal.violet; onHit: root.addOrder({ LieLow: { turns: 1 } }, "+1 Lie low") }
                             T { text: "  → −15 exposure per turn"; color: pal.dim; font.pixelSize: 12 }
                             Btn { width: 270; label: "TRADE 10 CREDIT"; hint: "X"; c: pal.magenta; onHit: root.addOrder({ Trade: { credit: 10 } }, "+10 credit to trade") }
                             T { text: v ? "  → " + (v.costs.trade_rate_pct / 10) + " supplies per 10 credit" : ""; color: pal.dim; font.pixelSize: 12 }
@@ -913,7 +963,7 @@ Rectangle {
                     Panel {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        title: "COMMUNITIES  ↑↓  (≈ rough figures — ally or scout for exact)"
+                        title: "COMMUNITIES  ↑↓  · pick one, act on the right  (≈ = rough figures)"
                         accent: pal.magenta
                         Column {
                             width: parent.width
@@ -975,22 +1025,29 @@ Rectangle {
                             T { text: selComm() && selComm().exact ? "trust " + selComm().trust + " · morale " + selComm().morale + " · exposure " + selComm().exposure : (selComm() ? "≈" + selComm().people + " people · ≈" + selComm().trust + " trust · morale " + selComm().morale_word : ""); font.pixelSize: 12 }
                             Rule { width: 300; c: pal.cyan }
                             T { text: "FRIENDSHIP"; color: pal.cyan; font.pixelSize: 12; font.letterSpacing: 2 }
-                            Btn { width: 300; label: "OFFER TRUCE (bond 10, 10 days)"; c: pal.cyan; onHit: root.addOrder({ ProposePact: { target: selComm().id, kind: "Truce", bond: 10, days: 10 } }, "Truce offered — they decide tomorrow.") }
-                            Btn { width: 300; label: "OFFER ALLIANCE (bond 15, 15 days)"; c: pal.green; onHit: root.addOrder({ ProposePact: { target: selComm().id, kind: "Alliance", bond: 15, days: 15 } }, "Alliance offered.") }
-                            Btn { width: 300; label: "AID: 20 SUPPLIES"; c: pal.amber; onHit: root.addOrder({ Aid: { target: selComm().id, supplies: 20, credit: 0, knowledge: 0 } }, "Aid prepared (private).") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Pacts are promises with a credit bond. Kept: both bonds come back + trust. Broken: your bond goes to them and everyone sees it. They answer tomorrow; 1 turn each."; color: pal.dim; font.pixelSize: 11 }
+                            Btn { width: 300; label: "OFFER TRUCE · bond 10 · 10 days"; c: pal.cyan; onHit: root.addOrder({ ProposePact: { target: selComm().id, kind: "Truce", bond: 10, days: 10 } }, "Truce offered — they decide tomorrow.") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Truce: neither of you may attack or poach the other."; color: pal.dim; font.pixelSize: 11 }
+                            Btn { width: 300; label: "OFFER ALLIANCE · bond 15 · 15 days"; c: pal.green; onHit: root.addOrder({ ProposePact: { target: selComm().id, kind: "Alliance", bond: 15, days: 15 } }, "Alliance offered — they decide tomorrow.") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Alliance: a truce, plus you can work issues in each other's regions and you defend each other."; color: pal.dim; font.pixelSize: 11 }
+                            Btn { width: 300; label: "SEND AID · 20 supplies"; c: pal.amber; onHit: root.addOrder({ Aid: { target: selComm().id, supplies: 20, credit: 0, knowledge: 0 } }, "Aid prepared (private).") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "A private gift (1 turn). Earns trust and score; Envoys give 25% more."; color: pal.dim; font.pixelSize: 11 }
                             Rule { width: 300; c: pal.violet }
-                            T { text: "SHADOWS"; color: pal.violet; font.pixelSize: 12; font.letterSpacing: 2 }
-                            Btn { width: 300; label: "SCOUT +3 turns"; c: pal.violet; onHit: root.addOrder({ Scout: { target: selComm().id, turns: 3 } }, "A scout sets out.") }
-                            Btn { width: 300; label: "INFORM TO THE CONCORD"; c: pal.red; onHit: root.addOrder({ Inform: { target: selComm().id } }, "Secret. Until the archive opens.") }
+                            T { text: "SHADOWS · secret until the age ends"; color: pal.violet; font.pixelSize: 12; font.letterSpacing: 2 }
+                            Btn { width: 300; label: "SCOUT · 3 turns"; c: pal.violet; onHit: root.addOrder({ Scout: { target: selComm().id, turns: 3 } }, "A scout sets out.") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "See their exact state and orders for a few days. A caught scout is a public scandal."; color: pal.dim; font.pixelSize: 11 }
+                            Btn { width: 300; label: "INFORM ON THEM · 1 turn"; c: pal.red; onHit: root.addOrder({ Inform: { target: selComm().id } }, "Secret. Until the archive opens.") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Sell them out to the Concord for credit: their exposure jumps, raids follow. If caught: a public betrayal mark."; color: pal.dim; font.pixelSize: 11 }
                             Rule { width: 300; c: pal.red }
                             T { text: "CONFLICT · feeds the Concord"; color: pal.red; font.pixelSize: 12; font.letterSpacing: 2 }
-                            Btn { width: 300; label: "POACH +3 turns"; c: pal.red; onHit: root.addOrder({ Poach: { target: selComm().id, turns: 3 } }, "+3 Poach") }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Every fight between communities raises the Concord's grip in that region. Not possible while either side is protected."; color: pal.dim; font.pixelSize: 11 }
+                            Btn { width: 300; label: "POACH MEMBERS · 3 turns"; c: pal.red; onHit: root.addOrder({ Poach: { target: selComm().id, turns: 3 } }, "+3 Poach") }
                             Btn {
-                                width: 300; label: "CONTEST in " + (selRegion() ? selRegion().name : "?") + " +3"
+                                width: 300; label: "CONTEST " + (selRegion() ? selRegion().name : "?") + " · 3 turns"
                                 c: pal.red
                                 onHit: root.addOrder({ Contest: { region: selRegion().id, target: selComm().id, turns: 3 } }, "+3 Contest")
                             }
-                            T { text: "(contest uses the region selected in REGIONS)"; color: pal.dim; font.pixelSize: 11 }
+                            T { width: 300; wrapMode: Text.WordWrap; text: "Poach works only on unhappy communities. Contest takes their influence in the region selected on REGIONS."; color: pal.dim; font.pixelSize: 11 }
                         }
                     }
                 }
@@ -1030,7 +1087,9 @@ Rectangle {
                                             width: chron.width
                                             wrapMode: Text.WordWrap
                                             font.pixelSize: 13
-                                            text: "• " + modelData
+                                            property bool aboutMe: !!v && modelData.indexOf(v.me.name) >= 0
+                                            font.bold: aboutMe
+                                            text: (aboutMe ? "▶ " : "• ") + modelData
                                             color: /raided|shattered|ran out|collapsing|caught/.test(modelData) ? pal.red
                                                  : /solved|ratified|now runs|freed|slipped/.test(modelData) ? pal.green
                                                  : /sealed|kept by both/.test(modelData) ? pal.cyan
@@ -1053,17 +1112,24 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: 20
                     visible: !!v && root.page === 7
-                    title: root.isNet ? "TABLE TALK · public in the test flight" : "TABLE TALK · only in shared worlds"
+                    title: root.isNet ? "TABLE TALK · public · everyone at the table reads it" : "TABLE TALK · only in shared worlds"
                     accent: pal.amber
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 10
+                        T {
+                            Layout.fillWidth: true
+                            visible: root.isNet
+                            wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 12
+                            text: "Use it to coordinate: which region to free next, who pledges to a commons, pact offers, warnings. Some players here are AIs playing like people — they read and answer. The bot communities never talk."
+                        }
                         RowLayout {
                             Layout.fillWidth: true
                             visible: root.isNet
                             spacing: 10
                             TextField {
                                 id: talkInput
+                                cursorDelegate: Rectangle { width: 2; color: pal.amber; visible: talkInput.activeFocus }
                                 Layout.fillWidth: true
                                 placeholderText: "say something to the table…"
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
@@ -1085,11 +1151,26 @@ Rectangle {
                                 T { visible: !snap.said || snap.said.length === 0; text: "Silence at the table."; color: pal.dim }
                                 Repeater {
                                     model: snap.said || []
-                                    delegate: T {
+                                    delegate: Rectangle {
                                         required property var modelData
-                                        width: talkCol.width; wrapMode: Text.WordWrap; font.pixelSize: 13
-                                        text: modelData.from + (modelData.to ? " → " + modelData.to : "") + ":  " + modelData.text
-                                        color: modelData.mine ? pal.cyan : pal.text
+                                        width: talkCol.width
+                                        height: msgText.implicitHeight + 14
+                                        color: modelData.mine ? Qt.rgba(0, 0.9, 1, 0.07) : pal.panel2
+                                        border.color: modelData.mine ? Qt.rgba(0, 0.9, 1, 0.35) : pal.faint
+                                        T {
+                                            id: who
+                                            x: 10; y: 7; width: 210
+                                            elide: Text.ElideRight
+                                            font.bold: true; font.pixelSize: 13
+                                            color: modelData.mine ? pal.cyan : pal.amber
+                                            text: modelData.from + (modelData.to ? " → " + modelData.to : "")
+                                        }
+                                        T {
+                                            id: msgText
+                                            x: 230; y: 7; width: parent.width - 240
+                                            wrapMode: Text.WordWrap; font.pixelSize: 13
+                                            text: modelData.text
+                                        }
                                     }
                                 }
                             }
@@ -1204,6 +1285,9 @@ Rectangle {
         }
     }
     readonly property bool sporeWarns: sporeItems.some(function (a) { return a.level === "warn" })
+    // The bubble tucks itself away after 20 s so it never sits on top of controls;
+    // the mushroom stays, and new advice or a click brings the bubble back.
+    Timer { id: sporeTuck; interval: 20000; running: !root.sporeHidden && !!v && root.sporeItems.length > 0; onTriggered: root.sporeHidden = true }
     // Stay alive without nagging: a small side-to-side sway every 2-4 minutes.
     Timer {
         id: sporeTimer

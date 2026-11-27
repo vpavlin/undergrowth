@@ -159,8 +159,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                     "kind": m.kind, "built": m.built, "health": m.health,
                     "pledges": m.pledges.values().sum::<i64>(), "needed": cfg.commons_pledges,
                 })).collect::<Vec<_>>(),
-                "issues": r.issues.iter().map(|i| {
-                    let d = catalog.describe(r, i);
+                "issues": r.issues.iter().zip(catalog.describe_all(r)).map(|(i, d)| {
                     json!({
                     "title": d.as_ref().map(|d| d.title),
                     "story": d.as_ref().map(|d| d.story),

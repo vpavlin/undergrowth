@@ -1,7 +1,7 @@
 {
   "name": "undergrowth_core",
   "display_name": "Undergrowth Core",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "core",
   "interface": "cdylib",
   "category": "game",

@@ -614,17 +614,17 @@ impl<L: WorldLog> Net<L> {
         let mut advice: Vec<Value> = Vec::new();
         let mut adv = |level: &str, text: String| advice.push(json!({"level": level, "text": text}));
         match phase_name {
+            // No live numbers in advice: it would change every poll. The clock is in the header.
             "waiting" if me.is_some() => adv("tip", format!(
-                "The age starts in {}. Queue your orders now — press S once day 1 opens, or they're sealed automatically {}s before its window closes.",
-                clock(age.start_slot.saturating_sub(now)), AUTO_SEAL_SECS)),
-            "reveal" if me.is_some() => adv("tip", format!(
-                "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running for the next {} so yours count. Today's orders open after it.",
-                clock(next_change))),
+                "The age hasn't started yet (see the clock). Queue your orders now — press S once day 1 opens, or they're sealed automatically {}s before its window closes.",
+                AUTO_SEAL_SECS)),
+            "reveal" if me.is_some() => adv("tip",
+                "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running until it ends so yours count. Today's orders open after it.".into()),
             "orders" if me.is_some() && sealed_ok => adv("good", "Sealed ✓ — you can still change orders and re-seal (S) until the window closes.".into()),
             "orders" if me.is_some() && self.state.sealed.as_ref().is_some_and(|(d, _)| *d == phase_day) => adv("warn", format!(
                 "You changed orders after sealing — press S again (or they're re-sealed automatically {}s before the window closes).", AUTO_SEAL_SECS)),
             "orders" if me.is_some() && !self.state.pending.is_empty() => adv("tip", format!(
-                "Press S to seal today's orders — or they're sealed automatically {}s before the window closes (in {}).", AUTO_SEAL_SECS, clock(next_change))),
+                "Press S to seal today's orders — or they're sealed automatically {}s before the window closes.", AUTO_SEAL_SECS)),
             _ => {}
         }
         if let Some(id) = me {
