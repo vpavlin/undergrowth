@@ -1,6 +1,6 @@
 # ADR-0027: Field work — real-world tasks with verifiable proofs
 
-- **Status:** Proposed
+- **Status:** Proposed — parked until the game goes live (owner, 2026-11-27)
 - **Date:** 2026-11-27
 
 ## Context
