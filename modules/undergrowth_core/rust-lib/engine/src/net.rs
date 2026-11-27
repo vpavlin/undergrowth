@@ -356,10 +356,16 @@ pub struct NetState {
 /// Seconds before the order window closes when pending orders are sealed automatically.
 pub const AUTO_SEAL_SECS: u64 = 45;
 
+/// What a fold was computed from: (log length, last entry's signature, foldable days).
+type FoldKey = (usize, String, u32);
+
 pub struct Net<L: WorldLog> {
     pub log: Bearers<L>,
     pub state: NetState,
     pub identity: Identity,
+    /// The last fold and what it was computed from: the world only changes when the log
+    /// grows or a day becomes foldable, so most polls reuse it (big worlds fold slowly).
+    fold_cache: Mutex<Option<(FoldKey, Fold)>>,
 }
 
 // ----------------------------------------------------------------- bearers
@@ -588,13 +594,36 @@ impl<L: WorldLog> Net<L> {
                 ..NetState::default()
             },
             identity,
+            fold_cache: Mutex::new(None),
         })
     }
 
     fn current(&self) -> Result<(AgeConfig, Fold, u64), String> {
         let age = self.log.age()?;
         let now = self.log.now_slot()?;
-        let f = fold(&age, &self.log.read()?, now);
+        let log = self.log.read()?;
+        // Days whose reveal window is over (the fold only advances when this grows).
+        let foldable = (0..age.config.max_days)
+            .take_while(|d| now >= age.fold_slot(*d))
+            .count() as u32;
+        let key = (
+            log.len(),
+            log.last().map(|l| l.entry.sig.clone()).unwrap_or_default(),
+            foldable,
+        );
+        // Entries stamped in the future (clock skew) would be hidden by `now`; don't cache then.
+        let cacheable = log.iter().all(|l| l.slot <= now);
+        if cacheable {
+            if let Some((k, f)) = self.fold_cache.lock().unwrap().as_ref() {
+                if *k == key {
+                    return Ok((age, f.clone(), now));
+                }
+            }
+        }
+        let f = fold(&age, &log, now);
+        if cacheable {
+            *self.fold_cache.lock().unwrap() = Some((key, f.clone()));
+        }
         Ok((age, f, now))
     }
 

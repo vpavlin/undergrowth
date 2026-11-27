@@ -29,6 +29,10 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Everything the view needs, as one JSON document (poll this; ADR read-state rule).
     fn snapshot(&mut self) -> String;
 
+    /// Like `snapshot`, but if nothing changed since the snapshot whose `hash` the caller
+    /// holds, returns only {"ok", "same": true, "net": {clock fields}} — big worlds poll cheaply.
+    fn snapshot_since(&mut self, hash: String) -> String;
+
     /// Start a local practice world: you against bot communities.
     /// `spec` = {"seed", "days", "regions", "communities", "name", "focus": [..]} (all optional).
     fn new_practice(&mut self, spec: String) -> String;
@@ -287,12 +291,40 @@ impl UndergrowthCoreModule for Core {
         }
     }
 
+    fn snapshot_since(&mut self, hash: String) -> String {
+        let full = self.snapshot();
+        let Ok(v) = serde_json::from_str::<serde_json::Value>(&full) else {
+            return full;
+        };
+        if !hash.is_empty() && v["hash"].as_str() == Some(hash.as_str()) {
+            return serde_json::json!({
+                "ok": true, "same": true, "hash": hash,
+                "net": {
+                    "seconds_to_next_phase": v["net"]["seconds_to_next_phase"],
+                    "starts_in": v["net"]["starts_in"],
+                },
+            })
+            .to_string();
+        }
+        full
+    }
+
     fn snapshot(&mut self) -> String {
         let mut v = self.snap();
         v["identity"] = serde_json::json!({
             "public_key": self.identity_obj().public_key(),
             "fingerprint": self.identity_obj().fingerprint(),
         });
+        // Content hash without the ticking clock fields, for snapshot_since.
+        let mut stable = v.clone();
+        if let Some(n) = stable.get_mut("net").and_then(|n| n.as_object_mut()) {
+            n.remove("seconds_to_next_phase");
+            n.remove("starts_in");
+        }
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        stable.to_string().hash(&mut h);
+        v["hash"] = serde_json::json!(format!("{:016x}", h.finish()));
         v.to_string()
     }
 

@@ -91,7 +91,16 @@ Rectangle {
     }
     // Take a new snapshot. The clock fields only move the local deadlines; the
     // rest replaces `snap` only if it actually changed.
+    property string snapHash: ""
+    // A "same" answer: only the clock moved. Correct the deadlines on real drift.
+    function applyClock(o) {
+        var now = Date.now()
+        var pd = now + (o.net.seconds_to_next_phase || 0) * 1000, sd = now + (o.net.starts_in || 0) * 1000
+        if (Math.abs(pd - root.phaseDeadline) > 1500) root.phaseDeadline = pd
+        if (Math.abs(sd - root.startDeadline) > 1500) root.startDeadline = sd
+    }
     function applySnap(o) {
+        root.snapHash = o.hash || ""
         if (o.net) {
             // move the deadlines only on real drift: each change re-renders the clock
             var now = Date.now()
@@ -112,9 +121,10 @@ Rectangle {
     function refresh() {
         if (root.pollBusy) { root.pollAgain = true; return }
         root.pollBusy = true
-        callVia("snapshot", [], function (raw) {
+        callVia("snapshot_since", [root.snapHash], function (raw) {
             var o = parse(raw)
-            if (o && o.ok !== false) { root.applySnap(o); root.misses = 0 } else { root.misses++ }
+            if (o && o.same) { root.applyClock(o); root.misses = 0 }
+            else if (o && o.ok !== false) { root.applySnap(o); root.misses = 0 } else { root.misses++ }
             root.pollBusy = false
             if (root.pollAgain) { root.pollAgain = false; root.refresh() }
         })
@@ -234,7 +244,31 @@ Rectangle {
     ]
     function selRegion() { return v && v.regions.length ? v.regions[Math.min(root.regionSel, v.regions.length - 1)] : null }
     function selIssue() { var r = selRegion(); return r && r.issues.length ? r.issues[Math.min(root.issueSel, r.issues.length - 1)] : null }
-    function others() { if (!v) return []; var a = []; for (var i = 0; i < v.communities.length; i++) if (!v.communities[i].me) a.push(v.communities[i]); return a }
+    // ---- big tables: filters so 200 communities stay usable
+    property string commFilter: ""
+    property string commMode: "all"     // all | players | pacts
+    function commMatches(c) {
+        if (root.commMode === "players" && !netPlayer(c.id)) return false
+        if (root.commMode === "pacts" && !c.pact && !isKeeper(c.id) && !isWard(c.name)) return false
+        var f = root.commFilter.trim().toLowerCase()
+        return !f || c.name.toLowerCase().indexOf(f) >= 0 || c.focus.join(" ").toLowerCase().indexOf(f) >= 0
+    }
+    function others() { if (!v) return []; var a = []; for (var i = 0; i < v.communities.length; i++) { var c = v.communities[i]; if (!c.me && commMatches(c)) a.push(c) } return a }
+    function shownCommunities() { if (!v) return []; return v.communities.filter(function (c) { return c.me || commMatches(c) }) }
+    function myPacts() { return v ? v.pacts.filter(function (p) { return p.mine || p.to_me }) : [] }
+    property bool allPacts: false
+    property var chronOpen: []
+    // players that matter to me: pact partners, keepers, wards
+    function topInfluence(r) {
+        var inf = r.influence.slice().sort(function (a, b) { return b.value - a.value })
+        var top = inf.slice(0, 8), mine = inf.filter(function (i) { return i.me })
+        if (mine.length && top.indexOf(mine[0]) < 0) top.push(mine[0])
+        return top.map(function (i) { return (i.me ? "YOU" : i.name) + " " + i.value }).join(", ") + (inf.length > top.length ? "  … +" + (inf.length - top.length) + " more" : "")
+    }
+    function closePlayers() {
+        var ps = snap.net ? snap.net.players : []
+        return ps.filter(function (p) { var c = null; if (v) for (var i = 0; i < v.communities.length; i++) if (v.communities[i].id === p.id) c = v.communities[i]; return p.me || p.keeper || isWard(p.name) || (c && c.pact) })
+    }
     // ---- notifications: unread talk, mentions, private messages, pact offers
     function unreadTalk() { return snap.net && root.page !== 7 ? (snap.net.unread || 0) : 0 }
     function unreadMentions() { return snap.net && root.page !== 7 ? (snap.net.unread_mentions || 0) : 0 }
@@ -642,10 +676,11 @@ Rectangle {
                         Flow {
                             width: 760; spacing: 16
                             Repeater {
-                                model: root.net ? root.net.players : []
+                                model: root.net ? root.net.players.slice(0, 40) : []
                                 delegate: T { required property var modelData; text: "● " + modelData.name + "  " + modelData.fingerprint; color: modelData.me ? pal.cyan : pal.text; font.pixelSize: 12 }
                             }
                         }
+                        T { visible: !!root.net && root.net.players.length > 40; text: root.net ? "… and " + (root.net.players.length - 40) + " more" : ""; color: pal.dim; font.pixelSize: 12 }
                         T { visible: !!root.net && root.net.players.length === 0; text: "Nobody yet. Be the first."; color: pal.dim; font.pixelSize: 12 }
                         Btn { label: "BACK"; c: pal.dim; onHit: root.act("abandon", [], "") }
                     }
@@ -722,12 +757,12 @@ Rectangle {
                                     }
                                     Item { width: 1; height: 6 }
                                     Rule { width: 520; c: pal.amber }
-                                    T { visible: root.isNet; text: "THE TABLE · sealed orders today"; color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
+                                    T { visible: root.isNet; text: "THE TABLE · sealed orders today" + (root.net && root.net.players.length > 12 ? "  ·  " + root.net.players.filter(function (p) { return p.sealed }).length + " of " + root.net.players.length + " players" : ""); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
                                     Flow {
                                         visible: root.isNet
                                         width: 560; spacing: 14
                                         Repeater {
-                                            model: root.net ? root.net.players : []
+                                            model: !root.net ? [] : root.net.players.length > 12 ? root.closePlayers() : root.net.players
                                             delegate: T { required property var modelData; text: (modelData.sealed ? "■ " : "□ ") + modelData.name + (modelData.me ? " (you)" : ""); color: modelData.sealed ? pal.green : pal.dim; font.pixelSize: 12 }
                                         }
                                     }
@@ -863,7 +898,7 @@ Rectangle {
                                         T { text: v ? "−" + v.me.campaign_per_turn[index].grip + "/turn" : ""; color: pal.dim; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
                                     }
                                 }
-                                T { text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + selRegion().influence.map(function (i) { return (i.me ? "YOU" : i.name) + " " + i.value }).join(", ") : ""; color: pal.dim; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap }
+                                T { text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + root.topInfluence(selRegion()) : ""; color: pal.dim; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap }
                                 Row {
                                     spacing: 8
                                     Btn { label: "RECRUIT +1"; hint: "R"; c: pal.green; enabledBtn: !!v && !v.outcome; onHit: root.addOrder({ Recruit: { region: selRegion().id, turns: 1 } }, "+1 Recruit in " + selRegion().name) }
@@ -1003,13 +1038,38 @@ Rectangle {
                         Column {
                             width: parent.width
                             spacing: 3
+                            Row {
+                                visible: !!v && v.communities.length > 12
+                                spacing: 8
+                                TextField {
+                                    id: commFind
+                                    width: 220; height: 26
+                                    placeholderText: "find a community…"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
+                                    cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: commFind.activeFocus }
+                                    background: Rectangle { color: pal.panel2; border.color: commFind.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
+                                    onTextChanged: { root.commFilter = text; root.commSel = 0 }
+                                    Keys.onEscapePressed: root.forceActiveFocus()
+                                }
+                                Btn { label: "ALL"; c: root.commMode === "all" ? pal.magenta : pal.dim; onHit: { root.commMode = "all"; root.commSel = 0 } }
+                                Btn { label: "PLAYERS"; c: root.commMode === "players" ? pal.magenta : pal.dim; onHit: { root.commMode = "players"; root.commSel = 0 } }
+                                Btn { label: "MY PACTS"; c: root.commMode === "pacts" ? pal.magenta : pal.dim; onHit: { root.commMode = "pacts"; root.commSel = 0 } }
+                                T { anchors.verticalCenter: parent.verticalCenter; text: v ? root.shownCommunities().length + " of " + v.communities.length : ""; color: pal.dim; font.pixelSize: 12 }
+                            }
                             T { x: 6; font.pixelSize: 13; color: pal.dim; text: "  #  " + "NAME".padEnd(22, " ") + "FOCUS".padEnd(26, " ") + "SCORE".padStart(5, " ") + "  " + "PEOPLE".padStart(6, " ") + "  " + "MORALE".padEnd(10, " ") + " PACT / MARKS" }
-                            Repeater {
-                                model: v ? v.communities : []
+                            ListView {
+                                id: commList
+                                width: parent.width
+                                height: Math.min(count * 28, 28 * 14)
+                                clip: true
+                                boundsBehavior: Flickable.StopAtBounds
+                                model: root.shownCommunities()
+                                currentIndex: { var s = root.selComm(); if (!s) return -1; var m = root.shownCommunities(); for (var i = 0; i < m.length; i++) if (m[i].id === s.id) return i; return -1 }
+                                onCurrentIndexChanged: if (currentIndex >= 0) positionViewAtIndex(currentIndex, ListView.Contain)
                                 delegate: Rectangle {
                                     required property var modelData
                                     property bool sel: { var s = root.selComm(); return !!s && s.id === modelData.id }
-                                    width: parent.width; height: 28
+                                    width: commList.width; height: 28
                                     color: sel ? Qt.rgba(1, 0.17, 0.84, 0.14) : "transparent"
                                     T {
                                         x: 6; width: parent.width - 12; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter
@@ -1029,10 +1089,15 @@ Rectangle {
                             }
                             Item { width: 1; height: 10 }
                             Rule { width: parent.width; c: pal.cyan }
-                            T { text: "PACTS"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
-                            T { visible: !v || v.pacts.length === 0; text: "No pacts yet."; color: pal.dim; font.pixelSize: 12 }
+                            Row {
+                                spacing: 12
+                                T { text: "PACTS"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
+                                T { visible: !!v && v.pacts.length > root.myPacts().length; anchors.verticalCenter: parent.verticalCenter; text: v ? "yours: " + root.myPacts().length + " · in the world: " + v.pacts.length : ""; color: pal.dim; font.pixelSize: 12 }
+                                Btn { visible: !!v && v.pacts.length > root.myPacts().length; label: root.allPacts ? "ONLY MINE" : "SHOW ALL"; c: pal.dim; onHit: root.allPacts = !root.allPacts }
+                            }
+                            T { visible: !v || (root.allPacts ? v.pacts : root.myPacts()).length === 0; text: root.allPacts || !v || v.pacts.length === 0 ? "No pacts yet." : "None of yours yet."; color: pal.dim; font.pixelSize: 12 }
                             Repeater {
-                                model: v ? v.pacts : []
+                                model: !v ? [] : root.allPacts ? v.pacts.slice(0, 40) : root.myPacts()
                                 delegate: Row {
                                     required property var modelData
                                     spacing: 10
@@ -1131,8 +1196,11 @@ Rectangle {
                                     spacing: 3
                                     Item { width: 1; height: 8 }
                                     T { text: "── DAY " + modelData.day + " ───────────────  root " + modelData.root.substring(0, 12); color: pal.violet; font.bold: true }
+                                    property bool showAll: root.chronOpen.indexOf(modelData.day) >= 0
+                                    property var aboutMe: v ? modelData.events.filter(function (e) { return e.indexOf(v.me.name) >= 0 }) : []
+                                    property var rest: v ? modelData.events.filter(function (e) { return e.indexOf(v.me.name) < 0 }) : modelData.events
                                     Repeater {
-                                        model: modelData.events
+                                        model: parent.showAll || parent.rest.length <= 12 ? modelData.events : parent.aboutMe.concat(parent.rest.slice(0, 8))
                                         delegate: T {
                                             required property string modelData
                                             width: chron.width
@@ -1147,6 +1215,12 @@ Rectangle {
                                                  : /broke its|betray/.test(modelData) ? pal.magenta
                                                  : /campaigned/.test(modelData) ? pal.amber : pal.text
                                         }
+                                    }
+                                    Btn {
+                                        visible: parent.rest.length > 12
+                                        label: parent.showAll ? "SHOW LESS" : "SHOW ALL " + modelData.events.length + " EVENTS"
+                                        c: pal.dim
+                                        onHit: { var o = root.chronOpen.slice(), d = modelData.day, i = o.indexOf(d); if (i >= 0) o.splice(i, 1); else o.push(d); root.chronOpen = o }
                                     }
                                     Repeater {
                                         model: modelData.private
@@ -1206,8 +1280,18 @@ Rectangle {
                             spacing: 8
                             T { text: "to ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
                             Btn { label: "EVERYONE"; c: root.talkGroup.length ? pal.dim : pal.amber; onHit: { root.talkGroup = []; root.convSel = "" } }
+                            TextField {
+                                id: talkFind
+                                visible: !!snap.net && snap.net.players.length > 10
+                                width: 180; height: 26
+                                placeholderText: "add a player…"
+                                color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
+                                cursorDelegate: Rectangle { width: 2; color: pal.violet; visible: talkFind.activeFocus }
+                                background: Rectangle { color: pal.panel2; border.color: talkFind.activeFocus ? pal.violet : pal.faint; border.width: 1 }
+                                Keys.onEscapePressed: { text = ""; root.forceActiveFocus() }
+                            }
                             Repeater {
-                                model: snap.net ? snap.net.players.filter(function (p) { return !p.me && p.can_keep }) : []
+                                model: root.recipientChoices(talkFind.text)
                                 delegate: Btn {
                                     required property var modelData
                                     label: (root.talkGroup.indexOf(modelData.key) >= 0 ? "✓ " : "+ ") + modelData.name.toUpperCase()
@@ -1364,6 +1448,15 @@ Rectangle {
         if (i >= 0) g.splice(i, 1); else g.push(k)
         root.talkGroup = g; root.convSel = ""
     }
+    // with a big table: the chosen recipients plus up to 8 matches for what you typed
+    function recipientChoices(q) {
+        var ps = snap.net ? snap.net.players.filter(function (p) { return !p.me && p.can_keep }) : []
+        if (ps.length <= 10) return ps
+        q = (q || "").trim().toLowerCase()
+        var chosen = ps.filter(function (p) { return root.talkGroup.indexOf(p.key) >= 0 })
+        var hits = q.length < 2 ? [] : ps.filter(function (p) { return root.talkGroup.indexOf(p.key) < 0 && p.name.toLowerCase().indexOf(q) >= 0 }).slice(0, 8)
+        return chosen.concat(hits)
+    }
     function conversations() {
         var seen = {}, out = [], said = snap.said || []
         for (var i = 0; i < said.length; i++) {
@@ -1372,7 +1465,7 @@ Rectangle {
             seen[m.conv] = true
             out.push({ conv: m.conv, people: m.people || [], keys: m.conv === "table" ? [] : (m.group_keys || []) })
         }
-        return out
+        return out.slice(0, 10)
     }
     function shownTalk() { var said = snap.said || []; return root.convSel ? said.filter(function (m) { return m.conv === root.convSel }) : said }
     function mention(name) {

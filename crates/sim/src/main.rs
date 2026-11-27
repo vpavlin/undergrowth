@@ -333,6 +333,11 @@ fn batch(o: &Opts) {
 }
 
 fn main() {
+    // Exit quietly when the output is cut short (`ug-sim … | head`) instead of panicking.
+    #[cfg(unix)]
+    unsafe {
+        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+    }
     let raw: Vec<String> = std::env::args().skip(1).collect();
     if raw.first().map(String::as_str) == Some("tf") {
         tf::main(raw[1..].to_vec());
