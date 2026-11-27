@@ -16,6 +16,7 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
 use ug_engine::net::*;
+use ug_engine::protocol::{fold, Body};
 use ug_engine::*;
 
 struct Args(BTreeMap<String, String>);
@@ -215,6 +216,58 @@ pub fn main(args: Vec<String>) {
             );
             println!("You keep the seals of: {}", or_none(names(&snap["net"]["wards"])));
             println!("Keepers take effect from your next seal. Run brief/wait in the reveal window so your client reveals for your wards.");
+        }
+        "inspect" => {
+            // Replay a world day by day and show one community: what it sealed and revealed,
+            // its turns and key resources after each day. Read-only; needs no key.
+            let log = open_source(a.need("world"));
+            let age = log.age().unwrap_or_else(|e| die(&e));
+            let entries = log.read().unwrap_or_else(|e| die(&e));
+            let now = log.now_slot().unwrap_or_else(|e| die(&e));
+            let name = a.need("name").to_lowercase();
+            let last = fold(&age, &entries, now);
+            let (key, id) = last
+                .players
+                .iter()
+                .find(|(_, id)| last.world.communities[*id].name.to_lowercase() == name)
+                .map(|(k, id)| (k.clone(), *id))
+                .unwrap_or_else(|| die(&format!("no player named {name}")));
+            println!("{} · {} (id {id}) · key {}", age.name, last.world.communities[&id].name, &key[..12]);
+            println!("day  sealed  revealed  turns→  people  supplies  credit  morale  events about it");
+            for d in 0..last.world.day {
+                let f = fold(&age, &entries, age.fold_slot(d));
+                let c = &f.world.communities[&id];
+                let sealed = entries.iter().filter(|l| l.entry.key == key && matches!(&l.entry.body, Body::Commit { day, .. } if *day == d)).count();
+                let revealed = entries.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day, owner, .. } if *day == d && owner.as_deref().unwrap_or(&l.entry.key) == key));
+                // The orders that counted: the last commit of the day, opened with its revealed key.
+                let commit = entries.iter().rev().find_map(|l| match &l.entry.body {
+                    Body::Commit { day, cipher, digest, .. } if *day == d && l.entry.key == key => Some((cipher.clone(), digest.clone())),
+                    _ => None,
+                });
+                let orders = commit.and_then(|(c, dg)| {
+                    entries.iter().find_map(|l| match &l.entry.body {
+                        Body::Reveal { day, key: k, .. } if *day == d => ug_engine::protocol::open_orders(&c, &dg, k),
+                        _ => None,
+                    })
+                });
+                if let Some(o) = &orders {
+                    let cost: i64 = o.iter().map(|x| x.turn_cost()).sum();
+                    println!("      orders ({cost} turns): {}", serde_json::to_string(o).unwrap_or_default());
+                }
+                let ev: Vec<&String> = f.reports.last().map(|r| r.events.iter().filter(|e| e.contains(&c.name)).collect()).unwrap_or_default();
+                println!(
+                    "{:>3}  {:>6}  {:>8}  {:>6}  {:>6}  {:>8}  {:>6}  {:>6}  {}",
+                    d + 1,
+                    sealed,
+                    if sealed == 0 { "-" } else if revealed { "yes" } else { "NO" },
+                    c.turns,
+                    c.res.people,
+                    c.res.supplies,
+                    c.res.credit,
+                    c.morale,
+                    ev.iter().map(|e| e.as_str()).collect::<Vec<_>>().join(" | ")
+                );
+            }
         }
         "status" => {
             let net =

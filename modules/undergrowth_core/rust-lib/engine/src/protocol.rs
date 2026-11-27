@@ -182,6 +182,16 @@ pub enum Body {
         cipher: String,
         wraps: Vec<String>,
     },
+    /// A day bundle on Logos Storage (ADR-0028): `cid` holds day `day`'s entries, and the
+    /// world's state root after it is `root`. Not part of the fold.
+    Bundle {
+        day: u32,
+        cid: String,
+        root: String,
+        /// The CIDs of days 0..day-1, so one announcement is enough to catch up.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        earlier: Vec<String>,
+    },
     /// rules-2: a player's enc secret for this age, published when the age ends —
     /// it opens their private talk with the archive (ADR-0016, ADR-0026).
     Disclose { enc: String },
@@ -443,6 +453,125 @@ pub struct Said {
     pub wraps: Vec<String>,
 }
 
+/// An announced day bundle.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BundleNote {
+    pub day: u32,
+    pub cid: String,
+    pub root: String,
+    pub by: String,
+}
+
+// ------------------------------------------------------------ day bundles
+
+/// The file a day bundle is stored under — fixed, so every client's upload of the same
+/// bytes yields the same CID (the manifest includes the file name).
+pub fn bundle_name(age: &AgeConfig, day: u32) -> String {
+    format!("undergrowth-{}-day-{day}.json", &age.world_id()[..16])
+}
+
+/// The log entries that belong to day `day`'s bundle: stamped after the previous day's
+/// fold slot, up to (excluding) this day's.
+fn in_day(age: &AgeConfig, day: u32, slot: u64) -> bool {
+    let from = if day == 0 { 0 } else { age.fold_slot(day - 1) };
+    slot >= from && slot < age.fold_slot(day)
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DayBundle {
+    pub world_id: String,
+    pub day: u32,
+    /// State root after folding up to and including this day.
+    pub root: String,
+    pub entries: Vec<Logged>,
+}
+
+/// Build day `day`'s bundle from the hub log. Entries keep the hub's order (the fold depends
+/// on it — e.g. joins in the same second), which every client reading the hub sees alike, so
+/// the bytes are identical on every client.
+pub fn day_bundle(age: &AgeConfig, hub_log: &[Logged], day: u32, root: &str) -> Vec<u8> {
+    let mut seen = std::collections::BTreeSet::new();
+    let entries: Vec<Logged> = hub_log
+        .iter()
+        .filter(|l| in_day(age, day, l.slot))
+        .filter(|l| !matches!(l.entry.body, Body::Bundle { .. }))
+        .filter(|l| seen.insert(l.entry.sig.clone()))
+        .cloned()
+        .collect();
+    let b = DayBundle {
+        world_id: age.world_id(),
+        day,
+        root: root.to_string(),
+        entries,
+    };
+    serde_json::to_vec(&b).expect("bundle serialises")
+}
+
+/// Read a bundle: right world and day, every entry signed and in the day's span.
+pub fn read_bundle(age: &AgeConfig, day: u32, bytes: &[u8]) -> Result<DayBundle, String> {
+    let b: DayBundle = serde_json::from_slice(bytes).map_err(|e| format!("not a day bundle: {e}"))?;
+    let wid = age.world_id();
+    if b.world_id != wid || b.day != day {
+        return Err("bundle is for another world or day".into());
+    }
+    if let Some(bad) = b
+        .entries
+        .iter()
+        .find(|l| !verify(&wid, &l.entry) || !in_day(age, day, l.slot))
+    {
+        return Err(format!(
+            "bundle has a bad entry from {}",
+            &bad.entry.key[..12.min(bad.entry.key.len())]
+        ));
+    }
+    Ok(b)
+}
+
+/// The notes one announcement makes: its day (with root) and each earlier day it lists
+/// (root unknown — checked by folding once the chain is complete).
+pub fn bundle_notes(day: u32, cid: &str, root: &str, earlier: &[String], by: &str) -> Vec<BundleNote> {
+    let mut v: Vec<BundleNote> = earlier
+        .iter()
+        .enumerate()
+        .map(|(d, c)| BundleNote {
+            day: d as u32,
+            cid: c.clone(),
+            root: String::new(),
+            by: by.to_string(),
+        })
+        .collect();
+    v.push(BundleNote {
+        day,
+        cid: cid.to_string(),
+        root: root.to_string(),
+        by: by.to_string(),
+    });
+    v
+}
+
+/// For each day, the CID announced by the most distinct players (ties: smallest CID).
+pub fn best_bundles(notes: &[BundleNote]) -> BTreeMap<u32, (String, String)> {
+    let mut votes: BTreeMap<(u32, String, String), std::collections::BTreeSet<&str>> = BTreeMap::new();
+    let mut roots: BTreeMap<(u32, String), String> = BTreeMap::new();
+    for n in notes {
+        if !n.root.is_empty() {
+            roots.entry((n.day, n.cid.clone())).or_insert(n.root.clone());
+        }
+    }
+    for n in notes {
+        let root = roots.get(&(n.day, n.cid.clone())).cloned().unwrap_or_default();
+        votes.entry((n.day, n.cid.clone(), root)).or_default().insert(&n.by);
+    }
+    let mut best: BTreeMap<u32, ((String, String), usize)> = BTreeMap::new();
+    for ((day, cid, root), who) in votes {
+        let e = best.entry(day).or_insert(((cid.clone(), root.clone()), 0));
+        if who.len() > e.1 {
+            *e = ((cid, root), who.len());
+        }
+    }
+    best.into_iter().map(|(d, (cr, _))| (d, cr)).collect()
+}
+
 /// The result of folding a log.
 #[derive(Debug, Clone)]
 pub struct Fold {
@@ -457,6 +586,8 @@ pub struct Fold {
     pub encs: BTreeMap<String, String>,
     /// rules-2: enc secrets disclosed when the age ended (player key → secret).
     pub disclosed: BTreeMap<String, [u8; 32]>,
+    /// Day bundles announced on Logos Storage (ADR-0028).
+    pub bundles: Vec<BundleNote>,
     /// Entries ignored, with the reason (bad signature, wrong window, …).
     pub rejected: Vec<String>,
 }
@@ -492,6 +623,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let mut active: std::collections::BTreeSet<(u32, String)> = Default::default();
     let mut says = Vec::new();
     let mut disclosures: Vec<(String, String)> = Vec::new();
+    let mut bundles: Vec<BundleNote> = Vec::new();
 
     for (i, l) in log.iter().enumerate() {
         let e = &l.entry;
@@ -577,6 +709,18 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                     to.clone(),
                     wraps.clone(),
                 ));
+                true
+            }
+            (
+                Body::Bundle {
+                    day,
+                    cid,
+                    root,
+                    earlier,
+                },
+                _,
+            ) if cid.len() <= 200 && root.len() == 64 && earlier.len() <= *day as usize => {
+                bundles.extend(bundle_notes(*day, cid, root, earlier, &e.key));
                 true
             }
             (Body::Disclose { enc }, _) => {
@@ -719,6 +863,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         joining,
         reports,
         said,
+        bundles,
         disclosed: disclosures
             .into_iter()
             .filter_map(|(k, enc)| {
@@ -740,6 +885,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Unopenable { .. } => true,
         Body::Say { .. } => false,
         Body::Whisper { .. } | Body::Disclose { .. } => true,
+        Body::Bundle { .. } => false,
     }
 }
 
@@ -814,6 +960,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Unopenable { .. } => "Unopenable",
         Body::Whisper { .. } => "Whisper",
         Body::Disclose { .. } => "Disclose",
+        Body::Bundle { .. } => "Bundle",
     }
 }
 
@@ -1474,5 +1621,54 @@ mod tests {
         assert_eq!(opened.as_deref(), Some("north at dawn"));
         // Keys differ per age.
         assert_ne!(enc_key(&A, "one"), enc_key(&A, "two"));
+    }
+
+    #[test]
+    fn day_bundles_are_canonical_checked_and_refold_to_the_same_world() {
+        let a = age2();
+        let ot = [41u8; 32];
+        let mut log = base2(&a);
+        log.push(commit(&a, &A, 0, &[Order::Produce { turns: 4 }], &ot, 106));
+        log.push(reveal(&a, &A, 0, &ot, 121));
+        log.push(join(&a, &B, "Late", 130));
+        let f = fold(&a, &log, 125);
+        let root0 = f.reports[0].root.clone();
+        // Same bytes for the same log (and duplicates don't change them).
+        let b1 = day_bundle(&a, &log, 0, &root0);
+        let mut doubled = log.clone();
+        doubled.push(log[0].clone());
+        assert_eq!(b1, day_bundle(&a, &doubled, 0, &root0));
+        let read = read_bundle(&a, 0, &b1).unwrap();
+        assert_eq!(read.entries.len(), 5); // 3 joins + commit + reveal; the late join is day 1's
+                                           // Folding only the bundle gives the same world.
+        assert_eq!(hash_world(&fold(&a, &read.entries, 125).world), hash_world(&f.world));
+        assert_eq!(read.root, root0);
+        // Tampering is caught.
+        let mut bad: DayBundle = serde_json::from_slice(&b1).unwrap();
+        bad.entries[3].slot = 300;
+        assert!(read_bundle(&a, 0, &serde_json::to_vec(&bad).unwrap()).is_err());
+        assert!(read_bundle(&a, 1, &b1).is_err());
+        // The most-announced CID wins.
+        let notes = vec![
+            BundleNote {
+                day: 0,
+                cid: "good".into(),
+                root: root0.clone(),
+                by: "a".into(),
+            },
+            BundleNote {
+                day: 0,
+                cid: "good".into(),
+                root: root0.clone(),
+                by: "b".into(),
+            },
+            BundleNote {
+                day: 0,
+                cid: "evil".into(),
+                root: root0.clone(),
+                by: "c".into(),
+            },
+        ];
+        assert_eq!(best_bundles(&notes)[&0].0, "good");
     }
 }

@@ -14,6 +14,21 @@ use ug_engine::protocol::Entry;
 
 use crate::{loam_core, modules};
 
+/// Store nodes of the logos.test fleet (every fleet node runs store), tried in order until one
+/// answers: the preset's addresses (logos_delivery/waku/factory/networks_config.nim) first.
+const STORE_PEERS: [&str; 6] = [
+    "/dns4/node-01.do-ams3.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmQ9X2xDfPG3uL77V9piYDhjq14JhKCtcmNYsTMKNqrKCj",
+    "/dns4/node-02.do-ams3.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmB8NYprrfQrgWVzsJtYWkfjsXbmJEGNMG6othXsQ53BwG",
+    "/dns4/node-01.gc-us-central1-a.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmF8WtwGPmeGHgYAX2277jHgy5cW9F7zsB8EqUjBZQAZQ3",
+    "/dns4/node-02.gc-us-central1-a.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmUuXhUW9bdJpzN1kfDziFiUZo4bszTk66cvr7uuyCHXR7",
+    "/dns4/node-01.ac-cn-hongkong-c.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmL3oU95jh1BZHozn3uNhx8HEneirgr8M1jEAapzXGDqRF",
+    "/dns4/node-02.ac-cn-hongkong-c.logos.test.status.im/tcp/30303/p2p/16Uiu2HAm28CoBZjpyxsanC8tQpbvZ7bZJnVYuB1EgFzb571qpWsV",
+];
+/// Autoshard of `/undergrowth/1/…` topics on cluster 2 (sha256("undergrowth" ‖ "1")[24..32] mod 8).
+const PUBSUB_TOPIC: &str = "/waku/2/rs/2/0";
+/// The store refuses ranges longer than 24 h; its pages hold at most 100 messages.
+const WINDOW_SECS: u64 = 24 * 3600;
+
 enum Command {
     Join(String),
     Send(String, Vec<u8>),
@@ -185,18 +200,106 @@ fn run(commands: mpsc::Receiver<Command>) {
     }
 }
 
+fn push_inbox(topic: &str, bytes: Vec<u8>) {
+    if let Some(sh) = shared() {
+        let mut inbox = sh.inbox.lock().unwrap();
+        let q = inbox.entry(topic.to_string()).or_default();
+        if q.len() < MAX_INBOX {
+            q.push(bytes);
+        }
+    }
+}
+
+/// A store message's payload: base64 (either alphabet), 0x-hex, or a byte array.
+fn store_payload(v: &serde_json::Value) -> Option<Vec<u8>> {
+    match v {
+        serde_json::Value::String(s) if s.starts_with("0x") => hex_decode(&s[2..]),
+        serde_json::Value::String(s) => decode_b64(s),
+        serde_json::Value::Array(a) => a.iter().map(|x| x.as_u64().map(|n| n as u8)).collect(),
+        _ => None,
+    }
+}
+
+fn hex_decode(s: &str) -> Option<Vec<u8>> {
+    (0..s.len()).step_by(2).map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok()).collect()
+}
+
+/// Delivery store catch-up (loam_core doesn't do it for a topic joined late): walk the
+/// topic's history from `since` to now in ≤24 h windows, page by page, and feed every
+/// message into the inbox — the same verified path as live messages. Runs on its own thread.
+pub fn catch_up(topic: String, since: u64) {
+    let _ = std::thread::Builder::new().name("undergrowth-store".into()).spawn(move || {
+        std::thread::sleep(Duration::from_secs(8)); // let the node come up
+        let client = modules().delivery_module;
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let mut found = 0usize;
+        let mut from = since.max(now.saturating_sub(3 * 24 * 3600));
+        while from < now {
+            let to = (from + WINDOW_SECS).min(now + 60);
+            let mut cursor: Option<String> = None;
+            for page in 0..200 {
+                let mut q = serde_json::json!({
+                    "requestId": format!("ug-{from}-{page}"),
+                    "includeData": true,
+                    "paginationForward": true,
+                    "pubsubTopic": PUBSUB_TOPIC,
+                    "contentTopics": [topic],
+                    "timeStart": (from as u128 * 1_000_000_000).to_string(),
+                    "timeEnd": (to as u128 * 1_000_000_000).to_string(),
+                    "paginationLimit": 100,
+                });
+                if let Some(c) = &cursor {
+                    q["paginationCursor"] = serde_json::json!(c);
+                }
+                let answer = STORE_PEERS
+                    .iter()
+                    .find_map(|peer| client.store_query(&q.to_string(), peer, 20000).ok());
+                let Some(answer) = answer else {
+                    set_status("connected (history unavailable)");
+                    return;
+                };
+                let v: serde_json::Value = match &answer {
+                    serde_json::Value::String(s) => serde_json::from_str(s).unwrap_or_default(),
+                    other => other.clone(),
+                };
+                let v = v.get("value").cloned().map(|x| match x {
+                    serde_json::Value::String(s) => serde_json::from_str(&s).unwrap_or_default(),
+                    other => other,
+                }).unwrap_or(v);
+                for m in v["messages"].as_array().into_iter().flatten() {
+                    if let Some(bytes) = store_payload(&m["message"]["payload"]) {
+                        push_inbox(&topic, bytes);
+                        found += 1;
+                    }
+                }
+                cursor = v["paginationCursor"].as_str().filter(|c| !c.is_empty()).map(String::from);
+                if cursor.is_none() {
+                    break;
+                }
+            }
+            from = to;
+        }
+        set_status(format!("connected ({found} from history)"));
+    });
+}
+
 /// The Delivery bearer of one world.
 pub struct LoamGossip {
     topic: String,
 }
 
 impl LoamGossip {
-    pub fn new(world_id: &str) -> Self {
+    /// `since`: when the world's history starts (the age's start), for store catch-up.
+    pub fn new(world_id: &str, since: u64) -> Self {
         start();
         let topic = topic_for(world_id);
         if let Some(sh) = shared() {
             let _ = sh.commands.lock().unwrap().send(Command::Join(topic.clone()));
         }
+        catch_up(topic.clone(), since);
         LoamGossip { topic }
     }
 }

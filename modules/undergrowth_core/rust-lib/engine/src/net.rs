@@ -399,6 +399,12 @@ pub struct NetState {
     /// Our enc secret was published when the age ended (opens our private talk).
     #[serde(default)]
     pub disclosed: bool,
+    /// Days whose bundle we have stored on Logos Storage (ADR-0028).
+    #[serde(default)]
+    pub bundled: Vec<u32>,
+    /// Their CIDs, to list in later announcements.
+    #[serde(default)]
+    pub bundle_cids: BTreeMap<u32, String>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -440,6 +446,16 @@ pub trait Gossip: Send {
     fn status(&self) -> String;
 }
 
+/// Logos Storage, as the game uses it (ADR-0028). Non-blocking: both calls start work in
+/// the background and answer from what has arrived so far.
+pub trait Shelf: Send {
+    /// Store a file; its CID once the upload is done (None while working or failed).
+    fn put(&self, name: &str, bytes: &[u8]) -> Option<String>;
+    /// Fetch a file by CID; its bytes once they are here.
+    fn get(&self, cid: &str, name: &str) -> Option<Vec<u8>>;
+    fn status(&self) -> String;
+}
+
 /// Most entries heard over gossip kept in memory.
 pub const MAX_HEARD: usize = 4000;
 
@@ -452,6 +468,9 @@ pub const MAX_HEARD: usize = 4000;
 pub struct Bearers<L: WorldLog> {
     pub hub: L,
     pub gossip: Option<Box<dyn Gossip>>,
+    pub shelf: Option<Box<dyn Shelf>>,
+    /// Day bundles read so far, by day; used when the hub can't be read and we have no copy.
+    bundled: Mutex<BTreeMap<u32, Vec<Logged>>>,
     age: Mutex<Option<AgeConfig>>,
     cache: Mutex<Option<Vec<Logged>>>,
     heard: Mutex<Vec<Logged>>,
@@ -474,6 +493,8 @@ impl<L: WorldLog> Bearers<L> {
         Bearers {
             hub,
             gossip: None,
+            shelf: None,
+            bundled: Mutex::new(BTreeMap::new()),
             age: Mutex::new(None),
             cache: Mutex::new(None),
             heard: Mutex::new(Vec::new()),
@@ -486,6 +507,39 @@ impl<L: WorldLog> Bearers<L> {
     /// The last hub error, if the latest hub call failed.
     pub fn hub_error(&self) -> Option<String> {
         self.hub_error.lock().unwrap().clone()
+    }
+
+    /// The hub log as last read (without talk heard over gossip) — what bundles are made of.
+    pub fn hub_copy(&self) -> Option<Vec<Logged>> {
+        self.cache.lock().unwrap().clone()
+    }
+
+    /// Signed entries heard over gossip (bundle announcements among them).
+    pub fn heard_entries(&self) -> Vec<Entry> {
+        self.heard.lock().unwrap().iter().map(|l| l.entry.clone()).collect()
+    }
+
+    /// Keep a verified day bundle (stand-in for the hub when it's unreachable).
+    pub fn add_bundled(&self, day: u32, entries: Vec<Logged>) {
+        self.bundled.lock().unwrap().insert(day, entries);
+    }
+
+    /// The log rebuilt from bundles: days 0, 1, … in order, up to the first missing day
+    /// (a gap would fold a different world).
+    fn bundled_log(&self) -> Vec<Logged> {
+        let b = self.bundled.lock().unwrap();
+        let mut out = Vec::new();
+        for (expect, (day, entries)) in b.iter().enumerate() {
+            if *day != expect as u32 {
+                break;
+            }
+            out.extend(entries.iter().cloned());
+        }
+        out
+    }
+
+    pub fn bundled_len(&self) -> usize {
+        self.bundled_log().len()
     }
 
     /// Entries received over gossip (not counting our own).
@@ -580,7 +634,18 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
                 *cache = Some(l.clone());
                 l
             }
-            Err(e) => self.cache.lock().unwrap().clone().ok_or(e)?,
+            Err(e) => match self.cache.lock().unwrap().clone() {
+                Some(c) => c,
+                None => {
+                    let b = self.bundled_log();
+                    if b.is_empty() {
+                        // Still take in what gossip brought (e.g. bundle announcements).
+                        self.pump(None);
+                        return Err(e);
+                    }
+                    b
+                }
+            },
         };
         Ok(self.with_heard(log))
     }
@@ -990,6 +1055,88 @@ impl<L: WorldLog> Net<L> {
         Ok(())
     }
 
+    /// Day bundles (ADR-0028): store each folded day on Logos Storage and announce it while
+    /// fewer than three players have; with no hub and no copy, rebuild from announced bundles.
+    pub fn bundle_work(&mut self) -> Result<(), String> {
+        if self.log.shelf.is_none() {
+            return Ok(());
+        }
+        let age = self.log.age()?;
+        // Catch-up: no hub, no copy — fetch the announced bundles we heard about.
+        if self.log.hub_copy().is_none() && self.log.hub_error().is_some() {
+            let wid = age.world_id();
+            let notes: Vec<BundleNote> = self
+                .log
+                .heard_entries()
+                .into_iter()
+                .filter(|e| verify(&wid, e))
+                .flat_map(|e| match e.body {
+                    Body::Bundle {
+                        day,
+                        cid,
+                        root,
+                        earlier,
+                    } => bundle_notes(day, &cid, &root, &earlier, &e.key),
+                    _ => Vec::new(),
+                })
+                .collect();
+            let shelf = self.log.shelf.as_ref().unwrap();
+            for (day, (cid, _root)) in best_bundles(&notes) {
+                if let Some(bytes) = shelf.get(&cid, &bundle_name(&age, day)) {
+                    if let Ok(b) = read_bundle(&age, day, &bytes) {
+                        self.log.add_bundled(day, b.entries);
+                    }
+                }
+            }
+            return Ok(());
+        }
+        // Upload: one folded day per tick, the oldest we haven't stored yet.
+        let Some(hub) = self.log.hub_copy() else { return Ok(()) };
+        if self.log.hub_error().is_some() {
+            return Ok(());
+        }
+        let (_, f, _) = self.current()?;
+        let Some(day) = (0..f.reports.len() as u32).find(|d| !self.state.bundled.contains(d)) else {
+            return Ok(());
+        };
+        let root = f.reports[day as usize].root.clone();
+        let bytes = day_bundle(&age, &hub, day, &root);
+        let shelf = self.log.shelf.as_ref().unwrap();
+        let Some(cid) = shelf.put(&bundle_name(&age, day), &bytes) else {
+            return Ok(()); // still uploading — ask again next tick
+        };
+        let me = self.identity.public_key();
+        let announced: Vec<&BundleNote> = f
+            .bundles
+            .iter()
+            .filter(|n| n.day == day && !n.root.is_empty())
+            .collect();
+        // The chain so far, if we know every earlier day's CID.
+        let earlier: Vec<String> = (0..day)
+            .map_while(|d| self.state.bundle_cids.get(&d).cloned())
+            .collect();
+        let earlier = if earlier.len() == day as usize {
+            earlier
+        } else {
+            Vec::new()
+        };
+        self.state.bundle_cids.insert(day, cid.clone());
+        if announced.len() < 3 && !announced.iter().any(|n| n.by == me) {
+            let e = self.sign(
+                &age,
+                Body::Bundle {
+                    day,
+                    cid,
+                    root,
+                    earlier,
+                },
+            );
+            self.post(&e)?;
+        }
+        self.state.bundled.push(day);
+        Ok(())
+    }
+
     /// When the age is over, publish our enc secret for it: our private talk
     /// opens with the archive (ADR-0016, ADR-0026).
     fn disclose_if_over(&mut self, age: &AgeConfig, now: u64) -> Result<(), String> {
@@ -1382,6 +1529,12 @@ impl<L: WorldLog> Net<L> {
                 "unread_private": unread_private,
                 "unread_mentions": unread_mentions,
                 "delivery": self.log.gossip_status(),
+                "storage": self.log.shelf.as_ref().map(|s| s.status()),
+                "bundles": {
+                    "stored": self.state.bundled.len(),
+                    "announced": f.bundles.iter().map(|b| b.day).collect::<std::collections::BTreeSet<_>>().len(),
+                    "restored_entries": self.log.bundled_len(),
+                },
                 "heard": self.log.heard_count(),
                 "hub_error": self.log.hub_error(),
                 "keepers": my_keepers,
@@ -1861,6 +2014,89 @@ mod tests {
         assert!(mentions("ping @lantern", "the lantern co-op"));
         assert!(!mentions("ping @la", "the lantern co-op"));
         assert!(!mentions("lantern without at", "the lantern co-op"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// An in-memory "Logos Storage": a CID is the hash of name and bytes.
+    #[derive(Clone, Default)]
+    struct MemShelf(Arc<Mutex<BTreeMap<String, Vec<u8>>>>);
+    impl Shelf for MemShelf {
+        fn put(&self, name: &str, bytes: &[u8]) -> Option<String> {
+            let cid = format!(
+                "z{}",
+                &hex::encode(Sha256::digest([name.as_bytes(), bytes].concat()))[..20]
+            );
+            self.0.lock().unwrap().insert(cid.clone(), bytes.to_vec());
+            Some(cid)
+        }
+        fn get(&self, cid: &str, _name: &str) -> Option<Vec<u8>> {
+            self.0.lock().unwrap().get(cid).cloned()
+        }
+        fn status(&self) -> String {
+            "ready".into()
+        }
+    }
+
+    #[test]
+    fn day_bundles_let_a_new_client_rebuild_the_world_without_the_hub() {
+        let dir = std::env::temp_dir().join(format!("ug-net-bundles-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"days": 5, "seed": 6, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let wire: Arc<Mutex<Vec<(usize, Entry)>>> = Arc::default();
+        let shelf = MemShelf::default();
+        let mk = |i: usize, down: bool| {
+            let flag = Arc::new(std::sync::atomic::AtomicBool::new(down));
+            let log = FlakyLog {
+                inner: TestLog {
+                    dir: dir.clone(),
+                    clock: clock.clone(),
+                },
+                down: flag,
+            };
+            let mut n = Net::open_cached(log, Identity::new(), "x", Some(age.clone())).unwrap();
+            n.log.gossip = Some(Box::new(Mesh(wire.clone(), i, Arc::default())));
+            n.log.shelf = Some(Box::new(shelf.clone()));
+            n
+        };
+        let (mut a, mut b) = (mk(0, false), mk(1, false));
+        a.join("Alpha", vec![Focus::Growers]).unwrap();
+        b.join("Beta", vec![Focus::Weavers]).unwrap();
+        for (day, t) in [(0u32, 1015u64), (1, 1075)] {
+            clock.store(t, Ordering::SeqCst);
+            a.set_orders(vec![Order::Produce { turns: 2 }]).unwrap();
+            a.commit().unwrap();
+            clock.store(t + 47, Ordering::SeqCst); // reveal window of the next day
+            a.tick().unwrap();
+            let _ = day;
+        }
+        clock.store(1135, Ordering::SeqCst); // days 0 and 1 folded
+        for _ in 0..3 {
+            a.refresh(std::time::Duration::ZERO).unwrap();
+            b.refresh(std::time::Duration::ZERO).unwrap();
+            a.bundle_work().unwrap();
+            b.bundle_work().unwrap();
+        }
+        assert_eq!(a.state.bundled, vec![0, 1]);
+        let sa = a.snapshot();
+        assert_eq!(sa["net"]["bundles"]["announced"], 2);
+
+        // A new client: the hub is down and it has never read the log.
+        let mut c = mk(2, true);
+        let _ = c.snapshot(); // hears the announcements over gossip
+        c.bundle_work().unwrap();
+        let sc = c.snapshot();
+        assert!(
+            sc["net"]["bundles"]["restored_entries"].as_u64().unwrap() > 0,
+            "{}",
+            sc["net"]
+        );
+        assert_eq!(sc["root"], sa["root"], "rebuilt from bundles: {}", sc["net"]);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

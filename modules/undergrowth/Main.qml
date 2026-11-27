@@ -639,15 +639,21 @@ Rectangle {
                     visible: root.isNet && !v
                     Column {
                         spacing: 14
-                        T { text: root.net ? "▓▒░ " + root.net.age + " ░▒▓" : ""; color: pal.magenta; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2 }
-                        T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red }
+                        T { text: root.net ? "▓▒░ " + (root.net.age || "this world") + " ░▒▓" : ""; color: pal.magenta; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2 }
+                        T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red; width: 900; wrapMode: Text.WordWrap }
                         T {
+                            visible: !!root.net && !!root.net.error
+                            width: 900; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 13
+                            text: "The world log can't be read right now. If other players have stored the days on Logos Storage, your client rebuilds the world from them as soon as it hears about them over Delivery — keep this open, or try again later."
+                        }
+                        T {
+                            visible: !!root.net && !root.net.error
                             text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.startLeft()) + ". Join now to be there from day 1."
                                   : root.net.phase === "over" ? "The age is over — the archive is open."
                                   : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.phaseLeft()) + " left"
                             color: pal.cyan; font.pixelSize: 15
                         }
-                        T { text: root.net ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
+                        T { visible: !!root.net && !root.net.error; text: root.net && !root.net.error ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                         Rule { width: 640; c: pal.cyan }
                         // joining
                         T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world at the next day boundary (" + (root.net ? root.clock(root.net.phase === "waiting" ? root.startLeft() : root.phaseLeft()) : "") + " or so)."; color: pal.green; font.pixelSize: 14 }

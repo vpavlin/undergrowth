@@ -80,6 +80,7 @@ pub trait UndergrowthCoreModuleEvents {
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/generated/provider_gen.rs"));
 
 mod loam;
+mod storage;
 
 use ug_engine::practice;
 
@@ -142,7 +143,10 @@ impl Core {
             let _ = std::fs::write(self.base().join("age-cache.source"), &n.state.source);
             n.log.set_cache_file(self.base().join("log-cache.json"));
             if std::env::var("UNDERGROWTH_NO_DELIVERY").is_err() {
-                n.log.gossip = Some(Box::new(loam::LoamGossip::new(&age.world_id())));
+                n.log.gossip = Some(Box::new(loam::LoamGossip::new(&age.world_id(), age.start_slot.saturating_sub(3600))));
+            }
+            if std::env::var("UNDERGROWTH_NO_STORAGE").is_err() {
+                n.log.shelf = Some(Box::new(storage::StorageShelf::new(self.base().join("bundles"))));
             }
         }
     }
@@ -177,6 +181,8 @@ impl Core {
             // Reveal yesterday's orders as soon as the reveal window opens.
             let revealed = n.tick();
             let sealed = n.auto_seal();
+            // Day bundles on Logos Storage: background, never blocks (ADR-0028).
+            let _ = n.bundle_work();
             let mut v = n.snapshot();
             if let Err(e) = revealed.and(sealed) {
                 v["net"]["tick_error"] = serde_json::json!(e);
