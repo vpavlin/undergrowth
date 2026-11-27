@@ -6,6 +6,7 @@
 
 pub mod bots;
 pub mod config;
+pub mod content;
 pub mod model;
 pub mod net;
 pub mod orders;

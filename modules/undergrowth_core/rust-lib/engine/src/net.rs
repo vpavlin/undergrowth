@@ -8,7 +8,7 @@
 //!   a hub that could drop or reorder files (ADR-0023). The chain backend replaces it.
 
 use crate::protocol::*;
-use crate::view::{advise, player_view};
+use crate::view::{advise, player_view_with};
 use crate::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -636,7 +636,11 @@ impl<L: WorldLog> Net<L> {
             "engine": env!("CARGO_PKG_VERSION"),
             "root": hash_world(&f.world),
             "advice": advice,
-            "view": me.map(|id| player_view(&f.world, id)),
+            "view": me.map(|id| player_view_with(&f.world, id, age.catalog.as_ref().unwrap_or(crate::content::default_catalog()))),
+            "rules_warning": match &age.rules {
+                Some(r) if r != RULES_VERSION => Some(format!("This age was published for {r}; your client runs {RULES_VERSION}. Your view of the world may differ from other players' — update the app.")),
+                _ => None,
+            },
             "pending": self.state.pending,
             "pending_turns": pending_turns,
             "check": check,
@@ -721,6 +725,11 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         start_slot: spec["start_at"].as_u64().unwrap_or(now),
         day_slots: day_secs,
         reveal_slots: reveal_secs,
+        catalog: match spec.get("catalog") {
+            Some(c) if !c.is_null() => Some(serde_json::from_value(c.clone()).map_err(|e| format!("catalog: {e}"))?),
+            _ => None,
+        },
+        rules: Some(RULES_VERSION.to_string()),
     })
 }
 

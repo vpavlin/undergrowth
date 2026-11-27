@@ -27,6 +27,10 @@ pub struct NpcInfo {
     pub focus: Vec<Focus>,
 }
 
+/// Version of the game rules. Bump it whenever a rule change would make an
+/// older client fold the same log differently.
+pub const RULES_VERSION: &str = "rules-1";
+
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct AgeConfig {
@@ -40,6 +44,13 @@ pub struct AgeConfig {
     pub start_slot: u64,
     pub day_slots: u64,
     pub reveal_slots: u64,
+    /// The issue catalog of this age (None = the client's built-in one).
+    /// Omitted from the JSON when absent, so older ages keep their world id.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub catalog: Option<crate::content::Catalog>,
+    /// Rules version the age was published for (clients warn on mismatch).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rules: Option<String>,
 }
 
 impl AgeConfig {
@@ -401,6 +412,8 @@ mod tests {
             start_slot: 100,
             day_slots: 20,
             reveal_slots: 5,
+            catalog: None,
+            rules: None,
         }
     }
 

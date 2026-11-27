@@ -98,8 +98,13 @@ fn round10(v: i64) -> i64 {
     (v + 5) / 10 * 10
 }
 
-/// The full view for community `me`.
+/// The full view for community `me`, with the built-in content catalog.
 pub fn player_view(w: &World, me: CommunityId) -> Value {
+    player_view_with(w, me, crate::content::default_catalog())
+}
+
+/// The full view for community `me`, describing issues with `catalog`.
+pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Catalog) -> Value {
     let cfg = &w.config;
     let Some(c) = w.communities.get(&me) else {
         return json!({ "ok": false, "error": format!("no community with id {me}") });
@@ -138,6 +143,7 @@ pub fn player_view(w: &World, me: CommunityId) -> Value {
             json!({
                 "id": r.id,
                 "name": r.name,
+                "blurb": catalog.region_blurb(&r.name),
                 "grip": r.grip,
                 "avg_grip": r.avg_grip(),
                 "freed": r.avg_grip() < cfg.accord_grip_threshold,
@@ -153,12 +159,19 @@ pub fn player_view(w: &World, me: CommunityId) -> Value {
                     "kind": m.kind, "built": m.built, "health": m.health,
                     "pledges": m.pledges.values().sum::<i64>(), "needed": cfg.commons_pledges,
                 })).collect::<Vec<_>>(),
-                "issues": r.issues.iter().map(|i| json!({
+                "issues": r.issues.iter().map(|i| {
+                    let d = catalog.describe(r, i);
+                    json!({
+                    "title": d.as_ref().map(|d| d.title),
+                    "story": d.as_ref().map(|d| d.story),
+                    "chain": d.as_ref().map(|d| d.chain),
+                    "step": d.as_ref().map(|d| d.step),
+                    "steps": d.as_ref().map(|d| d.steps),
                     "id": i.id, "tier": i.tier, "need": i.need, "progress": i.progress,
                     "required": i.required, "remaining": i.required - i.progress,
                     "grip_cut": cfg.issue_grip * i.tier, "my_focus": c.has(i.need),
                     "contributors": i.contributions.iter().map(|(k, v)| json!({"id": k, "name": w.communities[k].name, "value": v})).collect::<Vec<_>>(),
-                })).collect::<Vec<_>>(),
+                })}).collect::<Vec<_>>(),
             })
         })
         .collect();

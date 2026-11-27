@@ -321,40 +321,6 @@ Rectangle {
             return "▕" + "█".repeat(n) + "░".repeat(cells - n) + "▏"
         }
     }
-    // SPORE, the advisor: a mushroom and a few lines of plain advice from the core.
-    component Advisor: Rectangle {
-        id: adv
-        property var items: []
-        color: pal.panel
-        border.color: Qt.rgba(1, 0.17, 0.84, 0.5)
-        border.width: 1
-        radius: 2
-        implicitHeight: Math.max(advArt.implicitHeight, advList.implicitHeight) + 20
-        T {
-            id: advArt
-            x: 12; y: 10
-            color: pal.magenta; font.pixelSize: 13; lineHeight: 0.9
-            text: "  .-~~~~~-.\n ( o     o )\n  '-.___.-'\n     | |\n    SPORE"
-        }
-        Column {
-            id: advList
-            x: 140; y: 10
-            width: adv.width - 152
-            spacing: 4
-            T { visible: !adv.items || adv.items.length === 0; text: "All good. Plan, then seal."; color: pal.dim; font.pixelSize: 13 }
-            Repeater {
-                model: adv.items || []
-                delegate: T {
-                    required property var modelData
-                    width: advList.width
-                    wrapMode: Text.WordWrap
-                    font.pixelSize: 13
-                    text: (modelData.level === "warn" ? "⚠ " : modelData.level === "good" ? "✓ " : "› ") + modelData.text
-                    color: modelData.level === "warn" ? pal.amber : modelData.level === "good" ? pal.green : pal.text
-                }
-            }
-        }
-    }
     component Panel: Rectangle {
         property string title: ""
         property color accent: pal.green
@@ -653,10 +619,6 @@ Rectangle {
                                 }
                             }
                         }
-                        Advisor {
-                            Layout.fillWidth: true
-                            items: snap.advice || []
-                        }
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -795,6 +757,7 @@ Rectangle {
                                 id: regionCol
                                 width: parent.width
                                 spacing: 10
+                                T { visible: !!selRegion() && !!selRegion().blurb; text: selRegion() ? selRegion().blurb : ""; color: pal.cyan; font.pixelSize: 13; font.italic: true; width: parent.width; wrapMode: Text.WordWrap }
                                 T { text: "THE CONCORD'S GRIP"; color: pal.dim; font.pixelSize: 12; font.letterSpacing: 2 }
                                 Repeater {
                                     model: root.houses
@@ -838,13 +801,15 @@ Rectangle {
                                     delegate: Rectangle {
                                         required property var modelData
                                         required property int index
-                                        width: regionCol.width; height: 58
+                                        width: regionCol.width; height: 92
                                         color: root.issueSel === index ? Qt.rgba(1, 0.7, 0, 0.10) : "transparent"
                                         border.color: root.issueSel === index ? pal.amber : pal.faint
                                         MouseArea { anchors.fill: parent; onClicked: { root.issueSel = index; root.forceActiveFocus() } }
                                         Column {
                                             x: 10; y: 6; spacing: 4
-                                            T { text: "#" + modelData.id + "  tier " + modelData.tier + "  needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "   solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.text; font.pixelSize: 13 }
+                                            T { text: (modelData.title || ("Issue #" + modelData.id)) + (modelData.chain ? "   · " + modelData.chain + " " + modelData.step + "/" + modelData.steps : ""); color: modelData.my_focus ? pal.amber : pal.text; font.pixelSize: 14; font.bold: true; width: regionCol.width - 150; elide: Text.ElideRight }
+                                            T { text: modelData.story || ""; color: pal.dim; font.pixelSize: 12; width: regionCol.width - 150; elide: Text.ElideRight }
+                                            T { text: "#" + modelData.id + " · needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "  · solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.dim; font.pixelSize: 12 }
                                             Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 } }
                                         }
                                         Btn {
@@ -908,8 +873,7 @@ Rectangle {
                                 model: snap.check || []
                                 delegate: T { required property string modelData; text: "⚠ " + modelData; color: pal.red; width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12 }
                             }
-                            Item { width: 1; height: 8 }
-                            Advisor { width: parent.width; items: snap.advice || [] }
+
                         }
                     }
                     Panel {
@@ -1219,5 +1183,66 @@ Rectangle {
         var spec = { name: newWorldName.text, focus: root.pickedFocus.length ? root.pickedFocus : ["Weavers"], days: 40, regions: 5, communities: 8 }
         root.page = 1
         act("new_practice", [JSON.stringify(spec)], "A new age begins. Look around [2], plan [3], then END DAY [E].")
+    }
+
+    // ------------------------------------------------------------ SPORE
+    // The advisor lives in the bottom-right corner, like an old office
+    // assistant: a mushroom and a speech bubble. Click the bubble for the next
+    // tip; × hides it until new advice appears.
+    property int sporeIdx: 0
+    property bool sporeHidden: false
+    property string sporeSeen: ""
+    property var sporeItems: snap.advice || []
+    onSporeItemsChanged: {
+        var key = JSON.stringify(sporeItems)
+        if (key !== sporeSeen) { sporeSeen = key; sporeIdx = 0; sporeHidden = false }
+    }
+    Item {
+        id: spore
+        z: 50
+        visible: !!v && root.sporeItems.length > 0
+        width: 470
+        height: bubble.height + 96
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 20
+        anchors.bottomMargin: 58
+        Rectangle {
+            id: bubble
+            visible: !root.sporeHidden
+            width: parent.width - 20
+            height: bubbleText.implicitHeight + 40
+            anchors.right: parent.right
+            color: "#0d0410"
+            border.color: pal.magenta
+            border.width: 2
+            radius: 6
+            property var item: root.sporeItems.length ? root.sporeItems[Math.min(root.sporeIdx, root.sporeItems.length - 1)] : null
+            T {
+                id: bubbleText
+                x: 14; y: 12
+                width: bubble.width - 40
+                wrapMode: Text.WordWrap
+                font.pixelSize: 13
+                text: bubble.item ? (bubble.item.level === "warn" ? "⚠ " : bubble.item.level === "good" ? "✓ " : "") + bubble.item.text : ""
+                color: bubble.item && bubble.item.level === "warn" ? pal.amber : bubble.item && bubble.item.level === "good" ? pal.green : pal.text
+            }
+            T { anchors.right: parent.right; anchors.bottom: parent.bottom; anchors.margins: 6; text: (root.sporeIdx + 1) + "/" + root.sporeItems.length + (root.sporeItems.length > 1 ? "  click for next ›" : ""); color: pal.dim; font.pixelSize: 11 }
+            T { anchors.right: parent.right; anchors.top: parent.top; anchors.margins: 6; text: "×"; color: pal.dim; font.pixelSize: 16
+                MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeHidden = true; root.forceActiveFocus() } } }
+            MouseArea { anchors.fill: parent; anchors.rightMargin: 26; z: -1; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeIdx = (root.sporeIdx + 1) % Math.max(1, root.sporeItems.length); root.forceActiveFocus() } }
+            // the bubble's tail, pointing at the mushroom
+            T { x: bubble.width - 70; y: bubble.height - 4; text: "◥"; color: pal.magenta; font.pixelSize: 18 }
+        }
+        T {
+            id: sporeArt
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            color: pal.magenta
+            font.pixelSize: 14
+            lineHeight: 0.85
+            text: "  .-~~~-.\n ( o   o )\n  '-.^.-'\n    | |\n   SPORE" + (root.sporeHidden ? " (" + root.sporeItems.length + ")" : "")
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeHidden = !root.sporeHidden; root.forceActiveFocus() } }
+        }
     }
 }

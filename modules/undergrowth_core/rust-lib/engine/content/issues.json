@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "about": "Issue chains: what communities actually fix. Each chain belongs to a focus and climbs five steps (tier 1-5). Edit freely; an age can ship its own catalog.",
+  "chains": [
+    { "focus": "Growers", "name": "Bread for the block", "steps": [
+      { "title": "Seed swap on the corner", "story": "Half the gardens on the block stand empty because nobody can afford seed. Start a swap table." },
+      { "title": "Community plots on the rail yard", "story": "The old rail yard is fenced and forgotten. Cut the lock, clear the rubble, plant beds." },
+      { "title": "A market without permits", "story": "Growers can't sell: the Ministry's stall permits cost a month's income. Open a market they can't license." },
+      { "title": "The food co-op", "story": "Buy together, store together, feed whoever is short. A pantry that belongs to the people who fill it." },
+      { "title": "Grain from the valley", "story": "Strike a standing deal with the valley farms: food in, tools and help out. The city stops depending on the Concord's warehouses." } ] },
+    { "focus": "Growers", "name": "Water and power", "steps": [
+      { "title": "Rain barrels for the stairwells", "story": "The water bill doubled again. Catch rain on every roof that will hold a barrel." },
+      { "title": "Fix the pump on Well Street", "story": "The old public pump still works under the rust. Restore it before the Ministry seals it." },
+      { "title": "Solar on the school roof", "story": "The school sits dark half the week to save power. Panels, wiring, and a rota of volunteers." },
+      { "title": "The neighbourhood grid", "story": "Share the surplus: a small grid across three streets, metered by the people on it." },
+      { "title": "Power the parallel", "story": "Enough energy that the meeting halls, clinics and workshops never ask the Concord for a kilowatt." } ] },
+
+    { "focus": "Makers", "name": "Hands and tools", "steps": [
+      { "title": "Saturday repair café", "story": "Broken kettles, bikes and radios pile up because replacements cost too much. Fix them together." },
+      { "title": "The tool library", "story": "Nobody needs to own a drill. Lend one, keep a ledger, teach how to use it." },
+      { "title": "A workshop in the old garage", "story": "Benches, a lathe, a welder. Somewhere to build what the shops won't sell you." },
+      { "title": "Making what we need", "story": "Small runs of the things the block keeps buying from the Concord's suppliers: hinges, filters, chairs." },
+      { "title": "The Makers' Hall", "story": "A permanent hall of workshops, open to anyone who'll teach what they know." } ] },
+    { "focus": "Makers", "name": "A roof for everyone", "steps": [
+      { "title": "Patch the leaking roofs", "story": "The landlord won't come. Tarps, ladders, and a list of who needs help first." },
+      { "title": "Squat repair crew", "story": "Empty buildings rot while families sleep in cars. Make one habitable, quietly." },
+      { "title": "Fight the eviction notices", "story": "The Ministry stamps them faster than anyone can read them. Find the errors; there are always errors." },
+      { "title": "The housing co-op", "story": "Buy one building together and never let a landlord own it again." },
+      { "title": "Every empty house lit", "story": "No building on our streets stands empty while someone needs a home." } ] },
+
+    { "focus": "Mutualists", "name": "Money of our own", "steps": [
+      { "title": "The rent pot", "story": "Someone always comes up short at month's end. A shared pot, no interest, no shame." },
+      { "title": "Lending circle on Saltworks Street", "story": "No bank will lend to anyone on Saltworks Street. Twelve families lend to each other instead." },
+      { "title": "Break the debt trap", "story": "The Creditor House's 'easy loans' swallowed half the district. Buy the debts back together, at cents on the coin." },
+      { "title": "The mutual fund", "story": "Savings that stay in the neighbourhood and fund what the neighbourhood needs." },
+      { "title": "A currency the Concord can't freeze", "story": "Local credit, kept on our own ledger. When the Creditor House freezes accounts, the market keeps trading." } ] },
+    { "focus": "Mutualists", "name": "Mutual care", "steps": [
+      { "title": "Meals for the night shift", "story": "Workers coming off the late shift eat nothing warm. Cook once, feed twenty." },
+      { "title": "Childcare rota", "story": "Parents can't take work because nobody can watch the kids. Trade hours, not money." },
+      { "title": "The sick fund", "story": "One illness ruins a household here. Pool a little every week so nobody faces it alone." },
+      { "title": "A free clinic", "story": "Two nurses, one retired doctor, and a room above the bakery. Open three evenings a week." },
+      { "title": "Care that never asks for papers", "story": "Health, food and shelter for anyone on our streets, run by the people who use it." } ] },
+
+    { "focus": "Archivists", "name": "The open library", "steps": [
+      { "title": "Books on the stairwell", "story": "The library was 'temporarily' closed three years ago. Start a shelf where people pass." },
+      { "title": "Rescue the closed library", "story": "The books are still inside, rotting. Get them out before the Ministry pulps them." },
+      { "title": "The night school", "story": "Reading, accounts, law and repair, taught after work by whoever knows it." },
+      { "title": "Our own archive", "story": "Minutes, ledgers, testimonies: if we don't keep our history, the Concord will write it for us." },
+      { "title": "The people's university", "story": "Courses, degrees, and a reading room that never closes — owned by its students." } ] },
+    { "focus": "Archivists", "name": "Truth on the record", "steps": [
+      { "title": "Write down the raids", "story": "Every raid is denied the next morning. Keep a careful, signed record of each one." },
+      { "title": "The public ledger of bribes", "story": "Everyone knows which inspector takes envelopes. Put names and dates in a ledger nobody can erase." },
+      { "title": "A paper they can't buy", "story": "The Patronage owns every newspaper. Print our own, and pass it hand to hand." },
+      { "title": "Open the Ministry's files", "story": "The district plans are kept secret for a reason. Find them, copy them, publish them." },
+      { "title": "History, verified", "story": "A record of the age that anyone can check and nobody can forge." } ] },
+
+    { "focus": "Weavers", "name": "Our own network", "steps": [
+      { "title": "Messages the Watch can't read", "story": "The Watch reads every message on the old network. Teach the block to encrypt." },
+      { "title": "Mesh across three rooftops", "story": "Antennas on three roofs, and the street can talk without the Concord's wires." },
+      { "title": "A message board for the district", "story": "Who needs what, who can help, where the next meeting is — on a network we run." },
+      { "title": "Phones that don't report home", "story": "Flash, patch and hand out phones that keep their owner's secrets." },
+      { "title": "The undergrowth net", "story": "Every neighbourhood linked, no central switch for anyone to pull." } ] },
+    { "focus": "Weavers", "name": "Coordinate the block", "steps": [
+      { "title": "A phone tree for emergencies", "story": "When the Watch comes, ten calls reach a hundred people in five minutes." },
+      { "title": "The sign-up sheet that works", "story": "Volunteers want to help but nobody knows who's doing what. One list, kept honest." },
+      { "title": "Assemblies that decide things", "story": "Meetings go in circles. Agree how we decide, then decide." },
+      { "title": "Delegates between districts", "story": "Our street talks to the next street through people we chose and can recall." },
+      { "title": "A council of councils", "story": "Every district's assembly, linked, able to act together within a day." } ] },
+
+    { "focus": "Organisers", "name": "Winnable fights", "steps": [
+      { "title": "Clean up the park", "story": "The park is a dump and the Ministry blames the residents. Bags, gloves, and a Saturday morning." },
+      { "title": "Stop the bus cut", "story": "The night bus is being cut — the only way home for half the late workers. Fill the hearing." },
+      { "title": "Get the streetlights back", "story": "Three blocks dark for a year. Petition, pressure, and if needed, fix them ourselves." },
+      { "title": "Win the school building", "story": "The Ministry wants to sell the old school. We want it as a community centre. We'll need everyone." },
+      { "title": "The district charter", "story": "Our demands, our promises, signed by every assembly and too popular to ignore." } ] },
+    { "focus": "Organisers", "name": "Bring people in", "steps": [
+      { "title": "Door-knocking on Ferry Lane", "story": "Most people on Ferry Lane have never heard of us. Knock, listen, come back." },
+      { "title": "Welcome the new arrivals", "story": "Families arrive with nothing and the Concord's offices turn them away. We don't." },
+      { "title": "Train new organisers", "story": "Three people can't do everything. Teach twenty how to run a meeting and a campaign." },
+      { "title": "A festival on the square", "story": "Music, food and stalls from every group — the day the district sees how many we are." },
+      { "title": "Ten thousand members", "story": "A movement too large to raid, too woven in to remove." } ] },
+
+    { "focus": "Wardens", "name": "Keep each other safe", "steps": [
+      { "title": "Walk each other home", "story": "The Watch's patrols stop anyone out after dark. Nobody walks alone." },
+      { "title": "Know your rights", "story": "Raids work because people don't know what the Watch may and may not do. Teach it on every corner." },
+      { "title": "The safe houses", "story": "Somewhere to hide those the Watch is hunting, until it blows over." },
+      { "title": "Watch the Watch", "story": "Cameras, witnesses and a rapid-response team at every raid." },
+      { "title": "A district that protects itself", "story": "When the Concord comes for one of us, it meets all of us." } ] },
+    { "focus": "Wardens", "name": "Quiet routes", "steps": [
+      { "title": "Map the checkpoints", "story": "Where the Watch stands, when, and how to get around it." },
+      { "title": "Hidden storerooms", "story": "Supplies seized in raids are gone for good. Keep reserves where nobody looks." },
+      { "title": "The back-alley courier", "story": "Food, medicine and messages moving between districts without crossing a checkpoint." },
+      { "title": "Clean identities", "story": "Papers for those whose names are on the Watch's lists." },
+      { "title": "The undergrowth routes", "story": "A whole hidden map of the city, known only to those who need it." } ] },
+
+    { "focus": "Envoys", "name": "Bridges", "steps": [
+      { "title": "Tea with the next street", "story": "Two blocks that haven't spoken in years — over a land dispute nobody remembers. Start with tea." },
+      { "title": "Settle the market feud", "story": "Two vendor families keep sabotaging each other, and the Patronage profits. Mediate." },
+      { "title": "A pact between the neighbourhoods", "story": "Each neighbourhood helps the others when raided. Written down, witnessed, kept." },
+      { "title": "Win over the small shopkeepers", "story": "They fear us as much as the Concord. Show them what the parallel offers them." },
+      { "title": "The city-wide accord", "story": "Every community, however different, agreeing on the few things that matter." } ] },
+    { "focus": "Envoys", "name": "Friends inside", "steps": [
+      { "title": "A clerk who listens", "story": "One Ministry clerk quietly hates her job. Buy her lunch." },
+      { "title": "A guard who looks away", "story": "Not every Watch guard believes in the Watch. Find the ones who don't." },
+      { "title": "Leaks from the Creditor House", "story": "Someone inside knows which accounts are about to be frozen. Make sure they tell us first." },
+      { "title": "Defections", "story": "Help those who want to leave the Concord's service do it safely — and bring what they know." },
+      { "title": "The Concord, hollowed out", "story": "Its offices still stand, but the people inside work for us now." } ] }
+  ],
+  "regions": {
+    "Ashford": "Old mill town on the river; tight-knit streets, long memories.",
+    "Brinemouth": "The port: warehouses, night shifts and the Creditor House's counting rooms.",
+    "Coldwater": "Farmland and market villages on the city's edge; feeds everyone, owns nothing.",
+    "Dunmere": "Grey towers of the Ministry quarter, where every door needs a stamp.",
+    "Eastvale": "Student district: cheap rooms, loud cafés, the Watch on every corner.",
+    "Fernhollow": "Overgrown suburb of empty houses and stubborn gardens.",
+    "Greyport": "Industrial docks; foundries, unions, and smoke.",
+    "Harrowgate": "Old money and new poverty side by side, behind the Patronage's gates.",
+    "Ironbridge": "The rail junction: everything passes through, everyone is watched.",
+    "Juniper Flats": "Sprawling estates built in a hurry and forgotten in a day.",
+    "Kettlemoor": "Marshland settlements the Concord maps but never visits.",
+    "Lowmarket": "The bazaar quarter: every deal, legal or otherwise, happens here."
+  }
+}

@@ -27,3 +27,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0021](0021-terminal-ui.md) | Terminal-style UI in plain QtQuick | Accepted |
 | [0022](0022-world-log-on-a-bedrock-channel.md) | The world log is a Bedrock channel | Proposed — revised by 0023 |
 | [0023](0023-one-world-per-age-open-registration.md) | One world per age, open registration, test flights on a file server | Accepted |
+| [0024](0024-issues-as-content.md) | Issues are content; catalogs per age | Accepted |

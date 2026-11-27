@@ -8,7 +8,7 @@
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
 //!   ug-sim tf status  --world URL
-//!   ug-sim tf age-new --world URL --name NAME [--days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N]
+//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N]
 
 use crate::die;
 use serde_json::{json, Value};
@@ -83,6 +83,7 @@ pub fn main(args: Vec<String>) {
                 "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
                 "max_players": a.num("max-players").unwrap_or(64),
                 "start_at": now + a.num("start-in").unwrap_or(0),
+                "catalog": a.get("catalog").map(|f| serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("catalog: {e}")))),
             });
             let age = age_from_spec(&spec, now).unwrap_or_else(|e| die(&e));
             let r = if world.starts_with("http") { HttpLog::new(world).publish_age(&age) } else { DirLog::new(world).publish_age(&age) };
@@ -250,15 +251,21 @@ fn render(snap: &Value, with_rules: bool) -> String {
         line("REGIONS (grip Creditor/Watch/Patronage/Ministry)".into());
         for r in v["regions"].as_array().into_iter().flatten() {
             let g = &r["grip"];
+            line(format!("[{}] {} — {}", r["id"], s(&r["name"]), s(&r["blurb"])));
             line(format!(
-                "[{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
+                "    [{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
                 r["id"], s(&r["name"]), g[0], g[1], g[2], g[3], r["avg_grip"],
                 if r["freed"] == true { "FREED".to_string() } else { format!("(needs -{})", r["to_free"]) },
                 r["compliance"], r["my_influence"],
                 r["commons"].as_array().into_iter().flatten().map(|c| format!("{}{}", s(&c["kind"]), if c["built"] == true { format!("♥{}", c["health"]) } else { format!(" {}/{}", c["pledges"], c["needed"]) })).collect::<Vec<_>>().join(" ")
             ));
             for i in r["issues"].as_array().into_iter().flatten() {
-                line(format!("    issue #{} tier {} needs {} · {}/{} ({} to go){}", i["id"], i["tier"], s(&i["need"]), i["progress"], i["required"], i["remaining"], if i["my_focus"] == true { " · YOUR FOCUS" } else { "" }));
+                line(format!(
+                    "    issue #{} \"{}\" ({} {}/{}) needs {} · {}/{} ({} to go){}",
+                    i["id"], s(&i["title"]), s(&i["chain"]), i["step"], i["steps"], s(&i["need"]), i["progress"], i["required"], i["remaining"],
+                    if i["my_focus"] == true { " · YOUR FOCUS" } else { "" }
+                ));
+                line(format!("        {}", s(&i["story"])));
             }
         }
         line(String::new());
