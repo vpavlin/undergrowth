@@ -22,7 +22,7 @@ HTML comment above it. Search for `PLACEHOLDER` in `index.html`:
 |---|---|---|
 | `FOLLOW_URL` | Get notified | Announcement channel / newsletter / chat room where new ages are announced |
 | `TESTFLIGHT_URL` | Ask for a test-flight seat | How to ask for a seat at the next test flight (form, chat, email) |
-| `SOURCE_URL` | Source code | Public code repository, once published |
+| ~~`SOURCE_URL`~~ | Source code | done: https://github.com/vpavlin/undergrowth |
 
 Also worth checking before publishing:
 
