@@ -1195,11 +1195,38 @@ Rectangle {
     property var sporeItems: snap.advice || []
     onSporeItemsChanged: {
         var key = JSON.stringify(sporeItems)
-        if (key !== sporeSeen) { sporeSeen = key; sporeIdx = 0; sporeHidden = false }
+        if (key !== sporeSeen) {
+            var first = sporeSeen === ""
+            sporeSeen = key; sporeIdx = 0; sporeHidden = false
+            if (!first) sporeJump.jump(2)   // new advice: a double hop
+        }
+    }
+    readonly property bool sporeWarns: sporeItems.some(function (a) { return a.level === "warn" })
+    // Hop now and then so SPORE gets noticed: every 20-40 s, every ~12 s while warning.
+    Timer {
+        id: sporeTimer
+        running: !!v && root.sporeItems.length > 0
+        repeat: true
+        interval: 20000
+        onTriggered: {
+            sporeJump.jump(1)
+            interval = root.sporeWarns ? 10000 + Math.random() * 4000 : 20000 + Math.random() * 20000
+        }
     }
     Item {
         id: spore
         z: 50
+        property real hop: 0
+        transform: Translate { y: -spore.hop }
+        // jump(n): n quick hops, squash on landing.
+        SequentialAnimation {
+            id: sporeJump
+            property int left: 0
+            function jump(n) { left = n - 1; restart() }
+            NumberAnimation { target: spore; property: "hop"; from: 0; to: 18; duration: 170; easing.type: Easing.OutQuad }
+            NumberAnimation { target: spore; property: "hop"; to: 0; duration: 420; easing.type: Easing.OutBounce }
+            onFinished: if (left > 0) { left--; restart() }
+        }
         visible: !!v && root.sporeItems.length > 0
         width: 470
         height: bubble.height + 96
