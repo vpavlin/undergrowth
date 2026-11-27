@@ -22,17 +22,19 @@ proof:
    whoever does the thing — answers its riddle in a chat app, hears a message from your node,
    fetches a CID you pin. The voucher is bound to the player's key, so sharing it is useless.
    Trust is explicit and bounded: everyone sees which witnesses an age trusts.
-2. **Hidden answer.** The task carries `H(answer)`; the answer is found by doing something (it's
-   in a message a bot posts on a Delivery topic, in a file on Storage, in a block). No witness
-   needed at verify time. The answer leaks once revealed, so these tasks last one day — and
+2. **Hidden answer, fetched from Logos Storage.** The task carries a CID and
+   `H(task id ‖ answer)`; the answer is inside the file at that CID, so the player has to fetch it
+   with a Storage node (Basecamp's, or any). No witness needed at verify time, and the file stays
+   available as long as someone pins it (the task author, any player — pinning can itself be a
+   task). The answer leaks once revealed, so these tasks last one day — and
    telling allies the answer is allowed (that's cooperation).
 3. **Read from the chain (once seals live on LEZ, ADR-0018).** A fact the chain itself proves —
    a transaction from an address the player linked (by signing it), a program call, a balance at
    a slot. Every client reads the same chain at the same slot.
 
-"Running a node" is the hard one: uptime can't be proved cheaply. Candidates: a witness that
-dials your node and gets a signed challenge back at random times during the day (kind 1), or a
-chain fact such as having produced a block (kind 3).
+"Running a node" is the hard one: uptime can't be proved cheaply. The owner is discussing with
+the blockchain team how a node can prove its operation (candidates: a chain fact such as having
+produced a block, kind 3; or a witness that challenges the node at random times, kind 1).
 
 ### Rewards
 - **In-game** (all kinds): small, capped per community per day, and costing turns — field work
@@ -52,7 +54,7 @@ chain fact such as having produced a block (kind 3).
   personal data (proofs are public; vouchers name only the player's game key).
 
 ## Open questions
-- Which first: a chat-bot riddle (kind 1) is the easiest prototype; a hidden answer on a Delivery
-  topic (kind 2) needs no witness at all.
+- First prototype: a chat-bot riddle (kind 1) and a hidden answer fetched from Storage (kind 2).
+  Which chat app hosts the witness bot?
 - Reward size and the per-day cap (balance pass with AI playtesters).
 - Whether out-of-game rewards should exist at all before Sybil resistance.
