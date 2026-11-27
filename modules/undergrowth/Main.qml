@@ -1193,32 +1193,43 @@ Rectangle {
     property bool sporeHidden: false
     property string sporeSeen: ""
     property var sporeItems: snap.advice || []
+    // Advice counts as new only if its words change — countdowns and other
+    // numbers tick every poll and must not make SPORE react.
     onSporeItemsChanged: {
-        var key = JSON.stringify(sporeItems)
+        var key = JSON.stringify(sporeItems.map(function (a) { return a.level + ":" + String(a.text).replace(/[0-9]+/g, "#") }))
         if (key !== sporeSeen) {
             var first = sporeSeen === ""
             sporeSeen = key; sporeIdx = 0; sporeHidden = false
-            if (!first) sporeJump.jump(2)   // new advice: a double hop
+            if (!first) sporeJump.jump(1)   // genuinely new advice: one hop, then sit still
         }
     }
     readonly property bool sporeWarns: sporeItems.some(function (a) { return a.level === "warn" })
-    // Hop now and then so SPORE gets noticed: every 2-4 minutes, about every 90 s
-    // while a warning stands (new advice also triggers a double hop, see above).
+    // Stay alive without nagging: a small side-to-side sway every 2-4 minutes.
     Timer {
         id: sporeTimer
         running: !!v && root.sporeItems.length > 0
         repeat: true
         interval: 150000
         onTriggered: {
-            sporeJump.jump(1)
-            interval = root.sporeWarns ? 80000 + Math.random() * 20000 : 120000 + Math.random() * 120000
+            sporeSway.restart()
+            interval = 120000 + Math.random() * 120000
         }
     }
     Item {
         id: spore
         z: 50
         property real hop: 0
-        transform: Translate { y: -spore.hop }
+        property real sway: 0
+        transform: [
+            Translate { y: -spore.hop },
+            Rotation { origin.x: spore.width - 40; origin.y: spore.height; angle: spore.sway }
+        ]
+        SequentialAnimation {
+            id: sporeSway
+            NumberAnimation { target: spore; property: "sway"; to: -2.5; duration: 260; easing.type: Easing.InOutSine }
+            NumberAnimation { target: spore; property: "sway"; to: 2.5; duration: 420; easing.type: Easing.InOutSine }
+            NumberAnimation { target: spore; property: "sway"; to: 0; duration: 260; easing.type: Easing.InOutSine }
+        }
         // jump(n): n quick hops, squash on landing.
         SequentialAnimation {
             id: sporeJump
