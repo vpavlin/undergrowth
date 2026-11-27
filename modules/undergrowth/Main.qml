@@ -1202,15 +1202,16 @@ Rectangle {
         }
     }
     readonly property bool sporeWarns: sporeItems.some(function (a) { return a.level === "warn" })
-    // Hop now and then so SPORE gets noticed: every 20-40 s, every ~12 s while warning.
+    // Hop now and then so SPORE gets noticed: every 2-4 minutes, about every 90 s
+    // while a warning stands (new advice also triggers a double hop, see above).
     Timer {
         id: sporeTimer
         running: !!v && root.sporeItems.length > 0
         repeat: true
-        interval: 20000
+        interval: 150000
         onTriggered: {
             sporeJump.jump(1)
-            interval = root.sporeWarns ? 10000 + Math.random() * 4000 : 20000 + Math.random() * 20000
+            interval = root.sporeWarns ? 80000 + Math.random() * 20000 : 120000 + Math.random() * 120000
         }
     }
     Item {
