@@ -8,7 +8,7 @@
 //!   a hub that could drop or reorder files (ADR-0023). The chain backend replaces it.
 
 use crate::protocol::*;
-use crate::view::player_view;
+use crate::view::{advise, player_view};
 use crate::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -256,6 +256,15 @@ impl Default for Identity {
     }
 }
 
+/// "1m 05s" style.
+pub fn clock(secs: u64) -> String {
+    if secs >= 60 {
+        format!("{}m {:02}s", secs / 60, secs % 60)
+    } else {
+        format!("{secs}s")
+    }
+}
+
 pub fn fingerprint(public_key_hex: &str) -> String {
     let k = public_key_hex.to_uppercase();
     format!(
@@ -290,7 +299,16 @@ pub struct NetState {
     pub pending: Vec<Order>,
     /// One-time keys of my commits, by day (needed to reveal).
     pub keys: BTreeMap<u32, String>,
+    /// The orders last sealed, and for which day (to re-seal changed orders).
+    #[serde(default)]
+    pub sealed: Option<(u32, Vec<Order>)>,
+    /// The player pressed seal outside the order window: seal as soon as it opens.
+    #[serde(default)]
+    pub seal_when_open: bool,
 }
+
+/// Seconds before the order window closes when pending orders are sealed automatically.
+pub const AUTO_SEAL_SECS: u64 = 45;
 
 pub struct Net<L: WorldLog> {
     pub log: L,
@@ -410,8 +428,21 @@ impl<L: WorldLog> Net<L> {
         let (age, f, now) = self.current()?;
         self.me(&f)
             .ok_or("You are not playing yet — you enter at the next day.")?;
-        let Some(Phase::Orders { day }) = age.phase(now) else {
-            return Err("Orders can only be sealed in the order window — wait for the reveals to finish.".into());
+        let day = match age.phase(now) {
+            Some(Phase::Orders { day }) => day,
+            None => {
+                return Err(format!(
+                    "The age starts in {}. Your orders are kept — they are sealed when day 1 opens.",
+                    clock(age.start_slot.saturating_sub(now))
+                ))
+            }
+            Some(Phase::Reveal { day }) => {
+                return Err(format!(
+                    "Yesterday's orders are being revealed; day {}'s order window opens in {}. Your orders are kept.",
+                    day + 1,
+                    clock(age.day_start(day) + age.reveal_slots - now)
+                ))
+            }
         };
         if day >= age.config.max_days || f.world.outcome.is_some() {
             return Err("The age is over.".into());
@@ -421,7 +452,43 @@ impl<L: WorldLog> Net<L> {
         let e = self.sign(&age, Body::Commit { day, cipher, digest });
         self.log.append(&e)?;
         self.state.keys.insert(day, hex::encode(key));
+        self.state.sealed = Some((day, self.state.pending.clone()));
+        self.state.seal_when_open = false;
         Ok(day)
+    }
+
+    /// Seal now if the order window is open, otherwise as soon as it opens.
+    /// Returns the day sealed, or None if queued for later.
+    pub fn request_seal(&mut self) -> Result<Option<u32>, String> {
+        match self.commit() {
+            Ok(d) => Ok(Some(d)),
+            Err(e) if e.contains("orders are kept") => {
+                self.state.seal_when_open = true;
+                Ok(None)
+            }
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Seal automatically: when the player asked to seal before the window
+    /// opened, or near the end of the window if the pending orders were never
+    /// sealed (or changed since). Returns the day sealed.
+    pub fn auto_seal(&mut self) -> Result<Option<u32>, String> {
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        let Some(Phase::Orders { day }) = age.phase(now) else {
+            return Ok(None);
+        };
+        let left = age.day_start(day + 1).saturating_sub(now);
+        let unsealed = match &self.state.sealed {
+            Some((d, o)) => *d != day || *o != self.state.pending,
+            None => true,
+        };
+        let has_orders = !self.state.pending.is_empty();
+        if (self.state.seal_when_open || (left <= AUTO_SEAL_SECS && has_orders)) && unsealed {
+            return self.commit().map(Some);
+        }
+        Ok(None)
     }
 
     /// Reveal yesterday's commit when its reveal window is open. Returns the day revealed.
@@ -449,6 +516,7 @@ impl<L: WorldLog> Net<L> {
         let e = self.sign(&age, Body::Reveal { day: target, key });
         self.log.append(&e)?;
         self.state.pending.clear();
+        self.state.sealed = None;
         Ok(Some(target))
     }
 
@@ -542,11 +610,32 @@ impl<L: WorldLog> Net<L> {
             })
             .collect();
         players.sort_by_key(|p| p["id"].as_u64());
+        let sealed_ok = matches!(&self.state.sealed, Some((d, o)) if *d == phase_day && *o == self.state.pending);
+        let mut advice: Vec<Value> = Vec::new();
+        let mut adv = |level: &str, text: String| advice.push(json!({"level": level, "text": text}));
+        match phase_name {
+            "waiting" if me.is_some() => adv("tip", format!(
+                "The age starts in {}. Queue your orders now — press S once day 1 opens, or they're sealed automatically {}s before its window closes.",
+                clock(age.start_slot.saturating_sub(now)), AUTO_SEAL_SECS)),
+            "reveal" if me.is_some() => adv("tip", format!(
+                "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running for the next {} so yours count. Today's orders open after it.",
+                clock(next_change))),
+            "orders" if me.is_some() && sealed_ok => adv("good", "Sealed ✓ — you can still change orders and re-seal (S) until the window closes.".into()),
+            "orders" if me.is_some() && self.state.sealed.as_ref().is_some_and(|(d, _)| *d == phase_day) => adv("warn", format!(
+                "You changed orders after sealing — press S again (or they're re-sealed automatically {}s before the window closes).", AUTO_SEAL_SECS)),
+            "orders" if me.is_some() && !self.state.pending.is_empty() => adv("tip", format!(
+                "Press S to seal today's orders — or they're sealed automatically {}s before the window closes (in {}).", AUTO_SEAL_SECS, clock(next_change))),
+            _ => {}
+        }
+        if let Some(id) = me {
+            advice.extend(advise(&f.world, id, &self.state.pending, 4));
+        }
         json!({
             "ok": true,
             "mode": "net",
             "engine": env!("CARGO_PKG_VERSION"),
             "root": hash_world(&f.world),
+            "advice": advice,
             "view": me.map(|id| player_view(&f.world, id)),
             "pending": self.state.pending,
             "pending_turns": pending_turns,
@@ -568,6 +657,8 @@ impl<L: WorldLog> Net<L> {
                 "day_slots": age.day_slots,
                 "reveal_slots": age.reveal_slots,
                 "sealed_today": phase_name == "orders" && self.state.keys.contains_key(&phase_day) && sealed.contains(&me_key),
+                "sealed_current": sealed_ok,
+                "seal_when_open": self.state.seal_when_open,
                 "players": players,
                 "joining": f.joining.len(),
                 "max_players": age.max_players,
@@ -716,6 +807,48 @@ mod tests {
         assert_eq!(pc.snapshot()["net"]["status"], "joining");
         clock.store(1131, Ordering::SeqCst);
         assert_eq!(pc.snapshot()["net"]["status"], "player");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn early_seal_is_queued_and_unsealed_orders_are_sealed_before_the_window_closes() {
+        let dir = std::env::temp_dir().join(format!("ug-net-seal-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mk = || {
+            Net::open(
+                TestLog {
+                    dir: dir.clone(),
+                    clock: clock.clone(),
+                },
+                Identity::new(),
+                "x",
+            )
+            .unwrap()
+        };
+        let (mut early, mut forgetful) = (mk(), mk());
+        early.join("Early", vec![Focus::Growers]).unwrap();
+        forgetful.join("Forgetful", vec![Focus::Growers]).unwrap();
+        early.set_orders(vec![Order::Produce { turns: 2 }]).unwrap();
+        forgetful.set_orders(vec![Order::Produce { turns: 3 }]).unwrap();
+        // Before the start: seal is queued, with a clear reason, not an error.
+        assert_eq!(early.request_seal().unwrap(), None);
+        assert!(early.commit().unwrap_err().contains("starts in"));
+        // The order window opens: the queued seal goes out; the forgetful one waits.
+        clock.store(1030, Ordering::SeqCst);
+        assert_eq!(early.auto_seal().unwrap(), Some(0));
+        assert_eq!(forgetful.auto_seal().unwrap(), None);
+        // 45s before the end: forgetful's pending orders are sealed for them.
+        clock.store(1120 - AUTO_SEAL_SECS, Ordering::SeqCst);
+        assert_eq!(forgetful.auto_seal().unwrap(), Some(0));
+        assert_eq!(forgetful.auto_seal().unwrap(), None, "sealed once");
+        assert_eq!(early.snapshot()["net"]["sealed_current"], true);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

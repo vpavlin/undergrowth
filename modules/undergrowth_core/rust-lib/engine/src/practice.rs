@@ -5,7 +5,7 @@
 //! the chain", behind the same snapshot shape.
 
 use crate::bots;
-use crate::view::player_view;
+use crate::view::{advise, player_view};
 use crate::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
@@ -229,6 +229,7 @@ impl Practice {
             "engine": env!("CARGO_PKG_VERSION"),
             "root": hash_world(&s.world),
             "view": player_view(&s.world, s.me),
+            "advice": if s.world.outcome.is_none() { advise(&s.world, s.me, &s.pending, 5) } else { Vec::new() },
             "pending": s.pending,
             "pending_turns": pending_turns,
             "check": check,

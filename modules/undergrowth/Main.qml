@@ -49,7 +49,7 @@ Rectangle {
     property bool isNet: snap.mode === "net"
     property var net: isNet ? snap.net : null
     function clock(secs) { var m = Math.floor(secs / 60), s2 = secs % 60; return (m > 0 ? m + "m " : "") + s2 + "s" }
-    function sealOrders() { act("seal_orders", [], "Orders sealed into the world log. You can re-seal until the window closes.") }
+    function sealOrders() { act("seal_orders", [], "") }
     property bool busy: false
     property bool pollBusy: false
     property bool pollAgain: false
@@ -93,7 +93,8 @@ Rectangle {
             if (!o) { say("No answer from the game core — is undergrowth_core loaded?", pal.red); return }
             if (o.ok === false) { say(o.error || "That didn't work.", pal.red); return }
             root.snap = o
-            if (okMsg) say(okMsg, pal.green)
+            if (o.notice) say(o.notice, pal.green)
+            else if (okMsg) say(okMsg, pal.green)
         })
     }
     Timer { interval: root.isNet ? 1000 : 2500; running: true; repeat: true; onTriggered: root.refresh() }
@@ -320,6 +321,40 @@ Rectangle {
             return "▕" + "█".repeat(n) + "░".repeat(cells - n) + "▏"
         }
     }
+    // SPORE, the advisor: a mushroom and a few lines of plain advice from the core.
+    component Advisor: Rectangle {
+        id: adv
+        property var items: []
+        color: pal.panel
+        border.color: Qt.rgba(1, 0.17, 0.84, 0.5)
+        border.width: 1
+        radius: 2
+        implicitHeight: Math.max(advArt.implicitHeight, advList.implicitHeight) + 20
+        T {
+            id: advArt
+            x: 12; y: 10
+            color: pal.magenta; font.pixelSize: 13; lineHeight: 0.9
+            text: "  .-~~~~~-.\n ( o     o )\n  '-.___.-'\n     | |\n    SPORE"
+        }
+        Column {
+            id: advList
+            x: 140; y: 10
+            width: adv.width - 152
+            spacing: 4
+            T { visible: !adv.items || adv.items.length === 0; text: "All good. Plan, then seal."; color: pal.dim; font.pixelSize: 13 }
+            Repeater {
+                model: adv.items || []
+                delegate: T {
+                    required property var modelData
+                    width: advList.width
+                    wrapMode: Text.WordWrap
+                    font.pixelSize: 13
+                    text: (modelData.level === "warn" ? "⚠ " : modelData.level === "good" ? "✓ " : "› ") + modelData.text
+                    color: modelData.level === "warn" ? pal.amber : modelData.level === "good" ? pal.green : pal.text
+                }
+            }
+        }
+    }
     component Panel: Rectangle {
         property string title: ""
         property color accent: pal.green
@@ -413,6 +448,7 @@ Rectangle {
                     Item { width: 1; height: 6 }
                     T { visible: !!v; text: v ? v.me.name : ""; color: pal.cyan; font.bold: true; width: 182; elide: Text.ElideRight }
                     T { visible: !!v; text: v ? v.me.focus.join(" · ") : ""; color: pal.dim; font.pixelSize: 12 }
+                    T { visible: !!v; text: v ? "home: " + v.me.home_name : ""; color: pal.green; font.pixelSize: 12 }
                     T { visible: !!v; text: v ? "score " + v.me.score : ""; color: pal.amber; font.pixelSize: 12 }
                     T { visible: !!v && v.me.protected; text: v ? "protected until day " + v.me.protected_until : ""; color: pal.green; font.pixelSize: 11 }
                     T { visible: root.isNet; text: root.net ? "world " + root.net.world_id.substring(0, 8) + " · " + root.net.players.length + " players" : ""; color: pal.dim; font.pixelSize: 11 }
@@ -617,6 +653,10 @@ Rectangle {
                                 }
                             }
                         }
+                        Advisor {
+                            Layout.fillWidth: true
+                            items: snap.advice || []
+                        }
                         RowLayout {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
@@ -697,7 +737,7 @@ Rectangle {
                                             spacing: 2
                                             Row {
                                                 spacing: 8
-                                                T { text: (modelData.freed ? "◆ " : "◇ ") + modelData.name.padEnd(12, " "); color: modelData.freed ? pal.green : pal.text; font.bold: modelData.freed }
+                                                T { text: (modelData.freed ? "◆ " : "◇ ") + (v && modelData.id === v.me.home ? modelData.name + " ⌂" : modelData.name).padEnd(12, " "); color: modelData.freed ? pal.green : pal.text; font.bold: modelData.freed }
                                                 Meter { value: modelData.avg_grip; cells: 18; c: modelData.freed ? pal.green : pal.red }
                                                 T { text: modelData.freed ? "FREED" : "-" + modelData.to_free; color: modelData.freed ? pal.green : pal.dim; font.pixelSize: 12 }
                                                 T { text: modelData.my_influence > 0 ? "● you " + modelData.my_influence : ""; color: pal.cyan; font.pixelSize: 12 }
@@ -868,6 +908,8 @@ Rectangle {
                                 model: snap.check || []
                                 delegate: T { required property string modelData; text: "⚠ " + modelData; color: pal.red; width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12 }
                             }
+                            Item { width: 1; height: 8 }
+                            Advisor { width: parent.width; items: snap.advice || [] }
                         }
                     }
                     Panel {

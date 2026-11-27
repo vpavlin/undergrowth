@@ -124,8 +124,9 @@ impl Core {
         if let Some(n) = self.net.as_mut() {
             // Reveal yesterday's orders as soon as the reveal window opens.
             let revealed = n.tick();
+            let sealed = n.auto_seal();
             let mut v = n.snapshot();
-            if let Err(e) = revealed {
+            if let Err(e) = revealed.and(sealed) {
                 v["net"]["tick_error"] = serde_json::json!(e);
             }
             self.save_net();
@@ -296,10 +297,15 @@ impl UndergrowthCoreModule for Core {
     fn seal_orders(&mut self) -> String {
         self.load_net();
         let Some(n) = self.net.as_mut() else { return err("You are not in a networked world.") };
-        match n.commit() {
-            Ok(_) => {
+        match n.request_seal() {
+            Ok(day) => {
                 self.save_net();
-                self.publish()
+                let mut v: serde_json::Value = serde_json::from_str(&self.publish()).unwrap_or_default();
+                v["notice"] = serde_json::json!(match day {
+                    Some(d) => format!("Orders sealed for day {}. You can change and re-seal until the window closes.", d + 1),
+                    None => "Queued: your orders will be sealed as soon as the order window opens.".to_string(),
+                });
+                v.to_string()
             }
             Err(e) => err(e),
         }

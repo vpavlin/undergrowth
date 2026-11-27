@@ -226,6 +226,7 @@ pub fn player_view(w: &World, me: CommunityId) -> Value {
         },
         "me": {
             "id": c.id, "name": c.name, "focus": c.focus, "home": c.home, "score": c.score,
+            "home_name": w.regions.get(c.home as usize).map(|r| r.name.clone()).unwrap_or_default(),
             "res": c.res, "exposure": c.exposure, "morale": c.morale, "turns": c.turns,
             "allowance": allowance, "bank_cap": allowance * cfg.bank_multiplier,
             "protected_until": c.protected_until + 1, "protected": c.is_protected(w.day),
@@ -247,4 +248,244 @@ pub fn player_view(w: &World, me: CommunityId) -> Value {
             "scout_days": cfg.scout_days, "inform_reward": cfg.inform_reward, "commons_pledges": cfg.commons_pledges,
         },
     })
+}
+
+/// Plain-language advice for community `me`, given today's pending orders.
+/// Most important first; at most `limit` items. Each: {"level": "warn"|"tip"|"good", "text"}.
+pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Vec<Value> {
+    let mut out: Vec<(u8, &str, String)> = Vec::new(); // (priority, level, text)
+    let Some(c) = w.communities.get(&me) else {
+        return Vec::new();
+    };
+    let cfg = &w.config;
+    if c.shattered || w.outcome.is_some() {
+        return Vec::new();
+    }
+    let spent: i64 = pending.iter().map(|o| o.turn_cost()).sum();
+    let upkeep = (c.res.people / cfg.upkeep_divisor.max(1)).max(1);
+    let produced: i64 = pending
+        .iter()
+        .map(|o| match *o {
+            Order::Produce { turns } => turns * produce_yield(c).0,
+            Order::Trade { credit } => credit * cfg.trade_rate_pct / 100,
+            _ => 0,
+        })
+        .sum();
+    let days_food = (c.res.supplies + produced) / upkeep;
+
+    if pending.is_empty() {
+        out.push((0, "tip", "No orders yet. A solid opening: RECRUIT in a second region, PRODUCE for food, then put the rest of your turns into ONE issue marked ★ your focus.".into()));
+    }
+    if days_food < 2 {
+        out.push((1, "warn", format!("Food lasts about {days_food} day(s) even with today's orders. Add PRODUCE (P) or TRADE credit (X) — starving members leave.")));
+    }
+    if c.morale < 400 && !pending.iter().any(|o| matches!(o, Order::Gather { .. })) {
+        out.push((
+            2,
+            "warn",
+            format!(
+                "Morale is {} — under 250 members start leaving. GATHER (G) restores it.",
+                c.morale
+            ),
+        ));
+    }
+    if c.morale >= 600 && pending.iter().any(|o| matches!(o, Order::Gather { .. })) {
+        out.push((
+            5,
+            "tip",
+            format!(
+                "GATHER only restores morale, and yours is already {}. Those turns would do more elsewhere.",
+                c.morale
+            ),
+        ));
+    }
+    if c.exposure > 500 && !pending.iter().any(|o| matches!(o, Order::LieLow { .. })) {
+        out.push((
+            2,
+            "warn",
+            format!(
+                "Exposure {} — the Concord raids the visible. LIE LOW (L) for a day or two.",
+                c.exposure
+            ),
+        ));
+    }
+
+    // Issues: focus beats spreading.
+    let tackled: Vec<IssueId> = pending
+        .iter()
+        .filter_map(|o| match *o {
+            Order::TackleIssue { issue, .. } => Some(issue),
+            _ => None,
+        })
+        .collect();
+    let mut distinct = tackled.clone();
+    distinct.sort();
+    distinct.dedup();
+    if distinct.len() > 1 {
+        out.push((3, "tip", format!("You're splitting turns across {} issues. An issue only cuts the Concord's grip when it's FINISHED — put them into one and finish it sooner.", distinct.len())));
+    }
+    for o in pending {
+        if let Order::TackleIssue { region, issue, .. } = *o {
+            if let Some(i) = w
+                .regions
+                .get(region as usize)
+                .and_then(|r| r.issues.iter().find(|i| i.id == issue))
+            {
+                if !c.has(i.need) {
+                    let better = w
+                        .regions
+                        .iter()
+                        .filter(|r| w.present(me, r.id))
+                        .flat_map(|r| r.issues.iter().map(move |x| (r, x)))
+                        .find(|(_, x)| c.has(x.need));
+                    if let Some((r, x)) = better {
+                        out.push((4, "tip", format!("Issue #{issue} needs {:?}, not your focus. #{} in {} needs {:?} — your turns count double there.", i.need, x.id, r.name, x.need)));
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    if tackled.is_empty() && !pending.is_empty() {
+        if let Some((r, x)) = w
+            .regions
+            .iter()
+            .filter(|r| w.present(me, r.id))
+            .flat_map(|r| r.issues.iter().map(move |x| (r, x)))
+            .find(|(_, x)| c.has(x.need))
+        {
+            out.push((4, "tip", format!("Issue #{} in {} matches your focus (×2 progress, {} to go). Solving issues is how regions get freed.", x.id, r.name, x.required - x.progress)));
+        }
+    }
+
+    // Commons need more than one pledge.
+    for o in pending {
+        if let Order::BuildCommons { region, kind } = *o {
+            if let Some(r) = w.regions.get(region as usize) {
+                let pledged = r
+                    .commons
+                    .iter()
+                    .find(|m| m.kind == kind)
+                    .map(|m| m.pledges.values().sum::<i64>())
+                    .unwrap_or(0);
+                if pledged + 1 < cfg.commons_pledges {
+                    out.push((3, "tip", format!("A {kind:?} needs {} pledges and {} has {pledged}. Yours alone won't build it — ask another community in {} to pledge too (TALK, 7).", cfg.commons_pledges, r.name, r.name)));
+                }
+            }
+            let cost = &BUILD_COST;
+            if c.res.supplies < cost.supplies + upkeep || c.res.credit < cost.credit || c.res.knowledge < cost.knowledge
+            {
+                out.push((
+                    2,
+                    "warn",
+                    format!(
+                        "Building costs {} supplies, {} credit, {} knowledge — that leaves you short (or hungry).",
+                        cost.supplies, cost.credit, cost.knowledge
+                    ),
+                ));
+            }
+        }
+    }
+
+    if spent < c.turns && !pending.is_empty() {
+        let left = c.turns - spent;
+        let cap = daily_allowance(cfg, c) * cfg.bank_multiplier;
+        if c.turns + daily_allowance(cfg, c) - spent > cap {
+            out.push((
+                3,
+                "tip",
+                format!(
+                    "{left} turns unspent and your bank is near its cap ({cap}) — unused turns beyond it are lost."
+                ),
+            ));
+        } else {
+            out.push((6, "tip", format!("{left} turns unspent — they're banked for later.")));
+        }
+    }
+    for p in w.pacts.iter().filter(|p| p.b == me && p.status == PactStatus::Proposed) {
+        out.push((
+            2,
+            "tip",
+            format!(
+                "{} offers you a {:?} — accept it from the Overview inbox or Diplomacy (4) today, or it lapses.",
+                w.communities[&p.a].name, p.kind
+            ),
+        ));
+    }
+    if c.is_protected(w.day) && w.day < 3 {
+        out.push((
+            7,
+            "good",
+            format!(
+                "You're protected until day {}: nobody can attack you. Grow now.",
+                c.protected_until + 1
+            ),
+        ));
+    }
+    // Where the Accord is closest.
+    if let Some(r) = w
+        .regions
+        .iter()
+        .filter(|r| r.avg_grip() >= cfg.accord_grip_threshold)
+        .min_by_key(|r| r.avg_grip())
+    {
+        if w.day >= 3 {
+            out.push((8, "tip", format!("{} is the region closest to freedom (−{} grip to go). Issues and campaigns there count most for the Accord.", r.name, r.avg_grip() - cfg.accord_grip_threshold + 1)));
+        }
+    }
+    out.sort_by_key(|(p, _, _)| *p);
+    out.into_iter()
+        .take(limit)
+        .map(|(_, level, text)| json!({"level": level, "text": text}))
+        .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn advice_flags_spread_turns_and_lone_commons() {
+        let mut w = World::new(
+            Config::default(),
+            vec!["A".into(), "B".into()],
+            vec![CommunitySpec {
+                name: "Me".into(),
+                focus: vec![Focus::Growers],
+                home: 0,
+            }],
+        );
+        let issues: Vec<IssueId> = w.regions[0].issues.iter().map(|i| i.id).collect();
+        let pending = vec![
+            Order::TackleIssue {
+                region: 0,
+                issue: issues[0],
+                turns: 2,
+                knowledge: 0,
+            },
+            Order::TackleIssue {
+                region: 0,
+                issue: issues[1],
+                turns: 2,
+                knowledge: 0,
+            },
+            Order::BuildCommons {
+                region: 0,
+                kind: CommonsKind::Mesh,
+            },
+        ];
+        let text: Vec<String> = advise(&w, 0, &pending, 10)
+            .iter()
+            .map(|a| a["text"].as_str().unwrap().to_string())
+            .collect();
+        assert!(
+            text.iter().any(|t| t.contains("splitting turns across 2 issues")),
+            "{text:?}"
+        );
+        assert!(text.iter().any(|t| t.contains("needs 2 pledges")), "{text:?}");
+        w.communities.get_mut(&0).unwrap().res.supplies = 0;
+        assert!(advise(&w, 0, &[], 10)[0..2]
+            .iter()
+            .any(|a| a["level"] == "warn" || a["text"].as_str().unwrap().contains("No orders")));
+    }
 }
