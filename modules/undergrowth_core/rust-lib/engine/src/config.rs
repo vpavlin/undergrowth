@@ -28,6 +28,10 @@ pub struct Config {
     pub attention_per_strength: i64,
     /// Issues kept open per region.
     pub issues_per_region: usize,
+    /// rules-2: a region never has two open issues needing the same focus.
+    /// Omitted from JSON when false, so older ages keep their ids and roots.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub distinct_needs: bool,
     /// Pledges (build orders) needed to complete a commons.
     pub commons_pledges: i64,
     /// Issue difficulty: required = issue_cost_base + issue_cost_tier * tier².
@@ -96,6 +100,7 @@ impl Default for Config {
             divide_and_rule: 10,
             attention_per_strength: 600,
             issues_per_region: 3,
+            distinct_needs: false,
             commons_pledges: 2,
             issue_cost_base: 20,
             issue_cost_tier: 40,

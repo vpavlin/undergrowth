@@ -29,7 +29,14 @@ pub struct NpcInfo {
 
 /// Version of the game rules. Bump it whenever a rule change would make an
 /// older client fold the same log differently.
-pub const RULES_VERSION: &str = "rules-1";
+/// rules-2 (ADR-0025): keepers, broken seals, distinct issue needs per region.
+pub const RULES_VERSION: &str = "rules-2";
+
+/// Most keepers one commit may name.
+pub const MAX_KEEPERS: usize = 5;
+
+/// Highest rules level this client folds correctly.
+pub const SUPPORTED_RULES: u32 = 2;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -54,6 +61,15 @@ pub struct AgeConfig {
 }
 
 impl AgeConfig {
+    /// Numeric rules level: `None` (ages before the field existed) is 1.
+    pub fn rules_level(&self) -> u32 {
+        self.rules
+            .as_deref()
+            .and_then(|r| r.strip_prefix("rules-"))
+            .and_then(|n| n.parse().ok())
+            .unwrap_or(1)
+    }
+
     pub fn world_id(&self) -> String {
         hex::encode(Sha256::digest(serde_json::to_vec(self).expect("age config serialises")))
     }
@@ -71,7 +87,11 @@ impl AgeConfig {
                 home: i as u32 % n,
             })
             .collect();
-        World::new(self.config.clone(), self.regions.clone(), specs)
+        let mut config = self.config.clone();
+        if self.rules_level() >= 2 {
+            config.distinct_needs = true;
+        }
+        World::new(config, self.regions.clone(), specs)
     }
 
     /// Where a slot falls: `None` before the age starts.
@@ -112,16 +132,48 @@ pub enum Phase {
     Orders { day: u32 },
 }
 
+/// A keeper's copy of a commit's one-time key (ADR-0025).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct KeeperCopy {
+    /// Hex Ed25519 key of the keeper.
+    pub keeper: String,
+    /// The one-time key, encrypted to the keeper (hex).
+    pub copy: String,
+}
+
+// New fields are omitted when empty so that entries written by older clients
+// re-encode byte for byte and keep verifying.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Body {
     /// Register a community. Signed by the new player's key.
-    Join { name: String, focus: Vec<Focus> },
+    Join {
+        name: String,
+        focus: Vec<Focus>,
+        /// rules-2: hex X25519 key keepers' copies are encrypted with.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        enc: Option<String>,
+    },
     /// Sealed orders for `day`: ChaCha20-Poly1305 under a one-time key.
-    Commit { day: u32, cipher: String, digest: String },
-    /// The one-time key for `day`'s commit.
-    Reveal { day: u32, key: String },
+    Commit {
+        day: u32,
+        cipher: String,
+        digest: String,
+        /// rules-2: copies of the one-time key for the author's keepers.
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        keepers: Vec<KeeperCopy>,
+    },
+    /// The one-time key for `day`'s commit — of the author, or of `owner`
+    /// when a keeper reveals on their behalf (rules-2).
+    Reveal {
+        day: u32,
+        key: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        owner: Option<String>,
+    },
     /// A public message (to everyone, or addressed to one key). Not part of the fold.
     Say { to: Option<String>, text: String },
+    /// rules-2: a keeper's copy for `owner`'s commit of `day` did not open.
+    Unopenable { owner: String, day: u32 },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -209,6 +261,74 @@ pub fn open_orders(cipher_hex: &str, digest_hex: &str, key_hex: &str) -> Option<
     serde_json::from_slice(&plain).ok()
 }
 
+// ------------------------------------------------------------ keeper crypto
+
+/// The X25519 secret of a player, derived from their identity secret.
+fn enc_secret(identity: &[u8; 32]) -> x25519_dalek::StaticSecret {
+    let mut h = Sha256::new();
+    h.update(b"undergrowth-enc-v1");
+    h.update(identity);
+    x25519_dalek::StaticSecret::from(<[u8; 32]>::from(h.finalize()))
+}
+
+/// Hex X25519 public key published in the player's `Join`.
+pub fn enc_public_hex(identity: &[u8; 32]) -> String {
+    hex::encode(x25519_dalek::PublicKey::from(&enc_secret(identity)).as_bytes())
+}
+
+/// Key protecting one keeper copy: unique per (pair, commit), because the
+/// ciphertext is unique per one-time key. That makes the fixed nonce safe.
+fn copy_key(my: &[u8; 32], their_enc: &str, cipher: &str, owner: &str, keeper: &str) -> Option<[u8; 32]> {
+    let pk = <[u8; 32]>::try_from(hex::decode(their_enc).ok()?.as_slice()).ok()?;
+    let shared = enc_secret(my).diffie_hellman(&x25519_dalek::PublicKey::from(pk));
+    if !shared.was_contributory() {
+        return None;
+    }
+    let mut h = Sha256::new();
+    h.update(b"undergrowth-keeper-v1");
+    h.update(shared.as_bytes());
+    h.update(Sha256::digest(cipher.as_bytes()));
+    h.update(owner.as_bytes());
+    h.update(keeper.as_bytes());
+    Some(h.finalize().into())
+}
+
+/// The owner encrypts their one-time key for a keeper (whose `enc` key is
+/// known from the keeper's Join).
+pub fn keeper_copy(
+    owner_secret: &[u8; 32],
+    keeper: &str,
+    keeper_enc: &str,
+    cipher: &str,
+    one_time: &[u8; 32],
+) -> Option<KeeperCopy> {
+    let owner = public_key_hex(owner_secret);
+    let k = copy_key(owner_secret, keeper_enc, cipher, &owner, keeper)?;
+    let c = ChaCha20Poly1305::new((&k).into())
+        .encrypt(Nonce::from_slice(&[0u8; 12]), one_time.as_slice())
+        .ok()?;
+    Some(KeeperCopy {
+        keeper: keeper.to_string(),
+        copy: hex::encode(c),
+    })
+}
+
+/// A keeper opens their copy of `owner`'s one-time key (hex), if it opens.
+pub fn open_keeper_copy(
+    keeper_secret: &[u8; 32],
+    owner: &str,
+    owner_enc: &str,
+    cipher: &str,
+    copy: &str,
+) -> Option<String> {
+    let me = public_key_hex(keeper_secret);
+    let k = copy_key(keeper_secret, owner_enc, cipher, owner, &me)?;
+    let plain = ChaCha20Poly1305::new((&k).into())
+        .decrypt(Nonce::from_slice(&[0u8; 12]), hex::decode(copy).ok()?.as_slice())
+        .ok()?;
+    (plain.len() == 32).then(|| hex::encode(plain))
+}
+
 /// A public message from the log.
 #[derive(Debug, Clone, Serialize)]
 pub struct Said {
@@ -229,6 +349,8 @@ pub struct Fold {
     pub joining: Vec<String>,
     pub reports: Vec<DayReport>,
     pub said: Vec<Said>,
+    /// rules-2: X25519 keys from Joins (player key → enc key).
+    pub encs: BTreeMap<String, String>,
     /// Entries ignored, with the reason (bad signature, wrong window, …).
     pub rejected: Vec<String>,
 }
@@ -240,14 +362,28 @@ type PendingJoin = (u64, String, String, Vec<Focus>);
 pub const SILENT_MORALE: i64 = 60;
 pub const MAX_SAY: usize = 500;
 
+/// A commit as kept by the fold.
+struct Sealed {
+    cipher: String,
+    digest: String,
+    keepers: Vec<String>,
+}
+
 /// Fold the log up to `now_slot`. Deterministic: the same age config, log and
 /// slot give the same world on every client.
 pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let world_id = age.world_id();
+    let keepers_on = age.rules_level() >= 2;
     let mut rejected = Vec::new();
     let mut joins: Vec<PendingJoin> = Vec::new();
-    let mut commits: BTreeMap<(u32, String), (String, String)> = BTreeMap::new();
-    let mut reveals: BTreeMap<(u32, String), String> = BTreeMap::new();
+    let mut encs: BTreeMap<String, String> = BTreeMap::new();
+    let mut commits: BTreeMap<(u32, String), Sealed> = BTreeMap::new();
+    // Candidate keys per (day, owner), in log order. rules-1 only tries the first.
+    let mut reveals: BTreeMap<(u32, String), Vec<String>> = BTreeMap::new();
+    // (day, owner, keeper) for each Unopenable.
+    let mut unopenable: std::collections::BTreeSet<(u32, String, String)> = Default::default();
+    // (day, key): the key posted a valid entry in the reveal window after `day`.
+    let mut active: std::collections::BTreeSet<(u32, String)> = Default::default();
     let mut says = Vec::new();
 
     for (i, l) in log.iter().enumerate() {
@@ -259,22 +395,66 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         if l.slot > now_slot {
             continue; // not yet visible at this point in time
         }
-        match (&e.body, age.phase(l.slot)) {
-            (Body::Join { name, focus }, _) if l.slot < age.end_slot() => {
+        if !keepers_on && uses_rules_2(&e.body) {
+            rejected.push(format!("#{i}: {} uses rules-2 fields in a rules-1 age", kind(&e.body)));
+            continue;
+        }
+        let phase = age.phase(l.slot);
+        let accepted = match (&e.body, phase) {
+            (Body::Join { name, focus, enc }, _) if l.slot < age.end_slot() => {
                 if !joins.iter().any(|(_, k, _, _)| *k == e.key) && !name.trim().is_empty() && focus.len() <= 2 {
                     joins.push((l.slot, e.key.clone(), name.trim().to_string(), focus.clone()));
+                    if let Some(enc) = enc {
+                        encs.insert(e.key.clone(), enc.clone());
+                    }
                 }
+                true
             }
-            (Body::Commit { day, cipher, digest }, Some(Phase::Orders { day: d })) if *day == d => {
-                commits.insert((*day, e.key.clone()), (cipher.clone(), digest.clone()));
+            (Body::Commit { day, keepers, .. }, Some(Phase::Orders { day: d }))
+                if *day == d && !valid_keepers(&e.key, keepers) =>
+            {
+                rejected.push(format!("#{i}: Commit names bad keepers"));
+                false
             }
-            (Body::Reveal { day, key }, Some(Phase::Reveal { day: d })) if *day + 1 == d => {
-                reveals.entry((*day, e.key.clone())).or_insert_with(|| key.clone());
+            (
+                Body::Commit {
+                    day,
+                    cipher,
+                    digest,
+                    keepers,
+                },
+                Some(Phase::Orders { day: d }),
+            ) if *day == d => {
+                let sealed = Sealed {
+                    cipher: cipher.clone(),
+                    digest: digest.clone(),
+                    keepers: keepers.iter().map(|k| k.keeper.clone()).collect(),
+                };
+                commits.insert((*day, e.key.clone()), sealed);
+                true
+            }
+            (Body::Reveal { day, key, owner }, Some(Phase::Reveal { day: d })) if *day + 1 == d => {
+                let owner = owner.clone().unwrap_or_else(|| e.key.clone());
+                reveals.entry((*day, owner)).or_default().push(key.clone());
+                true
+            }
+            (Body::Unopenable { owner, day }, Some(Phase::Reveal { day: d })) if *day + 1 == d && *owner != e.key => {
+                unopenable.insert((*day, owner.clone(), e.key.clone()));
+                true
             }
             (Body::Say { to, text }, _) => {
-                says.push((l.slot, e.key.clone(), to.clone(), text.chars().take(MAX_SAY).collect()))
+                says.push((l.slot, e.key.clone(), to.clone(), text.chars().take(MAX_SAY).collect()));
+                true
             }
-            (body, phase) => rejected.push(format!("#{i}: {} outside its window ({phase:?})", kind(body))),
+            (body, phase) => {
+                rejected.push(format!("#{i}: {} outside its window ({phase:?})", kind(body)));
+                false
+            }
+        };
+        if let (true, Some(Phase::Reveal { day: r })) = (accepted, phase) {
+            if r > 0 {
+                active.insert((r - 1, e.key.clone()));
+            }
         }
     }
 
@@ -311,16 +491,35 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         let day = world.day;
         let mut orders: BTreeMap<CommunityId, Vec<Order>> = BTreeMap::new();
         let mut silent = Vec::new();
+        let mut seal_events = Vec::new();
         for (key, &id) in &players {
-            let Some((cipher, digest)) = commits.get(&(day, key.clone())) else {
+            let Some(sealed) = commits.get(&(day, key.clone())) else {
                 continue;
             };
-            match reveals
-                .get(&(day, key.clone()))
-                .and_then(|k| open_orders(cipher, digest, k))
+            let candidates = reveals.get(&(day, key.clone()));
+            let tried = candidates.map(|c| if keepers_on { &c[..] } else { &c[..c.len().min(1)] });
+            match tried
+                .unwrap_or_default()
+                .iter()
+                .find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k))
             {
                 Some(o) => {
                     orders.insert(id, o);
+                }
+                None if keepers_on && !sealed.keepers.is_empty() => {
+                    let breakers = broken_seals(
+                        &mut world,
+                        &players,
+                        day,
+                        key,
+                        sealed,
+                        &unopenable,
+                        &active,
+                        &mut seal_events,
+                    );
+                    if !breakers {
+                        silent.push(id);
+                    }
                 }
                 None => silent.push(id),
             }
@@ -337,6 +536,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             }
         }
         let mut rep = recalculate(&mut world, &orders);
+        rep.events.extend(seal_events);
         for id in silent {
             rep.events.push(format!(
                 "{} committed orders but never revealed them.",
@@ -377,8 +577,82 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         joining,
         reports,
         said,
+        encs,
         rejected,
     }
+}
+
+/// Entries that only exist under rules-2.
+fn uses_rules_2(b: &Body) -> bool {
+    match b {
+        Body::Join { enc, .. } => enc.is_some(),
+        Body::Commit { keepers, .. } => !keepers.is_empty(),
+        Body::Reveal { owner, .. } => owner.is_some(),
+        Body::Unopenable { .. } => true,
+        Body::Say { .. } => false,
+    }
+}
+
+fn valid_keepers(author: &str, keepers: &[KeeperCopy]) -> bool {
+    keepers.len() <= MAX_KEEPERS
+        && keepers
+            .iter()
+            .enumerate()
+            .all(|(i, k)| k.keeper != author && !keepers[..i].iter().any(|o| o.keeper == k.keeper))
+}
+
+/// A commit with keepers was never opened. Keepers who were active in the
+/// reveal window and did not report their copy as unopenable broke the seal
+/// (ADR-0025). Returns true if anyone broke it — then the owner is the victim
+/// and is spared the silent penalty.
+#[allow(clippy::too_many_arguments)]
+fn broken_seals(
+    world: &mut World,
+    players: &BTreeMap<String, CommunityId>,
+    day: u32,
+    owner_key: &str,
+    sealed: &Sealed,
+    unopenable: &std::collections::BTreeSet<(u32, String, String)>,
+    active: &std::collections::BTreeSet<(u32, String)>,
+    ev: &mut Vec<String>,
+) -> bool {
+    let owner = players[owner_key];
+    let oname = world.communities[&owner].name.clone();
+    let mut any_broke = false;
+    let mut any_kept = false;
+    for k in &sealed.keepers {
+        let Some(&kid) = players.get(k) else {
+            continue;
+        };
+        if unopenable.contains(&(day, owner_key.to_string(), k.clone())) {
+            any_kept = true;
+            ev.push(format!(
+                "{} could not open the key {oname} gave them — {oname}'s seal was bad.",
+                world.communities[&kid].name
+            ));
+            continue;
+        }
+        if !active.contains(&(day, k.clone())) || world.communities[&kid].shattered {
+            continue;
+        }
+        any_broke = true;
+        let kname = world.communities[&kid].name.clone();
+        ev.push(format!(
+            "{kname} held {oname}'s key, was there when it mattered, and never revealed it. The seal is broken."
+        ));
+        match world.pacts.iter().position(|p| p.binds(kid, owner)) {
+            Some(i) => crate::recalc::break_pact(world, i, kid, ev),
+            None => {
+                let c = world.communities.get_mut(&kid).unwrap();
+                c.res.trust -= c.res.trust / 4;
+                c.betrayals += 1;
+            }
+        }
+    }
+    if !any_broke && !any_kept {
+        ev.push(format!("Nobody kept {oname}'s seal."));
+    }
+    any_broke
 }
 
 fn kind(b: &Body) -> &'static str {
@@ -387,6 +661,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Commit { .. } => "Commit",
         Body::Reveal { .. } => "Reveal",
         Body::Say { .. } => "Say",
+        Body::Unopenable { .. } => "Unopenable",
     }
 }
 
@@ -425,6 +700,7 @@ mod tests {
                 Body::Join {
                     name: name.into(),
                     focus: vec![Focus::Growers],
+                    enc: (a.rules_level() >= 2).then(|| enc_public_hex(s)),
                 },
                 s,
             ),
@@ -435,7 +711,16 @@ mod tests {
         let (cipher, digest) = seal_orders(orders, key);
         Logged {
             slot,
-            entry: sign(&a.world_id(), Body::Commit { day, cipher, digest }, s),
+            entry: sign(
+                &a.world_id(),
+                Body::Commit {
+                    day,
+                    cipher,
+                    digest,
+                    keepers: vec![],
+                },
+                s,
+            ),
         }
     }
 
@@ -447,6 +732,7 @@ mod tests {
                 Body::Reveal {
                     day,
                     key: hex::encode(key),
+                    owner: None,
                 },
                 s,
             ),
@@ -580,5 +866,350 @@ mod tests {
         assert_eq!(f.said.len(), 1);
         assert_eq!(f.said[0].from, Some(f.players[&public_key_hex(&A)]));
         assert!(f.world.outcome.is_some());
+    }
+
+    // ------------------------------------------------------------ rules-2
+
+    fn age2() -> AgeConfig {
+        AgeConfig {
+            rules: Some("rules-2".into()),
+            ..age()
+        }
+    }
+
+    fn entry(a: &AgeConfig, s: &[u8; 32], body: Body, slot: u64) -> Logged {
+        Logged {
+            slot,
+            entry: sign(&a.world_id(), body, s),
+        }
+    }
+
+    const K: [u8; 32] = [5; 32]; // keeper
+
+    /// A (owner) seals day 0 with K as keeper; B is a bystander.
+    fn kept_commit(a: &AgeConfig, orders: &[Order], one_time: &[u8; 32]) -> Logged {
+        let (cipher, digest) = seal_orders(orders, one_time);
+        let copy = keeper_copy(&A, &public_key_hex(&K), &enc_public_hex(&K), &cipher, one_time).unwrap();
+        entry(
+            a,
+            &A,
+            Body::Commit {
+                day: 0,
+                cipher,
+                digest,
+                keepers: vec![copy],
+            },
+            106,
+        )
+    }
+
+    fn base2(a: &AgeConfig) -> Vec<Logged> {
+        vec![
+            join(a, &A, "Owner", 1),
+            join(a, &K, "Keeper", 2),
+            join(a, &B, "Other", 3),
+        ]
+    }
+
+    fn say(a: &AgeConfig, s: &[u8; 32], slot: u64) -> Logged {
+        entry(
+            a,
+            s,
+            Body::Say {
+                to: None,
+                text: "hi".into(),
+            },
+            slot,
+        )
+    }
+
+    #[test]
+    fn a_keeper_reveals_for_an_offline_owner() {
+        let a = age2();
+        let ot = [11u8; 32];
+        let orders = vec![Order::Produce { turns: 4 }];
+        let mut log = base2(&a);
+        let (owner_hex, keeper_hex) = (public_key_hex(&A), public_key_hex(&K));
+        log.push(kept_commit(&a, &orders, &ot));
+        // The keeper opens their copy, as the client does.
+        let Body::Commit { cipher, keepers, .. } = &log[3].entry.body else {
+            panic!()
+        };
+        let key = open_keeper_copy(&K, &owner_hex, &enc_public_hex(&A), cipher, &keepers[0].copy).unwrap();
+        assert_eq!(key, hex::encode(ot));
+        assert_eq!(keepers[0].keeper, keeper_hex);
+        // A bystander cannot open it.
+        assert!(open_keeper_copy(&B, &owner_hex, &enc_public_hex(&A), cipher, &keepers[0].copy).is_none());
+        // A junk reveal first must not block the real one.
+        log.push(entry(
+            &a,
+            &B,
+            Body::Reveal {
+                day: 0,
+                key: hex::encode([0u8; 32]),
+                owner: Some(owner_hex.clone()),
+            },
+            120,
+        ));
+        log.push(entry(
+            &a,
+            &K,
+            Body::Reveal {
+                day: 0,
+                key,
+                owner: Some(owner_hex.clone()),
+            },
+            121,
+        ));
+        let f = fold(&a, &log, 125);
+        assert!(f.rejected.is_empty(), "{:?}", f.rejected);
+
+        // Same world as if the owner had revealed themselves.
+        let mut own = base2(&a);
+        own.push(kept_commit(&a, &orders, &ot));
+        own.push(reveal(&a, &A, 0, &ot, 121));
+        assert_eq!(hash_world(&f.world), hash_world(&fold(&a, &own, 125).world));
+        assert!(!f.reports[0]
+            .events
+            .iter()
+            .any(|e| e.contains("never revealed") || e.contains("seal")));
+    }
+
+    #[test]
+    fn a_keeper_who_was_there_and_kept_quiet_broke_the_seal() {
+        let a = age2();
+        let mut log = base2(&a);
+        log.push(kept_commit(&a, &[Order::Produce { turns: 4 }], &[12u8; 32]));
+        let quiet = fold(&a, &log, 125);
+        log.push(say(&a, &K, 122)); // the keeper was online in the reveal window
+        let f = fold(&a, &log, 125);
+        let (ka, kk) = (f.players[&public_key_hex(&A)], f.players[&public_key_hex(&K)]);
+        let ev = &f.reports[0].events;
+        assert!(ev.iter().any(|e| e.contains("seal is broken")), "{ev:?}");
+        assert_eq!(f.world.communities[&kk].betrayals, 1);
+        assert!(
+            f.world.communities[&kk].res.trust < quiet.world.communities[&kk].res.trust
+                || quiet.world.communities[&kk].res.trust < 4
+        );
+        // The owner is the victim: no silent penalty.
+        assert!(f.world.communities[&ka].morale > quiet.world.communities[&ka].morale);
+        // Absent keeper: nobody kept it, the owner pays.
+        assert!(quiet.reports[0].events.iter().any(|e| e.contains("Nobody kept")));
+        assert_eq!(quiet.world.communities[&kk].betrayals, 0);
+    }
+
+    #[test]
+    fn an_unopenable_copy_shifts_the_blame_to_the_owner() {
+        let a = age2();
+        let mut log = base2(&a);
+        // A junk copy: encrypted to the wrong key.
+        let (cipher, digest) = seal_orders(&[Order::Produce { turns: 4 }], &[13u8; 32]);
+        let mut copy = keeper_copy(&A, &public_key_hex(&B), &enc_public_hex(&B), &cipher, &[13u8; 32]).unwrap();
+        copy.keeper = public_key_hex(&K);
+        log.push(entry(
+            &a,
+            &A,
+            Body::Commit {
+                day: 0,
+                cipher,
+                digest,
+                keepers: vec![copy],
+            },
+            106,
+        ));
+        log.push(entry(
+            &a,
+            &K,
+            Body::Unopenable {
+                owner: public_key_hex(&A),
+                day: 0,
+            },
+            121,
+        ));
+        let f = fold(&a, &log, 125);
+        assert!(f.rejected.is_empty(), "{:?}", f.rejected);
+        let kk = f.players[&public_key_hex(&K)];
+        assert_eq!(f.world.communities[&kk].betrayals, 0);
+        assert!(f.reports[0].events.iter().any(|e| e.contains("could not open")));
+        assert!(f.reports[0].events.iter().any(|e| e.contains("never revealed")));
+    }
+
+    #[test]
+    fn a_keeper_breaking_the_seal_breaks_their_pact_with_the_owner() {
+        let a = age2();
+        let mut log = base2(&a);
+        let ids = fold(&a, &log, 100).players;
+        let ik = ids[&public_key_hex(&K)];
+        let (k0, k1) = ([31u8; 32], [32u8; 32]);
+        let propose = vec![Order::ProposePact {
+            target: ik,
+            kind: PactKind::Truce,
+            bond: 5,
+            days: 10,
+        }];
+        log.push(commit(&a, &A, 0, &propose, &k0, 106));
+        log.push(reveal(&a, &A, 0, &k0, 121));
+        let pact = fold(&a, &log, 125).world.pacts.last().expect("proposed").id;
+        log.push(commit(&a, &K, 1, &[Order::AcceptPact { pact }], &k1, 126));
+        log.push(reveal(&a, &K, 1, &k1, 141));
+        let before = fold(&a, &log, 145);
+        assert!(
+            before
+                .world
+                .pacts
+                .iter()
+                .any(|p| p.id == pact && p.status == PactStatus::Active),
+            "{:?}",
+            before.world.pacts
+        );
+        // Day 2: the owner seals with the keeper, the keeper is online and silent.
+        let (cipher, digest) = seal_orders(&[Order::Produce { turns: 2 }], &[33u8; 32]);
+        let copy = keeper_copy(&A, &public_key_hex(&K), &enc_public_hex(&K), &cipher, &[33u8; 32]).unwrap();
+        log.push(entry(
+            &a,
+            &A,
+            Body::Commit {
+                day: 2,
+                cipher,
+                digest,
+                keepers: vec![copy],
+            },
+            146,
+        ));
+        log.push(say(&a, &K, 162));
+        let f = fold(&a, &log, 165);
+        assert!(f.rejected.is_empty(), "{:?}", f.rejected);
+        let p = f.world.pacts.iter().find(|p| p.id == pact).unwrap();
+        assert_eq!(p.status, PactStatus::Broken { by: ik, day: 2 });
+        assert_eq!(f.world.communities[&ik].betrayals, 1);
+    }
+
+    #[test]
+    fn rules_1_ages_refuse_rules_2_entries() {
+        let a1 = age();
+        let mut l1 = vec![join(&a1, &A, "Owner", 1)];
+        l1.push(entry(
+            &a1,
+            &A,
+            Body::Unopenable {
+                owner: public_key_hex(&B),
+                day: 0,
+            },
+            121,
+        ));
+        l1.push(entry(
+            &a1,
+            &A,
+            Body::Reveal {
+                day: 0,
+                key: "00".into(),
+                owner: Some(public_key_hex(&B)),
+            },
+            121,
+        ));
+        l1.push(entry(
+            &a1,
+            &B,
+            Body::Join {
+                name: "E".into(),
+                focus: vec![],
+                enc: Some(enc_public_hex(&B)),
+            },
+            2,
+        ));
+        let f = fold(&a1, &l1, 125);
+        assert_eq!(f.rejected.len(), 3, "{:?}", f.rejected);
+    }
+
+    #[test]
+    fn bad_keeper_lists_are_rejected() {
+        let a = age2();
+        let (cipher, digest) = seal_orders(&[], &[1u8; 32]);
+        let me = KeeperCopy {
+            keeper: public_key_hex(&A),
+            copy: "00".into(),
+        };
+        let mut log = base2(&a);
+        log.push(entry(
+            &a,
+            &A,
+            Body::Commit {
+                day: 0,
+                cipher: cipher.clone(),
+                digest: digest.clone(),
+                keepers: vec![me],
+            },
+            106,
+        ));
+        let dup = KeeperCopy {
+            keeper: public_key_hex(&K),
+            copy: "00".into(),
+        };
+        log.push(entry(
+            &a,
+            &A,
+            Body::Commit {
+                day: 0,
+                cipher,
+                digest,
+                keepers: vec![dup.clone(), dup],
+            },
+            107,
+        ));
+        assert_eq!(fold(&a, &log, 110).rejected.len(), 2);
+    }
+
+    #[test]
+    fn old_entries_encode_exactly_as_before() {
+        let j = Body::Join {
+            name: "X".into(),
+            focus: vec![Focus::Makers],
+            enc: None,
+        };
+        assert_eq!(
+            serde_json::to_string(&j).unwrap(),
+            r#"{"Join":{"name":"X","focus":["Makers"]}}"#
+        );
+        let c = Body::Commit {
+            day: 1,
+            cipher: "aa".into(),
+            digest: "bb".into(),
+            keepers: vec![],
+        };
+        assert_eq!(
+            serde_json::to_string(&c).unwrap(),
+            r#"{"Commit":{"day":1,"cipher":"aa","digest":"bb"}}"#
+        );
+        let r = Body::Reveal {
+            day: 1,
+            key: "cc".into(),
+            owner: None,
+        };
+        assert_eq!(serde_json::to_string(&r).unwrap(), r#"{"Reveal":{"day":1,"key":"cc"}}"#);
+        let parsed: Body = serde_json::from_str(r#"{"Reveal":{"day":1,"key":"cc"}}"#).unwrap();
+        assert_eq!(parsed, r);
+        // An age without the new fields keeps its id.
+        assert_eq!(age().rules_level(), 1);
+        assert!(!serde_json::to_string(&age()).unwrap().contains("distinct_needs"));
+    }
+
+    #[test]
+    fn rules_2_regions_never_need_the_same_focus_twice() {
+        let a = AgeConfig {
+            config: Config {
+                issues_per_region: 4,
+                ..age2().config
+            },
+            ..age2()
+        };
+        let f = fold(&a, &base2(&a), a.end_slot());
+        for w in [a.base_world(), f.world] {
+            for r in &w.regions {
+                let mut needs: Vec<Focus> = r.issues.iter().map(|i| i.need).collect();
+                needs.sort();
+                needs.dedup();
+                assert_eq!(needs.len(), r.issues.len(), "{}: {:?}", r.name, r.issues);
+            }
+        }
     }
 }

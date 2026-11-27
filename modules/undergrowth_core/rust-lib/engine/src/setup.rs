@@ -36,11 +36,23 @@ pub fn daily_allowance(cfg: &Config, c: &Community) -> i64 {
     t
 }
 
-pub fn new_issue(cfg: &Config, rng: &mut Rng, id: IssueId, tier: i64) -> Issue {
+/// A new issue. With `distinct_needs` (rules-2) its need differs from the
+/// needs already open in the region (`open`).
+pub fn new_issue(cfg: &Config, rng: &mut Rng, id: IssueId, tier: i64, open: &[Issue]) -> Issue {
+    let need = if cfg.distinct_needs {
+        let free: Vec<Focus> = Focus::ALL
+            .into_iter()
+            .filter(|f| !open.iter().any(|i| i.need == *f))
+            .collect();
+        let pool = if free.is_empty() { Focus::ALL.to_vec() } else { free };
+        pool[rng.below(pool.len() as i64) as usize]
+    } else {
+        Focus::ALL[rng.below(Focus::ALL.len() as i64) as usize]
+    };
     Issue {
         id,
         tier,
-        need: Focus::ALL[rng.below(Focus::ALL.len() as i64) as usize],
+        need,
         required: cfg.issue_cost_base + cfg.issue_cost_tier * tier * tier,
         progress: 0,
         contributions: BTreeMap::new(),
@@ -63,7 +75,8 @@ impl World {
                 }
                 let mut issues = Vec::new();
                 for _ in 0..config.issues_per_region {
-                    issues.push(new_issue(&config, &mut rng, next_issue_id, 1));
+                    let i = new_issue(&config, &mut rng, next_issue_id, 1, &issues);
+                    issues.push(i);
                     next_issue_id += 1;
                 }
                 Region {

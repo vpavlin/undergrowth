@@ -59,6 +59,9 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Seal today's pending orders into the world log (networked mode).
     fn seal_orders(&mut self) -> String;
 
+    /// Choose keepers (rules-2): `keys` = JSON array of player public keys. Applies from the next seal.
+    fn set_keepers(&mut self, keys: String) -> String;
+
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
 }
 
@@ -171,8 +174,8 @@ impl UndergrowthCoreModule for Core {
                 }
             }
             let config: Config = serde_json::from_value(cfg).map_err(|e| e.to_string())?;
-            let regions: Vec<String> =
-                serde_json::from_value(v.get("regions").cloned().ok_or("missing regions")?).map_err(|e| e.to_string())?;
+            let regions: Vec<String> = serde_json::from_value(v.get("regions").cloned().ok_or("missing regions")?)
+                .map_err(|e| e.to_string())?;
             let specs = v
                 .get("communities")
                 .and_then(|c| c.as_array())
@@ -271,7 +274,9 @@ impl UndergrowthCoreModule for Core {
 
     fn net_join(&mut self, spec: String) -> String {
         self.load_net();
-        let Some(n) = self.net.as_mut() else { return err("Open a world first.") };
+        let Some(n) = self.net.as_mut() else {
+            return err("Open a world first.");
+        };
         let run = |n: &mut Net<Box<dyn WorldLog + Send>>| -> Result<(), String> {
             let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| format!("bad join spec: {e}"))?;
             let focus: Vec<Focus> = serde_json::from_value(v["focus"].clone()).map_err(|e| format!("focus: {e}"))?;
@@ -285,7 +290,9 @@ impl UndergrowthCoreModule for Core {
 
     fn net_say(&mut self, spec: String) -> String {
         self.load_net();
-        let Some(n) = self.net.as_mut() else { return err("Open a world first.") };
+        let Some(n) = self.net.as_mut() else {
+            return err("Open a world first.");
+        };
         let v: serde_json::Value = serde_json::from_str(&spec).unwrap_or_default();
         let to = v["to"].as_str().map(String::from);
         match n.say(to, v["text"].as_str().unwrap_or("")) {
@@ -296,16 +303,41 @@ impl UndergrowthCoreModule for Core {
 
     fn seal_orders(&mut self) -> String {
         self.load_net();
-        let Some(n) = self.net.as_mut() else { return err("You are not in a networked world.") };
+        let Some(n) = self.net.as_mut() else {
+            return err("You are not in a networked world.");
+        };
         match n.request_seal() {
             Ok(day) => {
                 self.save_net();
                 let mut v: serde_json::Value = serde_json::from_str(&self.publish()).unwrap_or_default();
                 v["notice"] = serde_json::json!(match day {
-                    Some(d) => format!("Orders sealed for day {}. You can change and re-seal until the window closes.", d + 1),
+                    Some(d) => format!(
+                        "Orders sealed for day {}. You can change and re-seal until the window closes.",
+                        d + 1
+                    ),
                     None => "Queued: your orders will be sealed as soon as the order window opens.".to_string(),
                 });
                 v.to_string()
+            }
+            Err(e) => err(e),
+        }
+    }
+
+    fn set_keepers(&mut self, keys: String) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else {
+            return err("You are not in a networked world.");
+        };
+        let keys: Vec<String> = serde_json::from_str(&keys).unwrap_or_default();
+        let resealed = n.state.sealed.is_some();
+        match n.set_keepers(keys) {
+            Ok(()) => {
+                // Re-seal today so the new keepers get copies of today's key.
+                if resealed {
+                    let _ = n.reseal_if_sealed();
+                }
+                self.save_net();
+                self.publish()
             }
             Err(e) => err(e),
         }
@@ -322,7 +354,10 @@ impl UndergrowthCoreModule for Core {
         self.load_net();
         if let Some(n) = self.net.as_mut() {
             let parsed: Result<Vec<Order>, _> = serde_json::from_str(&orders);
-            return match parsed.map_err(|e| format!("Those orders don't parse: {e}")).and_then(|o| n.set_orders(o)) {
+            return match parsed
+                .map_err(|e| format!("Those orders don't parse: {e}"))
+                .and_then(|o| n.set_orders(o))
+            {
                 Ok(()) => {
                     self.save_net();
                     self.publish()

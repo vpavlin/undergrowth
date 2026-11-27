@@ -327,7 +327,7 @@ fn kind_name(k: PactKind) -> &'static str {
 /// Break a pact: the breaker's bond goes to the partner (who also gets their
 /// own back), the breaker loses a quarter of its trust and carries a public
 /// betrayal mark.
-fn break_pact(w: &mut World, idx: usize, by: CommunityId, ev: &mut Vec<String>) {
+pub(crate) fn break_pact(w: &mut World, idx: usize, by: CommunityId, ev: &mut Vec<String>) {
     let day = w.day;
     let p = &mut w.pacts[idx];
     if p.status != PactStatus::Active {
@@ -1243,16 +1243,16 @@ fn refill_issues(w: &mut World, completed: Vec<(usize, i64)>, rng: &mut Rng) {
     for (ri, tier) in completed {
         let id = w.next_issue_id;
         w.next_issue_id += 1;
-        w.regions[ri]
-            .issues
-            .push(new_issue(&w.config, rng, id, (tier + 1).min(5)));
+        let i = new_issue(&w.config, rng, id, (tier + 1).min(5), &w.regions[ri].issues);
+        w.regions[ri].issues.push(i);
     }
     let want = w.config.issues_per_region;
     for ri in 0..w.regions.len() {
         while w.regions[ri].issues.len() < want {
             let id = w.next_issue_id;
             w.next_issue_id += 1;
-            w.regions[ri].issues.push(new_issue(&w.config, rng, id, 1));
+            let i = new_issue(&w.config, rng, id, 1, &w.regions[ri].issues);
+            w.regions[ri].issues.push(i);
         }
     }
 }

@@ -255,6 +255,21 @@ Rectangle {
         ]
         return art[growthStage()].join("\n")
     }
+    // ---- keepers (rules-2, ADR-0025)
+    function keepersOn() { return !!(snap.net && snap.net.keepers_on) }
+    function netPlayer(cid) { var ps = snap.net ? snap.net.players : []; for (var i = 0; i < ps.length; i++) if (ps[i].id === cid) return ps[i]; return null }
+    function isKeeper(cid) { var p = netPlayer(cid); return !!p && p.keeper }
+    function isWard(name) { return !!snap.net && (snap.net.wards || []).indexOf(name) >= 0 }
+    function keeperNames() { return snap.net ? (snap.net.keepers || []).map(function (k) { return k.name }) : [] }
+    function toggleKeeper(cid) {
+        var p = netPlayer(cid)
+        if (!p) { say("Only players can keep seals — not bot communities.", pal.amber); return }
+        if (!p.can_keep) { say(p.name + " joined without a keeper key.", pal.amber); return }
+        var keys = (snap.net.keepers || []).map(function (k) { return k.key })
+        var i = keys.indexOf(p.key)
+        if (i >= 0) keys.splice(i, 1); else keys.push(p.key)
+        act("set_keepers", [JSON.stringify(keys)], i >= 0 ? p.name + " no longer keeps your seal." : p.name + " now keeps your seal (from your next seal).")
+    }
     function selComm() { var o = others(); return o.length ? o[Math.min(root.commSel, o.length - 1)] : null }
     function endDay() {
         if (!v || v.outcome) return
@@ -968,7 +983,7 @@ Rectangle {
                         Column {
                             width: parent.width
                             spacing: 3
-                            T { text: "  #  NAME                  FOCUS                     SCORE  PEOPLE  MORALE     PACT"; color: pal.dim; font.pixelSize: 12 }
+                            T { x: 6; font.pixelSize: 13; color: pal.dim; text: "  #  " + "NAME".padEnd(22, " ") + "FOCUS".padEnd(26, " ") + "SCORE".padStart(5, " ") + "  " + "PEOPLE".padStart(6, " ") + "  " + "MORALE".padEnd(10, " ") + " PACT / MARKS" }
                             Repeater {
                                 model: v ? v.communities : []
                                 delegate: Rectangle {
@@ -977,13 +992,13 @@ Rectangle {
                                     width: parent.width; height: 28
                                     color: sel ? Qt.rgba(1, 0.17, 0.84, 0.14) : "transparent"
                                     T {
-                                        x: 6; anchors.verticalCenter: parent.verticalCenter
+                                        x: 6; width: parent.width - 12; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter
                                         font.pixelSize: 13
                                         color: modelData.me ? pal.cyan : (modelData.shattered ? pal.dim : (modelData.betrayals > 0 ? pal.red : pal.text))
                                         text: String(modelData.rank).padStart(3, " ") + "  " + modelData.name.substring(0, 20).padEnd(22, " ")
                                               + modelData.focus.join("/").substring(0, 24).padEnd(26, " ")
                                               + String(modelData.score).padStart(5, " ") + "  " + ((modelData.exact ? "" : "≈") + modelData.people).padStart(6, " ")
-                                              + "  " + modelData.morale_word.padEnd(10, " ") + " " + (modelData.pact ? modelData.pact : "") + (modelData.betrayals > 0 ? "  ✖ betrayed " + modelData.betrayals : "") + (modelData.shattered ? "  SHATTERED" : "") + (modelData.me ? "  ← you" : "")
+                                              + "  " + modelData.morale_word.padEnd(10, " ") + " " + (modelData.pact ? modelData.pact : "") + (modelData.betrayals > 0 ? "  ✖ betrayed " + modelData.betrayals : "") + (modelData.shattered ? "  SHATTERED" : "") + (modelData.me ? "  ← you" : "") + (root.isKeeper(modelData.id) ? "  ⚿ your keeper" : "") + (root.isWard(modelData.name) ? "  ⚷ your ward" : "")
                                     }
                                     MouseArea {
                                         anchors.fill: parent
@@ -1010,6 +1025,22 @@ Rectangle {
                                     Btn { visible: modelData.to_me; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accept pact #" + modelData.id) }
                                     Btn { visible: modelData.mine && modelData.status === "active"; label: "BREAK"; c: pal.red; onHit: root.addOrder({ BreakPact: { pact: modelData.id } }, "Break pact #" + modelData.id + " — everyone will know.") }
                                 }
+                            }
+                            Item { width: 1; height: 10; visible: root.keepersOn() }
+                            Rule { width: parent.width; c: pal.amber; visible: root.keepersOn() }
+                            T { visible: root.keepersOn(); text: "SEALS · KEEPERS"; color: pal.amber; font.bold: true; font.letterSpacing: 2 }
+                            T {
+                                visible: root.keepersOn(); width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 12
+                                text: "A keeper gets a sealed copy of your daily key. If your Basecamp is off in the reveal window, their client reveals your orders for you — one online keeper is enough. A keeper who is online and doesn't reveal breaks the seal: everyone sees it, they lose a quarter of their trust and any pact with you."
+                            }
+                            T { visible: root.keepersOn(); font.pixelSize: 13; color: keeperNames().length ? pal.green : pal.amber; text: "Your keepers: " + (keeperNames().length ? keeperNames().join(", ") : "nobody — if you're offline at the reveal, your day is lost") }
+                            T { visible: root.keepersOn(); font.pixelSize: 13; color: pal.cyan; text: "You keep the seals of: " + (snap.net && snap.net.wards && snap.net.wards.length ? snap.net.wards.join(", ") + " — stay online in the reveal window" : "nobody") }
+                            T { visible: root.keepersOn() && !!selComm() && !root.netPlayer(selComm().id); font.pixelSize: 12; color: pal.dim; text: selComm() ? selComm().name + " is a bot community — only players can keep seals." : "" }
+                            Btn {
+                                visible: root.keepersOn() && !!selComm() && !!root.netPlayer(selComm().id)
+                                label: !selComm() ? "" : (root.isKeeper(selComm().id) ? "REMOVE " + selComm().name.toUpperCase() + " AS KEEPER" : "MAKE " + selComm().name.toUpperCase() + " YOUR KEEPER")
+                                c: pal.amber
+                                onHit: root.toggleKeeper(selComm().id)
                             }
                         }
                     }

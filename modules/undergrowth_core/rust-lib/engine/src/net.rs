@@ -305,6 +305,9 @@ pub struct NetState {
     /// The player pressed seal outside the order window: seal as soon as it opens.
     #[serde(default)]
     pub seal_when_open: bool,
+    /// rules-2: players (keys) who get a copy of my one-time key (ADR-0025).
+    #[serde(default)]
+    pub keepers: Vec<String>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -383,11 +386,13 @@ impl<L: WorldLog> Net<L> {
         if f.players.len() >= age.max_players {
             return Err("This age is full.".into());
         }
+        let enc = (age.rules_level() >= 2).then(|| enc_public_hex(&self.identity.secret_bytes()));
         let e = self.sign(
             &age,
             Body::Join {
                 name: name.trim().chars().take(32).collect(),
                 focus,
+                enc,
             },
         );
         self.log.append(&e)
@@ -449,12 +454,84 @@ impl<L: WorldLog> Net<L> {
         }
         let key = random_secret();
         let (cipher, digest) = seal_orders(&self.state.pending, &key);
-        let e = self.sign(&age, Body::Commit { day, cipher, digest });
+        let keepers = if age.rules_level() >= 2 {
+            let secret = self.identity.secret_bytes();
+            self.keepers_with_enc(&f)
+                .iter()
+                .filter_map(|(k, enc)| keeper_copy(&secret, k, enc, &cipher, &key))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        let e = self.sign(
+            &age,
+            Body::Commit {
+                day,
+                cipher,
+                digest,
+                keepers,
+            },
+        );
         self.log.append(&e)?;
         self.state.keys.insert(day, hex::encode(key));
         self.state.sealed = Some((day, self.state.pending.clone()));
         self.state.seal_when_open = false;
         Ok(day)
+    }
+
+    /// My chosen keepers who are playing and can receive a copy: (key, enc key).
+    fn keepers_with_enc(&self, f: &Fold) -> Vec<(String, String)> {
+        let me = self.identity.public_key();
+        let mut out: Vec<(String, String)> = Vec::new();
+        for k in &self.state.keepers {
+            if *k != me && f.players.contains_key(k) && !out.iter().any(|(o, _)| o == k) {
+                if let Some(enc) = f.encs.get(k) {
+                    out.push((k.clone(), enc.clone()));
+                }
+            }
+        }
+        out.truncate(MAX_KEEPERS);
+        out
+    }
+
+    /// Choose keepers (player keys). Takes effect from the next seal.
+    pub fn set_keepers(&mut self, keys: Vec<String>) -> Result<(), String> {
+        let (age, f, _) = self.current()?;
+        if age.rules_level() < 2 {
+            return Err("This age was published before keepers existed.".into());
+        }
+        let me = self.identity.public_key();
+        let mut out: Vec<String> = Vec::new();
+        for k in keys {
+            if k == me {
+                return Err("You can't be your own keeper.".into());
+            }
+            if !f.players.contains_key(&k) {
+                return Err("A keeper must be a player in this age.".into());
+            }
+            if !f.encs.contains_key(&k) {
+                return Err("That player joined without a keeper key and can't keep seals.".into());
+            }
+            if !out.contains(&k) {
+                out.push(k);
+            }
+        }
+        if out.len() > MAX_KEEPERS {
+            return Err(format!("At most {MAX_KEEPERS} keepers."));
+        }
+        self.state.keepers = out;
+        Ok(())
+    }
+
+    /// Re-seal today's commit (e.g. after the keepers changed) if there is one
+    /// and the order window is still open.
+    pub fn reseal_if_sealed(&mut self) -> Result<Option<u32>, String> {
+        let age = self.log.age()?;
+        let now = self.log.now_slot()?;
+        match (age.phase(now), &self.state.sealed) {
+            (Some(Phase::Orders { day }), Some((d, _))) if *d == day => self.commit().map(Some),
+            _ => Ok(None),
+        }
     }
 
     /// Seal now if the order window is open, otherwise as soon as it opens.
@@ -501,23 +578,76 @@ impl<L: WorldLog> Net<L> {
         let Some(target) = day.checked_sub(1) else {
             return Ok(None);
         };
+        let log = self.log.read()?;
+        if age.rules_level() >= 2 {
+            self.keep_seals(&age, &log, target)?;
+        }
         let Some(key) = self.state.keys.get(&target).cloned() else {
             return Ok(None);
         };
         let me = self.identity.public_key();
-        let already = self
-            .log
-            .read()?
-            .iter()
-            .any(|l| l.entry.key == me && matches!(&l.entry.body, Body::Reveal { day: d, .. } if *d == target));
+        let already = log.iter().any(|l| {
+            l.entry.key == me && matches!(&l.entry.body, Body::Reveal { day: d, owner: None, .. } if *d == target)
+        });
         if already {
             return Ok(None);
         }
-        let e = self.sign(&age, Body::Reveal { day: target, key });
+        let e = self.sign(
+            &age,
+            Body::Reveal {
+                day: target,
+                key,
+                owner: None,
+            },
+        );
         self.log.append(&e)?;
         self.state.pending.clear();
         self.state.sealed = None;
         Ok(Some(target))
+    }
+
+    /// Keeper duty (ADR-0025): for every commit of `day` that names me as a
+    /// keeper and is not opened yet, reveal it — or report that my copy does
+    /// not open. Returns how many entries were posted.
+    pub fn keep_seals(&mut self, age: &AgeConfig, log: &[Logged], day: u32) -> Result<usize, String> {
+        let wid = age.world_id();
+        let me = self.identity.public_key();
+        let secret = self.identity.secret_bytes();
+        let mut posted = 0;
+        for (owner, cipher, digest, copy) in wards_commits(age, log, day, &me) {
+            let opened = log.iter().any(|l| {
+                matches!(&l.entry.body, Body::Reveal { day: d, key, owner: o }
+                    if *d == day
+                    && o.as_deref().unwrap_or(&l.entry.key) == owner
+                    && open_orders(&cipher, &digest, key).is_some())
+                    && verify(&wid, &l.entry)
+            });
+            let reported = log.iter().any(|l| {
+                l.entry.key == me
+                    && matches!(&l.entry.body, Body::Unopenable { owner: o, day: d } if *d == day && *o == owner)
+            });
+            if opened || reported {
+                continue;
+            }
+            let enc = log.iter().find_map(|l| match &l.entry.body {
+                Body::Join { enc: Some(enc), .. } if l.entry.key == owner => Some(enc.clone()),
+                _ => None,
+            });
+            let key = enc
+                .and_then(|enc| open_keeper_copy(&secret, &owner, &enc, &cipher, &copy))
+                .filter(|k| open_orders(&cipher, &digest, k).is_some());
+            let body = match key {
+                Some(key) => Body::Reveal {
+                    day,
+                    key,
+                    owner: Some(owner),
+                },
+                None => Body::Unopenable { owner, day },
+            };
+            self.log.append(&self.sign(age, body))?;
+            posted += 1;
+        }
+        Ok(posted)
     }
 
     pub fn snapshot(&self) -> Value {
@@ -545,10 +675,37 @@ impl<L: WorldLog> Net<L> {
                 }
             }
         };
-        let sealed: Vec<String> = self
-            .log
-            .read()
-            .unwrap_or_default()
+        let log = self.log.read().unwrap_or_default();
+        let keepers_on = age.rules_level() >= 2;
+        // Wards: whose seals I keep (today's commits, and yesterday's while they're being revealed).
+        let mut wards: Vec<String> = Vec::new();
+        if keepers_on {
+            let days: Vec<u32> = match phase {
+                Some(Phase::Orders { day }) => vec![day],
+                Some(Phase::Reveal { day }) => day.checked_sub(1).into_iter().chain([day]).collect(),
+                None => vec![],
+            };
+            for d in days {
+                for (owner, ..) in wards_commits(&age, &log, d, &me_key) {
+                    if let Some(c) = f.players.get(&owner).and_then(|i| f.world.communities.get(i)) {
+                        if !wards.contains(&c.name) {
+                            wards.push(c.name.clone());
+                        }
+                    }
+                }
+            }
+        }
+        let my_keepers: Vec<Value> = self
+            .state
+            .keepers
+            .iter()
+            .filter_map(|k| {
+                f.players
+                    .get(k)
+                    .map(|id| json!({"key": k, "name": f.world.communities[id].name}))
+            })
+            .collect();
+        let sealed: Vec<String> = log
             .iter()
             .filter(|l| {
                 matches!(&l.entry.body, Body::Commit { day, .. } if *day == phase_day)
@@ -606,6 +763,7 @@ impl<L: WorldLog> Net<L> {
                 json!({
                     "id": id, "name": f.world.communities[id].name, "fingerprint": fingerprint(k), "key": k,
                     "sealed": sealed.contains(k), "me": *k == me_key,
+                    "can_keep": f.encs.contains_key(k), "keeper": self.state.keepers.contains(k),
                 })
             })
             .collect();
@@ -618,14 +776,21 @@ impl<L: WorldLog> Net<L> {
             "waiting" if me.is_some() => adv("tip", format!(
                 "The age hasn't started yet (see the clock). Queue your orders now — press S once day 1 opens, or they're sealed automatically {}s before its window closes.",
                 AUTO_SEAL_SECS)),
+            "reveal" if me.is_some() && !wards.is_empty() => adv("warn", format!(
+                "You keep the seal of {} — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.", wards.join(", "))),
+            "reveal" if me.is_some() && !my_keepers.is_empty() => adv("tip",
+                "Reveal window: yesterday's orders are being opened. Your keepers can reveal yours if you go offline.".into()),
             "reveal" if me.is_some() => adv("tip",
-                "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running until it ends so yours count. Today's orders open after it.".into()),
+                "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running until it ends so yours count — or choose keepers on Diplomacy (4). Today's orders open after it.".into()),
             "orders" if me.is_some() && sealed_ok => adv("good", "Sealed ✓ — you can still change orders and re-seal (S) until the window closes.".into()),
             "orders" if me.is_some() && self.state.sealed.as_ref().is_some_and(|(d, _)| *d == phase_day) => adv("warn", format!(
                 "You changed orders after sealing — press S again (or they're re-sealed automatically {}s before the window closes).", AUTO_SEAL_SECS)),
             "orders" if me.is_some() && !self.state.pending.is_empty() => adv("tip", format!(
                 "Press S to seal today's orders — or they're sealed automatically {}s before the window closes.", AUTO_SEAL_SECS)),
             _ => {}
+        }
+        if keepers_on && me.is_some() && my_keepers.is_empty() && f.players.len() > 1 && phase_name == "orders" {
+            advice.push(json!({"level": "tip", "text": "No keepers yet: if your Basecamp is off in the reveal window, your orders are lost. Pick a trusted player as keeper on Diplomacy (4)."}));
         }
         if let Some(id) = me {
             advice.extend(advise(&f.world, id, &self.state.pending, 4));
@@ -638,7 +803,7 @@ impl<L: WorldLog> Net<L> {
             "advice": advice,
             "view": me.map(|id| player_view_with(&f.world, id, age.catalog.as_ref().unwrap_or(crate::content::default_catalog()))),
             "rules_warning": match &age.rules {
-                Some(r) if r != RULES_VERSION => Some(format!("This age was published for {r}; your client runs {RULES_VERSION}. Your view of the world may differ from other players' — update the app.")),
+                Some(r) if age.rules_level() > SUPPORTED_RULES => Some(format!("This age was published for {r}; your client runs {RULES_VERSION}. Your view of the world may differ from other players' — update the app.")),
                 _ => None,
             },
             "pending": self.state.pending,
@@ -664,12 +829,41 @@ impl<L: WorldLog> Net<L> {
                 "sealed_current": sealed_ok,
                 "seal_when_open": self.state.seal_when_open,
                 "players": players,
+                "keepers_on": keepers_on,
+                "keepers": my_keepers,
+                "wards": wards,
                 "joining": f.joining.len(),
                 "max_players": age.max_players,
                 "rejected": f.rejected.len(),
             },
         })
     }
+}
+
+/// The commits of `day` that name `keeper` (the last valid commit per author,
+/// as the fold counts them): (owner, cipher, digest, keeper's copy).
+pub fn wards_commits(age: &AgeConfig, log: &[Logged], day: u32, keeper: &str) -> Vec<(String, String, String, String)> {
+    let wid = age.world_id();
+    let mut last: BTreeMap<String, (String, String, Vec<KeeperCopy>)> = BTreeMap::new();
+    for l in log {
+        if let Body::Commit {
+            day: d,
+            cipher,
+            digest,
+            keepers,
+        } = &l.entry.body
+        {
+            if *d == day && age.phase(l.slot) == Some(Phase::Orders { day }) && verify(&wid, &l.entry) {
+                last.insert(l.entry.key.clone(), (cipher.clone(), digest.clone(), keepers.clone()));
+            }
+        }
+    }
+    last.into_iter()
+        .filter_map(|(owner, (cipher, digest, keepers))| {
+            let copy = keepers.into_iter().find(|k| k.keeper == keeper)?.copy;
+            Some((owner, cipher, digest, copy))
+        })
+        .collect()
 }
 
 /// Build an age config. `spec`:
@@ -858,6 +1052,65 @@ mod tests {
         assert_eq!(forgetful.auto_seal().unwrap(), Some(0));
         assert_eq!(forgetful.auto_seal().unwrap(), None, "sealed once");
         assert_eq!(early.snapshot()["net"]["sealed_current"], true);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_keeper_client_reveals_for_an_offline_owner() {
+        let dir = std::env::temp_dir().join(format!("ug-net-keep-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"days": 5, "seed": 2, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        assert_eq!(age.rules_level(), 2);
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mk = |id: Identity| {
+            let log = TestLog {
+                dir: dir.clone(),
+                clock: clock.clone(),
+            };
+            Net::open(log, id, "x").unwrap()
+        };
+        let (mut owner, mut keeper) = (mk(Identity::new()), mk(Identity::new()));
+        owner.join("Owner", vec![Focus::Growers]).unwrap();
+        keeper.join("Keeper", vec![Focus::Weavers]).unwrap();
+        let kkey = keeper.identity.public_key();
+        assert!(owner.set_keepers(vec![owner.identity.public_key()]).is_err());
+        owner.set_keepers(vec![kkey.clone()]).unwrap();
+
+        clock.store(1015, Ordering::SeqCst);
+        owner.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
+        owner.commit().unwrap();
+        let ks = keeper.snapshot();
+        assert_eq!(ks["net"]["wards"][0], "Owner");
+        assert_eq!(owner.snapshot()["net"]["keepers"][0]["name"], "Keeper");
+
+        // Reveal window: the owner is offline; only the keeper's client ticks.
+        clock.store(1062, Ordering::SeqCst);
+        assert!(keeper.snapshot()["advice"][0]["text"]
+            .as_str()
+            .unwrap()
+            .contains("You keep the seal of Owner"));
+        keeper.tick().unwrap();
+        keeper.tick().unwrap(); // idempotent
+        let reveals = keeper
+            .log
+            .read()
+            .unwrap()
+            .iter()
+            .filter(|l| matches!(l.entry.body, Body::Reveal { .. }))
+            .count();
+        assert_eq!(reveals, 1);
+
+        clock.store(1071, Ordering::SeqCst);
+        let s = keeper.snapshot();
+        assert_eq!(s["net"]["rejected"], 0);
+        let ev = s["chronicle"][0]["events"].to_string();
+        assert!(!ev.contains("never revealed") && !ev.contains("seal"), "{ev}");
+        assert_eq!(s["root"], owner.snapshot()["root"]);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

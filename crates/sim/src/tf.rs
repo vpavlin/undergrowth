@@ -26,7 +26,11 @@ impl Args {
         let mut it = it.peekable();
         while let Some(a) = it.next() {
             if let Some(k) = a.strip_prefix("--") {
-                let v = if it.peek().is_some_and(|n| !n.starts_with("--")) { it.next().unwrap() } else { "true".into() };
+                let v = if it.peek().is_some_and(|n| !n.starts_with("--")) {
+                    it.next().unwrap()
+                } else {
+                    "true".into()
+                };
                 m.insert(k.to_string(), v);
             }
         }
@@ -39,7 +43,8 @@ impl Args {
         self.get(k).unwrap_or_else(|| die(&format!("--{k} is required")))
     }
     fn num(&self, k: &str) -> Option<u64> {
-        self.get(k).map(|v| v.parse().unwrap_or_else(|_| die(&format!("--{k} must be a number"))))
+        self.get(k)
+            .map(|v| v.parse().unwrap_or_else(|_| die(&format!("--{k} must be a number"))))
     }
 }
 
@@ -51,7 +56,10 @@ fn session(a: &Args) -> Net<Box<dyn WorldLog + Send>> {
     let world = a.need("world");
     let id = a.need("id");
     let mut net = Net::open(open_source(world), read_identity(&PathBuf::from(id)), world).unwrap_or_else(|e| die(&e));
-    if let Some(st) = std::fs::read_to_string(state_path(id)).ok().and_then(|s| serde_json::from_str::<NetState>(&s).ok()) {
+    if let Some(st) = std::fs::read_to_string(state_path(id))
+        .ok()
+        .and_then(|s| serde_json::from_str::<NetState>(&s).ok())
+    {
         if st.source == world {
             net.state = st;
         }
@@ -65,7 +73,9 @@ fn save(a: &Args, net: &Net<Box<dyn WorldLog + Send>>) {
 
 pub fn main(args: Vec<String>) {
     let mut it = args.into_iter();
-    let cmd = it.next().unwrap_or_else(|| die("tf needs a command: key, join, brief, orders, say, wait, status, age-new"));
+    let cmd = it
+        .next()
+        .unwrap_or_else(|| die("tf needs a command: key, join, brief, orders, say, keepers, wait, status, age-new"));
     let a = Args::parse(it);
     match cmd.as_str() {
         "key" => {
@@ -86,7 +96,11 @@ pub fn main(args: Vec<String>) {
                 "catalog": a.get("catalog").map(|f| serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("catalog: {e}")))),
             });
             let age = age_from_spec(&spec, now).unwrap_or_else(|e| die(&e));
-            let r = if world.starts_with("http") { HttpLog::new(world).publish_age(&age) } else { DirLog::new(world).publish_age(&age) };
+            let r = if world.starts_with("http") {
+                HttpLog::new(world).publish_age(&age)
+            } else {
+                DirLog::new(world).publish_age(&age)
+            };
             r.unwrap_or_else(|e| die(&e));
             println!("Age \"{}\" published at {world}\nworld id {}\nstarts at slot {} ({}s from now), {} days of {}s (reveal window {}s)",
                 age.name, age.world_id(), age.start_slot, age.start_slot.saturating_sub(now), age.config.max_days, age.day_slots, age.reveal_slots);
@@ -108,7 +122,10 @@ pub fn main(args: Vec<String>) {
                 let snap = net.snapshot();
                 snap["net"]["players"]
                     .as_array()
-                    .and_then(|ps| ps.iter().find(|p| p["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(t))))
+                    .and_then(|ps| {
+                        ps.iter()
+                            .find(|p| p["name"].as_str().is_some_and(|n| n.eq_ignore_ascii_case(t)))
+                    })
                     .and_then(|p| p["key"].as_str().map(String::from))
                     .unwrap_or_else(|| die(&format!("no player named {t}")))
             });
@@ -122,7 +139,8 @@ pub fn main(args: Vec<String>) {
                 None | Some("-") => std::io::read_to_string(std::io::stdin()).unwrap(),
                 Some(p) => std::fs::read_to_string(p).unwrap_or_else(|_| die(&format!("cannot read {p}"))),
             };
-            let orders: Vec<Order> = serde_json::from_str(&raw).unwrap_or_else(|e| die(&format!("orders must be a JSON array: {e}")));
+            let orders: Vec<Order> =
+                serde_json::from_str(&raw).unwrap_or_else(|e| die(&format!("orders must be a JSON array: {e}")));
             net.set_orders(orders).unwrap_or_else(|e| die(&e));
             let day = net.commit().unwrap_or_else(|e| die(&e));
             save(&a, &net);
@@ -140,14 +158,66 @@ pub fn main(args: Vec<String>) {
             save(&a, &net);
             print!("{}", render(&net.snapshot(), a.get("rules").is_some()));
         }
+        "keepers" => {
+            let mut net = session(&a);
+            if let Some(names) = a.get("set") {
+                let snap = net.snapshot();
+                let players = snap["net"]["players"].as_array().cloned().unwrap_or_default();
+                let keys: Vec<String> = names
+                    .split(',')
+                    .map(str::trim)
+                    .filter(|n| !n.is_empty() && *n != "none")
+                    .map(|n| {
+                        players
+                            .iter()
+                            .find(|p| p["name"].as_str().is_some_and(|x| x.eq_ignore_ascii_case(n)))
+                            .and_then(|p| p["key"].as_str().map(String::from))
+                            .unwrap_or_else(|| die(&format!("no player named {n}")))
+                    })
+                    .collect();
+                net.set_keepers(keys).unwrap_or_else(|e| die(&e));
+                save(&a, &net);
+            }
+            let snap = net.snapshot();
+            let names = |v: &Value| {
+                v.as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|x| x["name"].as_str().or(x.as_str()).unwrap_or("").to_string())
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            };
+            println!(
+                "Your keepers (reveal your orders if you're offline): {}",
+                or_none(names(&snap["net"]["keepers"]))
+            );
+            println!("You keep the seals of: {}", or_none(names(&snap["net"]["wards"])));
+            println!("Keepers take effect from your next seal. Run brief/wait in the reveal window so your client reveals for your wards.");
+        }
         "status" => {
-            let net = Net::open(open_source(a.need("world")), Identity::new(), a.need("world")).unwrap_or_else(|e| die(&e));
+            let net =
+                Net::open(open_source(a.need("world")), Identity::new(), a.need("world")).unwrap_or_else(|e| die(&e));
             let snap = net.snapshot();
             let n = &snap["net"];
-            println!("{} · day {} of {} · {} ({}s to next phase) · {} players, {} joining",
-                s(&n["age"]), n["day"], n["max_days"], s(&n["phase"]), n["seconds_to_next_phase"], n["players"].as_array().map_or(0, |p| p.len()), n["joining"]);
+            println!(
+                "{} · {} · root {} · day {} of {} · {} ({}s to next phase) · {} players, {} joining",
+                s(&n["age"]),
+                &s(&n["world_id"])[..8.min(s(&n["world_id"]).len())],
+                &s(&snap["root"])[..12.min(s(&snap["root"]).len())],
+                n["day"],
+                n["max_days"],
+                s(&n["phase"]),
+                n["seconds_to_next_phase"],
+                n["players"].as_array().map_or(0, |p| p.len()),
+                n["joining"]
+            );
             for p in n["players"].as_array().into_iter().flatten() {
-                println!("  {} {}  {}", if p["sealed"] == true { "■" } else { "□" }, p["name"].as_str().unwrap_or(""), p["fingerprint"].as_str().unwrap_or(""));
+                println!(
+                    "  {} {}  {}",
+                    if p["sealed"] == true { "■" } else { "□" },
+                    p["name"].as_str().unwrap_or(""),
+                    p["fingerprint"].as_str().unwrap_or("")
+                );
             }
         }
         "wait" => {
@@ -163,11 +233,17 @@ pub fn main(args: Vec<String>) {
                 save(&a, &net);
                 let s = net.snapshot();
                 if s["net"]["phase"] != p0 || s["net"]["phase_day"] != d0 {
-                    println!("Phase changed: now {} of day {} ({}s left).", s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]);
+                    println!(
+                        "Phase changed: now {} of day {} ({}s left).",
+                        s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]
+                    );
                     return;
                 }
                 if start.elapsed() > timeout {
-                    println!("Still {} of day {} ({}s left). Call wait again.", s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]);
+                    println!(
+                        "Still {} of day {} ({}s left). Call wait again.",
+                        s["net"]["phase"], s["net"]["phase_day"], s["net"]["seconds_to_next_phase"]
+                    );
                     std::process::exit(3);
                 }
                 std::thread::sleep(Duration::from_secs(3));
@@ -178,7 +254,10 @@ pub fn main(args: Vec<String>) {
 }
 
 fn unix_now() -> u64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
 }
 
 fn s(v: &Value) -> String {
@@ -201,17 +280,34 @@ fn render(snap: &Value, with_rules: bool) -> String {
         line(format!("Cannot reach the world: {}", s(&n["error"])));
         return o;
     }
-    line(format!("=== {} · world {} ===", s(&n["age"]), &s(&n["world_id"])[..8.min(s(&n["world_id"]).len())]));
+    line(format!(
+        "=== {} · world {} ===",
+        s(&n["age"]),
+        &s(&n["world_id"])[..8.min(s(&n["world_id"]).len())]
+    ));
     let phase = s(&n["phase"]);
     line(match phase.as_str() {
-        "waiting" => format!("The age has not started: {}s to go. Join now to be there from day 1.", n["starts_in"]),
-        "reveal" => format!("Day {} — REVEAL window ({}s left). Orders for today open after it.", n["phase_day"], n["seconds_to_next_phase"]),
+        "waiting" => format!(
+            "The age has not started: {}s to go. Join now to be there from day 1.",
+            n["starts_in"]
+        ),
+        "reveal" => format!(
+            "Day {} — REVEAL window ({}s left). Orders for today open after it.",
+            n["phase_day"], n["seconds_to_next_phase"]
+        ),
         _ => format!(
             "Day {} of {} — ORDER window, {}s left. You have {}sealed orders today.",
-            n["phase_day"], n["max_days"], n["seconds_to_next_phase"], if n["sealed_today"] == true { "" } else { "NOT " }
+            n["phase_day"],
+            n["max_days"],
+            n["seconds_to_next_phase"],
+            if n["sealed_today"] == true { "" } else { "NOT " }
         ),
     });
-    line(format!("Your status: {} · state root {}", s(&n["status"]), &s(&snap["root"])[..12.min(s(&snap["root"]).len())]));
+    line(format!(
+        "Your status: {} · state root {}",
+        s(&n["status"]),
+        &s(&snap["root"])[..12.min(s(&snap["root"]).len())]
+    ));
     let v = &snap["view"];
     if v.is_null() {
         line(if s(&n["status"]) == "joining" {
@@ -221,9 +317,18 @@ fn render(snap: &Value, with_rules: bool) -> String {
         });
     } else {
         let me = &v["me"];
-        line(format!("You are {} (id {}) · focus {} · score {}", s(&me["name"]), me["id"], me["focus"], me["score"]));
+        line(format!(
+            "You are {} (id {}) · focus {} · score {}",
+            s(&me["name"]),
+            me["id"],
+            me["focus"],
+            me["score"]
+        ));
         if !v["outcome"].is_null() {
-            line(format!("THE AGE IS OVER: {} — Accord authors: {}", v["outcome"], v["authors"]));
+            line(format!(
+                "THE AGE IS OVER: {} — Accord authors: {}",
+                v["outcome"], v["authors"]
+            ));
         }
         let r = &me["res"];
         line(format!(
@@ -232,21 +337,38 @@ fn render(snap: &Value, with_rules: bool) -> String {
         ));
         line(format!(
             "Exposure {} · Morale {} · {} · raids: {} houses likely, ~{}% each",
-            me["exposure"], me["morale"],
-            if me["protected"] == true { format!("protected until day {}", me["protected_until"]) } else { "not protected".into() },
-            me["raid"]["houses"].as_array().map_or(0, |h| h.len()), me["raid"]["chance_pct"]
+            me["exposure"],
+            me["morale"],
+            if me["protected"] == true {
+                format!("protected until day {}", me["protected_until"])
+            } else {
+                "not protected".into()
+            },
+            me["raid"]["houses"].as_array().map_or(0, |h| h.len()),
+            me["raid"]["chance_pct"]
         ));
         line(format!(
             "Per turn: Produce → {}s {}c {}k · issue progress {} (×2 with matching focus) · campaign grip {}",
-            me["yield"]["supplies"], me["yield"]["credit"], me["yield"]["knowledge"], me["issue_per_turn"],
-            me["campaign_per_turn"].as_array().into_iter().flatten().map(|c| format!("{} -{}", s(&c["house"]), c["grip"])).collect::<Vec<_>>().join(", ")
+            me["yield"]["supplies"],
+            me["yield"]["credit"],
+            me["yield"]["knowledge"],
+            me["issue_per_turn"],
+            me["campaign_per_turn"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .map(|c| format!("{} -{}", s(&c["house"]), c["grip"]))
+                .collect::<Vec<_>>()
+                .join(", ")
         ));
         for w in me["warnings"].as_array().into_iter().flatten() {
             line(format!("⚠ {}", s(w)));
         }
         let ac = &v["accord"];
-        line(format!("Concord legitimacy {} · Accord: {}/{} regions freed (need {}, avg grip < {}), held {}/{} days",
-            v["legitimacy"], ac["freed"], ac["total"], ac["need"], ac["threshold"], ac["held"], ac["hold_days"]));
+        line(format!(
+            "Concord legitimacy {} · Accord: {}/{} regions freed (need {}, avg grip < {}), held {}/{} days",
+            v["legitimacy"], ac["freed"], ac["total"], ac["need"], ac["threshold"], ac["held"], ac["hold_days"]
+        ));
         line(String::new());
         line("REGIONS (grip Creditor/Watch/Patronage/Ministry)".into());
         for r in v["regions"].as_array().into_iter().flatten() {
@@ -254,15 +376,48 @@ fn render(snap: &Value, with_rules: bool) -> String {
             line(format!("[{}] {} — {}", r["id"], s(&r["name"]), s(&r["blurb"])));
             line(format!(
                 "    [{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
-                r["id"], s(&r["name"]), g[0], g[1], g[2], g[3], r["avg_grip"],
-                if r["freed"] == true { "FREED".to_string() } else { format!("(needs -{})", r["to_free"]) },
-                r["compliance"], r["my_influence"],
-                r["commons"].as_array().into_iter().flatten().map(|c| format!("{}{}", s(&c["kind"]), if c["built"] == true { format!("♥{}", c["health"]) } else { format!(" {}/{}", c["pledges"], c["needed"]) })).collect::<Vec<_>>().join(" ")
+                r["id"],
+                s(&r["name"]),
+                g[0],
+                g[1],
+                g[2],
+                g[3],
+                r["avg_grip"],
+                if r["freed"] == true {
+                    "FREED".to_string()
+                } else {
+                    format!("(needs -{})", r["to_free"])
+                },
+                r["compliance"],
+                r["my_influence"],
+                r["commons"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .map(|c| format!(
+                        "{}{}",
+                        s(&c["kind"]),
+                        if c["built"] == true {
+                            format!("♥{}", c["health"])
+                        } else {
+                            format!(" {}/{}", c["pledges"], c["needed"])
+                        }
+                    ))
+                    .collect::<Vec<_>>()
+                    .join(" ")
             ));
             for i in r["issues"].as_array().into_iter().flatten() {
                 line(format!(
                     "    issue #{} \"{}\" ({} {}/{}) needs {} · {}/{} ({} to go){}",
-                    i["id"], s(&i["title"]), s(&i["chain"]), i["step"], i["steps"], s(&i["need"]), i["progress"], i["required"], i["remaining"],
+                    i["id"],
+                    s(&i["title"]),
+                    s(&i["chain"]),
+                    i["step"],
+                    i["steps"],
+                    s(&i["need"]),
+                    i["progress"],
+                    i["required"],
+                    i["remaining"],
                     if i["my_focus"] == true { " · YOUR FOCUS" } else { "" }
                 ));
                 line(format!("        {}", s(&i["story"])));
@@ -273,20 +428,49 @@ fn render(snap: &Value, with_rules: bool) -> String {
         for c in v["communities"].as_array().into_iter().flatten() {
             line(format!(
                 "  [{}] {:<22} {:<26} score {:>5} · people {}{} · morale {}{}{}{}",
-                c["id"], s(&c["name"]), s(&c["focus"]), c["score"], if c["exact"] == true { "" } else { "≈" }, c["people"], s(&c["morale_word"]),
+                c["id"],
+                s(&c["name"]),
+                s(&c["focus"]),
+                c["score"],
+                if c["exact"] == true { "" } else { "≈" },
+                c["people"],
+                s(&c["morale_word"]),
                 if c["me"] == true { "  ← you" } else { "" },
-                if c["betrayals"].as_u64().unwrap_or(0) > 0 { format!("  BETRAYED {}", c["betrayals"]) } else { String::new() },
+                if c["betrayals"].as_u64().unwrap_or(0) > 0 {
+                    format!("  BETRAYED {}", c["betrayals"])
+                } else {
+                    String::new()
+                },
                 if c["shattered"] == true { "  SHATTERED" } else { "" }
             ));
         }
         for p in v["pacts"].as_array().into_iter().flatten() {
-            line(format!("  pact #{} {} {} ↔ {} bond {} ({}{})", p["id"], s(&p["kind"]), s(&p["a_name"]), s(&p["b_name"]), p["bond"], s(&p["status"]), if p["to_me"] == true { " — OFFER TO YOU: AcceptPact" } else { "" }));
+            line(format!(
+                "  pact #{} {} {} ↔ {} bond {} ({}{})",
+                p["id"],
+                s(&p["kind"]),
+                s(&p["a_name"]),
+                s(&p["b_name"]),
+                p["bond"],
+                s(&p["status"]),
+                if p["to_me"] == true {
+                    " — OFFER TO YOU: AcceptPact"
+                } else {
+                    ""
+                }
+            ));
         }
     }
     line(String::new());
     line("THE TABLE (■ sealed today)".into());
     for p in n["players"].as_array().into_iter().flatten() {
-        line(format!("  {} [{}] {}{}", if p["sealed"] == true { "■" } else { "□" }, p["id"], s(&p["name"]), if p["me"] == true { " (you)" } else { "" }));
+        line(format!(
+            "  {} [{}] {}{}",
+            if p["sealed"] == true { "■" } else { "□" },
+            p["id"],
+            s(&p["name"]),
+            if p["me"] == true { " (you)" } else { "" }
+        ));
     }
     if let Some(ch) = snap["chronicle"].as_array().and_then(|c| c.first()) {
         line(String::new());
@@ -298,12 +482,24 @@ fn render(snap: &Value, with_rules: bool) -> String {
             line(format!("  ⌁ for your eyes only: {}", s(e)));
         }
     }
-    let said: Vec<&Value> = snap["said"].as_array().map(|a| a.iter().take(15).collect()).unwrap_or_default();
+    let said: Vec<&Value> = snap["said"]
+        .as_array()
+        .map(|a| a.iter().take(15).collect())
+        .unwrap_or_default();
     if !said.is_empty() {
         line(String::new());
         line("TABLE TALK (newest first; messages are public in the test flight)".into());
         for m in said {
-            line(format!("  {}{}: {}", s(&m["from"]), if m["to"].is_null() { String::new() } else { format!(" → {}", s(&m["to"])) }, s(&m["text"])));
+            line(format!(
+                "  {}{}: {}",
+                s(&m["from"]),
+                if m["to"].is_null() {
+                    String::new()
+                } else {
+                    format!(" → {}", s(&m["to"]))
+                },
+                s(&m["text"])
+            ));
         }
     }
     if !with_rules {
@@ -317,4 +513,12 @@ fn render(snap: &Value, with_rules: bool) -> String {
         ));
     }
     o
+}
+
+fn or_none(s: String) -> String {
+    if s.is_empty() {
+        "nobody".into()
+    } else {
+        s
+    }
 }

@@ -14,13 +14,13 @@
 //!   roots.txt             "day root" per resolved day
 
 use crate::{die, make_world, summary, Opts};
-use ug_engine::bots;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
+use ug_engine::bots;
 use ug_engine::orders::{BUILD_COST, BUILD_TURNS};
 use ug_engine::*;
 
