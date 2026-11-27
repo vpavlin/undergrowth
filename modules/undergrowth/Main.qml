@@ -308,7 +308,7 @@ Rectangle {
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
         if (k === Qt.Key_Question || k === Qt.Key_F1) { root.page = 6; e.accepted = true; return }
-        if (!v) { if (k === Qt.Key_Return || k === Qt.Key_Enter) { startWorld(); e.accepted = true } return }
+        if (!v) { if (!root.isNet && (k === Qt.Key_Return || k === Qt.Key_Enter)) { startWorld(); e.accepted = true } return }
         var up = k === Qt.Key_Up || k === Qt.Key_K, down = k === Qt.Key_Down || k === Qt.Key_J
         if (k === Qt.Key_E) { endDay(); e.accepted = true; return }
         if (k === Qt.Key_S && root.isNet) { root.sealOrders(); e.accepted = true; return }

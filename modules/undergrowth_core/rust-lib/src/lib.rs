@@ -142,12 +142,25 @@ impl Core {
             }
         }
     }
+    /// Per-world session file, kept when you leave a world so you can come back.
+    fn world_file(&self, n: &Net<Box<dyn WorldLog + Send>>) -> Option<std::path::PathBuf> {
+        let wid = n.log.age().ok()?.world_id();
+        Some(self.base().join("worlds").join(format!("{}.json", &wid[..16])))
+    }
+    fn world_state(&self, n: &Net<Box<dyn WorldLog + Send>>) -> Option<NetState> {
+        let s = std::fs::read_to_string(self.world_file(n)?).ok()?;
+        serde_json::from_str(&s).ok()
+    }
     fn save_net(&self) {
         let path = self.base().join("net.json");
         match &self.net {
             Some(n) => {
-                let _ = std::fs::create_dir_all(self.base());
-                let _ = std::fs::write(path, serde_json::to_vec(&n.state).unwrap());
+                let _ = std::fs::create_dir_all(self.base().join("worlds"));
+                let bytes = serde_json::to_vec(&n.state).unwrap();
+                if let Some(wf) = self.world_file(n) {
+                    ug_engine::net::write_private(&wf, &bytes);
+                }
+                ug_engine::net::write_private(&path, &bytes);
             }
             None => {
                 let _ = std::fs::remove_file(path);
@@ -295,6 +308,13 @@ impl UndergrowthCoreModule for Core {
         }
         match Net::open(open_source(&source), self.identity_obj(), &source) {
             Ok(mut n) => {
+                // Coming back to a world: restore its session (keys of unrevealed seals, keepers, …).
+                if let Some(saved) = self.world_state(&n) {
+                    n.state = NetState {
+                        source: source.clone(),
+                        ..saved
+                    };
+                }
                 self.attach(&mut n);
                 self.net = Some(n);
                 self.net_loaded = true;

@@ -278,6 +278,14 @@ pub fn fingerprint(public_key_hex: &str) -> String {
 }
 
 pub fn read_identity(path: &Path) -> Identity {
+    // Identity files written by older versions were world-readable: tighten them.
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        if path.exists() {
+            let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600));
+        }
+    }
     std::fs::read_to_string(path)
         .ok()
         .and_then(|s| serde_json::from_str(&s).ok())
@@ -286,9 +294,33 @@ pub fn read_identity(path: &Path) -> Identity {
             if let Some(p) = path.parent() {
                 let _ = std::fs::create_dir_all(p);
             }
-            let _ = std::fs::write(path, serde_json::to_vec(&id).unwrap());
+            write_private(path, &serde_json::to_vec(&id).unwrap());
             id
         })
+}
+
+/// Write a file only the owner can read (secret keys).
+pub fn write_private(path: &Path, bytes: &[u8]) {
+    #[cfg(unix)]
+    {
+        use std::io::Write as _;
+        use std::os::unix::fs::OpenOptionsExt;
+        let f = std::fs::OpenOptions::new()
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .mode(0o600)
+            .open(path);
+        if let Ok(mut f) = f {
+            let _ = f.write_all(bytes);
+        }
+        use std::os::unix::fs::PermissionsExt;
+        let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600));
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = std::fs::write(path, bytes);
+    }
 }
 
 // ----------------------------------------------------------------- session

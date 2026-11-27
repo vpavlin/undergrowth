@@ -326,4 +326,5 @@ orders that day were void and you lost 60 morale. Pick keepers on Diplomacy (4).
 
 **I want to start over.**
 Practice: **ABANDON PRACTICE**. Shared world: **LEAVE WORLD** (the world goes on without you
-watching; you can reopen the address later — you're still the same player).
+watching; you can reopen the address later — you're still the same player, and your session for
+that world — the key of a seal not yet revealed, your keepers — comes back with it, 0.7.1+).

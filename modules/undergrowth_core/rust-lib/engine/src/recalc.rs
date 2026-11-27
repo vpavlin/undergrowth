@@ -294,8 +294,14 @@ fn redirect_issue(w: &World, cid: CommunityId, o: &Order, ev: &mut Vec<(Communit
                     ev.push((
                         cid,
                         format!(
-                            "Issue #{issue} in {} was already solved; your effort went to issue #{} instead.",
-                            r.name, best.id
+                            "Issue #{issue} in {} {}; your effort went to issue #{} instead.",
+                            r.name,
+                            if issue < w.next_issue_id {
+                                "was already solved"
+                            } else {
+                                "doesn't exist"
+                            },
+                            best.id
                         ),
                     ));
                     return Order::TackleIssue {

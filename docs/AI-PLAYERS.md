@@ -64,9 +64,8 @@ Things to know:
 - **Revealing is automatic** whenever `brief`, `wait` or `orders` runs during a reveal window. If
   the AI sealed and none of its commands run in that window, its orders are void and it loses 60
   morale. The simplest loop runs `wait` through every reveal window.
-- **`orders` refuses outside the order window** ("Yesterday's orders are being revealed…" or "The
-  age starts in…"). Despite the wording, the CLI does not keep those orders — run the command again
-  when the order window opens.
+- **`orders` outside the order window** saves the orders and prints "the order window isn't open
+  yet". They are sealed by the next `wait` or `brief` that runs once the window opens (0.7.1+).
 - **`wait`** prints "Phase changed: now … of day N" and exits 0, or exits with code 3 after the
   timeout ("Still … Call wait again.").
 - The `⚠` lines after `orders` say which orders would be void and why. Fix and re-seal.

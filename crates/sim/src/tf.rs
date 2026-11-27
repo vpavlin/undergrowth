@@ -68,7 +68,10 @@ fn session(a: &Args) -> Net<Box<dyn WorldLog + Send>> {
 }
 
 fn save(a: &Args, net: &Net<Box<dyn WorldLog + Send>>) {
-    let _ = std::fs::write(state_path(a.need("id")), serde_json::to_vec_pretty(&net.state).unwrap());
+    ug_engine::net::write_private(
+        &state_path(a.need("id")),
+        &serde_json::to_vec_pretty(&net.state).unwrap(),
+    );
 }
 
 pub fn main(args: Vec<String>) {
@@ -154,10 +157,13 @@ pub fn main(args: Vec<String>) {
             let orders: Vec<Order> =
                 serde_json::from_str(&raw).unwrap_or_else(|e| die(&format!("orders must be a JSON array: {e}")));
             net.set_orders(orders).unwrap_or_else(|e| die(&e));
-            let day = net.commit().unwrap_or_else(|e| die(&e));
+            let sealed = net.request_seal().unwrap_or_else(|e| die(&e));
             save(&a, &net);
             let snap = net.snapshot();
-            println!("Sealed orders for day {} ({} turns). You can re-seal until the window closes; your client reveals them automatically when you next run brief/wait/orders in the reveal window.", day + 1, snap["pending_turns"]);
+            match sealed {
+                Some(day) => println!("Sealed orders for day {} ({} turns). You can re-seal until the window closes; your client reveals them automatically when you next run brief/wait/orders in the reveal window.", day + 1, snap["pending_turns"]),
+                None => println!("Orders saved ({} turns), but the order window isn't open yet. They are sealed as soon as it opens — run `tf wait` (or brief) then so your client does it.", snap["pending_turns"]),
+            }
             for m in snap["check"].as_array().into_iter().flatten() {
                 println!("  ⚠ {}", m.as_str().unwrap_or(""));
             }
@@ -167,8 +173,12 @@ pub fn main(args: Vec<String>) {
             if let Ok(Some(d)) = net.tick() {
                 println!("(revealed your orders for day {})", d + 1);
             }
+            if let Ok(Some(d)) = net.auto_seal() {
+                println!("(sealed your saved orders for day {})", d + 1);
+            }
             save(&a, &net);
-            print!("{}", render(&net.snapshot(), a.get("rules").is_some()));
+            let cfg = net.log.age().map(|a| a.config).unwrap_or_default();
+            print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg)));
         }
         "keepers" => {
             let mut net = session(&a);
@@ -242,6 +252,9 @@ pub fn main(args: Vec<String>) {
                 if let Ok(Some(d)) = net.tick() {
                     println!("(revealed your orders for day {})", d + 1);
                 }
+                if let Ok(Some(d)) = net.auto_seal() {
+                    println!("(sealed your saved orders for day {})", d + 1);
+                }
                 save(&a, &net);
                 let s = net.snapshot();
                 if s["net"]["phase"] != p0 || s["net"]["phase_day"] != d0 {
@@ -281,7 +294,7 @@ fn s(v: &Value) -> String {
 }
 
 /// Text briefing from a networked snapshot.
-fn render(snap: &Value, with_rules: bool) -> String {
+fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
     let mut o = String::new();
     let mut line = |t: String| {
         o.push_str(&t);
@@ -521,15 +534,15 @@ fn render(snap: &Value, with_rules: bool) -> String {
             ));
         }
     }
-    if !with_rules {
+    if let Some(cfg) = rules {
         line(String::new());
-        line("(rules and the order format: add --rules)".into());
+        line(crate::step::rules(cfg).replace(
+            "  • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text \"...\"",
+            "  • Seal orders: ug-sim tf orders --world URL --id FILE --orders - (JSON array on stdin). Talk: ug-sim tf say --world URL --id FILE [--to NAME[,NAME]] --text \"...\" (to several = a private group)",
+        ));
     } else {
         line(String::new());
-        line(crate::step::rules(&ug_engine::Config::default()).replace(
-            "  • Talk to others with: ug-sim say --world DIR --as YOUR_ID --to ID|all --text \"...\"",
-            "  • Seal orders: ug-sim tf orders --world URL --id FILE --orders - (JSON array on stdin). Talk: ug-sim tf say --world URL --id FILE [--to NAME] --text \"...\"",
-        ));
+        line("(rules and the order format: add --rules)".into());
     }
     o
 }

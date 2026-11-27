@@ -863,7 +863,7 @@ pub(crate) fn rules(cfg: &Config) -> String {
   {{"Maintain": {{"region": 0, "kind": "Mesh", "turns": 2}}}}   +50 health/turn; commons lose 60 health/day and go dark at 0
   {{"Campaign": {{"region": 0, "house": "Watch", "turns": 4}}}} lowers that house's grip (see "Per turn"), lowers compliance, and stops that house's grip recovering there for {rd} days; +1 trust/turn; raises Exposure
   {{"Contest": {{"region": 0, "target": 5, "turns": 4}}}}       take a rival's influence there (not while either side is protected)
-  {{"Poach": {{"target": 5, "turns": 3}}}}                      lure members away; only works if their morale < 450
+  {{"Poach": {{"target": 5, "turns": 3}}}}                      lure members away; only works if their morale < {pt}
   {{"LieLow": {{"turns": 3}}}}                                  -15 Exposure/turn (Wardens -30)
   {{"ProposePact": {{"target": 5, "kind": "Truce", "bond": 15, "days": 10}}}}   1 turn; your bond (credit) is locked now, returned if they don't accept by the end of the next day. Truce|Alliance, 3–30 days
   {{"AcceptPact": {{"pact": 3}}}}                                1 turn; locks your bond; the pact starts today
