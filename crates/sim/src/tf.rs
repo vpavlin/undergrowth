@@ -161,8 +161,8 @@ pub fn main(args: Vec<String>) {
             save(&a, &net);
             let snap = net.snapshot();
             match sealed {
-                Some(day) => println!("Sealed orders for day {} ({} turns). You can re-seal until the window closes; your client reveals them automatically when you next run brief/wait/orders in the reveal window.", day + 1, snap["pending_turns"]),
-                None => println!("Orders saved ({} turns), but the order window isn't open yet. They are sealed as soon as it opens — run `tf wait` (or brief) then so your client does it.", snap["pending_turns"]),
+                Some(day) => println!("Sealed orders for day {} ({} turn{}). You can re-seal until the window closes; your client reveals them automatically when you next run brief/wait/orders in the reveal window.", day + 1, snap["pending_turns"], if snap["pending_turns"] == 1 { "" } else { "s" }),
+                None => println!("Orders saved ({} turn{}), but the order window isn't open yet. They are sealed as soon as it opens — run `tf wait` (or brief) then so your client does it.", snap["pending_turns"], if snap["pending_turns"] == 1 { "" } else { "s" }),
             }
             for m in snap["check"].as_array().into_iter().flatten() {
                 println!("  ⚠ {}", m.as_str().unwrap_or(""));
@@ -222,14 +222,16 @@ pub fn main(args: Vec<String>) {
             let snap = net.snapshot();
             let n = &snap["net"];
             println!(
-                "{} · {} · root {} · day {} of {} · {} ({}s to next phase) · {} players, {} joining",
+                "{} · {} · root {} · day {} of {} · {} · {} players, {} joining",
                 s(&n["age"]),
                 &s(&n["world_id"])[..8.min(s(&n["world_id"]).len())],
                 &s(&snap["root"])[..12.min(s(&snap["root"]).len())],
                 n["day"],
                 n["max_days"],
-                s(&n["phase"]),
-                n["seconds_to_next_phase"],
+                match s(&n["phase"]).as_str() {
+                    "over" => "THE AGE IS OVER".to_string(),
+                    p => format!("{p} ({}s to next phase)", n["seconds_to_next_phase"]),
+                },
                 n["players"].as_array().map_or(0, |p| p.len()),
                 n["joining"]
             );
@@ -247,6 +249,10 @@ pub fn main(args: Vec<String>) {
             let start = Instant::now();
             let timeout = Duration::from_secs(a.num("timeout").unwrap_or(90));
             let first = net.snapshot();
+            if first["net"]["phase"] == "over" {
+                println!("The age is over — nothing to wait for.");
+                return;
+            }
             let (p0, d0) = (first["net"]["phase"].clone(), first["net"]["phase_day"].clone());
             loop {
                 if let Ok(Some(d)) = net.tick() {
@@ -316,13 +322,19 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
             "The age has not started: {}s to go. Join now to be there from day 1.",
             n["starts_in"]
         ),
+        "over" => format!("Day {} of {} — THE AGE IS OVER. No further orders.", n["day"], n["max_days"]),
         "reveal" => format!(
-            "Day {} — REVEAL window ({}s left). Orders for today open after it.",
-            n["phase_day"], n["seconds_to_next_phase"]
+            "Day {} of {} — REVEAL window ({}s left): day {}'s orders are being revealed; day {} orders open after it. Numbers below are as of the end of day {}.",
+            n["day"],
+            n["max_days"],
+            n["seconds_to_next_phase"],
+            n["day"],
+            n["day"].as_u64().unwrap_or(0) + 1,
+            n["day"].as_u64().unwrap_or(1).saturating_sub(1)
         ),
         _ => format!(
             "Day {} of {} — ORDER window, {}s left. You have {}sealed orders today.",
-            n["phase_day"],
+            n["day"],
             n["max_days"],
             n["seconds_to_next_phase"],
             if n["sealed_today"] == true { "" } else { "NOT " }
@@ -443,18 +455,33 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
                     i["progress"],
                     i["required"],
                     i["remaining"],
-                    if i["my_focus"] == true { " · YOUR FOCUS" } else { "" }
+                    format!(
+                        "{}{}",
+                        if i["my_focus"] == true { " · YOUR FOCUS" } else { "" },
+                        if r["present"] == false {
+                            " · no presence here: RECRUIT here first or a TackleIssue is void"
+                        } else {
+                            ""
+                        }
+                    )
                 ));
                 line(format!("        {}", s(&i["story"])));
             }
         }
         line(String::new());
-        line("COMMUNITIES (by score; ≈ = rough)".into());
+        line("COMMUNITIES (by score; ≈ = rough; (bot) = a bot community — it plays by fixed rules and can't receive messages; orders use the [id])".into());
+        let player_ids: Vec<u64> = n["players"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|p| p["id"].as_u64())
+            .collect();
         for c in v["communities"].as_array().into_iter().flatten() {
+            let bot = !player_ids.contains(&c["id"].as_u64().unwrap_or(u64::MAX));
             line(format!(
                 "  [{}] {:<22} {:<26} score {:>5} · people {}{} · morale {}{}{}{}",
                 c["id"],
-                s(&c["name"]),
+                format!("{}{}", s(&c["name"]), if bot { " (bot)" } else { "" }),
                 s(&c["focus"]),
                 c["score"],
                 if c["exact"] == true { "" } else { "≈" },

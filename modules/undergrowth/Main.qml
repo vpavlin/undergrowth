@@ -472,7 +472,8 @@ Rectangle {
                     T {
                         visible: root.isNet && !!v && !v.outcome
                         text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed")
-                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft())) : "starts in " + root.clock(root.phaseLeft())
+                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()))
+                              : root.net.phase === "over" ? "THE AGE IS OVER" : "starts in " + root.clock(root.phaseLeft())
                         color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today ? pal.green : pal.amber) : pal.violet
                         font.pixelSize: 11; font.bold: true
                     }
@@ -637,6 +638,7 @@ Rectangle {
                         T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red }
                         T {
                             text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.startLeft()) + ". Join now to be there from day 1."
+                                  : root.net.phase === "over" ? "The age is over — the archive is open."
                                   : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.phaseLeft()) + " left"
                             color: pal.cyan; font.pixelSize: 15
                         }

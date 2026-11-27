@@ -118,6 +118,14 @@ impl HttpLog {
         HttpLog {
             base: base.trim_end_matches('/').to_string(),
             agent: ureq::AgentBuilder::new()
+                // Try IPv6 addresses first, then the rest: on some meshes the name's IPv4
+                // address answers with an unrelated server (a 404 for everything).
+                .resolver(|netloc: &str| -> std::io::Result<Vec<std::net::SocketAddr>> {
+                    use std::net::ToSocketAddrs;
+                    let mut addrs: Vec<std::net::SocketAddr> = netloc.to_socket_addrs()?.collect();
+                    addrs.sort_by_key(|a| !a.is_ipv6());
+                    Ok(addrs)
+                })
                 .timeout_connect(std::time::Duration::from_secs(4))
                 .timeout(std::time::Duration::from_secs(8))
                 .build(),
@@ -1007,12 +1015,23 @@ impl<L: WorldLog> Net<L> {
         let me_key = self.identity.public_key();
         let me = self.me(&f);
         let phase = age.phase(now);
+        let over = f.world.outcome.is_some() || now >= age.end_slot();
         let (phase_name, phase_day) = match phase {
+            _ if over => ("over", age.config.max_days.saturating_sub(1)),
             None => ("waiting", 0),
             Some(Phase::Reveal { day }) => ("reveal", day),
             Some(Phase::Orders { day }) => ("orders", day),
         };
+        // The day everyone talks about (1-based): the one being ordered, or — in a reveal
+        // window — the one being revealed; the last day once the age is over.
+        let shown_day = match phase_name {
+            "over" => age.config.max_days,
+            "waiting" => 1,
+            "reveal" => phase_day.max(1),
+            _ => phase_day + 1,
+        };
         let next_change = match phase {
+            _ if over => 0,
             None => age.start_slot.saturating_sub(now),
             Some(_) => {
                 let into = (now - age.start_slot) % age.day_slots;
@@ -1241,7 +1260,7 @@ impl<L: WorldLog> Net<L> {
                 "age": age.name,
                 "world_id": wid,
                 "status": status,
-                "day": (f.world.day + 1).min(age.config.max_days),
+                "day": shown_day,
                 "max_days": age.config.max_days,
                 "outcome": f.world.outcome,
                 "phase": phase_name,
