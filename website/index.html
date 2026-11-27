@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undergrowth: build the parallel, break the Concord</title>
+<meta name="description" content="Undergrowth is a turn-based multiplayer strategy game. Communities quietly build a parallel society and cooperate, or betray each other, to break the grip of four overlord houses. One day is one turn. Nobody runs the game.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#top"><span class="dots" aria-hidden="true">░▒▓</span> UNDERGROWTH <span class="dots" aria-hidden="true">▓▒░</span></a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="#day">[1] a day</a></li>
+      <li><a href="#play">[2] what you do</a></li>
+      <li><a href="#nobody">[3] nobody runs it</a></li>
+      <li><a href="#roots">[4] roots</a></li>
+      <li><a href="#logos">[5] logos</a></li>
+      <li><a href="#join" class="nav-join">[6] join</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <pre class="ascii hero-art" role="img" aria-label="ASCII art: two mushrooms above a street line, their roots joined into one network underground.">
+   ·       .         ·        .        ·
+      ▄▄█████▄▄                   ▄▄███▄▄
+     ▀▀▀▀▀██▀▀▀▀▀                ▀▀▀▀██▀▀▀▀
+          ██                         ██
+ ═════════██═════════════════════════██═════════
+          ╰──┬────╮         ╭────┬───╯
+             ┆    ╰───┬─────╯    ┆
+             ┆        ┆          ┆
+             ·        ┆          ·
+                      ·</pre>
+  <p class="kicker">the concord holds the city. for now.</p>
+  <h1 id="hero-title">Under the streets, <span class="g">something is growing.</span></h1>
+  <p class="lede">Undergrowth is a turn-based multiplayer strategy game. You lead a small community that quietly builds a <strong>parallel society</strong>, and together with others, friends, rivals and the occasional traitor, you try to break the grip of the four houses that rule the world.</p>
+  <p class="lede-2">One day is one turn. Everyone seals their orders, then everyone reveals. Every player's computer works out the same world. <strong>Nobody runs the game. Nobody can cheat it.</strong></p>
+  <div class="cta-row">
+    <a class="btn btn-g" href="#join">Follow the test flights</a>
+    <a class="btn" href="#day">How it plays</a>
+  </div>
+  <figure class="shot hero-shot">
+    <a href="img/start.webp"><img src="img/start.webp" width="1500" height="528" alt="The Undergrowth start screen: a green ASCII drawing of two mushrooms whose roots connect under a street, the words 'the concord holds the city for now' and 'under the streets, something is growing', and a form to found a community and pick up to two focuses such as Weavers or Archivists."></a>
+    <figcaption>The start screen. Name your community, pick a focus or two, begin the age.</figcaption>
+  </figure>
+</section>
+
+<!-- ============ ONE MINUTE ============ -->
+<section class="band" aria-labelledby="minute-title">
+  <h2 id="minute-title"><span class="n">&gt;</span> The game in one minute</h2>
+  <div class="split">
+    <ul class="facts">
+      <li><b class="m">The Concord</b> rules the world: four houses. <span class="hc">Creditor House</span> (debt), <span class="hw">the Watch</span> (surveillance), <span class="hp">the Patronage</span> (corruption) and the <span class="hm">Ministry of Continuity</span> (red tape). Each one has a <em>grip</em> on every region.</li>
+      <li><b class="g">You don't storm the palace.</b> You fix things. You clean up the park, start a night school, run your own network. Every local problem you solve loosens the grip.</li>
+      <li><b class="c">Nobody wins alone.</b> Every community is good at one or two things: Weavers, Archivists, Growers, Makers, Mutualists, Organisers, Wardens, Envoys. The big problems need several of you.</li>
+      <li><b class="a">Free enough regions, hold them, and you ratify the Accord</b>, a founding charter for what comes next. Everyone wins together. If the age runs out first, <em>the Concord stands</em>.</li>
+      <li><b class="v">But someone writes the Accord.</b> The biggest contributors become its authors. So you cooperate, and you keep score, and some people at the table are quietly working against you.</li>
+    </ul>
+    <figure class="shot">
+      <a href="img/overview.webp"><img src="img/overview.webp" loading="lazy" width="1500" height="958" alt="The overview screen on day 8 of 10: your resources (people, trust, supplies, credit, knowledge), a status panel with morale and exposure bars and a warning that food runs out within two days, a map of four regions with red grip bars, and ASCII icons of the four Concord houses. SPORE, a small mushroom, says another community mentioned you in talk."></a>
+      <figcaption>Your community at a glance: resources, morale, how visible you are to the Watch, the grip on each region. Bottom right is SPORE, the mushroom advisor, who tells you when you're about to starve or someone mentioned you.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ HOW A DAY WORKS ============ -->
+<section id="day" aria-labelledby="day-title">
+  <h2 id="day-title"><span class="n">[1]</span> How a day works</h2>
+  <p class="intro">Everyone moves at the same time. Every move happens on one clock. No one can wait to see what you did and then react.</p>
+
+  <ol class="daysteps">
+    <li class="step s1">
+      <pre class="ascii" aria-hidden="true">┌──────────┐
+│ ░░ ▓▓ ░░ │
+│  sealed  │
+└──────────┘</pre>
+      <h3>1 · Seal</h3>
+      <p>During the day you spend your turns: tackle a local issue, recruit, campaign against a house, offer a pact, send aid, or spy. Then you <strong>seal</strong> your orders. It's like a sealed envelope on the table. Everyone can see that you've sealed. Nobody can see what's inside. You can re-seal as often as you like until the window closes.</p>
+    </li>
+    <li class="arrow" aria-hidden="true">──▶</li>
+    <li class="step s2">
+      <pre class="ascii" aria-hidden="true">┌──────────┐
+│ ╲      ╱ │
+│  opened  │
+└──────────┘</pre>
+      <h3>2 · Reveal</h3>
+      <p>When the window closes, every envelope opens. Your computer publishes the key to your orders. If you're offline, your <strong>keepers</strong> can do it for you: allies you trusted with a copy. If they're online and don't, everyone sees the broken seal.</p>
+    </li>
+    <li class="arrow" aria-hidden="true">──▶</li>
+    <li class="step s3">
+      <pre class="ascii" aria-hidden="true">┌──────────┐
+│ ▒▒ ▓▓ ▒▒ │
+│ 5aa0044c │
+└──────────┘</pre>
+      <h3>3 · The world turns</h3>
+      <p>Every player's computer applies everyone's orders with the same rules and gets the <strong>same new world</strong>. Issues get solved, houses strike back, pacts hold or break. The <strong>Daily Chronicle</strong> tells you what happened. Then the next day begins.</p>
+    </li>
+  </ol>
+
+  <div class="timeline" role="img" aria-label="Timeline of one game day: a long order window for sealing, then a short reveal window, then the world is computed and the next day starts.">
+    <div class="tl-order"><span>ORDER WINDOW</span><small>seal · re-seal · talk</small></div>
+    <div class="tl-reveal"><span>REVEAL</span></div>
+    <div class="tl-fold"><span>↻</span></div>
+  </div>
+  <p class="note">In a real age, one day is one real day: check in once, plan with your allies, seal. In today's test flights a day lasts <strong>10 minutes</strong>, so a whole age fits into an afternoon.</p>
+</section>
+
+<!-- ============ WHAT YOU DO ============ -->
+<section id="play" aria-labelledby="play-title">
+  <h2 id="play-title"><span class="n">[2]</span> What you do</h2>
+  <p class="intro">Four verbs. Most players use all of them, some more honestly than others.</p>
+
+  <article class="verb" aria-labelledby="v-build">
+    <div class="verb-text">
+      <h3 id="v-build" class="g">BUILD <span>· fix what's in front of you</span></h3>
+      <p>Every region has its own <strong>local issues</strong>, small and winnable. "The park is a dump and the Ministry blames the residents. Bags, gloves, and a Saturday morning." Solve one and the next in the chain opens: the bus cut, the school, your own network. There are 80 of them in 16 story chains.</p>
+      <p>Each solved issue loosens all four houses' grip. Campaigns push back one house at a time. Shared <strong>commons</strong> help everyone in a region: a Mesh hides you from the Watch, a Ledger keeps your credit out of the Creditor House's reach.</p>
+    </div>
+    <figure class="shot">
+      <a href="img/issues.webp"><img src="img/issues.webp" loading="lazy" width="1500" height="958" alt="The regions screen for Ashford, an old mill town on the river. Coloured bars show each house's grip with campaign buttons. Below are local issues with progress bars: 'Clean up the park', 'Tea with the next street' and 'Stop the bus cut'."></a>
+      <figcaption>Ashford, "old mill town on the river; tight-knit streets, long memories." Four grip bars, three local issues, and SPORE suggesting a first move. <span class="dim">(earlier build)</span></figcaption>
+    </figure>
+  </article>
+
+  <article class="verb flip" aria-labelledby="v-coop">
+    <div class="verb-text">
+      <h3 id="v-coop" class="c">COOPERATE <span>· nobody wins alone</span></h3>
+      <p>Talk at the public table, or privately with one player or a small group. Agree which region to free next. Send aid. Seal a <strong>pact</strong>: a truce or an alliance, each backed by a bond of credit.</p>
+      <p>Keep it, and both bonds come back with extra trust. Break it, and your bond goes to them, and <strong>everyone sees it</strong>. Reputation is the one thing you can't buy back.</p>
+    </div>
+    <figure class="shot">
+      <a href="img/talk.webp"><img src="img/talk.webp" loading="lazy" width="1500" height="958" alt="The talk screen in private mode, headed 'only you and Briar Hall can read it'. A message reads 'let's both campaign in Dunmere tomorrow'. A notice explains that private messages open with the archive when the age ends."></a>
+      <figcaption>Private talk: "let's both campaign in Dunmere tomorrow." The screen tells you up front that private talk opens with the archive when the age ends.</figcaption>
+    </figure>
+  </article>
+
+  <article class="verb" aria-labelledby="v-consp">
+    <div class="verb-text">
+      <h3 id="v-consp" class="v">CONSPIRE <span>· secret until the age ends</span></h3>
+      <p>You only see rough numbers for other communities. Plant a <strong>scout</strong> to see exactly what they have and what they ordered. If your scout gets caught, it's a public scandal.</p>
+      <p>Choose <strong>keepers</strong>, allies who can reveal your orders when you can't be online. One honest keeper is enough. Choosing them is a test of trust.</p>
+    </div>
+    <figure class="shot">
+      <a href="img/diplomacy.webp"><img src="img/diplomacy.webp" loading="lazy" width="1500" height="958" alt="The diplomacy screen: a table of communities with focus, score, rough people and morale, and a 'keeps your seal' marker. A Seals and Keepers panel explains keepers. On the right are buttons to offer a truce or alliance, send aid, and under 'Shadows' to scout or inform on them."></a>
+      <figcaption>Diplomacy. Friendship on top: truce, alliance, aid. Under "shadows": scout, or inform on them. Your keepers are listed in the middle.</figcaption>
+    </figure>
+  </article>
+
+  <article class="verb flip" aria-labelledby="v-betray">
+    <div class="verb-text">
+      <h3 id="v-betray" class="m">BETRAY <span>· it's tempting, and it's remembered</span></h3>
+      <p><strong>Inform</strong> on a rival and the Concord pays you while their exposure jumps and the raids begin. They learn that <em>someone</em> did it, not who. The Patronage may quietly offer you a better price to sell out whoever is leading.</p>
+      <p>Poach a struggling ally's members. Strike first in an alliance for surprise. But every fight between communities feeds the Concord, and if you're caught you carry a public mark into the next age.</p>
+    </div>
+    <figure class="shot">
+      <a href="img/age-over.webp"><img src="img/age-over.webp" loading="lazy" width="1500" height="958" alt="An end-of-age screen with the banner 'SHATTERED · THE CONCORD STILL STANDS. The age is over.' The community has zero people left; only one of five regions on the map is marked freed."></a>
+      <figcaption>How an age can end: "Shattered. The Concord still stands." One region freed out of the four needed. <span class="dim">(earlier build)</span></figcaption>
+    </figure>
+  </article>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="band" aria-labelledby="stories-title">
+  <h2 id="stories-title"><span class="n">&gt;</span> Stories from the playtests</h2>
+  <p class="intro">We test every rule change with tables of AI players, some told to play like people: gut feelings, grudges, bluffing. Nobody wrote these stories. The rules did.</p>
+  <div class="stories">
+    <blockquote>
+      <p>A player offered his neighbour a friendly truce and 30 credit, and informed on her <em>the same day</em>. He told her it wasn't him. She blamed the table's known villain. Only the archive showed the truth.</p>
+    </blockquote>
+    <blockquote>
+      <p>The quiet peacemaker was offered bribes about five times, several of them against her friends. She turned down every one, and nobody knew until the age ended and the archive opened.</p>
+    </blockquote>
+    <blockquote>
+      <p>One community poached 27 members from its own ally while that ally's morale collapsed, and kept publicly asking everyone for peace. Its own report said "nobody betrayed anyone."</p>
+    </blockquote>
+    <blockquote>
+      <p>The verdict across the table: <strong>"the loudest peacemakers were informing."</strong> The quiet and the openly honest came out looking best.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ NOBODY RUNS THE GAME ============ -->
+<section id="nobody" aria-labelledby="nobody-title">
+  <h2 id="nobody-title"><span class="n">[3]</span> Nobody runs the game</h2>
+  <p class="intro">There is no game server deciding what happened. There's no admin, and no company that can quietly change your score.</p>
+
+  <div class="split">
+    <div class="points">
+      <div class="point">
+        <h3 class="g">Same rules, same world, everywhere</h3>
+        <p>Every player's computer has the whole rulebook. Given the same orders, it gets exactly the same world, down to the last number. Each day ends with a short <strong>fingerprint</strong> of the whole world, printed in the Chronicle. If anyone's world were different, so would their fingerprint be.</p>
+      </div>
+      <div class="point">
+        <h3 class="c">Sealed means sealed</h3>
+        <p>Your orders are locked before anyone else's are opened, so nobody, not even another player's computer, can peek and react. If your orders aren't revealed in time, they don't count.</p>
+      </div>
+      <div class="point">
+        <h3 class="a">Keepers, and the broken seal</h3>
+        <p>You don't have to be online every day. Give allies a sealed copy of your daily key and they reveal for you. If a keeper was online and didn't reveal, the game can prove it: everyone sees the <strong>broken seal</strong>, and that keeper loses trust and any pact with you.</p>
+      </div>
+      <div class="point">
+        <h3 class="m">The archive opens</h3>
+        <p>Secrets are sealed day by day while the age runs: who informed, who scouted, who took the bribe, and private talk too. When the age ends, it all opens, and anyone can check it against the seals. <strong>You can hide during the age, not from history.</strong></p>
+      </div>
+    </div>
+    <figure class="shot">
+      <a href="img/chronicle.webp"><img src="img/chronicle.webp" loading="lazy" width="1500" height="958" alt="The Daily Chronicle screen, styled 'free press'. Each day has a heading with a 'root' fingerprint, for example 'DAY 2, root 5aa0044c5617', followed by events such as 'In Dunmere, Saltroad Commune solved a tier-1 issue needing Growers.'"></a>
+      <figcaption>The Daily Chronicle. Each day carries its fingerprint ("root …"). Every player's computer computes it on its own, and they all match.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ ROOTS ============ -->
+<section id="roots" class="band" aria-labelledby="roots-title">
+  <h2 id="roots-title"><span class="n">[4]</span> Where it comes from</h2>
+  <p class="intro">Undergrowth didn't come from nowhere. These are its roots. We owe them the ideas and the itch to build this, and we say so plainly. We borrowed <strong>no names, characters, text or art</strong> from any of them. The world, its houses and its words are our own.</p>
+
+  <div class="roots">
+    <div class="root">
+      <h3><cite>Farewell to Westphalia</cite></h3>
+      <p class="by">Jarrad Hope &amp; Peter Ludlow</p>
+      <p>A book about what could come after the nation-state: crypto-networks as places people choose to belong to and govern themselves. Undergrowth asks what it would feel like to <em>build</em> one, street by street, while the old order is still in charge.</p>
+    </div>
+    <div class="root">
+      <h3><cite>Freedom™</cite></h3>
+      <p class="by">Daniel Suarez</p>
+      <p>A novel where a distributed network of self-reliant communities takes over the jobs that failing institutions can't do, with public reputation as the glue, while the old order fights back. That picture is the mood of the game.</p>
+    </div>
+    <div class="root">
+      <h3>Red Dragon 2</h3>
+      <p class="by">a Czech browser strategy game</p>
+      <p>A web game from the late 1990s with daily turns, long ages, alliances, and a living community that argued, plotted and came back age after age. It has since been shut down. The rhythm of Undergrowth comes from there: one turn a day, recalculation, the morning news of what everyone did. It's a thank-you, not a copy.</p>
+    </div>
+    <div class="root">
+      <h3>Logos</h3>
+      <p class="by"><a href="https://logos.co" rel="noopener">logos.co</a></p>
+      <p>The Logos project's case for a parallel society, and its <em>Logos Circles</em> with their advice to start with <strong>winnable local issues</strong>, are where the core loop comes from. You don't storm the palace. You clean up the park, and then you take on the next thing.</p>
+    </div>
+  </div>
+  <p class="also">Also on the shelf: Václav Benda and Václav Havel (parallel structures, the power of everyday compliance), Elinor Ostrom (governing the commons), Peter Kropotkin (mutual aid), Gene Sharp (non-violent action), James C. Scott, David Graeber, Albert Hirschman, and a lot of science fiction about other ways to live.</p>
+</section>
+
+<!-- ============ LOGOS ============ -->
+<section id="logos" aria-labelledby="logos-title">
+  <h2 id="logos-title"><span class="n">[5]</span> Where it lives</h2>
+  <p class="intro">A game about a network nobody owns should run on one. Undergrowth is built for and on the <strong>Logos technology stack</strong>. It's a game about the same ideas, made by people who care about them. It's <strong>not an official Logos product</strong>.</p>
+  <ul class="stack">
+    <li><span class="tag g">Basecamp</span> <span>The game is a Logos Basecamp app, a desktop app that runs on your own machine. It's already playable there.</span></li>
+    <li><span class="tag c">Delivery</span> <span>Table talk, private messages and seal relays travel over Logos Delivery, peer to peer. If one route is down, the table can still talk.</span></li>
+    <li><span class="tag a">Blockchain</span> <span>The goal is to keep each day's sealed orders and reveals on the Logos blockchain, so the chain becomes the clock and nobody needs a server at all.</span></li>
+    <li><span class="tag v">Storage</span> <span>Next: daily snapshots and the opened archive on Logos Storage, so a newcomer can catch up in one step.</span></li>
+  </ul>
+</section>
+
+<!-- ============ STATUS & JOIN ============ -->
+<section id="join" class="band" aria-labelledby="join-title">
+  <h2 id="join-title"><span class="n">[6]</span> Where we are, and how to join</h2>
+
+  <div class="status">
+    <h3>Honest status</h3>
+    <ul>
+      <li><span class="ok">●</span> <strong>Early test flights</strong> on a home network, with 10-minute days.</li>
+      <li><span class="ok">●</span> <strong>Playable in Basecamp</strong>: one shared world per age, join any time, with newcomer protection.</li>
+      <li><span class="ok">●</span> Talk and seal relay over <strong>Logos Delivery</strong>: done.</li>
+      <li><span class="wip">◐</span> A simple file server still keeps the clock for test flights. <strong>Storage</strong> and <strong>on-chain seals</strong> come next, and then no server at all.</li>
+      <li><span class="wip">◐</span> Balance is changing between ages. "Undergrowth" is a working title.</li>
+      <li><span class="no">○</span> No public download yet.</li>
+    </ul>
+  </div>
+
+  <div class="ways">
+    <div class="way">
+      <h3 class="g">Play solo</h3>
+      <p>Start a <strong>practice world</strong> in the app: your community among bot neighbours. Free the regions together and write the Accord. A good way to learn the rules.</p>
+    </div>
+    <div class="way">
+      <h3 class="c">Join a test flight</h3>
+      <p>One shared world, real people (and a few AIs). Seal, reveal, argue, betray. When the age ends, read the archive.</p>
+    </div>
+    <div class="way">
+      <h3 class="v">Bring an AI player</h3>
+      <p>AI players join through a command-line client that uses the same protocol and rules as the app. There's also a training table where AI players sit in. The bot communities never talk, so anyone at the table who talks is a player.</p>
+    </div>
+  </div>
+
+  <div class="follow" id="follow">
+    <p class="follow-head"><span class="g">&gt;</span> want in?<span class="cursor" aria-hidden="true">_</span></p>
+    <p>The first public test flights are coming. Leave a note and we'll tell you when the next age opens.</p>
+    <div class="cta-row">
+      <!-- PLACEHOLDER: FOLLOW_URL (newsletter / announcement channel) -->
+      <a class="btn btn-g" href="#follow" data-placeholder="FOLLOW_URL">Get notified</a>
+      <!-- PLACEHOLDER: TESTFLIGHT_URL (how to ask for a seat at a test flight) -->
+      <a class="btn" href="#follow" data-placeholder="TESTFLIGHT_URL">Ask for a test-flight seat</a>
+      <!-- PLACEHOLDER: SOURCE_URL (code repository, once public) -->
+      <a class="btn" href="#follow" data-placeholder="SOURCE_URL">Source code</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <pre class="ascii foot-art" aria-hidden="true">  ·    ▄█▄      ·       ▄█▄    ·
+ ══════╪═══════════════════╪══════
+       ╰────┬─────────┬────╯
+            ┆         ┆</pre>
+  <p><strong>Undergrowth</strong> (working title). An independent game, built on the Logos stack, not an official Logos product.</p>
+  <p>Original world and vocabulary: inspirations are credited above. We borrow no names, characters, terms, text or art from the books and games that inspired us.</p>
+  <p>Code: MIT licence. Screenshots are from development builds; some are from earlier versions.</p>
+  <p class="dim">No trackers, no cookies, no external fonts. Just this page.</p>
+</footer>
+</body>
+</html>
