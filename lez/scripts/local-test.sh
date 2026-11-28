@@ -24,13 +24,14 @@ PROG=$($WB program-loader deploy --elf $BIN --header hdr --segments s1 s2 s3 s4 
 echo "program $PROG"
 WORLD=$(echo -n "undergrowth lez test $(date +%s)" | sha256sum | cut -c1-64); START=$(( ($(date +%s) + 60) * 1000 ))
 rcpt() { curl -s -X POST $SEQUENCER_URL -H 'Content-Type: application/json' -d "{\"jsonrpc\":\"2.0\",\"method\":\"getTransactionReceipt\",\"params\":[\"$1\"],\"id\":1}"; }
-send() { tx=$($WB program call --program $PROG --message-hex "$1" --to player:sign --actor pda:0x$WORLD | grep -o 'hash is [0-9a-f]*' | head -1 | cut -d' ' -f3); echo "$2 → $(rcpt $tx)"; }
+T="$WORLD $START 120000 30000 5"; SEED=$($MSG seed $T)
+send() { tx=$($WB program call --program $PROG --message-hex "$1" --to player:sign --actor pda:0x$SEED | grep -o 'hash is [0-9a-f]*' | head -1 | cut -d' ' -f3); echo "$2 → $(rcpt $tx)"; }
 echo '{"entry":"a signed game entry goes here"}' > $W/entry.json
-send "$($MSG create-age $WORLD $START 120000 30000 5)" "create age"
-send "$($MSG publish $WORLD commit 0 $W/entry.json)" "seal before its window (refused)"
+send "$($MSG create-age $T)" "create age"
+send "$($MSG publish $T commit 0 $W/entry.json)" "seal before its window (refused)"
 until [ "$(date +%s)000" -gt $((START + 33000)) ]; do sleep 2; done
-send "$($MSG publish $WORLD commit 0 $W/entry.json)" "seal in its window"
-send "$($MSG publish $WORLD reveal 0 $W/entry.json)" "reveal too early (refused)"
+send "$($MSG publish $T commit 0 $W/entry.json)" "seal in its window"
+send "$($MSG publish $T reveal 0 $W/entry.json)" "reveal too early (refused)"
 until [ "$(date +%s)000" -gt $((START + 123000)) ]; do sleep 2; done
-send "$($MSG publish $WORLD reveal 0 $W/entry.json)" "reveal in its window"
-send "$($MSG publish $WORLD commit 0 $W/entry.json)" "seal after its window (refused)"
+send "$($MSG publish $T reveal 0 $W/entry.json)" "reveal in its window"
+send "$($MSG publish $T commit 0 $W/entry.json)" "seal after its window (refused)"

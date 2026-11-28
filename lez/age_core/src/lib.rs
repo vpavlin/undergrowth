@@ -45,8 +45,8 @@ pub enum Kind {
 pub enum Message {
     /// To your own actor: create the age account (once per world id).
     CreateAge { timing: Timing },
-    /// To your own actor: publish a signed game entry into the age `world`.
-    Publish { world: [u8; 32], kind: Kind, day: u32, entry: Vec<u8> },
+    /// To your own actor: publish a signed game entry into the age with this timing.
+    Publish { timing: Timing, kind: Kind, day: u32, entry: Vec<u8> },
     /// Internal, to the age account.
     InitAge { timing: Timing },
     /// Internal, to the age account. `by` is the publishing account (the forwarding actor).
@@ -65,12 +65,18 @@ pub struct EntryEvent {
 /// Largest entry accepted (a seal with five keeper copies is ~2 KB).
 pub const MAX_ENTRY: usize = 16 * 1024;
 
-pub fn age_seed(world: &[u8; 32]) -> PdaSeed {
-    PdaSeed::new(*world)
+/// The age account's seed binds the world id **and** its timing: sha256(world ‖ borsh(timing)).
+/// Nobody can squat a world id with other timing — that would be a different account, which
+/// clients (who know the age config) never look at.
+pub fn age_seed(timing: &Timing) -> PdaSeed {
+    let mut h = Sha256::new();
+    h.update(timing.world);
+    h.update(borsh::to_vec(timing).expect("timing serialises"));
+    PdaSeed::new(h.finalize().into())
 }
 
-pub fn age_account_id(program: AccountId, world: &[u8; 32]) -> AccountId {
-    AccountId::for_public_pda(&program, &age_seed(world))
+pub fn age_account_id(program: AccountId, timing: &Timing) -> AccountId {
+    AccountId::for_public_pda(&program, &age_seed(timing))
 }
 
 /// The selector of an entry event: the first 8 bytes of sha256("undergrowth::Entry").
@@ -82,20 +88,21 @@ pub fn entry_selector() -> [u8; 8] {
 }
 
 impl Timing {
-    fn end_ms(&self) -> u64 {
-        self.start_ms + self.days as u64 * self.day_ms + self.reveal_ms
-    }
-
-    /// [from, to) in ms for an entry of `kind` for `day`; None if the day is out of range.
+    /// [from, to) in ms for an entry of `kind` for `day`; None if the day is out of range or
+    /// the timing is nonsensical (all arithmetic checked — hostile timing can't wrap).
     pub fn window(&self, kind: Kind, day: u32) -> Option<(Option<u64>, u64)> {
         if self.day_ms == 0 || self.reveal_ms >= self.day_ms {
             return None;
         }
-        let day_start = |d: u32| self.start_ms + d as u64 * self.day_ms;
+        let day_start = |d: u32| self.day_ms.checked_mul(d as u64)?.checked_add(self.start_ms);
+        let end = day_start(self.days)?.checked_add(self.reveal_ms)?;
         match kind {
-            Kind::Any => Some((None, self.end_ms())),
-            Kind::Commit if day < self.days => Some((Some(day_start(day) + self.reveal_ms), day_start(day + 1))),
-            Kind::Reveal if day < self.days => Some((Some(day_start(day + 1)), day_start(day + 1) + self.reveal_ms)),
+            Kind::Any => Some((None, end)),
+            Kind::Commit if day < self.days => Some((Some(day_start(day)?.checked_add(self.reveal_ms)?), day_start(day + 1)?)),
+            Kind::Reveal if day < self.days => {
+                let from = day_start(day + 1)?;
+                Some((Some(from), from.checked_add(self.reveal_ms)?))
+            }
             _ => None,
         }
     }
@@ -114,15 +121,15 @@ pub fn handle(input: &ReceiveInput, msg: Message) -> Response {
             assert!(input.is_authorized(), "sign with the account you send from");
             assert!(timing.window(Kind::Any, 0).is_some(), "bad timing");
             Response::keep_state().send(
-                SyncMessage::new(Actor::new(age_account_id(program, &timing.world), program), &Message::InitAge { timing })
-                    .with_pda_seeds(vec![age_seed(&timing.world)]),
+                SyncMessage::new(Actor::new(age_account_id(program, &timing), program), &Message::InitAge { timing })
+                    .with_pda_seeds(vec![age_seed(&timing)]),
             )
         }
-        Message::Publish { world, kind, day, entry } => {
+        Message::Publish { timing, kind, day, entry } => {
             assert!(input.is_authorized(), "sign with the account you send from");
             assert!(entry.len() <= MAX_ENTRY, "entry too large");
             Response::keep_state().send(SyncMessage::new(
-                Actor::new(age_account_id(program, &world), program),
+                Actor::new(age_account_id(program, &timing), program),
                 &Message::PublishAt { kind, day, entry, by: id32(me) },
             ))
         }
@@ -130,12 +137,13 @@ pub fn handle(input: &ReceiveInput, msg: Message) -> Response {
         Message::InitAge { timing } => {
             assert!(input.from_own_program(), "internal message");
             assert!(input.pre_state.is_empty(), "this age already exists");
-            assert_eq!(me, age_account_id(program, &timing.world), "wrong age account");
+            assert_eq!(me, age_account_id(program, &timing), "wrong age account");
             Response::set_state(borsh::to_vec(&timing).expect("timing serialises"))
         }
         Message::PublishAt { kind, day, entry, by } => {
             assert!(input.from_own_program(), "internal message");
             let timing = Timing::try_from_slice(&input.pre_state).expect("no such age");
+            assert_eq!(me, age_account_id(program, &timing), "wrong age account");
             let (from, to) = timing.window(kind, day).expect("no such day");
             let event = ProgramEvent {
                 selector: entry_selector(),
@@ -167,6 +175,11 @@ mod tests {
         assert_eq!(t.window(Kind::Commit, 30), None);
         assert_eq!(t.window(Kind::Any, 5), Some((None, 1_000_000 + 30 * 600_000 + 120_000)));
         assert_eq!(Timing { reveal_ms: 600_000, ..t }.window(Kind::Any, 0), None);
+        // Hostile timing can't wrap.
+        assert_eq!(Timing { start_ms: u64::MAX - 5, ..t }.window(Kind::Commit, 3), None);
+        assert_eq!(Timing { day_ms: u64::MAX / 2, ..t }.window(Kind::Reveal, 9), None);
+        // Another timing for the same world is another account (no squatting).
+        assert_ne!(age_account_id(PROGRAM, &t), age_account_id(PROGRAM, &Timing { start_ms: 5, ..t }));
     }
 
     const PROGRAM: AccountId = AccountId::new([9; 32]);
@@ -186,7 +199,7 @@ mod tests {
     #[test]
     fn create_publish_and_refuse() {
         let t = timing();
-        let age = age_account_id(PROGRAM, &t.world);
+        let age = age_account_id(PROGRAM, &t);
         // A user creates the age through their own (authorized) actor; it forwards with the seed.
         let r = handle(&input(USER, None, true, vec![]), Message::CreateAge { timing: t });
         assert_eq!(r.sync_messages.len(), 1);
@@ -199,7 +212,7 @@ mod tests {
         assert!(std::panic::catch_unwind(|| handle(&input(age, None, false, vec![]), Message::InitAge { timing: t })).is_err());
         // Publishing: unsigned is refused; signed is forwarded; the age account sets the window
         // and emits the entry.
-        let publish = Message::Publish { world: t.world, kind: Kind::Commit, day: 2, entry: b"sealed".to_vec() };
+        let publish = Message::Publish { timing: t, kind: Kind::Commit, day: 2, entry: b"sealed".to_vec() };
         assert!(std::panic::catch_unwind(|| handle(&input(USER, None, false, vec![]), publish.clone())).is_err());
         assert_eq!(handle(&input(USER, None, true, vec![]), publish).sync_messages.len(), 1);
         let at = Message::PublishAt { kind: Kind::Commit, day: 2, entry: b"sealed".to_vec(), by: [3; 32] };
@@ -218,7 +231,7 @@ mod tests {
 
     #[test]
     fn messages_round_trip() {
-        let m = Message::Publish { world: [1; 32], kind: Kind::Reveal, day: 3, entry: b"{}".to_vec() };
+        let m = Message::Publish { timing: timing(), kind: Kind::Reveal, day: 3, entry: b"{}".to_vec() };
         assert_eq!(Message::try_from_slice(&borsh::to_vec(&m).unwrap()).unwrap(), m);
         assert_eq!(entry_selector(), entry_selector());
     }
