@@ -1,6 +1,6 @@
 # ADR-0029: The age program on LEZ — the chain as clock and ordered log
 
-- **Status:** Proposed (program written and host-tested; local-chain test in progress)
+- **Status:** Proposed (program deployed and tested on a local v0.4 chain: windows enforced; event reads pending)
 - **Date:** 2026-11-27
 - **Refines:** ADR-0018 §1–3, ADR-0023 (test flights on a file server), ADR-0026 (bearers)
 
