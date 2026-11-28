@@ -930,6 +930,21 @@ impl<L: WorldLog> Net<L> {
         let me = self
             .me(&f)
             .ok_or("You are not playing yet — join first (you enter at the next day).")?;
+        // An issue id that is open in a *different* region than the order names is a mistake
+        // (the engine would redirect the turns to an issue in the named region): refuse it here.
+        for o in &orders {
+            if let Order::TackleIssue { region, issue, .. } = *o {
+                let named_has = f.world.regions.get(region as usize).is_some_and(|r| r.issues.iter().any(|i| i.id == issue));
+                if let Some(other) = f.world.regions.iter().find(|r| r.issues.iter().any(|i| i.id == issue)) {
+                    if !named_has {
+                        return Err(format!(
+                            "Issue #{issue} is in {} (region {}), not in region {region}. Fix the region in your TackleIssue order.",
+                            other.name, other.id
+                        ));
+                    }
+                }
+            }
+        }
         let turns = f.world.communities[&me].turns;
         let total: i64 = orders.iter().map(|o| o.turn_cost()).sum();
         if total > turns {

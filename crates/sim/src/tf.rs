@@ -477,6 +477,11 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
         s(&n["status"]),
         &s(&snap["root"])[..12.min(s(&snap["root"]).len())]
     ));
+    // The same warnings and tips Basecamp shows (food, morale, shatter risk, protection…).
+    for a in snap["advice"].as_array().into_iter().flatten() {
+        let mark = if a["level"] == "warn" { "⚠" } else { "·" };
+        line(format!("{mark} {}", s(&a["text"])));
+    }
     let v = &snap["view"];
     if v.is_null() {
         line(if s(&n["status"]) == "joining" {

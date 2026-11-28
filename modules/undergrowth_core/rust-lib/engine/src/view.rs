@@ -271,8 +271,33 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
         return Vec::new();
     };
     let cfg = &w.config;
-    if c.shattered || w.outcome.is_some() {
+    if w.outcome.is_some() {
         return Vec::new();
+    }
+    if c.shattered {
+        return vec![json!({"level": "warn", "text": "Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals."})];
+    }
+    // Influence is the life bar: at zero everywhere the community shatters, whatever its people.
+    let best = w
+        .regions
+        .iter()
+        .map(|r| (r.influence_of(me), r))
+        .max_by_key(|(v, r)| (*v, std::cmp::Reverse(r.id)));
+    if c.is_protected(w.day) {
+        let left = c.protected_until.saturating_sub(w.day);
+        if left <= 3 {
+            out.push((0, "warn", format!(
+                "Your newcomer protection ends in {left} day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold at least one region strongly (RECRUIT there); spreading thin is how communities die."
+            )));
+        }
+    } else if let Some((v, r)) = best {
+        if v < 60 {
+            let rivals = r.influence.iter().filter(|(&k, &x)| k != me && x > v).count();
+            out.push((0, "warn", format!(
+                "SHATTER RISK: your strongest presence is {v} influence in {} ({rivals} communities there are stronger). If you lose it everywhere, your community shatters for the rest of the age. RECRUIT in {} now, and consider a pact with your neighbours.",
+                r.name, r.name
+            )));
+        }
     }
     let spent: i64 = pending.iter().map(|o| o.turn_cost()).sum();
     let upkeep = (c.res.people / cfg.upkeep_divisor.max(1)).max(1);

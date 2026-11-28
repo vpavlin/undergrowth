@@ -191,3 +191,23 @@ fn table_scaling_cuts_deeper_for_small_tables_and_short_ages() {
     assert!(table(6, 6, 60, true) > table(12, 6, 60, true));
     assert_eq!(table(200, 12, 60, true), 850);
 }
+
+#[test]
+fn warnings_for_protection_ending_shatter_risk_and_shattered() {
+    let text = |w: &World| -> String {
+        ug_engine::view::advise(w, 0, &[], 6).iter().map(|a| a["text"].as_str().unwrap_or("").to_string()).collect::<Vec<_>>().join("\n")
+    };
+    let mut w = world();
+    let until = w.communities[&0].protected_until;
+    w.day = until.saturating_sub(2);
+    assert!(text(&w).contains("protection ends in 2 day"), "{}", text(&w));
+    w.day = until + 1;
+    for r in w.regions.iter_mut() {
+        if let Some(v) = r.influence.get_mut(&0) {
+            *v = 30;
+        }
+    }
+    assert!(text(&w).contains("SHATTER RISK"), "{}", text(&w));
+    w.communities.get_mut(&0).unwrap().shattered = true;
+    assert!(text(&w).contains("SHATTERED"), "{}", text(&w));
+}
