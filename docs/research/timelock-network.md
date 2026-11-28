@@ -72,3 +72,25 @@ relay** on Logos Delivery, live on the VPS; the own-committee beacon comes later
 - Relay source: jimmy-crib `~/drand-relay` (not public yet). Coming: a Basecamp module
   (`drand_core` + small view, released on GitHub) that verifies rounds itself and may offer other
   modules a `verify(round, sig)` call.
+
+## drand_core module (jimmy-crib/vpavlin, 2026-11-28)
+- github.com/vpavlin/drand-relay, module `drand_core` (core), release v0.2.0 (lgx for linux-amd64,
+  linux-arm64, darwin-arm64); flake: `drand_core.url = "github:vpavlin/drand-relay/v0.2.0?dir=core"`
+  (commit 75211e43c09f4f9f54df12e40e5496494c1a82de); needs blst + openssl; add to metadata deps.
+- API (strings in, JSON string out): `verify(round, sigHex)`, `getRound(round)` (verified; fetches
+  missed rounds over HTTP from api.drand.sh & mirrors), `snapshot()`, `roundAt(unixSecs)` →
+  `relayedRound` (the round to seal to, N % 3 == 0), `roundTime(round)`, `seal(text, round)` →
+  armored age/tlock ciphertext (standard drand tlock, quicknet; interoperable with tlock-rs),
+  `open(ciphertext)` → plaintext / `{locked}` / `{pending}`, `forgetSealed(id)`, `fetchLatest()`;
+  events `roundReceived`, `stateChanged` (handle asynchronously).
+- Shares the Delivery node (create-or-adopt): auto-starts ~1 s after load — if it starts first, its
+  default config wins over ours (entryNodes). Start loam_core early, or ask for an auto-start switch.
+- Keeps the last 600 rounds in memory; no store backfill yet (HTTP instead; safe since verified).
+
+### Plan for Undergrowth (rules-5, new ages only)
+- A commit may carry `tl`: the day's one-time key timelocked to the relayed round at the start of
+  the reveal window. Any client that can open it posts an ordinary `Reveal{owner}` (ADR-0025: anyone
+  may reveal). **The fold needs no drand**: it only checks that the revealed key opens the commit.
+- So drand is only a liveness route (like keepers and reveal services), never a correctness
+  dependency; if drand stalls, the owner, keepers and services still reveal.
+- New field ⇒ new rules version (old clients re-serialising the body would fail the signature).
