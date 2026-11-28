@@ -396,7 +396,8 @@ Every day, after the Concord acts:
 - **Eating:** members eat **people / 3** supplies.
   - Not enough: you lose (shortfall / 2 + 1) members to the diaspora, supplies drop to 0, and
     morale falls by 60.
-  - Fed: morale +15 per day, up to 800.
+  - Fed: morale +15 per day, up to 800. (Gather, finished issues and aid you receive can raise
+    it further, to 1000.)
 - **Morale collapse:** below 250 morale, 5% of your members (at least 1) leave each day.
 - Other morale changes: +30 per issue you help solve; +20 when aided; +40 per Gather turn;
   −30 per raid; −20 when someone contests you successfully; −60 if you sealed orders but they
