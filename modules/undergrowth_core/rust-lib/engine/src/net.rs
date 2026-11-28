@@ -1679,7 +1679,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         "Oak & Wire",
         "Free Kitchen",
     ];
-    let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(NPCS.len() as u64) as usize;
+    let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(200) as usize;
     let n_regions = spec["regions"].as_u64().unwrap_or(6).clamp(3, REGIONS.len() as u64) as usize;
     let day_secs = spec["day_secs"].as_u64().unwrap_or(86_400).max(30);
     let reveal_secs = spec["reveal_secs"]
@@ -1700,7 +1700,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
         npcs: (0..n_npcs)
             .map(|i| NpcInfo {
-                name: NPCS[i].into(),
+                name: NPCS.get(i).map(|n| n.to_string()).unwrap_or_else(|| format!("Commune {}", i + 1)),
                 focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
             })
             .collect(),

@@ -3,7 +3,7 @@
 //!
 //!   ug-sim tf key     --id FILE
 //!   ug-sim tf join    --world URL --id FILE --name NAME --focus Growers,Envoys
-//!   ug-sim tf brief   --world URL --id FILE [--rules]   (also reveals yesterday's orders when due)
+//!   ug-sim tf brief   --world URL --id FILE [--rules] [--all]   (also reveals yesterday's orders when due)
 //!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
@@ -219,7 +219,7 @@ pub fn main(args: Vec<String>) {
             }
             save(&a, &net);
             let cfg = net.log.age().map(|a| a.config).unwrap_or_default();
-            print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg)));
+            print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg), a.get("all").is_some()));
         }
         "keepers" => {
             let mut net = session(&a);
@@ -431,7 +431,8 @@ fn s(v: &Value) -> String {
 }
 
 /// Text briefing from a networked snapshot.
-fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
+/// `all`: list every community and chronicle line (otherwise big tables are trimmed).
+fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String {
     let mut o = String::new();
     let mut line = |t: String| {
         o.push_str(&t);
@@ -607,8 +608,21 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
             .flatten()
             .filter_map(|p| p["id"].as_u64())
             .collect();
-        for c in v["communities"].as_array().into_iter().flatten() {
+        let mut hidden = 0;
+        for (rank, c) in v["communities"].as_array().into_iter().flatten().enumerate() {
             let bot = !player_ids.contains(&c["id"].as_u64().unwrap_or(u64::MAX));
+            // Big tables: the top 15, every player, you, those you see exactly (allies, scouts),
+            // and anyone with a betrayal mark; the rest are bots summed up below.
+            let keep = all
+                || rank < 15
+                || !bot
+                || c["me"] == true
+                || c["exact"] == true
+                || c["betrayals"].as_u64().unwrap_or(0) > 0;
+            if !keep {
+                hidden += 1;
+                continue;
+            }
             line(format!(
                 "  [{}] {:<22} {:<26} score {:>5} · people {}{} · morale {}{}{}{}",
                 c["id"],
@@ -626,6 +640,9 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
                 },
                 if c["shattered"] == true { "  SHATTERED" } else { "" }
             ));
+        }
+        if hidden > 0 {
+            line(format!("  … and {hidden} more bot communities (tf brief --all lists them)"));
         }
         for p in v["pacts"].as_array().into_iter().flatten() {
             line(format!(
@@ -658,8 +675,19 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>) -> String {
     if let Some(ch) = snap["chronicle"].as_array().and_then(|c| c.first()) {
         line(String::new());
         line(format!("YESTERDAY'S CHRONICLE (day {})", ch["day"]));
-        for e in ch["events"].as_array().into_iter().flatten() {
-            line(format!("  • {}", s(e)));
+        let events: Vec<&Value> = ch["events"].as_array().into_iter().flatten().collect();
+        let me = s(&v["me"]["name"]);
+        let cap = if all { usize::MAX } else { 30 };
+        let mut shown = 0;
+        for e in &events {
+            // Past the cap, keep only lines that mention you.
+            if shown < cap || (!me.is_empty() && s(e).contains(&me)) {
+                line(format!("  • {}", s(e)));
+                shown += 1;
+            }
+        }
+        if shown < events.len() {
+            line(format!("  … {} more events (tf brief --all)", events.len() - shown));
         }
         for e in ch["private"].as_array().into_iter().flatten() {
             line(format!("  ⌁ for your eyes only: {}", s(e)));
