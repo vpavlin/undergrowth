@@ -582,7 +582,7 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
             ));
             for i in r["issues"].as_array().into_iter().flatten() {
                 line(format!(
-                    "    issue #{} \"{}\" ({} {}/{}) needs {} · {}/{} ({} to go){}",
+                    "    issue #{} \"{}\" ({} {}/{}) needs {} · {}/{} ({} to go) · worth ~{} score shared{}{}",
                     i["id"],
                     s(&i["title"]),
                     s(&i["chain"]),
@@ -592,6 +592,16 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
                     i["progress"],
                     i["required"],
                     i["remaining"],
+                    i["grip_cut"].as_i64().unwrap_or(0) * 4,
+                    {
+                        let cs: Vec<String> = i["contributors"]
+                            .as_array()
+                            .into_iter()
+                            .flatten()
+                            .map(|c| format!("{}{} {}", s(&c["name"]), if c["me"] == true { " (you)" } else { "" }, c["value"]))
+                            .collect();
+                        if cs.is_empty() { String::new() } else { format!(" · working on it: {}", cs.join(", ")) }
+                    },
                     format!(
                         "{}{}",
                         if i["my_focus"] == true { " · YOUR FOCUS" } else { "" },

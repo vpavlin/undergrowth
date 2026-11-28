@@ -362,6 +362,22 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
     if distinct.len() > 1 {
         out.push((3, "tip", format!("You're splitting turns across {} issues. An issue only cuts the Concord's grip when it's FINISHED — put them into one and finish it sooner.", distinct.len())));
     }
+    // An issue others have nearly finished may be done before your turns land: they'd be
+    // redirected to another issue in the region (and your share of this one would be small).
+    for o in pending {
+        if let Order::TackleIssue { region, issue, .. } = *o {
+            if let Some(i) = w.regions.get(region as usize).and_then(|r| r.issues.iter().find(|i| i.id == issue)) {
+                let others: i64 = i.contributions.iter().filter(|(&k, _)| k != me).map(|(_, v)| v).sum();
+                let mine = i.contributions.get(&me).copied().unwrap_or(0);
+                let left = i.required - i.progress;
+                if others > 0 && left * 4 <= i.required {
+                    out.push((3, "tip", format!(
+                        "Issue #{issue} is nearly done ({left} to go) and others have done most of it — it may be finished before your turns land (they'd go to another issue here), and your share of its score would be small (you {mine}, others {others})."
+                    )));
+                }
+            }
+        }
+    }
     for o in pending {
         if let Order::TackleIssue { region, issue, .. } = *o {
             if let Some(i) = w

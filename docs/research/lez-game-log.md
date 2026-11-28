@@ -63,3 +63,18 @@ age's commit–reveal log on LEZ (ADR-0018). Summarised; file/line references ar
   types like `Actor`, `PdaSeed` out of message types.
 - A local v0.4 chain needs the Bedrock node built at LEZ's pinned logos-blockchain rev (native
   cargo build works; recipe in the e2e script).
+
+## Which LEZ version to target (laptop/SPEL, 2026-11-28 evening)
+- **Target v0.4 now.** No public testnet is reachable on any version (testnet.lez.logos.co down
+  since 2026-11-27, presumably moving to v0.4; it ran v0.3.1 before). LEZ v0.4 line still moving
+  (v0.4.0 2026-11-27, v0.4.0-rc5 2026-11-28).
+- Basecamp lez_core: released versions (v0.5.1, v0.4.3) speak v0.3.x; main (371831f) pins LEZ
+  v0.4.0-rc5, unreleased; PR #76 (signatures on public sends) still open → build lez_core from main
+  + #76 until a v0.4 release exists.
+- v0.3.1 could enforce windows too (PlanOutput `with_timestamp_validity_window`), but a v0.3.1 port
+  would be throwaway; v0.3→v0.4 is an entry-point/account-model rewrite, logic carries over.
+- Judging entries by block timestamp client-side is as sound as on-chain windows (same sequencer
+  clock): use finalized blocks only, order by (block_id, tx_index), apply `Timing::window`. Keep the
+  on-chain window on v0.4 anyway. Trust assumption either way: an honest sequencer clock.
+- Plan: keep the v0.4 program; run a local v0.4.0 stack (needs a CPU with BMI2/ADX — not proteus)
+  until the testnet returns.

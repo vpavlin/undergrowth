@@ -354,6 +354,11 @@ Score measures contribution to the cause:
 - +30 per commons pledge;
 - aid given (value/15, Envoys value/8).
 
+**Nothing else scores.** Produce, Trade, Gather, Recruit, Lie low, Maintain, Contest, Poach,
+Scout and Inform earn no score themselves — they keep you fed, present and safe so that your
+issues, campaigns, pledges and aid can. A tier-*t* issue is worth roughly 4 × 16 × *t* score (×
+the table scale), shared by everyone who worked on it in proportion to their progress.
+
 ### 12.2 Winning the age
 
 - A region is **freed** when its average grip (of the four houses) is **below 350**.
