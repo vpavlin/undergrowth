@@ -150,8 +150,8 @@ fn parse() -> (String, Opts) {
     if o.regions == 0 || o.regions > REGION_NAMES.len() {
         die(&format!("--regions must be 1..={}", REGION_NAMES.len()));
     }
-    if o.communities == 0 || o.communities > COMMUNITY_NAMES.len() {
-        die(&format!("--communities must be 1..={}", COMMUNITY_NAMES.len()));
+    if o.communities == 0 || o.communities > 1000 {
+        die("--communities must be 1..=1000");
     }
     (mode, o)
 }
@@ -182,7 +182,7 @@ fn make_world(o: &Opts, seed: u64) -> World {
     let regions = REGION_NAMES[..o.regions].iter().map(|s| s.to_string()).collect();
     let specs = (0..o.communities)
         .map(|i| CommunitySpec {
-            name: COMMUNITY_NAMES[i].into(),
+            name: COMMUNITY_NAMES.get(i).map(|n| n.to_string()).unwrap_or_else(|| format!("Commune {}", i + 1)),
             focus: vec![Focus::ALL[i % 8], Focus::ALL[(i * 3 + 1) % 8]],
             home: (i % o.regions) as RegionId,
         })

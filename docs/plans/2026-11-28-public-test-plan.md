@@ -84,3 +84,14 @@ Jimmy's other findings (my take in brackets):
 - Exposure 550 and zero raids in 30 days — "a threat that never lands teaches players to ignore
   it". [Balance; goes with option 1.]
 - Also: the archive opened correctly at the end — private talk is readable by everyone now.
+
+### Large tables (simulated 2026-11-28, 12 regions, 20 runs each)
+| communities | 30-day age | 60-day age |
+|---|---|---|
+| 50 | 5% | 80% |
+| 100 | 75% | 90% |
+| 200 | 100% (won by day ~14) | 100% (day ~14) |
+
+The Concord is too strong for small tables and far too weak for big ones — it should scale with
+communities per region (option 1 above), which these numbers make necessary, not optional.
+(`ug-sim batch --communities` now goes up to 1000.)
