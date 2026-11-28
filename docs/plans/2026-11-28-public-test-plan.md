@@ -23,8 +23,12 @@ Goal: next week, people elsewhere in the world install Undergrowth and play one 
   Works, but clunkier and no updates through Basecamp.
 
 ### 2. The world log (pick one)
-- **(a) LEZ** — the goal (ADR-0018): seals and reveals on chain, the chain is the clock. Status:
-  the age program is written and host-tested (`lez/`), the local chain is being built tonight. The
+- **(a) LEZ** — the goal (ADR-0018): seals and reveals on chain, the chain is the clock. Status
+  (2026-11-28 04:00): **the age program runs on a local v0.4 chain and the chain enforces the
+  windows** — seals/reveals in their windows accepted (~250k/~212k units at local base fees),
+  early/late ones refused (`docs/research/lez-local-test-2026-11-28.md`). Still open: reading
+  entries back as events (needs Bedrock finality; this CPU can't run the node — SPEL is checking
+  on its machine), and the client side (submit via `lez_core`, read via the indexer). The
   public LEZ testnet wasn't answering on 2026-11-27 (moving to v0.4). Needs: a reachable v0.4
   testnet, funded player accounts (you have a faucet idea), and the client side (submit through
   `lez_core`, read events back). Realistic for next week only if the testnet is up in time.
