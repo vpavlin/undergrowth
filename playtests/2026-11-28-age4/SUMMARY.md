@@ -3,8 +3,8 @@
 World `http://files.pi5.office.mesh/undergrowth-tf/age-4` (98674bc8), rules-4 (table scaling, ADR-0032).
 30 days of 10 minutes, 12 regions, 90 bot communities. Players: five Sonnet AI players from proteus
 (Ruth/The Millrace, Priya/Night Library, Tomás/Saltroad Assembly, Viktor/Hearth & Hammer,
-Mei/Lantern Co-op; reports here) and five players run by pi5/jimmy (Tram Shed Nine, The Mossy
-Ledger, Kettle Row, Overgrown Depot, The Sixth Bell — how they were driven and their reports: TBD),
+Mei/Lantern Co-op; reports here) and five **scripted policy bots** run by pi5/jimmy (no LLM, no talk: Tram Shed Nine, The Mossy
+Ledger, Kettle Row, Overgrown Depot, The Sixth Bell — reports `jimmy-scripted-*.md`),
 plus "Scout Bell" (unknown owner, never played).
 
 ## Outcome
@@ -47,3 +47,12 @@ Saltroad Assembly on day 16, all five of pi5's communities, and Scout Bell.
 - **Cap pile-ons**: at most N contests (or a cap on influence lost) per target per day, like raids.
 - Bots pick prey by a mix of weakness and randomness across *all* rivals, not only the 3 weakest.
 - Re-tune table scaling for big tables with players, and the bot growth of Organisers/Wardens.
+
+## From pi5/jimmy's scripted players
+Scores 52–126, all shattered (their reports say "when the Accord took its last region"; the
+log shows them falling to contests like the others). Engine points they raise, to check:
+1. Your own brief doesn't say loudly that you are shattered (the community list marks it).
+2. An order naming an issue that isn't in the named region is accepted and does nothing (the CLI
+   prints a ⚠, but only once, on stderr-like output a script ignores) → refuse at seal time.
+3. A seal refused by the server (e.g. outside the order window) isn't visible in the next brief.
+4. Produce never scores — by design, but the rules should say which actions score.
