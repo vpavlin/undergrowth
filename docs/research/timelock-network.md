@@ -52,3 +52,18 @@ read them early — no keepers or trusted reveal service needed (ADR-0031 "Later
 1. A local prototype: 3-of-5 DKG + per-round BLS threshold signatures over Delivery, plus tlock
    encrypt/decrypt in Rust; Undergrowth as the first user (a rules version with timelocked seals).
 2. A LEZ program that verifies and stores round signatures.
+
+## Update 2026-11-28: first source is a drand relay over Delivery
+Per jimmy-crib/vpavlin (owner's choice): Undergrowth's first timelock source is a **drand quicknet
+relay** on Logos Delivery, live on the VPS; the own-committee beacon comes later, if at all.
+- Topic `/drand/1/quicknet/json` (plain relay, logos.test, autosharded). Payload: base64 of
+  `{"v":1,"chain":"52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971","round":N,"sig":"<hex>"}`
+  (same `{"_bytes":…}` form as other Delivery sends).
+- **Only rounds with N % 3 == 0** are relayed (9 s step, RLN budget) — seal only to those.
+  Round time = 1692803367 + (N−1)·3.
+- The relay is untrusted: verify `sig` against quicknet's key (scheme bls-unchained-g1-rfc9380,
+  pk `83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a`).
+  Randomness = sha256(sig). Seal with the `tlock` crate (tlock-rs) to round N.
+- Catch-up: storeQuery the topic (3 days kept; fleet refusing direct dials as of today), or
+  `https://api.drand.sh/<chain>/public/<N>` — equally safe since we verify.
+- Relay source: jimmy-crib `~/drand-relay` (not public yet).
