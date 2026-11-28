@@ -150,7 +150,9 @@ impl Core {
                     age.start_slot.saturating_sub(3600),
                 )));
             }
-            if std::env::var("UNDERGROWTH_NO_STORAGE").is_err() {
+            // Day bundles on Storage (ADR-0028) are a backup nobody reads while the world server
+            // is up, and cost an upload a day: off unless UNDERGROWTH_STORAGE=1 (owner, 2026-11-28).
+            if std::env::var("UNDERGROWTH_STORAGE").is_ok_and(|v| v == "1") {
                 n.log.shelf = Some(Box::new(storage::StorageShelf::new(self.base().join("bundles"))));
             }
         }

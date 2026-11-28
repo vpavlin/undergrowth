@@ -102,3 +102,8 @@ for ~40% Accord wins. 60-day ages, bots: 3/3 → 20%, 6/6 → 46%, 12/6 → 44%,
 50/12 → 15%, 100/12 → 35%, 200/12 → 64% (before: 0% … 95%). Weak spot: 50 communities in
 12 regions over 30 days. Old ages unchanged. A networked run of 120 CLI players against the
 invite-gated `ug-hub` worked (joins 0.4 s, seals 1.5 s, reveals 2.5 s per cold CLI call).
+
+## Owner, 2026-11-28 evening
+- **Public things wait until the logos.test bootstrap fleet is back**: public server, DNS,
+  VPS setup, publishing 0.7.5.
+- Storage off by default in 0.7.5. No contest caps for now (ADR-0033 deferred).

@@ -39,3 +39,5 @@ the manifest-without-data bug, dropped events), so it must never be on the play 
 - Until LEZ, slots in a bundle are only as trustworthy as the hub that stamped them and the players
   who announce the same CID.
 - On Basecamp 0.3 the host owns the Storage node; we adopt it, never reconfigure it.
+- 2026-11-28: off by default from 0.7.5 (`UNDERGROWTH_STORAGE=1` enables it) until catch-up is
+  tested live — while the world server is up nothing reads the bundles.

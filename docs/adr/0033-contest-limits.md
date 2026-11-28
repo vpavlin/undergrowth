@@ -1,6 +1,7 @@
 # ADR-0033: Limits on Contests (no pile-ons)
 
-- **Status:** Proposed — options implemented, off by default; the owner decides whether new ages use them
+- **Status:** Deferred (owner, 2026-11-28: "let's not cap it now… real life is probably like that").
+  The options stay in the engine, off; reconsider after playtests with the new warnings.
 - **Date:** 2026-11-28
 - **Context from:** playtest age 4 (`playtests/2026-11-28-age4/SUMMARY.md`)
 
