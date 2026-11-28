@@ -92,6 +92,14 @@ pub struct Config {
     /// reference ÷ `max_days`, so a short age needs as many issues per day as a long one. 0 = off.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub table_days: i64,
+    /// Most successful Contests (pushes) against one community per day; later ones that day are
+    /// fended off. 0 = no cap (older ages).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub contest_cap: i64,
+    /// Most of the target's influence in the region one successful Contest can take (percent).
+    /// 0 = no limit (older ages): one push can take everything.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub contest_take_pct: i64,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -144,6 +152,8 @@ impl Default for Config {
             fear_threshold: 400,
             table_density_pm: 0,
             table_days: 0,
+            contest_cap: 0,
+            contest_take_pct: 0,
         }
     }
 }

@@ -36,3 +36,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0030](0030-succession-of-ages.md) | Succession of ages; catalogues on Storage | Proposed |
 | [0031](0031-reveal-services.md) | Reveal services (trusted keeper) | Accepted |
 | [0032](0032-table-scale.md) | Scale grip cuts to the table (rules-4) | Accepted |
+| [0033](0033-contest-limits.md) | Limits on Contests (no pile-ons) | Proposed |

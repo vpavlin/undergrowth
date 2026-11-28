@@ -812,6 +812,8 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
     // Communities rally when besieged: every earlier attack today on the same
     // target in the same region makes the next one harder.
     let mut sieges: BTreeMap<(usize, CommunityId), i64> = BTreeMap::new();
+    // Successful pushes against each community today (for `contest_cap`).
+    let mut pushed: BTreeMap<CommunityId, i64> = BTreeMap::new();
 
     for (cid, o) in each(orders) {
         match *o {
@@ -846,8 +848,17 @@ fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>)
                     *prior += 1;
                 }
                 let (an, tn, rn) = (name(w, cid), name(w, target), w.regions[ri].name.clone());
-                if att > def {
-                    let moved = ((att - def) * 2).min(def_inf);
+                let capped = w.config.contest_cap > 0 && pushed.get(&target).copied().unwrap_or(0) >= w.config.contest_cap;
+                if capped {
+                    ev.push(format!("{an} tried to push {tn} out of {rn}, but {tn} had already been pushed today and held firm."));
+                } else if att > def {
+                    *pushed.entry(target).or_insert(0) += 1;
+                    let most = if w.config.contest_take_pct > 0 {
+                        (def_inf * w.config.contest_take_pct / 100).max(1)
+                    } else {
+                        def_inf
+                    };
+                    let moved = ((att - def) * 2).min(most);
                     *infl_delta.entry((ri, target)).or_insert(0) -= moved;
                     *infl_delta.entry((ri, cid)).or_insert(0) += moved;
                     w.communities.get_mut(&target).unwrap().morale -= 20;
