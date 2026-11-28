@@ -27,6 +27,16 @@ pub trait WorldLog {
     fn set_invite(&self, _code: Option<String>) {}
 }
 
+/// A timelock source (ADR-0034), e.g. the drand_core module: seal text to a future round,
+/// open it once the round is out. Only used to post reveals — the fold never needs it.
+pub trait Timelock: Send {
+    /// The round to seal to so that it opens at (or just after) `unix_secs`.
+    fn round_for(&self, unix_secs: u64) -> Result<u64, String>;
+    fn seal(&self, text: &str, round: u64) -> Result<String, String>;
+    /// Some(plaintext) once the round is out; None while it's locked or being fetched.
+    fn open(&self, ciphertext: &str) -> Result<Option<String>, String>;
+}
+
 /// Header carrying an invite code to a gated hub (`ug-hub`).
 pub const INVITE_HEADER: &str = "X-Undergrowth-Invite";
 
@@ -477,6 +487,8 @@ pub struct Net<L: WorldLog> {
     /// the network is read by `refresh` (the background poll), when a phase boundary
     /// passes, and right after we write.
     seen: Mutex<Option<Seen>>,
+    /// rules-5: where timelocked seals come from and open (ADR-0034). None: not used.
+    pub timelock: Option<Box<dyn Timelock>>,
 }
 
 struct Seen {
@@ -787,6 +799,7 @@ impl<L: WorldLog> Net<L> {
             identity,
             fold_cache: Mutex::new(None),
             seen: Mutex::new(None),
+            timelock: None,
         })
     }
 
@@ -1020,6 +1033,15 @@ impl<L: WorldLog> Net<L> {
         } else {
             Vec::new()
         };
+        // rules-5 (ADR-0034): also timelock the key to the drand round at the start of the
+        // reveal window, so any online client can reveal after it — and nobody before.
+        let tl = match &self.timelock {
+            Some(t) if age.rules_level() >= 5 => t
+                .round_for(age.day_start(day + 1))
+                .and_then(|round| t.seal(&hex::encode(key), round))
+                .ok(),
+            _ => None,
+        };
         let e = self.sign(
             &age,
             Body::Commit {
@@ -1027,6 +1049,7 @@ impl<L: WorldLog> Net<L> {
                 cipher,
                 digest,
                 keepers,
+                tl,
             },
         );
         // Keep the key first: if the hub is unreachable a peer may still relay the seal,
@@ -1270,6 +1293,9 @@ impl<L: WorldLog> Net<L> {
         if age.rules_level() >= 2 {
             self.keep_seals(&age, &log, target)?;
         }
+        if age.rules_level() >= 5 && self.timelock.is_some() {
+            let _ = self.reveal_timelocked(&age, &log, target, now);
+        }
         let Some(key) = self.state.keys.get(&target).cloned() else {
             return Ok(None);
         };
@@ -1341,6 +1367,50 @@ impl<L: WorldLog> Net<L> {
                 None => Body::Unopenable { owner, day },
             };
             self.post(&self.sign(age, body))?;
+            posted += 1;
+        }
+        Ok(posted)
+    }
+
+    /// rules-5 (ADR-0034): reveal other players' timelocked seals of `day` that nobody has
+    /// revealed yet. Each client waits a third of the reveal window plus a stagger derived from
+    /// (its key, the owner), so owners and keepers go first and few duplicates appear.
+    pub fn reveal_timelocked(&mut self, age: &AgeConfig, log: &[Logged], day: u32, now: u64) -> Result<usize, String> {
+        let Some(t) = self.timelock.as_ref() else { return Ok(0) };
+        let wid = age.world_id();
+        let me = self.identity.public_key();
+        let start = age.day_start(day + 1);
+        let third = (age.reveal_slots / 3).max(1);
+        let mut last: BTreeMap<String, (String, String, String)> = BTreeMap::new();
+        for l in log {
+            if let Body::Commit { day: d, cipher, digest, tl: Some(tl), .. } = &l.entry.body {
+                if *d == day && age.phase(l.slot) == Some(Phase::Orders { day }) && verify(&wid, &l.entry) {
+                    last.insert(l.entry.key.clone(), (cipher.clone(), digest.clone(), tl.clone()));
+                }
+            }
+        }
+        let mut posted = 0;
+        for (owner, (cipher, digest, tl)) in last {
+            if owner == me {
+                continue;
+            }
+            let stagger = u64::from_str_radix(&hex::encode(sha2::Sha256::digest(format!("{me}{owner}").as_bytes()))[..8], 16).unwrap_or(0) % third;
+            if now < start + third + stagger {
+                continue;
+            }
+            let opened = log.iter().any(|l| {
+                matches!(&l.entry.body, Body::Reveal { day: d, key, owner: o }
+                    if *d == day && o.as_deref().unwrap_or(&l.entry.key) == owner && open_orders(&cipher, &digest, key).is_some())
+            });
+            if opened {
+                continue;
+            }
+            let Ok(Some(key)) = t.open(&tl) else { continue };
+            let key = key.trim().to_string();
+            if open_orders(&cipher, &digest, &key).is_none() {
+                continue;
+            }
+            self.post(&self.sign(age, Body::Reveal { day, key, owner: Some(owner) }))?;
             posted += 1;
         }
         Ok(posted)
@@ -1786,6 +1856,7 @@ pub fn wards_commits(age: &AgeConfig, log: &[Logged], day: u32, keeper: &str) ->
             cipher,
             digest,
             keepers,
+            ..
         } = &l.entry.body
         {
             if *d == day && age.phase(l.slot) == Some(Phase::Orders { day }) && verify(&wid, &l.entry) {
@@ -1912,6 +1983,60 @@ mod tests {
         }
     }
 
+    /// A stand-in timelock: "TL<round>:<text>", opens once the shared clock passes the round.
+    struct FakeTimelock(Arc<AtomicU64>);
+    impl Timelock for FakeTimelock {
+        fn round_for(&self, unix_secs: u64) -> Result<u64, String> {
+            Ok(unix_secs)
+        }
+        fn seal(&self, text: &str, round: u64) -> Result<String, String> {
+            Ok(format!("TL{round}:{text}"))
+        }
+        fn open(&self, ct: &str) -> Result<Option<String>, String> {
+            let (round, text) = ct.trim_start_matches("TL").split_once(':').ok_or("bad")?;
+            Ok((self.0.load(Ordering::SeqCst) >= round.parse::<u64>().unwrap()).then(|| text.to_string()))
+        }
+    }
+
+    #[test]
+    fn timelocked_seals_are_revealed_by_others_when_the_owner_is_gone() {
+        let dir = std::env::temp_dir().join(format!("ug-net-tl-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 12, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        assert!(age.rules_level() >= 5);
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mk = |id: Identity| {
+            let mut n = Net::open(TestLog { dir: dir.clone(), clock: clock.clone() }, id, "x").unwrap();
+            n.timelock = Some(Box::new(FakeTimelock(clock.clone())));
+            n
+        };
+        let (mut pa, mut pb) = (mk(Identity::new()), mk(Identity::new()));
+        pa.join("Alpha", vec![Focus::Growers]).unwrap();
+        pb.join("Beta", vec![Focus::Weavers]).unwrap();
+        clock.store(1015, Ordering::SeqCst);
+        pa.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
+        pa.commit().unwrap();
+        // Alpha goes offline. Early in the reveal window Beta waits (owner and keepers first) …
+        clock.store(1061, Ordering::SeqCst);
+        pb.tick().unwrap();
+        let reveals = |n: &Net<TestLog>| n.known_log().unwrap().iter().filter(|l| matches!(l.entry.body, Body::Reveal { .. })).count();
+        assert_eq!(reveals(&pb), 0);
+        // … then opens Alpha's timelocked key and reveals for them.
+        clock.store(1069, Ordering::SeqCst);
+        pb.tick().unwrap();
+        assert_eq!(reveals(&pb), 1);
+        clock.store(1073, Ordering::SeqCst);
+        let s = pb.snapshot();
+        assert_eq!(s["net"]["rejected"], 0);
+        assert!(s["chronicle"].to_string().contains("Alpha") || s["view"]["day"] == 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn players_join_seal_reveal_and_agree() {
         let dir = std::env::temp_dir().join(format!("ug-net2-{}", std::process::id()));
@@ -2021,7 +2146,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 4);
+        assert_eq!(age.rules_level(), 5);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

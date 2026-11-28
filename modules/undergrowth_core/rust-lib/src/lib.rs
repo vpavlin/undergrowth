@@ -85,6 +85,7 @@ pub trait UndergrowthCoreModuleEvents {
 
 include!(concat!(env!("CARGO_MANIFEST_DIR"), "/generated/provider_gen.rs"));
 
+mod drand;
 mod loam;
 mod storage;
 
@@ -156,6 +157,8 @@ impl Core {
                     age.start_slot.saturating_sub(3600),
                 )));
             }
+            // rules-5: timelocked seals through drand_core (ADR-0034); harmless for older ages.
+            n.timelock = drand::timelock();
             // Day bundles on Storage (ADR-0028) are a backup nobody reads while the world server
             // is up, and cost an upload a day: off unless UNDERGROWTH_STORAGE=1 (owner, 2026-11-28).
             if std::env::var("UNDERGROWTH_STORAGE").is_ok_and(|v| v == "1") {

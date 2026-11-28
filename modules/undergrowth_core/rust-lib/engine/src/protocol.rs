@@ -32,13 +32,14 @@ pub struct NpcInfo {
 /// rules-2 (ADR-0025): keepers, broken seals, distinct issue needs per region.
 /// rules-3 (ADR-0026): per-age encryption keys, private groups, talk opened with the archive.
 /// rules-4 (ADR-0032): grip cuts scale with communities per region and the age's length.
-pub const RULES_VERSION: &str = "rules-4";
+/// rules-5 (ADR-0034): commits may carry a drand-timelocked copy of the key (`tl`).
+pub const RULES_VERSION: &str = "rules-5";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 4;
+pub const SUPPORTED_RULES: u32 = 5;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -190,6 +191,10 @@ pub enum Body {
         /// rules-2: copies of the one-time key for the author's keepers.
         #[serde(default, skip_serializing_if = "Vec::is_empty")]
         keepers: Vec<KeeperCopy>,
+        /// rules-5: the one-time key (hex), timelocked to the drand round at the start of the
+        /// reveal window (armored tlock/age). Anyone can open it then and reveal (ADR-0034).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        tl: Option<String>,
     },
     /// The one-time key for `day`'s commit — of the author, or of `owner`
     /// when a keeper reveals on their behalf (rules-2).
@@ -700,6 +705,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                     cipher,
                     digest,
                     keepers,
+                    ..
                 },
                 Some(Phase::Orders { day: d }),
             ) if *day == d => {
@@ -1073,6 +1079,7 @@ mod tests {
                     cipher,
                     digest,
                     keepers: vec![],
+                    tl: None,
                 },
                 s,
             ),
@@ -1268,6 +1275,7 @@ mod tests {
                 cipher,
                 digest,
                 keepers: vec![copy],
+                tl: None,
             },
             106,
         )
@@ -1408,6 +1416,7 @@ mod tests {
                 cipher,
                 digest,
                 keepers: vec![copy],
+                tl: None,
             },
             106,
         ));
@@ -1475,6 +1484,7 @@ mod tests {
                 cipher,
                 digest,
                 keepers: vec![copy],
+                tl: None,
             },
             146,
         ));
@@ -1540,6 +1550,7 @@ mod tests {
                 cipher: cipher.clone(),
                 digest: digest.clone(),
                 keepers: vec![me],
+                tl: None,
             },
             106,
         ));
@@ -1555,6 +1566,7 @@ mod tests {
                 cipher,
                 digest,
                 keepers: vec![dup.clone(), dup],
+                tl: None,
             },
             107,
         ));
@@ -1577,6 +1589,7 @@ mod tests {
             cipher: "aa".into(),
             digest: "bb".into(),
             keepers: vec![],
+            tl: None,
         };
         assert_eq!(
             serde_json::to_string(&c).unwrap(),
