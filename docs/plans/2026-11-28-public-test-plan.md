@@ -49,3 +49,34 @@ Goal: next week, people elsewhere in the world install Undergrowth and play one 
 - **Storage**: day bundles + store catch-up are built and committed (not released yet — waiting for
   the fleet to retest catch-up live). Two Basecamps independently stored identical day bundles
   (same CIDs) and announced them.
+
+## Age 3 results and balance — decisions for you
+Age 3 ended with the Concord holding: **no region was freed** (final average grips: Ashford 717,
+Brinemouth 433, Coldwater 443 — Creditor at 10 there, the other houses 550–635 —, Dunmere 738,
+Eastvale 823, Fernhollow 601; a region needs < 350). Jimmy's report:
+`playtests/2026-11-28-jimmy/report-age3.md`.
+
+**Why** (bot-only simulations, `ug-sim batch`, 60 runs each, 6 regions, Accord share 650‰):
+
+| age length | 6 communities | 12 communities |
+|---|---|---|
+| 30 days | 0% | 5% |
+| 60 days | 5% | 52% |
+| 90 days | 13% | 65% |
+
+The balance assumes ~12 communities over 60–90 days; our test flights are 30 days with 5–7.
+Options (your call):
+1. **Scale the Concord to the table** — e.g. grip recovery and the Concord's attention scale with
+   the number of communities per region (fewer players → a weaker Concord), and/or fewer regions
+   for small tables (2 humans → 3–4 regions).
+2. **Longer ages / more bots** for test flights (60 days of 1 h ≈ 2.5 days — a weekend).
+3. Both. I'd test (1) with AI playtesters before the public week.
+
+Jimmy's other findings (my take in brackets):
+- Pact offers nobody accepts vanish silently. [Add "lapsed" to the Chronicle/inbox — small.]
+- Mark solved issues in the brief; say a redirected order scores only when its issue completes.
+  [Small, clarity.]
+- Morale ended at 986, while the rules text reads like a cap of 800. [Check and fix the text or the cap.]
+- Exposure 550 and zero raids in 30 days — "a threat that never lands teaches players to ignore
+  it". [Balance; goes with option 1.]
+- Also: the archive opened correctly at the end — private talk is readable by everyone now.

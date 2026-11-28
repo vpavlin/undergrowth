@@ -233,6 +233,10 @@ pub fn main(args: Vec<String>) {
                 .map(|(k, id)| (k.clone(), *id))
                 .unwrap_or_else(|| die(&format!("no player named {name}")));
             println!("{} · {} (id {id}) · key {}", age.name, last.world.communities[&id].name, &key[..12]);
+            println!("regions at the end (grip Creditor/Watch/Patronage/Ministry · avg · freed below {}):", last.world.config.accord_grip_threshold);
+            for r in &last.world.regions {
+                println!("  {:<14} {:>4}/{:>4}/{:>4}/{:>4} · avg {:>4}", r.name, r.grip[0], r.grip[1], r.grip[2], r.grip[3], r.avg_grip());
+            }
             println!("day  sealed  revealed  turns→  people  supplies  credit  morale  events about it");
             for d in 0..last.world.day {
                 let f = fold(&age, &entries, age.fold_slot(d));
