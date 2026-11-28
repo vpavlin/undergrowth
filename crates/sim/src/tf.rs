@@ -82,6 +82,39 @@ pub fn main(args: Vec<String>) {
         .unwrap_or_else(|| die("tf needs a command: key, join, brief, orders, say, keepers, wait, status, age-new"));
     let a = Args::parse(it);
     match cmd.as_str() {
+        "service-key" => {
+            // The entry an age config needs to list this identity as a reveal service (ADR-0031).
+            let id = read_identity(&PathBuf::from(a.need("id")));
+            let svc = json!({
+                "name": a.get("name").unwrap_or("Reveal service"),
+                "key": id.public_key(),
+                "enc": ug_engine::protocol::enc_public_hex(&ug_engine::protocol::service_enc_key(&id.secret_bytes())),
+            });
+            println!("{svc}");
+        }
+        "reveal-service" => {
+            // Run a reveal service: reveal every seal that names this identity as a keeper, in each
+            // reveal window, for as long as it runs. The identity must be listed in the age.
+            let mut net = session(&a);
+            println!(
+                "Reveal service for {} — key {}",
+                a.need("world"),
+                net.identity.fingerprint()
+            );
+            loop {
+                let _ = net.refresh(Duration::ZERO);
+                match net.tick() {
+                    Ok(_) => {}
+                    Err(e) => eprintln!("({e})"),
+                }
+                save(&a, &net);
+                if net.snapshot()["net"]["phase"] == "over" {
+                    println!("The age is over.");
+                    return;
+                }
+                std::thread::sleep(Duration::from_secs(a.num("every").unwrap_or(10)));
+            }
+        }
         "key" => {
             let id = read_identity(&PathBuf::from(a.need("id")));
             println!("public key  {}\nfingerprint {}", id.public_key(), id.fingerprint());
@@ -97,6 +130,10 @@ pub fn main(args: Vec<String>) {
                 "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
                 "max_players": a.num("max-players").unwrap_or(64),
                 "start_at": now + a.num("start-in").unwrap_or(0),
+                "reveal_services": a.get("reveal-service").map(|f| {
+                    let v: Value = serde_json::from_str(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("reveal service: {e}")));
+                    if v.is_array() { v } else { json!([v]) }
+                }),
                 "catalog": a.get("catalog").map(|f| serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("catalog: {e}")))),
             });
             let age = age_from_spec(&spec, now).unwrap_or_else(|e| die(&e));
@@ -232,20 +269,41 @@ pub fn main(args: Vec<String>) {
                 .find(|(_, id)| last.world.communities[*id].name.to_lowercase() == name)
                 .map(|(k, id)| (k.clone(), *id))
                 .unwrap_or_else(|| die(&format!("no player named {name}")));
-            println!("{} · {} (id {id}) · key {}", age.name, last.world.communities[&id].name, &key[..12]);
-            println!("regions at the end (grip Creditor/Watch/Patronage/Ministry · avg · freed below {}):", last.world.config.accord_grip_threshold);
+            println!(
+                "{} · {} (id {id}) · key {}",
+                age.name,
+                last.world.communities[&id].name,
+                &key[..12]
+            );
+            println!(
+                "regions at the end (grip Creditor/Watch/Patronage/Ministry · avg · freed below {}):",
+                last.world.config.accord_grip_threshold
+            );
             for r in &last.world.regions {
-                println!("  {:<14} {:>4}/{:>4}/{:>4}/{:>4} · avg {:>4}", r.name, r.grip[0], r.grip[1], r.grip[2], r.grip[3], r.avg_grip());
+                println!(
+                    "  {:<14} {:>4}/{:>4}/{:>4}/{:>4} · avg {:>4}",
+                    r.name,
+                    r.grip[0],
+                    r.grip[1],
+                    r.grip[2],
+                    r.grip[3],
+                    r.avg_grip()
+                );
             }
             println!("day  sealed  revealed  turns→  people  supplies  credit  morale  events about it");
             for d in 0..last.world.day {
                 let f = fold(&age, &entries, age.fold_slot(d));
                 let c = &f.world.communities[&id];
-                let sealed = entries.iter().filter(|l| l.entry.key == key && matches!(&l.entry.body, Body::Commit { day, .. } if *day == d)).count();
+                let sealed = entries
+                    .iter()
+                    .filter(|l| l.entry.key == key && matches!(&l.entry.body, Body::Commit { day, .. } if *day == d))
+                    .count();
                 let revealed = entries.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day, owner, .. } if *day == d && owner.as_deref().unwrap_or(&l.entry.key) == key));
                 // The orders that counted: the last commit of the day, opened with its revealed key.
                 let commit = entries.iter().rev().find_map(|l| match &l.entry.body {
-                    Body::Commit { day, cipher, digest, .. } if *day == d && l.entry.key == key => Some((cipher.clone(), digest.clone())),
+                    Body::Commit {
+                        day, cipher, digest, ..
+                    } if *day == d && l.entry.key == key => Some((cipher.clone(), digest.clone())),
                     _ => None,
                 });
                 let orders = commit.and_then(|(c, dg)| {
@@ -256,14 +314,27 @@ pub fn main(args: Vec<String>) {
                 });
                 if let Some(o) = &orders {
                     let cost: i64 = o.iter().map(|x| x.turn_cost()).sum();
-                    println!("      orders ({cost} turns): {}", serde_json::to_string(o).unwrap_or_default());
+                    println!(
+                        "      orders ({cost} turns): {}",
+                        serde_json::to_string(o).unwrap_or_default()
+                    );
                 }
-                let ev: Vec<&String> = f.reports.last().map(|r| r.events.iter().filter(|e| e.contains(&c.name)).collect()).unwrap_or_default();
+                let ev: Vec<&String> = f
+                    .reports
+                    .last()
+                    .map(|r| r.events.iter().filter(|e| e.contains(&c.name)).collect())
+                    .unwrap_or_default();
                 println!(
                     "{:>3}  {:>6}  {:>8}  {:>6}  {:>6}  {:>8}  {:>6}  {:>6}  {}",
                     d + 1,
                     sealed,
-                    if sealed == 0 { "-" } else if revealed { "yes" } else { "NO" },
+                    if sealed == 0 {
+                        "-"
+                    } else if revealed {
+                        "yes"
+                    } else {
+                        "NO"
+                    },
                     c.turns,
                     c.res.people,
                     c.res.supplies,

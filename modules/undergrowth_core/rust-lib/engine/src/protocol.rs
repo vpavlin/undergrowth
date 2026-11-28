@@ -59,6 +59,29 @@ pub struct AgeConfig {
     /// Rules version the age was published for (clients warn on mismatch).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rules: Option<String>,
+    /// Reveal services this age trusts (ADR-0031): always-on clients that reveal for players who
+    /// choose them, like a keeper that isn't a player. Omitted when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub reveal_services: Vec<RevealService>,
+}
+
+/// A reveal service listed in an age (ADR-0031).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RevealService {
+    pub name: String,
+    /// Hex Ed25519 key it signs its reveals with.
+    pub key: String,
+    /// Hex X25519 key players encrypt their copies to (fixed, not per age: the age config can't
+    /// contain a key derived from its own hash).
+    pub enc: String,
+}
+
+/// A reveal service's X25519 secret: fixed per identity (see [`RevealService::enc`]).
+pub fn service_enc_key(identity: &[u8; 32]) -> [u8; 32] {
+    let mut h = Sha256::new();
+    h.update(b"undergrowth-reveal-service-v1");
+    h.update(identity);
+    h.finalize().into()
 }
 
 impl AgeConfig {
@@ -614,6 +637,11 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let mut rejected = Vec::new();
     let mut joins: Vec<PendingJoin> = Vec::new();
     let mut encs: BTreeMap<String, String> = BTreeMap::new();
+    if keepers_on {
+        for svc in &age.reveal_services {
+            encs.insert(svc.key.clone(), svc.enc.clone());
+        }
+    }
     let mut commits: BTreeMap<(u32, String), Sealed> = BTreeMap::new();
     // Candidate keys per (day, owner), in log order. rules-1 only tries the first.
     let mut reveals: BTreeMap<(u32, String), Vec<String>> = BTreeMap::new();
@@ -796,6 +824,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                         sealed,
                         &unopenable,
                         &active,
+                        &age.reveal_services,
                         &mut seal_events,
                     );
                     if !breakers {
@@ -910,6 +939,7 @@ fn broken_seals(
     sealed: &Sealed,
     unopenable: &std::collections::BTreeSet<(u32, String, String)>,
     active: &std::collections::BTreeSet<(u32, String)>,
+    services: &[RevealService],
     ev: &mut Vec<String>,
 ) -> bool {
     let owner = players[owner_key];
@@ -918,6 +948,12 @@ fn broken_seals(
     let mut any_kept = false;
     for k in &sealed.keepers {
         let Some(&kid) = players.get(k) else {
+            if let Some(svc) = services.iter().find(|s| s.key == *k) {
+                ev.push(format!(
+                    "The reveal service {} did not reveal {oname}'s seal.",
+                    svc.name
+                ));
+            }
             continue;
         };
         if unopenable.contains(&(day, owner_key.to_string(), k.clone())) {
@@ -988,6 +1024,7 @@ mod tests {
             reveal_slots: 5,
             catalog: None,
             rules: None,
+            reveal_services: vec![],
         }
     }
 

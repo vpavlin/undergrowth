@@ -807,8 +807,12 @@ impl<L: WorldLog> Net<L> {
         f.players.get(&self.identity.public_key()).copied()
     }
 
-    /// Our X25519 secret for this age.
+    /// Our X25519 secret for this age (a listed reveal service uses its fixed one, ADR-0031).
     fn enc(&self, age: &AgeConfig) -> [u8; 32] {
+        let me = self.identity.public_key();
+        if age.reveal_services.iter().any(|s| s.key == me) {
+            return service_enc_key(&self.identity.secret_bytes());
+        }
         enc_key(&self.identity.secret_bytes(), &age.world_id())
     }
 
@@ -957,7 +961,10 @@ impl<L: WorldLog> Net<L> {
         let me = self.identity.public_key();
         let mut out: Vec<(String, String)> = Vec::new();
         for k in &self.state.keepers {
-            if *k != me && f.players.contains_key(k) && !out.iter().any(|(o, _)| o == k) {
+            if *k != me
+                && (f.players.contains_key(k) || age_has_service(&f.encs, k))
+                && !out.iter().any(|(o, _)| o == k)
+            {
                 if let Some(enc) = f.encs.get(k) {
                     out.push((k.clone(), enc.clone()));
                 }
@@ -979,8 +986,9 @@ impl<L: WorldLog> Net<L> {
             if k == me {
                 return Err("You can't be your own keeper.".into());
             }
-            if !f.players.contains_key(&k) {
-                return Err("A keeper must be a player in this age.".into());
+            let service = age.reveal_services.iter().any(|s| s.key == k);
+            if !f.players.contains_key(&k) && !service {
+                return Err("A keeper must be a player in this age (or one of its reveal services).".into());
             }
             if !f.encs.contains_key(&k) {
                 return Err("That player joined without a keeper key and can't keep seals.".into());
@@ -1455,7 +1463,7 @@ impl<L: WorldLog> Net<L> {
                 AUTO_SEAL_SECS)),
             "reveal" if me.is_some() && !wards.is_empty() => adv("warn", format!(
                 "You keep the seal of {} — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.", wards.join(", "))),
-            "reveal" if me.is_some() && !my_keepers.is_empty() => adv("tip",
+            "reveal" if me.is_some() && (!my_keepers.is_empty() || age.reveal_services.iter().any(|svc| self.state.keepers.contains(&svc.key))) => adv("tip",
                 "Reveal window: yesterday's orders are being opened. Your keepers can reveal yours if you go offline.".into()),
             "reveal" if me.is_some() => adv("tip",
                 "Reveal window: yesterday's sealed orders are being opened. Keep Basecamp running until it ends so yours count — or choose keepers on Diplomacy (4). Today's orders open after it.".into()),
@@ -1483,7 +1491,17 @@ impl<L: WorldLog> Net<L> {
                 json!({"level": "tip", "text": format!("New private message from {who} — open TALK (7).")}),
             );
         }
-        if keepers_on && me.is_some() && my_keepers.is_empty() && f.players.len() > 1 && phase_name == "orders" {
+        let uses_service = age
+            .reveal_services
+            .iter()
+            .any(|svc| self.state.keepers.contains(&svc.key));
+        if keepers_on
+            && me.is_some()
+            && my_keepers.is_empty()
+            && !uses_service
+            && (f.players.len() > 1 || !age.reveal_services.is_empty())
+            && phase_name == "orders"
+        {
             advice.push(json!({"level": "tip", "text": "No keepers yet: if your Basecamp is off in the reveal window, your orders are lost. Pick a trusted player as keeper on Diplomacy (4)."}));
         }
         if let Some(id) = me {
@@ -1524,6 +1542,9 @@ impl<L: WorldLog> Net<L> {
                 "seal_when_open": self.state.seal_when_open,
                 "players": players,
                 "keepers_on": keepers_on,
+                "reveal_services": age.reveal_services.iter().map(|svc| json!({
+                    "name": svc.name, "key": svc.key, "keeper": self.state.keepers.contains(&svc.key),
+                })).collect::<Vec<_>>(),
                 "private_talk": keepers_on,
                 "unread": unread,
                 "unread_private": unread_private,
@@ -1562,6 +1583,11 @@ pub fn mentions(text: &str, name: &str) -> bool {
             .to_lowercase();
         tag.len() >= 3 && (words.contains(&tag.as_str()) || name.replace(' ', "").starts_with(&tag))
     })
+}
+
+/// A key in `encs` that isn't a player's can only be a reveal service's (the fold adds them).
+fn age_has_service(encs: &BTreeMap<String, String>, key: &str) -> bool {
+    encs.contains_key(key)
 }
 
 /// The commits of `day` that name `keeper` (the last valid commit per author,
@@ -1648,6 +1674,13 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             _ => None,
         },
         rules: Some(RULES_VERSION.to_string()),
+        // "reveal_services": [{"name", "key", "enc"}] — see ADR-0031.
+        reveal_services: match spec.get("reveal_services") {
+            Some(v) if !v.is_null() => {
+                serde_json::from_value(v.clone()).map_err(|e| format!("reveal_services: {e}"))?
+            }
+            _ => Vec::new(),
+        },
     })
 }
 
@@ -2097,6 +2130,54 @@ mod tests {
             sc["net"]
         );
         assert_eq!(sc["root"], sa["root"], "rebuilt from bundles: {}", sc["net"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_reveal_service_reveals_for_a_player_who_chose_it() {
+        let dir = std::env::temp_dir().join(format!("ug-net-service-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let service_id = Identity::new();
+        let svc = json!([{
+            "name": "Night Watch",
+            "key": service_id.public_key(),
+            "enc": enc_public_hex(&service_enc_key(&service_id.secret_bytes())),
+        }]);
+        let age = age_from_spec(
+            &json!({"days": 5, "seed": 8, "day_secs": 60, "reveal_secs": 10, "start_at": 1000, "reveal_services": svc}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mk = |id: Identity| {
+            Net::open(
+                TestLog {
+                    dir: dir.clone(),
+                    clock: clock.clone(),
+                },
+                id,
+                "x",
+            )
+            .unwrap()
+        };
+        let (mut player, mut service) = (mk(Identity::new()), mk(service_id.clone()));
+        player.join("Lonely", vec![Focus::Growers]).unwrap();
+        assert_eq!(player.snapshot()["net"]["reveal_services"][0]["name"], "Night Watch");
+        player.set_keepers(vec![service_id.public_key()]).unwrap();
+
+        clock.store(1015, Ordering::SeqCst);
+        player.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
+        player.commit().unwrap();
+        // The player goes offline; the service (not a player) reveals in the reveal window.
+        clock.store(1062, Ordering::SeqCst);
+        service.refresh(std::time::Duration::ZERO).unwrap();
+        service.tick().unwrap();
+        clock.store(1071, Ordering::SeqCst);
+        let s = service.snapshot();
+        let ev = s["chronicle"][0]["events"].to_string();
+        assert!(!ev.contains("never revealed") && !ev.contains("did not reveal"), "{ev}");
+        assert_eq!(s["net"]["rejected"], 0);
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

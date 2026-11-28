@@ -320,11 +320,22 @@ Rectangle {
     function isKeeper(cid) { var p = netPlayer(cid); return !!p && p.keeper }
     function isWard(name) { return !!snap.net && (snap.net.wards || []).indexOf(name) >= 0 }
     function keeperNames() { return snap.net ? (snap.net.keepers || []).map(function (k) { return k.name }) : [] }
+    // a reveal service (ADR-0031): a keeper that isn't a player — trusted, opt-in
+    function toggleService(key, name) {
+        var keys = (snap.net.keepers || []).map(function (k) { return k.key })
+        var svc = snap.net.reveal_services || []
+        for (var i = 0; i < svc.length; i++) if (svc[i].keeper && keys.indexOf(svc[i].key) < 0) keys.push(svc[i].key)
+        var at = keys.indexOf(key)
+        if (at >= 0) keys.splice(at, 1); else keys.push(key)
+        act("set_keepers", [JSON.stringify(keys)], at >= 0 ? name + " no longer reveals for you." : name + " will reveal your orders when you're offline (from your next seal).")
+    }
     function toggleKeeper(cid) {
         var p = netPlayer(cid)
         if (!p) { say("Only players can keep seals — not bot communities.", pal.amber); return }
         if (!p.can_keep) { say(p.name + " joined without a keeper key.", pal.amber); return }
         var keys = (snap.net.keepers || []).map(function (k) { return k.key })
+        var svc = snap.net.reveal_services || []
+        for (var j = 0; j < svc.length; j++) if (svc[j].keeper && keys.indexOf(svc[j].key) < 0) keys.push(svc[j].key)
         var i = keys.indexOf(p.key)
         if (i >= 0) keys.splice(i, 1); else keys.push(p.key)
         act("set_keepers", [JSON.stringify(keys)], i >= 0 ? p.name + " no longer keeps your seal." : p.name + " now keeps your seal (from your next seal).")
@@ -1133,6 +1144,22 @@ Rectangle {
                             }
                             T { visible: root.keepersOn(); font.pixelSize: 13; color: keeperNames().length ? pal.green : pal.amber; text: "Your keepers: " + (keeperNames().length ? keeperNames().join(", ") : "nobody — if you're offline at the reveal, your day is lost") }
                             T { visible: root.keepersOn(); font.pixelSize: 13; color: pal.cyan; text: "You keep the seals of: " + (snap.net && snap.net.wards && snap.net.wards.length ? snap.net.wards.join(", ") + " — stay online in the reveal window" : "nobody") }
+                            Repeater {
+                                model: root.keepersOn() && snap.net ? (snap.net.reveal_services || []) : []
+                                delegate: Column {
+                                    required property var modelData
+                                    spacing: 4
+                                    Btn {
+                                        label: modelData.keeper ? "✓ " + modelData.name.toUpperCase() + " REVEALS FOR YOU · STOP" : "USE THE REVEAL SERVICE " + modelData.name.toUpperCase()
+                                        c: modelData.keeper ? pal.green : pal.amber
+                                        onHit: root.toggleService(modelData.key, modelData.name)
+                                    }
+                                    T {
+                                        width: 700; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
+                                        text: "A reveal service is always online and reveals your sealed orders if you can't be. It's trusted: it holds a copy of your daily key, so it could read your orders before the deadline. Use it if you have no keepers and can't stay online."
+                                    }
+                                }
+                            }
                             T { visible: root.keepersOn() && !!selComm() && !root.netPlayer(selComm().id); font.pixelSize: 12; color: pal.dim; text: selComm() ? selComm().name + " is a bot community — only players can keep seals." : "" }
                             Btn {
                                 visible: root.keepersOn() && !!selComm() && !!root.netPlayer(selComm().id)

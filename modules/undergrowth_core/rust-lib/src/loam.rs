@@ -221,69 +221,81 @@ fn store_payload(v: &serde_json::Value) -> Option<Vec<u8>> {
 }
 
 fn hex_decode(s: &str) -> Option<Vec<u8>> {
-    (0..s.len()).step_by(2).map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok()).collect()
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok())
+        .collect()
 }
 
 /// Delivery store catch-up (loam_core doesn't do it for a topic joined late): walk the
 /// topic's history from `since` to now in ≤24 h windows, page by page, and feed every
 /// message into the inbox — the same verified path as live messages. Runs on its own thread.
 pub fn catch_up(topic: String, since: u64) {
-    let _ = std::thread::Builder::new().name("undergrowth-store".into()).spawn(move || {
-        std::thread::sleep(Duration::from_secs(8)); // let the node come up
-        let client = modules().delivery_module;
-        let now = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_secs())
-            .unwrap_or(0);
-        let mut found = 0usize;
-        let mut from = since.max(now.saturating_sub(3 * 24 * 3600));
-        while from < now {
-            let to = (from + WINDOW_SECS).min(now + 60);
-            let mut cursor: Option<String> = None;
-            for page in 0..200 {
-                let mut q = serde_json::json!({
-                    "requestId": format!("ug-{from}-{page}"),
-                    "includeData": true,
-                    "paginationForward": true,
-                    "pubsubTopic": PUBSUB_TOPIC,
-                    "contentTopics": [topic],
-                    "timeStart": (from as u128 * 1_000_000_000).to_string(),
-                    "timeEnd": (to as u128 * 1_000_000_000).to_string(),
-                    "paginationLimit": 100,
-                });
-                if let Some(c) = &cursor {
-                    q["paginationCursor"] = serde_json::json!(c);
-                }
-                let answer = STORE_PEERS
-                    .iter()
-                    .find_map(|peer| client.store_query(&q.to_string(), peer, 20000).ok());
-                let Some(answer) = answer else {
-                    set_status("connected (history unavailable)");
-                    return;
-                };
-                let v: serde_json::Value = match &answer {
-                    serde_json::Value::String(s) => serde_json::from_str(s).unwrap_or_default(),
-                    other => other.clone(),
-                };
-                let v = v.get("value").cloned().map(|x| match x {
-                    serde_json::Value::String(s) => serde_json::from_str(&s).unwrap_or_default(),
-                    other => other,
-                }).unwrap_or(v);
-                for m in v["messages"].as_array().into_iter().flatten() {
-                    if let Some(bytes) = store_payload(&m["message"]["payload"]) {
-                        push_inbox(&topic, bytes);
-                        found += 1;
+    let _ = std::thread::Builder::new()
+        .name("undergrowth-store".into())
+        .spawn(move || {
+            std::thread::sleep(Duration::from_secs(8)); // let the node come up
+            let client = modules().delivery_module;
+            let now = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|d| d.as_secs())
+                .unwrap_or(0);
+            let mut found = 0usize;
+            let mut from = since.max(now.saturating_sub(3 * 24 * 3600));
+            while from < now {
+                let to = (from + WINDOW_SECS).min(now + 60);
+                let mut cursor: Option<String> = None;
+                for page in 0..200 {
+                    let mut q = serde_json::json!({
+                        "requestId": format!("ug-{from}-{page}"),
+                        "includeData": true,
+                        "paginationForward": true,
+                        "pubsubTopic": PUBSUB_TOPIC,
+                        "contentTopics": [topic],
+                        "timeStart": (from as u128 * 1_000_000_000).to_string(),
+                        "timeEnd": (to as u128 * 1_000_000_000).to_string(),
+                        "paginationLimit": 100,
+                    });
+                    if let Some(c) = &cursor {
+                        q["paginationCursor"] = serde_json::json!(c);
+                    }
+                    let answer = STORE_PEERS
+                        .iter()
+                        .find_map(|peer| client.store_query(&q.to_string(), peer, 20000).ok());
+                    let Some(answer) = answer else {
+                        set_status("connected (history unavailable)");
+                        return;
+                    };
+                    let v: serde_json::Value = match &answer {
+                        serde_json::Value::String(s) => serde_json::from_str(s).unwrap_or_default(),
+                        other => other.clone(),
+                    };
+                    let v = v
+                        .get("value")
+                        .cloned()
+                        .map(|x| match x {
+                            serde_json::Value::String(s) => serde_json::from_str(&s).unwrap_or_default(),
+                            other => other,
+                        })
+                        .unwrap_or(v);
+                    for m in v["messages"].as_array().into_iter().flatten() {
+                        if let Some(bytes) = store_payload(&m["message"]["payload"]) {
+                            push_inbox(&topic, bytes);
+                            found += 1;
+                        }
+                    }
+                    cursor = v["paginationCursor"]
+                        .as_str()
+                        .filter(|c| !c.is_empty())
+                        .map(String::from);
+                    if cursor.is_none() {
+                        break;
                     }
                 }
-                cursor = v["paginationCursor"].as_str().filter(|c| !c.is_empty()).map(String::from);
-                if cursor.is_none() {
-                    break;
-                }
+                from = to;
             }
-            from = to;
-        }
-        set_status(format!("connected ({found} from history)"));
-    });
+            set_status(format!("connected ({found} from history)"));
+        });
 }
 
 /// The Delivery bearer of one world.

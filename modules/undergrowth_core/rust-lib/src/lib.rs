@@ -143,7 +143,10 @@ impl Core {
             let _ = std::fs::write(self.base().join("age-cache.source"), &n.state.source);
             n.log.set_cache_file(self.base().join("log-cache.json"));
             if std::env::var("UNDERGROWTH_NO_DELIVERY").is_err() {
-                n.log.gossip = Some(Box::new(loam::LoamGossip::new(&age.world_id(), age.start_slot.saturating_sub(3600))));
+                n.log.gossip = Some(Box::new(loam::LoamGossip::new(
+                    &age.world_id(),
+                    age.start_slot.saturating_sub(3600),
+                )));
             }
             if std::env::var("UNDERGROWTH_NO_STORAGE").is_err() {
                 n.log.shelf = Some(Box::new(storage::StorageShelf::new(self.base().join("bundles"))));
