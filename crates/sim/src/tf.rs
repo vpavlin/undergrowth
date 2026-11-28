@@ -8,7 +8,7 @@
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
 //!   ug-sim tf status  --world URL
-//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N]
+//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale]
 
 use crate::die;
 use serde_json::{json, Value};
@@ -131,6 +131,7 @@ pub fn main(args: Vec<String>) {
                 "reveal_secs": a.num("reveal-secs").unwrap_or(120), "npcs": a.num("npcs").unwrap_or(4),
                 "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
                 "max_players": a.num("max-players").unwrap_or(64),
+                "table_scale": a.get("no-table-scale").is_none(),
                 "start_at": now + a.num("start-in").unwrap_or(0),
                 "reveal_services": a.get("reveal-service").map(|f| {
                     let v: Value = serde_json::from_str(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("reveal service: {e}")));

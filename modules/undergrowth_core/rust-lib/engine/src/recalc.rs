@@ -647,10 +647,11 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
             let t = issue.tier;
             let total: i64 = issue.contributions.values().sum::<i64>().max(1);
             let joint = issue.contributions.len() > 1;
+            let issue_cut = w.config.issue_grip * t * w.cut_scale_pm() / 1000;
             let r = &mut w.regions[ri];
             let grip_before: i64 = r.grip.iter().sum();
             for g in r.grip.iter_mut() {
-                *g -= w.config.issue_grip * t;
+                *g -= issue_cut;
                 clamp_permille(g);
             }
             let cut = grip_before - r.grip.iter().sum::<i64>();
@@ -779,13 +780,14 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         c.res.trust += turns * w.config.campaign_trust_per_10 / 10;
         let cname = c.name.clone();
         let day = w.day;
+        let scale = w.cut_scale_pm();
         let r = &mut w.regions[region as usize];
         r.compliance -= power * w.config.campaign_compliance_pct / 100;
         clamp_permille(&mut r.compliance);
         r.respite_until[house.idx()] = r.respite_until[house.idx()].max(day + 1 + w.config.campaign_respite_days);
         let g = &mut r.grip[house.idx()];
         let before = *g;
-        *g -= power * w.config.campaign_grip_pct / 100;
+        *g -= power * w.config.campaign_grip_pct / 100 * scale / 1000;
         clamp_permille(g);
         let removed = before - *g;
         w.communities.get_mut(&cid).unwrap().score += removed;
@@ -1153,6 +1155,7 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, private: &mut Vec
     // Recovery: legitimacy slowly returns; grip and compliance creep back.
     w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
     clamp_permille(&mut w.concord.legitimacy);
+    // Table scaling: a shorter age recovers proportionally faster, so its total drift is the same.
     let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
     let day = w.day;
     for r in w.regions.iter_mut() {

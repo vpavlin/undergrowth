@@ -165,3 +165,29 @@ fn knowledge_adds_issue_progress() {
     assert_eq!(i.progress, per_turn + 5);
     assert_eq!(w.communities[&0].res.knowledge, 25);
 }
+
+#[test]
+fn table_scaling_cuts_deeper_for_small_tables_and_short_ages() {
+    let table = |communities: usize, regions: usize, days: u32, on: bool| {
+        let config = Config {
+            seed: 1,
+            max_days: days,
+            table_density_pm: if on { 2000 } else { 0 },
+            table_days: if on { 60 } else { 0 },
+            ..Config::default()
+        };
+        let names = (0..regions).map(|i| format!("R{i}")).collect();
+        let specs = (0..communities)
+            .map(|i| CommunitySpec { name: format!("C{i}"), focus: vec![Focus::Growers], home: (i % regions) as u32 })
+            .collect();
+        World::new(config, names, specs).cut_scale_pm()
+    };
+    assert_eq!(table(6, 6, 30, false), 1000, "off: unchanged");
+    assert_eq!(table(200, 12, 30, false), 1000, "off: unchanged");
+    // Reference: 2 per region over 60 days ≈ 1.18×.
+    assert!((1150..=1200).contains(&table(12, 6, 60, true)));
+    // Sparse and short: deeper cuts; crowded: never below 0.85×.
+    assert!(table(6, 6, 30, true) > table(6, 6, 60, true));
+    assert!(table(6, 6, 60, true) > table(12, 6, 60, true));
+    assert_eq!(table(200, 12, 60, true), 850);
+}

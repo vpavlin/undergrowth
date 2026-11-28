@@ -30,7 +30,8 @@ pub fn produce_yield(c: &Community) -> (i64, i64, i64) {
 }
 
 /// Grip removed per campaign turn against each house.
-pub fn campaign_per_turn(cfg: &Config, c: &Community) -> Vec<(House, i64)> {
+pub fn campaign_per_turn(w: &World, c: &Community) -> Vec<(House, i64)> {
+    let cfg = &w.config;
     House::ALL
         .iter()
         .map(|&h| {
@@ -41,7 +42,7 @@ pub fn campaign_per_turn(cfg: &Config, c: &Community) -> Vec<(House, i64)> {
             };
             (
                 h,
-                base * (100 + c.res.people.min(300) / 2) / 100 * cfg.campaign_grip_pct / 100,
+                base * (100 + c.res.people.min(300) / 2) / 100 * cfg.campaign_grip_pct / 100 * w.cut_scale_pm() / 1000,
             )
         })
         .collect()
@@ -168,7 +169,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                     "steps": d.as_ref().map(|d| d.steps),
                     "id": i.id, "tier": i.tier, "need": i.need, "progress": i.progress,
                     "required": i.required, "remaining": i.required - i.progress,
-                    "grip_cut": cfg.issue_grip * i.tier, "my_focus": c.has(i.need),
+                    "grip_cut": cfg.issue_grip * i.tier * w.cut_scale_pm() / 1000, "my_focus": c.has(i.need),
                     "contributors": i.contributions.iter().map(|(k, v)| json!({"id": k, "name": w.communities[k].name, "value": v})).collect::<Vec<_>>(),
                 })}).collect::<Vec<_>>(),
             })
@@ -246,7 +247,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
             "yesterday": c.yesterday, "upkeep": upkeep, "days_food": days_food,
             "yield": { "supplies": ys, "credit": yc, "knowledge": yk },
             "issue_per_turn": 1 + c.res.people.min(200) / 10,
-            "campaign_per_turn": campaign_per_turn(cfg, c).iter().map(|(h, v)| json!({"house": h, "grip": v})).collect::<Vec<_>>(),
+            "campaign_per_turn": campaign_per_turn(w, c).iter().map(|(h, v)| json!({"house": h, "grip": v})).collect::<Vec<_>>(),
             "raid": { "houses": raid_houses, "cap": raid_cap, "chance_pct": c.exposure / 10 * if c.has(Focus::Wardens) { 3 } else { 4 } / 4 },
             "warnings": warnings,
         },

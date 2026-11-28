@@ -95,3 +95,10 @@ Jimmy's other findings (my take in brackets):
 The Concord is too strong for small tables and far too weak for big ones — it should scale with
 communities per region (option 1 above), which these numbers make necessary, not optional.
 (`ug-sim batch --communities` now goes up to 1000.)
+
+## Update 2026-11-28 morning: table scaling built (ADR-0032, rules-4)
+New ages scale grip cuts to communities per region and the age's length, calibrated with bots
+for ~40% Accord wins. 60-day ages, bots: 3/3 → 20%, 6/6 → 46%, 12/6 → 44%, 24/6 → 43%,
+50/12 → 15%, 100/12 → 35%, 200/12 → 64% (before: 0% … 95%). Weak spot: 50 communities in
+12 regions over 30 days. Old ages unchanged. A networked run of 120 CLI players against the
+invite-gated `ug-hub` worked (joins 0.4 s, seals 1.5 s, reveals 2.5 s per cold CLI call).

@@ -173,10 +173,13 @@ fn make_world(o: &Opts, seed: u64) -> World {
     })
     .unwrap();
     for (k, v) in &o.set {
-        let slot = config
-            .get_mut(k)
-            .unwrap_or_else(|| die(&format!("unknown config key {k}")));
-        *slot = serde_json::from_str(v).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
+        // Optional keys are omitted from JSON when off, so they may be absent here.
+        const OPTIONAL: [&str; 3] = ["distinct_needs", "table_density_pm", "table_days"];
+        if config.get(k).is_none() && !OPTIONAL.contains(&k.as_str()) {
+            die(&format!("unknown config key {k}"));
+        }
+        let v: serde_json::Value = serde_json::from_str(v).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
+        config[k.as_str()] = v;
     }
     let config: Config = serde_json::from_value(config).unwrap();
     let regions = REGION_NAMES[..o.regions].iter().map(|s| s.to_string()).collect();

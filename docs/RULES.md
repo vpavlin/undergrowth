@@ -154,7 +154,7 @@ that won't serve anyone. An issue has a **tier** (1–5), a **need** (one focus)
 - **Anyone present can work on any issue,** and several communities can work on the same one.
   Matching the need doubles your progress.
 - **Solved** when progress reaches the requirement (checked after everyone's work that day):
-  - every house's grip in the region drops by **16 × tier**, compliance by **15 × tier**;
+  - every house's grip in the region drops by **16 × tier** (× the table scale, §7), compliance by **15 × tier**;
   - each contributor, by their share of the progress: score = the grip actually removed × share;
     trust +5 × tier × share (at least 1); people +3 × tier × share; influence +20 × tier × share;
     and, regardless of share, +30 morale and +5 × tier exposure;
@@ -205,13 +205,20 @@ A campaign is direct action against one house in one region.
   | the Patronage | Archivists |
   | the Ministry of Continuity | Makers, Growers |
 
-- **Effects:** that house's grip in the region −50% of power; compliance −25% of power; Concord
+- **Effects:** that house's grip in the region −50% of power (× the table scale, below); compliance −25% of power; Concord
   legitimacy −power/40; you gain +1 trust per turn and +6 exposure per turn (Wardens +3); your
   score rises by the grip actually removed.
 - **Respite:** the campaigned house's grip does **not recover** in that region on the day of the
   campaign and the following 3 days.
 - **Grip recovery:** otherwise, every day each house's grip in every region creeps back by up to
   3 (scaled by legitimacy: 3 at full legitimacy), and compliance by 2.
+
+- **Table scale (rules-4 ages):** grip cuts from issues and campaigns are multiplied so that a
+  small table or a short age has a fair chance, and a crowded one doesn't win in a fortnight:
+  **max(0.85, 1.18 × r^1.25 × √(60 ÷ age days))**, where r = 2 ÷ (standing communities per region),
+  capped at 6×. With 6 communities in 6 regions over 30 days that's ≈ 4×; with 12 in 6 over 60
+  days ≈ 1.2×; with 50+ per 12 regions, 0.85×. It changes as communities join or shatter; the
+  brief always shows the actual cut of each issue and campaign turn.
 
 Issues cut all four houses at once; campaigns hold one house down. Respite is what stops your
 progress melting away overnight.

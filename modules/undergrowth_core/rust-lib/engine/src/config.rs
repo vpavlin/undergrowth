@@ -83,6 +83,19 @@ pub struct Config {
     pub poach_threshold: i64,
     /// Above this exposure, fear erodes morale daily.
     pub fear_threshold: i64,
+    /// Scale grip cuts to the table (rules-4): the reference number of communities per region,
+    /// in permille (2000 = 2 per region). Cuts are multiplied by reference ÷ actual density, so a
+    /// small table cuts deeper per issue and a crowded one shallower. 0 = off (older ages).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub table_density_pm: i64,
+    /// With `table_density_pm`: the reference age length in days; cuts are also multiplied by
+    /// reference ÷ `max_days`, so a short age needs as many issues per day as a long one. 0 = off.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub table_days: i64,
+}
+
+fn is_zero(v: &i64) -> bool {
+    *v == 0
 }
 
 impl Default for Config {
@@ -129,6 +142,8 @@ impl Default for Config {
             inform_catch_pct: 20,
             poach_threshold: 550,
             fear_threshold: 400,
+            table_density_pm: 0,
+            table_days: 0,
         }
     }
 }

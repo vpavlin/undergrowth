@@ -31,13 +31,14 @@ pub struct NpcInfo {
 /// older client fold the same log differently.
 /// rules-2 (ADR-0025): keepers, broken seals, distinct issue needs per region.
 /// rules-3 (ADR-0026): per-age encryption keys, private groups, talk opened with the archive.
-pub const RULES_VERSION: &str = "rules-3";
+/// rules-4 (ADR-0032): grip cuts scale with communities per region and the age's length.
+pub const RULES_VERSION: &str = "rules-4";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 3;
+pub const SUPPORTED_RULES: u32 = 4;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

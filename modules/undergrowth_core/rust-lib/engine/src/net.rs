@@ -1691,6 +1691,10 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         config: Config {
             seed: spec["seed"].as_u64().unwrap_or(now),
             max_days: spec["days"].as_u64().unwrap_or(30).clamp(5, 150) as u32,
+            // rules-4 (ADR-0032): grip cuts scale to the table and the age's length.
+            // `"table_scale": false` turns it off.
+            table_density_pm: if spec["table_scale"].as_bool().unwrap_or(true) { 2000 } else { 0 },
+            table_days: if spec["table_scale"].as_bool().unwrap_or(true) { 60 } else { 0 },
             ..Config::default()
         },
         regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
@@ -1858,7 +1862,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 3);
+        assert_eq!(age.rules_level(), 4);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

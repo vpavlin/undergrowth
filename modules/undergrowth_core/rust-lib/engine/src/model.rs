@@ -344,3 +344,41 @@ pub struct World {
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,
 }
+
+impl World {
+    /// Multiplier (permille) for grip cuts under table scaling (ADR-0032; `Config::table_density_pm`,
+    /// `table_days`), calibrated with bots for a ~40% Accord rate at every table size:
+    /// `max(0.85, 1.18 · r^1.25 · √(reference days ÷ days))`, r = reference ÷ actual standing communities
+    /// per region. A sparse or short table cuts deeper; a crowded one slightly shallower whatever
+    /// its length (more players mostly crowd the same few open issues). 1000 when off.
+    pub fn cut_scale_pm(&self) -> i64 {
+        let cfg = &self.config;
+        if cfg.table_density_pm <= 0 {
+            return 1000;
+        }
+        let standing = self.communities.values().filter(|c| !c.shattered).count().max(1) as i64;
+        let density_pm = (standing * 1000 / self.regions.len().max(1) as i64).max(1);
+        let r = (cfg.table_density_pm * 1000 / density_pm).min(16_000);
+        let sparse = 1180 * r / 1000 * isqrt(isqrt(r * 1000) * 1000) / 1000;
+        let length = if cfg.table_days > 0 {
+            isqrt(cfg.table_days * 1_000_000 / (cfg.max_days.max(1) as i64))
+        } else {
+            1000
+        };
+        (sparse * length / 1000).clamp(850, 6000)
+    }
+}
+
+fn isqrt(n: i64) -> i64 {
+    if n <= 0 {
+        return 0;
+    }
+    let mut x = (n as f64).sqrt() as i64;
+    while x * x > n {
+        x -= 1;
+    }
+    while (x + 1) * (x + 1) <= n {
+        x += 1;
+    }
+    x
+}

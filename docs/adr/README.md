@@ -35,3 +35,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0029](0029-age-program-on-lez.md) | The age program on LEZ: chain as clock and ordered log | Proposed |
 | [0030](0030-succession-of-ages.md) | Succession of ages; catalogues on Storage | Proposed |
 | [0031](0031-reveal-services.md) | Reveal services (trusted keeper) | Accepted |
+| [0032](0032-table-scale.md) | Scale grip cuts to the table (rules-4) | Accepted |
