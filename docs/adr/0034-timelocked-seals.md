@@ -19,7 +19,7 @@ rounds are fetched over HTTP and verified the same way (`docs/research/timelock-
   ordinary `Reveal{owner}`. Owners and keepers act first; few duplicates.
 - **The fold never touches drand.** It only checks that the revealed key opens the commit, as
   before. drand is a liveness route like keepers and services: if it stalls, those still work.
-- Basecamp: `drand_core` (github.com/vpavlin/drand-relay v0.2.0) is a module dependency; the core
+- Basecamp: `drand_core` (github.com/vpavlin/drand-relay v0.2.1 (portable blst; v0.2.0 crashed on pre-Broadwell CPUs)) is a module dependency; the core
   calls `seal`/`open` from one background thread with timeouts; the round is computed locally from
   quicknet's schedule. `UNDERGROWTH_NO_DRAND=1` disables it.
 

@@ -11,8 +11,8 @@
   # delivery_module 0.3.3 (the node loam_core runs); only its contract is used, for store catch-up.
   inputs.delivery_module.url = "github:logos-co/logos-delivery-module/1d995bda3128e13f21ed17e0f925f4c04d2bd117";
   inputs.delivery_module.inputs.logos-module-builder.follows = "logos-module-builder";
-  # drand_core 0.2.0 (drand quicknet over Delivery, BLS-verified; tlock seal/open) — ADR-0034.
-  inputs.drand_core.url = "github:vpavlin/drand-relay/v0.2.0?dir=core";
+  # drand_core 0.2.1 (drand quicknet over Delivery, BLS-verified; tlock seal/open) — ADR-0034.
+  inputs.drand_core.url = "github:vpavlin/drand-relay/v0.2.1?dir=core";
   inputs.drand_core.inputs.logos-module-builder.follows = "logos-module-builder";
 
   outputs = inputs@{ logos-module-builder, ... }:
