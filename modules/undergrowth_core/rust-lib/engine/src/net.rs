@@ -203,6 +203,37 @@ impl HttpLog {
         Ok(out)
     }
 
+}
+
+/// Read an age folder in the layout a world server serves (`entries/<file>.json`, one entry per
+/// file) exactly as [`HttpLog`] sees it over HTTP: ordered by (modification time in ms, name),
+/// slot = modification time in seconds. Used by servers that check what clients will compute.
+pub fn read_served_dir(dir: &std::path::Path) -> Vec<Logged> {
+    let mut files: Vec<(u64, String, std::path::PathBuf)> = std::fs::read_dir(dir.join("entries"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .filter_map(|e| {
+            let md = e.metadata().ok()?;
+            let name = e.file_name().to_string_lossy().to_string();
+            if !md.is_file() || !name.ends_with(".json") {
+                return None;
+            }
+            let ms = md.modified().ok()?.duration_since(std::time::UNIX_EPOCH).ok()?.as_millis() as u64;
+            Some((ms, name, e.path()))
+        })
+        .collect();
+    files.sort_by(|a, b| (a.0, &a.1).cmp(&(b.0, &b.1)));
+    files
+        .into_iter()
+        .filter_map(|(ms, _, path)| {
+            let entry: Entry = serde_json::from_slice(&std::fs::read(path).ok()?).ok()?;
+            Some(Logged { slot: ms / 1000, entry })
+        })
+        .collect()
+}
+
+impl HttpLog {
     pub fn publish_age(&self, age: &AgeConfig) -> Result<(), String> {
         if self.age().is_ok() {
             return Err(format!("an age already exists at {}", self.base));
@@ -1315,6 +1346,108 @@ impl<L: WorldLog> Net<L> {
         Ok(posted)
     }
 
+    // ------------------------------------------------------------ succession (ADR-0030)
+
+    /// Where the next age of this world lives (next to it: `<parent>/w-<16 hex>`).
+    fn sibling(&self, dir: &str) -> String {
+        let t = self.state.source.trim_end_matches('/');
+        match t.rfind('/') {
+            Some(i) => format!("{}/{dir}", &t[..i]),
+            None => dir.to_string(),
+        }
+    }
+
+    /// The succession state of this age, for the UI: whether it has a rule, when votes close
+    /// and the next age starts, who votes, the current tally, and the next address once final.
+    pub fn succession_info(&self) -> Value {
+        let Ok((age, f, now)) = self.current() else { return Value::Null };
+        let Some(rule) = age.succession.clone() else { return Value::Null };
+        let Some(end) = crate::succession::end_slot(&age, &f) else {
+            return json!({"rule": rule, "over": false});
+        };
+        let close = end + rule.break_secs / 2;
+        let voters = crate::succession::voters(&f);
+        let me = self.identity.public_key();
+        let next = crate::succession::next_age(&age, &f);
+        json!({
+            "rule": rule,
+            "over": true,
+            "ended_at": end,
+            "votes_close": close,
+            "seconds_to_close": close.saturating_sub(now),
+            "next_start": end + rule.break_secs,
+            "seconds_to_start": (end + rule.break_secs).saturating_sub(now),
+            "can_vote": voters.contains(&me) && now < close,
+            "voters": voters.len(),
+            "tally": crate::succession::tally(&age, &f),
+            "menu": crate::succession::AMENDMENTS.iter().map(|(k, lo, hi, what)| json!({"key": k, "min": lo, "max": hi, "what": what})).collect::<Vec<_>>(),
+            "final": now >= close,
+            "next_name": next.as_ref().map(|n| n.name.clone()),
+            "next_address": next.as_ref().filter(|_| now >= close).map(|n| self.sibling(&crate::succession::next_dir(n))),
+        })
+    }
+
+    /// Cast (or replace) my vote on the next age's amendments — Accord authors only, in the
+    /// first half of the break.
+    pub fn vote(&mut self, amend: BTreeMap<String, i64>) -> Result<(), String> {
+        let (age, f, now) = self.current()?;
+        let rule = age.succession.as_ref().ok_or("This age has no succession rule.")?;
+        let end = crate::succession::end_slot(&age, &f).ok_or("The age isn't over yet.")?;
+        if now >= end + rule.break_secs / 2 {
+            return Err("Voting has closed.".into());
+        }
+        if !crate::succession::voters(&f).contains(&self.identity.public_key()) {
+            return Err("Only the Accord's authors vote on the next age.".into());
+        }
+        for (k, v) in &amend {
+            let (_, lo, hi, _) = crate::succession::AMENDMENTS
+                .iter()
+                .find(|(n, ..)| n == k)
+                .ok_or(format!("Unknown amendment {k}."))?;
+            if !(*lo..=*hi).contains(v) {
+                return Err(format!("{k} must be between {lo} and {hi}."));
+            }
+        }
+        self.post(&self.sign(&age, Body::Vote { amend }))?;
+        Ok(())
+    }
+
+    /// The next age and its address, once votes have closed (None before, or without a rule).
+    pub fn next_age(&self) -> Result<Option<(AgeConfig, String)>, String> {
+        let (age, f, now) = self.current()?;
+        let Some(close) = crate::succession::votes_close(&age, &f) else { return Ok(None) };
+        if now < close {
+            return Ok(None);
+        }
+        Ok(crate::succession::next_age(&age, &f).map(|n| {
+            let addr = self.sibling(&crate::succession::next_dir(&n));
+            (n, addr)
+        }))
+    }
+
+    /// Make sure the next age is published (anyone may; only the right config is accepted) and
+    /// return its address.
+    pub fn publish_next(&self) -> Result<String, String> {
+        let (next, addr) = self.next_age()?.ok_or("The next age isn't settled yet.")?;
+        let existing = if addr.starts_with("http") {
+            HttpLog::new(&addr).age().ok()
+        } else {
+            DirLog::new(&addr).age().ok()
+        };
+        match existing {
+            Some(a) if a.world_id() == next.world_id() => Ok(addr),
+            Some(_) => Err(format!("{addr} holds a different age.")),
+            None => {
+                if addr.starts_with("http") {
+                    HttpLog::new(&addr).publish_age(&next)?;
+                } else {
+                    DirLog::new(&addr).publish_age(&next)?;
+                }
+                Ok(addr)
+            }
+        }
+    }
+
     pub fn snapshot(&self) -> Value {
         let (age, f, now) = match self.current() {
             Ok(x) => x,
@@ -1564,6 +1697,7 @@ impl<L: WorldLog> Net<L> {
             "engine": env!("CARGO_PKG_VERSION"),
             "root": hash_world(&f.world),
             "advice": advice,
+            "succession": self.succession_info(),
             "view": me.map(|id| player_view_with(&f.world, id, age.catalog.as_ref().unwrap_or(crate::content::default_catalog()))),
             "rules_warning": match &age.rules {
                 Some(r) if age.rules_level() > SUPPORTED_RULES => Some(format!("This age was published for {r}; your client runs {RULES_VERSION}. Your view of the world may differ from other players' — update the app.")),
@@ -1667,33 +1801,42 @@ pub fn wards_commits(age: &AgeConfig, log: &[Logged], day: u32, keeper: &str) ->
         .collect()
 }
 
+pub const REGIONS: [&str; 12] = [
+    "Ashford",
+    "Brinemouth",
+    "Coldwater",
+    "Dunmere",
+    "Eastvale",
+    "Fernhollow",
+    "Greyport",
+    "Harrowgate",
+    "Ironbridge",
+    "Juniper Flats",
+    "Kettlemoor",
+    "Lowmarket",
+];
+pub const NPCS: [&str; 8] = [
+    "Saltroad Commune",
+    "Hearthkeepers",
+    "The Quiet Mill",
+    "Seedbank Circle",
+    "The Tinkers' Hall",
+    "Riverwatch",
+    "Oak & Wire",
+    "Free Kitchen",
+];
+
+/// The `i`-th bot community of an age (same names and focuses in every client).
+pub fn npc_info(i: usize) -> NpcInfo {
+    NpcInfo {
+        name: NPCS.get(i).map(|n| n.to_string()).unwrap_or_else(|| format!("Commune {}", i + 1)),
+        focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
+    }
+}
+
 /// Build an age config. `spec`:
 /// `{"name", "npcs": n, "regions": n, "days", "seed", "day_secs", "reveal_secs", "start_at", "max_players"}`
 pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
-    const REGIONS: [&str; 12] = [
-        "Ashford",
-        "Brinemouth",
-        "Coldwater",
-        "Dunmere",
-        "Eastvale",
-        "Fernhollow",
-        "Greyport",
-        "Harrowgate",
-        "Ironbridge",
-        "Juniper Flats",
-        "Kettlemoor",
-        "Lowmarket",
-    ];
-    const NPCS: [&str; 8] = [
-        "Saltroad Commune",
-        "Hearthkeepers",
-        "The Quiet Mill",
-        "Seedbank Circle",
-        "The Tinkers' Hall",
-        "Riverwatch",
-        "Oak & Wire",
-        "Free Kitchen",
-    ];
     let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(200) as usize;
     let n_regions = spec["regions"].as_u64().unwrap_or(6).clamp(3, REGIONS.len() as u64) as usize;
     let day_secs = spec["day_secs"].as_u64().unwrap_or(86_400).max(30);
@@ -1713,12 +1856,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             ..Config::default()
         },
         regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
-        npcs: (0..n_npcs)
-            .map(|i| NpcInfo {
-                name: NPCS.get(i).map(|n| n.to_string()).unwrap_or_else(|| format!("Commune {}", i + 1)),
-                focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
-            })
-            .collect(),
+        npcs: (0..n_npcs).map(npc_info).collect(),
         npc_raiders: 150,
         max_players: spec["max_players"].as_u64().unwrap_or(64) as usize,
         start_slot: spec["start_at"].as_u64().unwrap_or(now),
@@ -1730,6 +1868,12 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         },
         rules: Some(RULES_VERSION.to_string()),
         // "reveal_services": [{"name", "key", "enc"}] — see ADR-0031.
+        // "succession": {"name", "break_secs"} — the next age follows automatically (ADR-0030).
+        succession: spec.get("succession").filter(|v| !v.is_null()).map(|v| crate::succession::Succession {
+            number: v["number"].as_u64().unwrap_or(1) as u32,
+            name: v["name"].as_str().map(String::from).unwrap_or_else(|| spec["name"].as_str().unwrap_or("An age").to_string()),
+            break_secs: v["break_secs"].as_u64().unwrap_or(86_400).clamp(600, 604_800),
+        }),
         reveal_services: match spec.get("reveal_services") {
             Some(v) if !v.is_null() => {
                 serde_json::from_value(v.clone()).map_err(|e| format!("reveal_services: {e}"))?

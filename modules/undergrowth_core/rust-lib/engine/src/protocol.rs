@@ -64,6 +64,10 @@ pub struct AgeConfig {
     /// choose them, like a keeper that isn't a player. Omitted when empty.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub reveal_services: Vec<RevealService>,
+    /// Succession (ADR-0030): when this age ends, the next one follows from it deterministically.
+    /// Omitted when absent (older ages).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub succession: Option<crate::succession::Succession>,
 }
 
 /// A reveal service listed in an age (ADR-0031).
@@ -197,6 +201,9 @@ pub enum Body {
     },
     /// A public message (to everyone, or addressed to one key). Not part of the fold.
     Say { to: Option<String>, text: String },
+    /// ADR-0030: an Accord author's vote on the next age's amendments, posted in the break
+    /// after the age ends (key → value, see `succession::AMENDMENTS`). Not part of the fold.
+    Vote { amend: BTreeMap<String, i64> },
     /// rules-2: a keeper's copy for `owner`'s commit of `day` did not open.
     Unopenable { owner: String, day: u32 },
     /// rules-2: a private message to one or more players (keys), readable only by
@@ -614,6 +621,8 @@ pub struct Fold {
     pub bundles: Vec<BundleNote>,
     /// Entries ignored, with the reason (bad signature, wrong window, …).
     pub rejected: Vec<String>,
+    /// ADR-0030 votes: (slot, key, amendments), in log order.
+    pub votes: Vec<(u64, String, BTreeMap<String, i64>)>,
 }
 
 /// A Join waiting to be admitted: (slot, key, name, focus).
@@ -653,6 +662,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let mut says = Vec::new();
     let mut disclosures: Vec<(String, String)> = Vec::new();
     let mut bundles: Vec<BundleNote> = Vec::new();
+    let mut votes: Vec<(u64, String, BTreeMap<String, i64>)> = Vec::new();
 
     for (i, l) in log.iter().enumerate() {
         let e = &l.entry;
@@ -754,6 +764,10 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             }
             (Body::Disclose { enc }, _) => {
                 disclosures.push((e.key.clone(), enc.clone()));
+                true
+            }
+            (Body::Vote { amend }, _) if amend.len() <= 16 => {
+                votes.push((l.slot, e.key.clone(), amend.clone()));
                 true
             }
             (body, phase) => {
@@ -903,6 +917,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             .collect(),
         encs,
         rejected,
+        votes,
     }
 }
 
@@ -916,6 +931,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Say { .. } => false,
         Body::Whisper { .. } | Body::Disclose { .. } => true,
         Body::Bundle { .. } => false,
+        Body::Vote { .. } => false,
     }
 }
 
@@ -998,6 +1014,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Whisper { .. } => "Whisper",
         Body::Disclose { .. } => "Disclose",
         Body::Bundle { .. } => "Bundle",
+        Body::Vote { .. } => "Vote",
     }
 }
 
@@ -1026,6 +1043,7 @@ mod tests {
             catalog: None,
             rules: None,
             reveal_services: vec![],
+            succession: None,
         }
     }
 

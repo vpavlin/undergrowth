@@ -17,6 +17,7 @@ pub mod protocol;
 pub mod recalc;
 pub mod rng;
 pub mod setup;
+pub mod succession;
 pub mod view;
 
 pub use config::Config;

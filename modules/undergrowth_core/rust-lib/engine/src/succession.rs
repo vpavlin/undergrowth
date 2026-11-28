@@ -1,0 +1,205 @@
+//! Succession of ages (ADR-0030): nobody starts the next age — it follows from the last one.
+//!
+//! When an age with a [`Succession`] rule ends, every client computes the same next age config
+//! from the final world: it starts after a break, its seed is the final state root, and
+//! everything else carries over unless amended. In the first half of the break the Accord's
+//! authors (players only — bots don't vote) may post signed [`crate::protocol::Body::Vote`]
+//! entries on a fixed menu of amendments; a value wins if more than half of them chose it.
+//! Without a winning vote on the Concord's strength, a lost age eases the next one a little and
+//! a won age tightens it, keeping ages near a fair chance.
+
+use crate::net::{npc_info, REGIONS};
+use crate::protocol::{AgeConfig, Fold};
+use crate::{hash_world, Outcome};
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+
+/// The succession rule carried by an age.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Succession {
+    /// This age's number in the chain (1 = the first).
+    pub number: u32,
+    /// The chain's name; ages are called "<name> · Age <n>".
+    pub name: String,
+    /// Seconds between the end of an age and the start of the next. Votes close halfway.
+    pub break_secs: u64,
+}
+
+/// The amendment menu: key, allowed range (inclusive), what it changes.
+pub const AMENDMENTS: [(&str, i64, i64, &str); 8] = [
+    ("days", 5, 150, "length of the age in days"),
+    ("day_secs", 60, 172_800, "length of a day in seconds"),
+    ("reveal_secs", 10, 86_400, "reveal window in seconds (at most half a day)"),
+    ("regions", 3, 12, "number of regions"),
+    ("npcs", 0, 200, "number of bot communities"),
+    ("concord_pm", 500, 8000, "how far small tables' cuts are boosted (table scale reference, ‰; higher = easier)"),
+    ("break_secs", 600, 604_800, "break between ages in seconds"),
+    ("continue", 0, 1, "1 = another age follows the next one, 0 = the chain ends after it"),
+];
+
+/// Accord: next table scale reference ×0.9 (harder); Concord: ×1.15 (easier).
+const WON_PM: i64 = 900;
+const LOST_PM: i64 = 1150;
+
+/// Slot at which the age ended (the fold of its last day), if it has ended.
+pub fn end_slot(age: &AgeConfig, fold: &Fold) -> Option<u64> {
+    let days = match fold.world.outcome? {
+        Outcome::Accord { day } | Outcome::ConcordHolds { day } => day,
+    };
+    Some(age.fold_slot(days.saturating_sub(1)))
+}
+
+/// Votes close (and the next config is final) halfway through the break.
+pub fn votes_close(age: &AgeConfig, fold: &Fold) -> Option<u64> {
+    Some(end_slot(age, fold)? + age.succession.as_ref()?.break_secs / 2)
+}
+
+/// Player keys allowed to vote: the Accord's authors that are players. None if the Concord held
+/// (until human Concord players exist, ADR-0008).
+pub fn voters(fold: &Fold) -> Vec<String> {
+    if !matches!(fold.world.outcome, Some(Outcome::Accord { .. })) {
+        return Vec::new();
+    }
+    fold.players
+        .iter()
+        .filter(|(_, id)| fold.world.accord_authors.contains(id))
+        .map(|(k, _)| k.clone())
+        .collect()
+}
+
+/// The winning amendments: each voter's latest vote in the window counts; a value wins a key if
+/// more than half of all voters chose it. Out-of-range values are ignored.
+pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
+    let (Some(from), Some(until)) = (end_slot(age, fold), votes_close(age, fold)) else {
+        return BTreeMap::new();
+    };
+    let voters = voters(fold);
+    let mut latest: BTreeMap<&str, &BTreeMap<String, i64>> = BTreeMap::new();
+    for (slot, key, amend) in &fold.votes {
+        if *slot >= from && *slot < until && voters.contains(key) {
+            latest.insert(key, amend);
+        }
+    }
+    let mut won = BTreeMap::new();
+    for (name, lo, hi, _) in AMENDMENTS {
+        let mut counts: BTreeMap<i64, usize> = BTreeMap::new();
+        for amend in latest.values() {
+            if let Some(&v) = amend.get(name) {
+                if (lo..=hi).contains(&v) {
+                    *counts.entry(v).or_default() += 1;
+                }
+            }
+        }
+        if let Some((&v, _)) = counts.iter().find(|(_, &n)| n * 2 > voters.len()) {
+            won.insert(name.to_string(), v);
+        }
+    }
+    won
+}
+
+/// The next age, or None if this age has no succession rule, isn't over, or ended the chain.
+pub fn next_age(age: &AgeConfig, fold: &Fold) -> Option<AgeConfig> {
+    let rule = age.succession.as_ref()?;
+    let end = end_slot(age, fold)?;
+    let won = tally(age, fold);
+    let accord = matches!(fold.world.outcome, Some(Outcome::Accord { .. }));
+    let root = hash_world(&fold.world);
+    let mut next = age.clone();
+    let get = |k: &str| won.get(k).copied();
+
+    next.config.seed = u64::from_str_radix(&root[..16], 16).unwrap_or(0);
+    next.config.max_days = get("days").map(|v| v as u32).unwrap_or(age.config.max_days);
+    if let Some(v) = get("day_secs") {
+        next.day_slots = v as u64;
+    }
+    next.reveal_slots = get("reveal_secs").map(|v| v as u64).unwrap_or(age.reveal_slots).min(next.day_slots / 2).max(10);
+    if let Some(n) = get("regions") {
+        let n = n as usize;
+        next.regions = (0..n)
+            .map(|i| age.regions.get(i).cloned().unwrap_or_else(|| REGIONS[i % REGIONS.len()].to_string()))
+            .collect();
+    }
+    if let Some(n) = get("npcs") {
+        next.npcs = (0..n as usize).map(|i| age.npcs.get(i).cloned().unwrap_or_else(|| npc_info(i))).collect();
+    }
+    if age.config.table_density_pm > 0 {
+        next.config.table_density_pm = get("concord_pm").unwrap_or_else(|| {
+            (age.config.table_density_pm * if accord { WON_PM } else { LOST_PM } / 1000).clamp(500, 8000)
+        });
+    }
+    let break_secs = get("break_secs").map(|v| v as u64).unwrap_or(rule.break_secs);
+    next.start_slot = end + rule.break_secs;
+    next.name = format!("{} · Age {}", rule.name, rule.number + 1);
+    next.succession = (get("continue") != Some(0)).then(|| Succession {
+        number: rule.number + 1,
+        name: rule.name.clone(),
+        break_secs,
+    });
+    Some(next)
+}
+
+/// Where the next age lives, next to this one: `w-<first 16 hex of its world id>`.
+pub fn next_dir(next: &AgeConfig) -> String {
+    format!("w-{}", &next.world_id()[..16])
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::net::age_from_spec;
+    use crate::protocol::fold;
+
+    fn age() -> AgeConfig {
+        age_from_spec(
+            &serde_json::json!({"name": "Chain", "days": 5, "day_secs": 600, "reveal_secs": 60, "npcs": 6, "regions": 4,
+                "start_at": 1000, "seed": 7, "succession": {"break_secs": 3600}}),
+            1000,
+        )
+        .unwrap()
+    }
+
+    #[test]
+    fn next_age_is_deterministic_and_follows_the_end() {
+        let a = age();
+        let f = fold(&a, &[], a.end_slot() + 10);
+        assert!(f.world.outcome.is_some());
+        let n1 = next_age(&a, &f).unwrap();
+        let n2 = next_age(&a, &fold(&a, &[], a.end_slot() + 99)).unwrap();
+        assert_eq!(n1, n2, "same log → same next age");
+        assert_eq!(n1.start_slot, end_slot(&a, &f).unwrap() + 3600);
+        assert_eq!(n1.name, "Chain · Age 2");
+        assert_eq!(n1.succession.as_ref().unwrap().number, 2);
+        assert_ne!(n1.world_id(), a.world_id());
+        assert_ne!(n1.config.seed, a.config.seed);
+        // A lost age eases the next one; an age without the rule has no successor.
+        if matches!(f.world.outcome, Some(Outcome::ConcordHolds { .. })) {
+            assert!(n1.config.table_density_pm > a.config.table_density_pm);
+        }
+        let mut plain = a.clone();
+        plain.succession = None;
+        assert!(next_age(&plain, &f).is_none());
+    }
+
+    #[test]
+    fn authors_vote_by_majority_in_the_window() {
+        let a = age();
+        let mut f = fold(&a, &[], a.end_slot() + 10);
+        f.world.outcome = Some(Outcome::Accord { day: 5 });
+        f.world.accord_authors = vec![1, 2, 3];
+        for (k, id) in [("alice", 1), ("bob", 2), ("carol", 3)] {
+            f.players.insert(k.into(), id);
+        }
+        let end = end_slot(&a, &f).unwrap();
+        let v = |pairs: &[(&str, i64)]| pairs.iter().map(|(k, v)| (k.to_string(), *v)).collect::<BTreeMap<_, _>>();
+        f.votes.push((end + 1, "alice".into(), v(&[("days", 30), ("regions", 6)])));
+        f.votes.push((end + 2, "bob".into(), v(&[("days", 30), ("regions", 8)])));
+        f.votes.push((end + 3, "mallory".into(), v(&[("days", 99)]))); // not an author
+        f.votes.push((end + 3600, "carol".into(), v(&[("regions", 8)]))); // after votes close
+        let won = tally(&a, &f);
+        assert_eq!(won.get("days"), Some(&30));
+        assert_eq!(won.get("regions"), None, "6 vs 8: no majority of three voters");
+        let n = next_age(&a, &f).unwrap();
+        assert_eq!(n.config.max_days, 30);
+        assert!(n.config.table_density_pm < a.config.table_density_pm, "a won age tightens");
+    }
+}

@@ -10,7 +10,8 @@
 //!   already there, at most 16 KB, from a key that is **invited** — or carrying an unused invite
 //!   code (header `X-Undergrowth-Invite`), which is then bound to that key and burnt;
 //! * no overwrites, no deletes, no new ages over HTTP (publish ages on the server with
-//!   `ug-sim tf age-new --world <root>/<age>`); a per-key rate limit.
+//!   `ug-sim tf age-new --world <root>/<age>`) — except the settled next age of a succession
+//!   chain (ADR-0030), which anyone may publish; a per-key rate limit.
 //!
 //! The server's clock (the `Date` header, file times) is still what decides windows — the one
 //! trusted part, as before.
@@ -27,7 +28,8 @@ use std::path::{Component, Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use tiny_http::{Header, Method, Request, Response, Server};
-use ug_engine::protocol::{verify, AgeConfig, Entry};
+use ug_engine::net::read_served_dir;
+use ug_engine::protocol::{fold, verify, AgeConfig, Entry};
 
 const MAX_ENTRY: usize = 16 * 1024;
 const INVITE_HEADER: &str = "X-Undergrowth-Invite";
@@ -157,6 +159,38 @@ pub fn check_write(
     Ok(entry.key)
 }
 
+/// Accept `body` as `<dir>/age.json` only if it is the settled successor of an age next to it.
+pub fn check_successor(dir: &Path, body: &[u8], now: u64) -> Result<(), String> {
+    if body.len() > 256 * 1024 {
+        return Err("age config too large".into());
+    }
+    let next: AgeConfig = serde_json::from_slice(body).map_err(|_| "not an age config".to_string())?;
+    let name = dir.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    if name != ug_engine::succession::next_dir(&next) {
+        return Err("the folder must be named w-<first 16 hex of the age's world id>".into());
+    }
+    if dir.join("age.json").exists() {
+        return Err("already there".into());
+    }
+    let parent = dir.parent().ok_or("no parent folder")?;
+    for sib in std::fs::read_dir(parent).map_err(|e| e.to_string())?.flatten() {
+        let Some(prev) = std::fs::read(sib.path().join("age.json")).ok().and_then(|b| serde_json::from_slice::<AgeConfig>(&b).ok()) else {
+            continue;
+        };
+        if prev.succession.is_none() {
+            continue;
+        }
+        // The previous age's log exactly as clients read it over HTTP.
+        let f = fold(&prev, &read_served_dir(&sib.path()), now);
+        if ug_engine::succession::votes_close(&prev, &f).is_some_and(|c| now >= c)
+            && ug_engine::succession::next_age(&prev, &f).as_ref() == Some(&next)
+        {
+            return Ok(());
+        }
+    }
+    Err("not the settled successor of any age here (votes may still be open)".into())
+}
+
 /// A request path inside the root, refusing `..` and absolute tricks.
 fn safe_path(root: &Path, url_path: &str) -> Option<PathBuf> {
     let p = Path::new(url_path.trim_start_matches('/'));
@@ -244,6 +278,23 @@ impl Hub {
     }
 
     fn write(&self, path: &str, body: &[u8], invite: Option<&str>) -> Response<std::io::Cursor<Vec<u8>>> {
+        // The next age of a succession chain (ADR-0030): anyone may publish it, but only the
+        // exact config every client computes from the previous age's log.
+        if let Some(dir_rel) = path.trim_matches('/').strip_suffix("/age.json") {
+            let Some(dir) = safe_path(&self.root, dir_rel) else {
+                return Response::from_string("bad path").with_status_code(400);
+            };
+            return match check_successor(&dir, body, unix_now()) {
+                Ok(()) => {
+                    let _ = std::fs::create_dir_all(dir.join("entries"));
+                    match std::fs::write(dir.join("age.json"), body) {
+                        Ok(()) => Response::from_string("ok").with_status_code(201),
+                        Err(e) => Response::from_string(format!("cannot store: {e}")).with_status_code(500),
+                    }
+                }
+                Err(why) => Response::from_string(why).with_status_code(403),
+            };
+        }
         // Only <age>/entries/<file>.json
         let parts: Vec<&str> = path.trim_matches('/').split('/').collect();
         let [.., age, "entries", name] = parts.as_slice() else {

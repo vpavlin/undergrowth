@@ -1,6 +1,6 @@
 # ADR-0030: Succession of ages — nobody starts the next age; catalogues on Logos Storage
 
-- **Status:** Proposed
+- **Status:** Accepted (implemented 2026-11-28, except catalogues on Storage and human Concord votes)
 - **Date:** 2026-11-28
 - **Refines:** ADR-0023 (one world per age), ADR-0024 (issues as content), ADR-0009
 
@@ -32,3 +32,22 @@ Concord wins. A permissionless game needs ages to follow each other without anyo
   starts on schedule.
 - **Forks are just other worlds:** a client follows the chain from its built-in first age; a
   competing "age 4" published by someone else is simply a different world id.
+
+## Implementation (2026-11-28)
+- `AgeConfig.succession = {number, name, break_secs}` (omitted when absent; old ages unchanged).
+  `tf age-new --succession BREAK_SECS` (600 s … 7 days; spec key `succession`).
+- The age ends at the fold of its last day (the Accord can end it early). Votes are `Vote{amend}`
+  entries in the ended age's log, from the Accord's authors who are players (bots don't vote),
+  in the **first half of the break**; each voter's latest vote counts; a value wins if more than
+  half of the voters chose it. Menu (`succession::AMENDMENTS`): days, day_secs, reveal_secs,
+  regions, npcs, concord_pm (the table-scale reference — how hard the Concord is), break_secs,
+  continue (0 ends the chain).
+- Without a winning `concord_pm` vote: an Accord tightens the next age (×0.9), a Concord win eases
+  it (×1.15), clamped 500–8000 — only for ages with table scaling.
+- Next config: a copy of this one with seed = first 8 bytes of the final state root, start =
+  end + break, name "<chain> · Age n+1", amendments applied. It lives next to this age in
+  `w-<first 16 hex of its world id>`; `ug-hub` accepts a PUT of that age.json from anyone, but only
+  if it equals the successor it computes itself from the previous age's log, after votes close.
+- Clients: `tf vote --set days=30,regions=6`, `tf next` (publishes if needed, prints the address);
+  Basecamp shows a NEXT panel at the end of an age (vote fields for authors, GO TO THE NEXT AGE).
+- Not yet: issue catalogues by Storage CID; votes by human Concord players (ADR-0008).

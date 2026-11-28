@@ -132,7 +132,7 @@ Rectangle {
     // Every action: one in flight, both outcomes visible.
     // Actions that go over the network say so at once (local edits answer instantly).
     property string inFlight: ""
-    readonly property var networkActions: ({ seal_orders: "Sealing your orders…", net_say: "Sending…", net_join: "Joining the age…", net_open: "Opening the world…", set_keepers: "Updating keepers…" })
+    readonly property var networkActions: ({ seal_orders: "Sealing your orders…", net_say: "Sending…", net_join: "Joining the age…", net_open: "Opening the world…", set_keepers: "Updating keepers…", net_vote: "Casting your vote…", net_next: "Opening the next age…" })
     function act(method, args, okMsg) {
         if (root.busy) { say(root.inFlight ? root.networkActions[root.inFlight] || "Working…" : "Still working on the last action…", pal.amber); return }
         root.busy = true
@@ -742,6 +742,65 @@ Rectangle {
                                 font.pixelSize: 18
                                 font.bold: true
                                 text: !v ? "" : v.me.shattered && !v.outcome ? "YOUR COMMUNITY HAS BEEN SHATTERED. Its members scatter — watch the age end." : !v.outcome ? "" : (v.me.shattered ? "SHATTERED · " : "") + (v.outcome.Accord ? "✶ THE ACCORD IS RATIFIED ✶  authors: " + v.authors.map(function (a) { return a.name }).join(", ") : "THE CONCORD STILL STANDS. The age is over.")
+                            }
+                        }
+                        // succession (ADR-0030): the next age follows from this one
+                        Rectangle {
+                            id: nextAge
+                            property var su: root.snap && root.snap.succession ? root.snap.succession : null
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: nextCol.implicitHeight + 20
+                            visible: root.isNet && !!su && su.over === true
+                            color: "transparent"
+                            border.color: pal.green
+                            ColumnLayout {
+                                id: nextCol
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                spacing: 6
+                                T {
+                                    color: pal.green; font.bold: true
+                                    text: !nextAge.su ? "" : "NEXT: " + (nextAge.su.next_name || "the next age")
+                                          + (nextAge.su.final ? " — starts in " + root.clock(nextAge.su.seconds_to_start)
+                                                              : " — votes close in " + root.clock(nextAge.su.seconds_to_close) + ", starts in " + root.clock(nextAge.su.seconds_to_start))
+                                }
+                                T {
+                                    color: pal.dim; font.pixelSize: 11; Layout.fillWidth: true; wrapMode: Text.Wrap
+                                    text: !nextAge.su ? "" : (nextAge.su.voters > 0 ? "The Accord's authors vote on the next age's rules (" + nextAge.su.voters + " voter" + (nextAge.su.voters === 1 ? "" : "s") + "). " : "Nobody votes this time: the next age carries this one's rules, a little easier after a lost age and a little harder after a won one. ")
+                                          + (Object.keys(nextAge.su.tally || {}).length ? "Winning so far: " + JSON.stringify(nextAge.su.tally) : "")
+                                }
+                                RowLayout {
+                                    visible: !!nextAge.su && nextAge.su.can_vote === true
+                                    spacing: 8
+                                    T { text: "YOUR VOTE"; color: pal.amber; font.pixelSize: 11 }
+                                    Repeater {
+                                        id: voteFields
+                                        model: [ { k: "days", label: "days" }, { k: "day_secs", label: "day (s)" }, { k: "regions", label: "regions" }, { k: "npcs", label: "bots" } ]
+                                        delegate: RowLayout {
+                                            required property var modelData
+                                            property alias value: fld.text
+                                            spacing: 3
+                                            T { text: modelData.label; color: pal.dim; font.pixelSize: 11 }
+                                            TextField { id: fld; implicitWidth: 64; placeholderText: "keep"; font.family: pal.mono; font.pixelSize: 12; color: pal.text; selectByMouse: true; background: Rectangle { color: pal.panel2; border.color: fld.activeFocus ? pal.cyan : pal.faint; border.width: 1 } }
+                                        }
+                                    }
+                                    Btn {
+                                        label: root.inFlight === "net_vote" ? "VOTING…" : "VOTE"; c: pal.amber
+                                        onHit: {
+                                            var amend = {}
+                                            for (var i = 0; i < voteFields.count; i++) {
+                                                var it = voteFields.itemAt(i), n = parseInt(it.value)
+                                                if (!isNaN(n)) amend[it.modelData.k] = n
+                                            }
+                                            root.act("net_vote", [JSON.stringify(amend)], "Vote cast — you can change it until voting closes.")
+                                        }
+                                    }
+                                }
+                                Btn {
+                                    visible: !!nextAge.su && nextAge.su.final === true
+                                    label: root.inFlight === "net_next" ? "OPENING…" : "GO TO THE NEXT AGE"; c: pal.green
+                                    onHit: root.act("net_next", [], "Welcome to the next age — join it from the start screen.")
+                                }
                             }
                         }
                         // resources

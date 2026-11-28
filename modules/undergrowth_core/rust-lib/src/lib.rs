@@ -69,6 +69,12 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Choose keepers (rules-2): `keys` = JSON array of player public keys. Applies from the next seal.
     fn set_keepers(&mut self, keys: String) -> String;
 
+    /// Vote on the next age (ADR-0030; Accord authors, in the break): `spec` = {"days": 30, …}.
+    fn net_vote(&mut self, spec: String) -> String;
+
+    /// Go to the next age (ADR-0030): publish it if nobody has yet, then open it.
+    fn net_next(&mut self) -> String;
+
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
 }
 
@@ -448,6 +454,32 @@ impl UndergrowthCoreModule for Core {
                 self.save_net();
                 self.publish()
             }
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_vote(&mut self, spec: String) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else {
+            return err("You are not in a networked world.");
+        };
+        let amend: std::collections::BTreeMap<String, i64> = match serde_json::from_str(&spec) {
+            Ok(a) => a,
+            Err(e) => return err(format!("bad vote: {e}")),
+        };
+        match n.vote(amend) {
+            Ok(()) => self.publish(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn net_next(&mut self) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_ref() else {
+            return err("You are not in a networked world.");
+        };
+        match n.publish_next() {
+            Ok(addr) => self.net_open(addr),
             Err(e) => err(e),
         }
     }

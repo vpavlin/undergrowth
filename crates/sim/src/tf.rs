@@ -8,7 +8,9 @@
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
 //!   ug-sim tf status  --world URL
-//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale]
+//!   ug-sim tf vote    --world URL --id FILE --set days=30,regions=6   (Accord authors, after the age)
+//!   ug-sim tf next    --world URL --id FILE   (the next age's address; publishes it if needed)
+//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS]
 
 use crate::die;
 use serde_json::{json, Value};
@@ -132,6 +134,7 @@ pub fn main(args: Vec<String>) {
                 "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
                 "max_players": a.num("max-players").unwrap_or(64),
                 "table_scale": a.get("no-table-scale").is_none(),
+                "succession": a.num("succession").map(|b| json!({"break_secs": b, "name": a.get("name").unwrap_or("Test flight")})),
                 "start_at": now + a.num("start-in").unwrap_or(0),
                 "reveal_services": a.get("reveal-service").map(|f| {
                     let v: Value = serde_json::from_str(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("reveal service: {e}")));
@@ -148,6 +151,49 @@ pub fn main(args: Vec<String>) {
             r.unwrap_or_else(|e| die(&e));
             println!("Age \"{}\" published at {world}\nworld id {}\nstarts at slot {} ({}s from now), {} days of {}s (reveal window {}s)",
                 age.name, age.world_id(), age.start_slot, age.start_slot.saturating_sub(now), age.config.max_days, age.day_slots, age.reveal_slots);
+        }
+        "vote" => {
+            // ADR-0030: --set days=30,regions=6 (Accord authors, first half of the break).
+            let mut net = session(&a);
+            let amend: std::collections::BTreeMap<String, i64> = a
+                .need("set")
+                .split(',')
+                .filter(|kv| !kv.trim().is_empty())
+                .map(|kv| {
+                    let (k, v) = kv.split_once('=').unwrap_or_else(|| die("--set key=value,key=value"));
+                    (k.trim().to_string(), v.trim().parse().unwrap_or_else(|_| die(&format!("{k}: not a number"))))
+                })
+                .collect();
+            net.vote(amend).unwrap_or_else(|e| die(&e));
+            save(&a, &net);
+            println!("Vote cast. You can change it until voting closes.");
+        }
+        "next" => {
+            // ADR-0030: the next age — publish it if nobody has yet, and print its address.
+            let net = session(&a);
+            let info = net.succession_info();
+            if info.is_null() {
+                die("This age has no succession rule.");
+            }
+            if info["over"] != true {
+                die("The age isn't over yet.");
+            }
+            if info["final"] != true {
+                println!(
+                    "Voting on \"{}\" closes in {}s; it starts in {}s. Tally so far: {}",
+                    s(&info["next_name"]), info["seconds_to_close"], info["seconds_to_start"], info["tally"]
+                );
+                return;
+            }
+            if a.get("show").is_some() {
+                // Print the next age's config (to compare clients) without publishing it.
+                if let Ok(Some((n, addr))) = net.next_age() {
+                    println!("{addr}\nworld id {}\n{}", n.world_id(), serde_json::to_string_pretty(&n).unwrap());
+                }
+                return;
+            }
+            let addr = net.publish_next().unwrap_or_else(|e| die(&e));
+            println!("{}\n{addr}\nstarts in {}s — join with: ug-sim tf join --world {addr} --id <your key> --name … --focus …", s(&info["next_name"]), info["seconds_to_start"]);
         }
         "join" => {
             let mut net = session(&a);
