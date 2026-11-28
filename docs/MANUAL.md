@@ -297,6 +297,13 @@ reach the world log relays them — they count if one of them gets them in on ti
 advance until the world log is back. Nothing to do but wait; keep Basecamp open in the reveal
 window.
 
+**Delivery stays "connecting" / talk from others never arrives.**
+Your Delivery node found no peers (the public test network's bootstrap nodes sometimes refuse
+connections). You can give it an extra peer to start from: set `UNDERGROWTH_ENTRY_NODES` to one or
+more multiaddrs (comma-separated) before starting Basecamp, e.g.
+`UNDERGROWTH_ENTRY_NODES=/ip4/…/tcp/…/p2p/16Uiu2… LogosBasecamp`. Ask the age's organisers for a
+current address. It only works if Undergrowth is the first app to start Delivery in that Basecamp.
+
 **"This age was published for rules-N; your client runs … — update the app."**
 The age uses newer rules than your app understands; your view of the world may differ from
 everyone else's. Update Undergrowth from the module repository.

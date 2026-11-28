@@ -24,6 +24,24 @@ const STORE_PEERS: [&str; 6] = [
     "/dns4/node-01.ac-cn-hongkong-c.logos.test.status.im/tcp/30303/p2p/16Uiu2HAmL3oU95jh1BZHozn3uNhx8HEneirgr8M1jEAapzXGDqRF",
     "/dns4/node-02.ac-cn-hongkong-c.logos.test.status.im/tcp/30303/p2p/16Uiu2HAm28CoBZjpyxsanC8tQpbvZ7bZJnVYuB1EgFzb571qpWsV",
 ];
+/// loam_core's start config. `UNDERGROWTH_ENTRY_NODES` (comma-separated multiaddrs) adds extra
+/// bootstrap peers in front of the fleet — loam replaces its default list when `entryNodes` is
+/// given, so the fleet nodes are passed too. Without it: "{}" (loam's defaults). Local setting
+/// only: test addresses (e.g. a friend's node with a changing port) don't belong in releases.
+fn start_config() -> String {
+    let extra: Vec<String> = std::env::var("UNDERGROWTH_ENTRY_NODES")
+        .unwrap_or_default()
+        .split(',')
+        .map(|s| s.trim().to_string())
+        .filter(|s| s.starts_with('/'))
+        .collect();
+    if extra.is_empty() {
+        return "{}".into();
+    }
+    let nodes: Vec<String> = extra.into_iter().chain(STORE_PEERS.iter().map(|s| s.to_string())).collect();
+    serde_json::json!({ "entryNodes": nodes }).to_string()
+}
+
 /// Autoshard of `/undergrowth/1/…` topics on cluster 2 (sha256("undergrowth" ‖ "1")[24..32] mod 8).
 const PUBSUB_TOPIC: &str = "/waku/2/rs/2/0";
 /// The store refuses ranges longer than 24 h; its pages hold at most 100 messages.
@@ -154,7 +172,7 @@ fn run(commands: mpsc::Receiver<Command>) {
         if !started {
             // The host's first app to start loam_core decides its configuration; "{}" asks
             // for loam_core's default (Logos test network, RLN off, plain relay).
-            match client.start("{}") {
+            match client.start(&start_config()) {
                 Ok(_) => started = true,
                 Err(e) => set_status(format!("off: loam_core unavailable ({e:?})")),
             }
