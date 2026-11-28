@@ -1,0 +1,413 @@
+//! `ug-hub` — the world-log server for public test flights (until the log moves to LEZ).
+//!
+//! It serves a folder of ages the way the test-flight file server did (`<age>/age.json`,
+//! `<age>/entries/<file>.json`, directory listings with `?json`), so clients need no changes —
+//! but it only accepts **new, signed entries from invited players**:
+//!
+//! * **reads** are open: anyone can fetch every age and every entry (the archive stays public);
+//! * **writes** are `PUT <age>/entries/<key12>-<hash16>.json` only: the body must be a game entry
+//!   whose signature checks against that age's world id, named by its key and content hash, not
+//!   already there, at most 16 KB, from a key that is **invited** — or carrying an unused invite
+//!   code (header `X-Undergrowth-Invite`), which is then bound to that key and burnt;
+//! * no overwrites, no deletes, no new ages over HTTP (publish ages on the server with
+//!   `ug-sim tf age-new --world <root>/<age>`); a per-key rate limit.
+//!
+//! The server's clock (the `Date` header, file times) is still what decides windows — the one
+//! trusted part, as before.
+//!
+//!   ug-hub serve --root DIR --listen 127.0.0.1:8090 --state invites.json [--open]
+//!   ug-hub invites new N --state invites.json [--note TEXT]
+//!   ug-hub invites list --state invites.json
+
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+use std::io::Read;
+use std::path::{Component, Path, PathBuf};
+use std::sync::Mutex;
+use std::time::{Instant, SystemTime, UNIX_EPOCH};
+use tiny_http::{Header, Method, Request, Response, Server};
+use ug_engine::protocol::{verify, AgeConfig, Entry};
+
+const MAX_ENTRY: usize = 16 * 1024;
+const INVITE_HEADER: &str = "X-Undergrowth-Invite";
+/// Writes per key per minute.
+const RATE_PER_MIN: usize = 30;
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+pub struct State {
+    /// code → invite
+    pub invites: BTreeMap<String, Invite>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct Invite {
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub note: String,
+    /// The player key the code was redeemed by (None: unused).
+    #[serde(default)]
+    pub key: Option<String>,
+    #[serde(default)]
+    pub redeemed_at: Option<u64>,
+}
+
+impl State {
+    pub fn load(path: &Path) -> State {
+        std::fs::read_to_string(path).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
+    }
+    pub fn save(&self, path: &Path) -> std::io::Result<()> {
+        let tmp = path.with_extension("tmp");
+        std::fs::write(&tmp, serde_json::to_vec_pretty(self).unwrap())?;
+        std::fs::rename(tmp, path)
+    }
+    pub fn is_invited(&self, key: &str) -> bool {
+        self.invites.values().any(|i| i.key.as_deref() == Some(key))
+    }
+    /// Redeem `code` for `key`: true if the code was unused (now bound) or already bound to `key`.
+    pub fn redeem(&mut self, code: &str, key: &str, now: u64) -> bool {
+        match self.invites.get_mut(code) {
+            Some(i) if i.key.is_none() => {
+                i.key = Some(key.to_string());
+                i.redeemed_at = Some(now);
+                true
+            }
+            Some(i) => i.key.as_deref() == Some(key),
+            None => false,
+        }
+    }
+    pub fn new_codes(&mut self, n: usize, note: &str) -> Vec<String> {
+        (0..n)
+            .map(|_| {
+                let mut b = [0u8; 6];
+                getrandom::getrandom(&mut b).expect("OS randomness");
+                let code = format!("ug-{}", hex::encode(b));
+                self.invites.insert(code.clone(), Invite { note: note.to_string(), ..Default::default() });
+                code
+            })
+            .collect()
+    }
+}
+
+/// Why a write is refused (sent to the client as the 403 body).
+#[derive(Debug, PartialEq, Eq)]
+pub enum Refusal {
+    TooLarge,
+    NotAnEntry,
+    BadName,
+    NoSuchAge,
+    BadSignature,
+    NotInvited,
+    Exists,
+    TooFast,
+}
+
+impl Refusal {
+    fn message(&self) -> &'static str {
+        match self {
+            Refusal::TooLarge => "entry too large",
+            Refusal::NotAnEntry => "not a game entry",
+            Refusal::BadName => "the file name must be <key12>-<sha256-16>.json of the entry",
+            Refusal::NoSuchAge => "no such age on this server",
+            Refusal::BadSignature => "the entry's signature doesn't check against this age",
+            Refusal::NotInvited => "this world only accepts invited players — enter your invite code when you join",
+            Refusal::Exists => "already there",
+            Refusal::TooFast => "too many entries — slow down",
+        }
+    }
+}
+
+/// Check a write of `body` to `<age_dir>/entries/<name>`. On success returns the entry's key.
+pub fn check_write(
+    state: &mut State,
+    age_dir: &Path,
+    name: &str,
+    body: &[u8],
+    invite: Option<&str>,
+    open: bool,
+    now: u64,
+) -> Result<String, Refusal> {
+    if body.len() > MAX_ENTRY {
+        return Err(Refusal::TooLarge);
+    }
+    let entry: Entry = serde_json::from_slice(body).map_err(|_| Refusal::NotAnEntry)?;
+    let expected = format!(
+        "{}-{}.json",
+        &entry.key[..12.min(entry.key.len())],
+        &hex::encode(Sha256::digest(body))[..16]
+    );
+    if name != expected {
+        return Err(Refusal::BadName);
+    }
+    let age: AgeConfig = std::fs::read_to_string(age_dir.join("age.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok())
+        .ok_or(Refusal::NoSuchAge)?;
+    if !verify(&age.world_id(), &entry) {
+        return Err(Refusal::BadSignature);
+    }
+    if age_dir.join("entries").join(name).exists() {
+        return Err(Refusal::Exists);
+    }
+    if !open && !state.is_invited(&entry.key) {
+        match invite {
+            Some(code) if state.redeem(code.trim(), &entry.key, now) => {}
+            _ => return Err(Refusal::NotInvited),
+        }
+    }
+    Ok(entry.key)
+}
+
+/// A request path inside the root, refusing `..` and absolute tricks.
+fn safe_path(root: &Path, url_path: &str) -> Option<PathBuf> {
+    let p = Path::new(url_path.trim_start_matches('/'));
+    if p.components().any(|c| !matches!(c, Component::Normal(_))) {
+        return None;
+    }
+    Some(root.join(p))
+}
+
+fn unix_now() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+fn header(name: &str, value: &str) -> Header {
+    Header::from_bytes(name.as_bytes(), value.as_bytes()).expect("valid header")
+}
+
+fn date_header() -> Header {
+    header("Date", &httpdate::fmt_http_date(SystemTime::now()))
+}
+
+/// The directory listing the client reads (`?json`): files with their modification time (ms).
+fn listing(dir: &Path) -> serde_json::Value {
+    let mut paths = Vec::new();
+    for e in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        let md = match e.metadata() {
+            Ok(m) => m,
+            Err(_) => continue,
+        };
+        let mtime = md.modified().ok().and_then(|t| t.duration_since(UNIX_EPOCH).ok()).map(|d| d.as_millis() as u64).unwrap_or(0);
+        paths.push(serde_json::json!({
+            "name": e.file_name().to_string_lossy(),
+            "path_type": if md.is_dir() { "Dir" } else { "File" },
+            "mtime": mtime,
+            "size": md.len(),
+        }));
+    }
+    serde_json::json!({ "paths": paths })
+}
+
+struct Hub {
+    root: PathBuf,
+    state_path: PathBuf,
+    state: Mutex<State>,
+    open: bool,
+    recent: Mutex<BTreeMap<String, Vec<Instant>>>,
+}
+
+impl Hub {
+    fn respond(&self, mut req: Request) {
+        let url = req.url().to_string();
+        let (path, query) = url.split_once('?').unwrap_or((url.as_str(), ""));
+        let res = match req.method() {
+            Method::Get | Method::Head => self.read(path, query),
+            Method::Put => {
+                let invite = req
+                    .headers()
+                    .iter()
+                    .find(|h| h.field.equiv(INVITE_HEADER))
+                    .map(|h| h.value.as_str().to_string());
+                let mut body = Vec::new();
+                let _ = req.as_reader().take(MAX_ENTRY as u64 + 1).read_to_end(&mut body);
+                self.write(path, &body, invite.as_deref())
+            }
+            _ => Response::from_string("method not allowed").with_status_code(405),
+        };
+        let _ = req.respond(res.with_header(date_header()));
+    }
+
+    fn read(&self, path: &str, query: &str) -> Response<std::io::Cursor<Vec<u8>>> {
+        let Some(p) = safe_path(&self.root, path) else {
+            return Response::from_string("bad path").with_status_code(400);
+        };
+        if p.is_dir() {
+            if query.contains("json") {
+                return Response::from_string(listing(&p).to_string())
+                    .with_header(header("Content-Type", "application/json"));
+            }
+            return Response::from_string("undergrowth hub").with_status_code(200);
+        }
+        match std::fs::read(&p) {
+            Ok(b) => Response::from_data(b).with_header(header("Content-Type", "application/json")),
+            Err(_) => Response::from_string("not found").with_status_code(404),
+        }
+    }
+
+    fn write(&self, path: &str, body: &[u8], invite: Option<&str>) -> Response<std::io::Cursor<Vec<u8>>> {
+        // Only <age>/entries/<file>.json
+        let parts: Vec<&str> = path.trim_matches('/').split('/').collect();
+        let [.., age, "entries", name] = parts.as_slice() else {
+            return Response::from_string("writes go to <age>/entries/<file>.json only").with_status_code(403);
+        };
+        let age_rel = &path.trim_matches('/')[..path.trim_matches('/').len() - "/entries/".len() - name.len()];
+        let _ = age;
+        let Some(age_dir) = safe_path(&self.root, age_rel) else {
+            return Response::from_string("bad path").with_status_code(400);
+        };
+        let mut state = self.state.lock().unwrap();
+        let key = match check_write(&mut state, &age_dir, name, body, invite, self.open, unix_now()) {
+            Ok(k) => k,
+            Err(r) => {
+                let code = if r == Refusal::Exists { 409 } else { 403 };
+                return Response::from_string(r.message()).with_status_code(code);
+            }
+        };
+        {
+            let mut recent = self.recent.lock().unwrap();
+            let v = recent.entry(key.clone()).or_default();
+            v.retain(|t| t.elapsed().as_secs() < 60);
+            if v.len() >= RATE_PER_MIN {
+                return Response::from_string(Refusal::TooFast.message()).with_status_code(429);
+            }
+            v.push(Instant::now());
+        }
+        let _ = state.save(&self.state_path);
+        let dir = age_dir.join("entries");
+        let _ = std::fs::create_dir_all(&dir);
+        match std::fs::write(dir.join(name), body) {
+            Ok(()) => Response::from_string("ok").with_status_code(201),
+            Err(e) => Response::from_string(format!("cannot store: {e}")).with_status_code(500),
+        }
+    }
+}
+
+fn arg<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
+    args.iter().position(|a| a == name).and_then(|i| args.get(i + 1)).map(String::as_str)
+}
+
+fn die(msg: &str) -> ! {
+    eprintln!("ug-hub: {msg}");
+    std::process::exit(2)
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let state_path = PathBuf::from(arg(&args, "--state").unwrap_or("invites.json"));
+    match (args.first().map(String::as_str), args.get(1).map(String::as_str)) {
+        (Some("serve"), _) => {
+            let root = PathBuf::from(arg(&args, "--root").unwrap_or_else(|| die("--root DIR")));
+            let listen = arg(&args, "--listen").unwrap_or("127.0.0.1:8090");
+            let open = args.iter().any(|a| a == "--open");
+            let hub = std::sync::Arc::new(Hub {
+                root,
+                state: Mutex::new(State::load(&state_path)),
+                state_path,
+                open,
+                recent: Mutex::new(BTreeMap::new()),
+            });
+            let server = Server::http(listen).unwrap_or_else(|e| die(&format!("cannot listen on {listen}: {e}")));
+            eprintln!("ug-hub on {listen} ({})", if open { "open writes" } else { "invited writes only" });
+            let server = std::sync::Arc::new(server);
+            let workers: Vec<_> = (0..8)
+                .map(|_| {
+                    let (server, hub) = (server.clone(), hub.clone());
+                    std::thread::spawn(move || {
+                        for req in server.incoming_requests() {
+                            hub.respond(req);
+                        }
+                    })
+                })
+                .collect();
+            for w in workers {
+                let _ = w.join();
+            }
+        }
+        (Some("invites"), Some("new")) => {
+            let n: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1);
+            let mut st = State::load(&state_path);
+            for c in st.new_codes(n, arg(&args, "--note").unwrap_or("")) {
+                println!("{c}");
+            }
+            st.save(&state_path).unwrap_or_else(|e| die(&e.to_string()));
+        }
+        (Some("invites"), Some("list")) => {
+            let st = State::load(&state_path);
+            for (code, i) in &st.invites {
+                println!(
+                    "{code}  {}  {}",
+                    i.key.as_deref().map(|k| format!("used by {}", &k[..12])).unwrap_or_else(|| "unused".into()),
+                    i.note
+                );
+            }
+        }
+        _ => die("usage: ug-hub serve --root DIR [--listen ADDR] [--state FILE] [--open] | invites new N [--note T] | invites list"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use ug_engine::protocol::{sign, Body};
+    use ug_engine::Focus;
+
+    fn age_dir() -> (PathBuf, AgeConfig) {
+        let dir = std::env::temp_dir().join(format!("ug-hub-test-{}-{}", std::process::id(), rand_suffix()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let age = ug_engine::net::age_from_spec(&serde_json::json!({"days": 5, "start_at": 1000}), 900).unwrap();
+        std::fs::write(dir.join("age.json"), serde_json::to_vec(&age).unwrap()).unwrap();
+        (dir, age)
+    }
+
+    fn rand_suffix() -> String {
+        let mut b = [0u8; 4];
+        getrandom::getrandom(&mut b).unwrap();
+        hex::encode(b)
+    }
+
+    fn entry(age: &AgeConfig, secret: &[u8; 32]) -> (String, Vec<u8>) {
+        let e = sign(&age.world_id(), Body::Join { name: "A".into(), focus: vec![Focus::Growers], enc: None }, secret);
+        let body = serde_json::to_vec(&e).unwrap();
+        let name = format!("{}-{}.json", &e.key[..12], &hex::encode(Sha256::digest(&body))[..16]);
+        (name, body)
+    }
+
+    #[test]
+    fn invites_gate_writes_and_bind_to_one_key() {
+        let (dir, age) = age_dir();
+        let mut st = State::default();
+        let code = st.new_codes(1, "for Ruth").remove(0);
+        let (name, body) = entry(&age, &[1; 32]);
+        // No code: refused. A wrong code: refused. The right code: accepted and bound.
+        assert_eq!(check_write(&mut st, &dir, &name, &body, None, false, 1), Err(Refusal::NotInvited));
+        assert_eq!(check_write(&mut st, &dir, &name, &body, Some("ug-nope"), false, 1), Err(Refusal::NotInvited));
+        assert!(check_write(&mut st, &dir, &name, &body, Some(&code), false, 1).is_ok());
+        // From now on the key needs no code; another key can't reuse it.
+        assert!(check_write(&mut st, &dir, &name, &body, None, false, 2).is_ok());
+        let (name2, body2) = entry(&age, &[2; 32]);
+        assert_eq!(check_write(&mut st, &dir, &name2, &body2, Some(&code), false, 2), Err(Refusal::NotInvited));
+        // Open mode lets anyone write (signed entries still required).
+        assert!(check_write(&mut st, &dir, &name2, &body2, None, true, 2).is_ok());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn junk_forgeries_and_misnamed_entries_are_refused() {
+        let (dir, age) = age_dir();
+        let mut st = State::default();
+        let (name, body) = entry(&age, &[1; 32]);
+        assert_eq!(check_write(&mut st, &dir, &name, b"not json", None, true, 1), Err(Refusal::NotAnEntry));
+        assert_eq!(check_write(&mut st, &dir, "x.json", &body, None, true, 1), Err(Refusal::BadName));
+        assert_eq!(check_write(&mut st, &dir, &name, &vec![b' '; MAX_ENTRY + 1], None, true, 1), Err(Refusal::TooLarge));
+        // Signed for another age: refused.
+        let other = ug_engine::net::age_from_spec(&serde_json::json!({"days": 6, "start_at": 1000}), 900).unwrap();
+        let (oname, obody) = entry(&other, &[1; 32]);
+        assert_eq!(check_write(&mut st, &dir, &oname, &obody, None, true, 1), Err(Refusal::BadSignature));
+        // Already there: refused.
+        std::fs::create_dir_all(dir.join("entries")).unwrap();
+        std::fs::write(dir.join("entries").join(&name), &body).unwrap();
+        assert_eq!(check_write(&mut st, &dir, &name, &body, None, true, 1), Err(Refusal::Exists));
+        assert!(safe_path(&dir, "/../etc/passwd").is_none());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}

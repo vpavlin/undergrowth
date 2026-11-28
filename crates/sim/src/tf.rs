@@ -65,6 +65,8 @@ fn session(a: &Args) -> Net<Box<dyn WorldLog + Send>> {
             net.state = st;
         }
     }
+    let invite = a.get("invite").map(String::from).or_else(|| net.state.invite.clone());
+    net.set_invite(invite);
     net
 }
 

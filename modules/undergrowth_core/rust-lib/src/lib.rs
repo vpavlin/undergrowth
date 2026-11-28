@@ -53,7 +53,7 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// You start as a visitor; `net_join` registers your community.
     fn net_open(&mut self, source: String) -> String;
 
-    /// Register your community in the open world: `spec` = {"name", "focus": [..]}.
+    /// Register your community in the open world: `spec` = {"name", "focus": [..], "invite"?}.
     /// You enter at the next day boundary (or at the start).
     fn net_join(&mut self, spec: String) -> String;
 
@@ -121,6 +121,8 @@ impl Core {
             let cached = cached.filter(|_| st.source == self.cached_source());
             if let Ok(mut n) = Net::open_cached(open_source(&st.source), self.identity_obj(), &st.source, cached) {
                 n.state = st;
+                let invite = n.state.invite.clone();
+                n.set_invite(invite);
                 self.attach(&mut n);
                 self.net = Some(n);
             }
@@ -361,6 +363,8 @@ impl UndergrowthCoreModule for Core {
                         source: source.clone(),
                         ..saved
                     };
+                    let invite = n.state.invite.clone();
+                    n.set_invite(invite);
                 }
                 self.attach(&mut n);
                 self.net = Some(n);
@@ -380,6 +384,10 @@ impl UndergrowthCoreModule for Core {
         let run = |n: &mut Net<Box<dyn WorldLog + Send>>| -> Result<(), String> {
             let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| format!("bad join spec: {e}"))?;
             let focus: Vec<Focus> = serde_json::from_value(v["focus"].clone()).map_err(|e| format!("focus: {e}"))?;
+            // An invite code, for hubs that only accept invited players.
+            if let Some(code) = v["invite"].as_str().filter(|c| !c.trim().is_empty()) {
+                n.set_invite(Some(code.to_string()));
+            }
             n.join(v["name"].as_str().unwrap_or(""), focus)
         };
         match run(n) {

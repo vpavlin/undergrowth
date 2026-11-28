@@ -685,6 +685,17 @@ Rectangle {
                                     Keys.onReturnPressed: root.joinWorld()
                                     Keys.onEscapePressed: root.forceActiveFocus()
                                 }
+                                T { text: "invite ›"; color: pal.dim; anchors.verticalCenter: parent.verticalCenter }
+                                TextField {
+                                    id: joinInvite
+                                    cursorDelegate: Rectangle { width: 2; color: pal.green; visible: joinInvite.activeFocus }
+                                    width: 200
+                                    placeholderText: "if this world needs one"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 14; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: joinInvite.activeFocus ? pal.green : pal.faint; border.width: 1 }
+                                    Keys.onReturnPressed: root.joinWorld()
+                                    Keys.onEscapePressed: root.forceActiveFocus()
+                                }
                             }
                             Flow {
                                 width: 760; spacing: 8
@@ -1476,7 +1487,7 @@ Rectangle {
     }
     function joinWorld() {
         if (root.pickedFocus.length === 0) { say("Pick one or two focuses.", pal.red); return }
-        act("net_join", [JSON.stringify({ name: joinName.text, focus: root.pickedFocus })], "Joined! You enter the world at the next day boundary.")
+        act("net_join", [JSON.stringify({ name: joinName.text, focus: root.pickedFocus, invite: joinInvite.text })], "Joined! You enter the world at the next day boundary.")
     }
     // ---- talk: groups and conversations
     property var talkGroup: []

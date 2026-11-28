@@ -22,7 +22,13 @@ pub trait WorldLog {
     fn read(&self) -> Result<Vec<Logged>, String>;
     fn append(&self, entry: &Entry) -> Result<(), String>;
     fn now_slot(&self) -> Result<u64, String>;
+    /// An invite code for hubs that only accept invited players (sent with writes until the
+    /// hub has bound it to our key). Ignored by logs that don't need one.
+    fn set_invite(&self, _code: Option<String>) {}
 }
+
+/// Header carrying an invite code to a gated hub (`ug-hub`).
+pub const INVITE_HEADER: &str = "X-Undergrowth-Invite";
 
 fn unix_now() -> u64 {
     std::time::SystemTime::now()
@@ -98,6 +104,7 @@ pub struct HttpLog {
     age: Mutex<Option<AgeConfig>>,
     /// Server clock minus ours (seconds), and when we last measured it.
     clock: Mutex<Option<(std::time::Instant, i64)>>,
+    invite: Mutex<Option<String>>,
     /// The last full read, reused for a moment: one click runs several reads in a row,
     /// and each would otherwise be a round trip to the server.
     listing: Mutex<Option<(std::time::Instant, Vec<Logged>)>>,
@@ -143,6 +150,7 @@ impl HttpLog {
             age: Mutex::new(None),
             clock: Mutex::new(None),
             listing: Mutex::new(None),
+            invite: Mutex::new(None),
         }
     }
 
@@ -206,11 +214,18 @@ impl HttpLog {
     }
 
     fn put(&self, url: &str, body: &[u8]) -> Result<(), String> {
-        self.agent
-            .put(url)
-            .send_bytes(body)
-            .map(|_| ())
-            .map_err(|e| format!("could not reach the world server: {e}"))
+        let mut req = self.agent.put(url).set("Content-Type", "application/json");
+        if let Some(code) = self.invite.lock().unwrap().as_deref() {
+            req = req.set(INVITE_HEADER, code);
+        }
+        match req.send_bytes(body) {
+            Ok(_) => Ok(()),
+            Err(ureq::Error::Status(403, r)) => Err(format!(
+                "the world server refused the entry: {}",
+                r.into_string().unwrap_or_default().trim()
+            )),
+            Err(e) => Err(format!("could not reach the world server: {e}")),
+        }
     }
 
     fn get(&self, url: &str) -> Result<ureq::Response, String> {
@@ -222,6 +237,10 @@ impl HttpLog {
 }
 
 impl WorldLog for HttpLog {
+    fn set_invite(&self, code: Option<String>) {
+        *self.invite.lock().unwrap() = code;
+    }
+
     fn age(&self) -> Result<AgeConfig, String> {
         if let Some(a) = self.age.lock().unwrap().clone() {
             return Ok(a);
@@ -405,6 +424,9 @@ pub struct NetState {
     /// Their CIDs, to list in later announcements.
     #[serde(default)]
     pub bundle_cids: BTreeMap<u32, String>,
+    /// Invite code for a gated hub (sent with writes; the hub binds it to our key once).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub invite: Option<String>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -675,6 +697,10 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
         })
     }
 
+    fn set_invite(&self, code: Option<String>) {
+        self.hub.set_invite(code)
+    }
+
     fn now_slot(&self) -> Result<u64, String> {
         // The hub's clock while it answers; our own clock when it doesn't.
         Ok(self.hub.now_slot().unwrap_or_else(|_| unix_now()))
@@ -702,6 +728,9 @@ impl WorldLog for Box<dyn WorldLog + Send> {
     }
     fn now_slot(&self) -> Result<u64, String> {
         (**self).now_slot()
+    }
+    fn set_invite(&self, code: Option<String>) {
+        (**self).set_invite(code)
     }
 }
 
@@ -818,6 +847,13 @@ impl<L: WorldLog> Net<L> {
 
     fn sign(&self, age: &AgeConfig, body: Body) -> Entry {
         sign(&age.world_id(), body, &self.identity.secret_bytes())
+    }
+
+    /// Use an invite code for a hub that only accepts invited players.
+    pub fn set_invite(&mut self, code: Option<String>) {
+        let code = code.map(|c| c.trim().to_string()).filter(|c| !c.is_empty());
+        self.state.invite = code.clone();
+        self.log.set_invite(code);
     }
 
     /// Register a community (takes effect at the next day boundary).

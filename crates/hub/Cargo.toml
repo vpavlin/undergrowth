@@ -1,0 +1,20 @@
+[package]
+name = "ug-hub"
+description = "A world-log server for public Undergrowth test flights: open reads, invited writes"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "ug-hub"
+path = "src/main.rs"
+
+[dependencies]
+ug-engine = { path = "../../modules/undergrowth_core/rust-lib/engine" }
+tiny_http = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+httpdate = "1"
+getrandom = "0.2"
