@@ -151,7 +151,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
 
     let mut warnings = Vec::new();
     if !c.shattered {
-        if days_food < 2 {
+        if days_food < 3 {
             warnings.push("Food runs out within 2 days — members will leave.");
         }
         if c.morale < 300 {
@@ -379,6 +379,34 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
                 c.exposure
             ),
         ));
+    }
+
+    // No issue matching my focus in any region I'm in: say where one is.
+    let present: Vec<&Region> = w.regions.iter().filter(|r| r.influence_of(me) > 0).collect();
+    if !present.is_empty() && !present.iter().any(|r| r.issues.iter().any(|i| c.has(i.need))) {
+        let elsewhere = w
+            .regions
+            .iter()
+            .filter(|r| r.influence_of(me) <= 0)
+            .find_map(|r| r.issues.iter().find(|i| c.has(i.need)).map(|i| (r, i)));
+        out.push((3, "tip", match elsewhere {
+            Some((r, i)) => format!(
+                "No open issue in your regions matches your focus. #{} in {} does (×2 progress) — RECRUIT there first. Or CAMPAIGN against the house your focus counters, or pledge a commons.",
+                i.id, r.name
+            ),
+            None => "No open issue anywhere matches your focus right now. CAMPAIGN against the house your focus counters, pledge a commons, or help others' issues (single progress).".into(),
+        }));
+    }
+    // A freed region close to slipping back (grip recovers daily; contests raise it).
+    if let Some(r) = present
+        .iter()
+        .filter(|r| r.avg_grip() < cfg.accord_grip_threshold && r.avg_grip() + 25 >= cfg.accord_grip_threshold)
+        .min_by_key(|r| cfg.accord_grip_threshold - r.avg_grip())
+    {
+        out.push((2, "warn", format!(
+            "{} is barely free (average grip {}, freed below {}): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.",
+            r.name, r.avg_grip(), cfg.accord_grip_threshold
+        )));
     }
 
     // Issues: focus beats spreading.

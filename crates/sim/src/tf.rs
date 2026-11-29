@@ -416,6 +416,7 @@ pub fn main(args: Vec<String>) {
                 n["max_days"],
                 match s(&n["phase"]).as_str() {
                     "over" => "THE AGE IS OVER".to_string(),
+                    "reveal" if n["phase_day"] == 1 => format!("starting — day 1's order window opens in {}s", n["seconds_to_next_phase"]),
                     p => format!("{p} ({}s to next phase)", n["seconds_to_next_phase"]),
                 },
                 n["players"].as_array().map_or(0, |p| p.len()),
@@ -515,6 +516,11 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
             n["starts_in"]
         ),
         "over" => format!("Day {} of {} — THE AGE IS OVER. No further orders.", n["day"], n["max_days"]),
+        // The age opens with an empty reveal window: nothing to reveal yet.
+        "reveal" if n["phase_day"] == 1 => format!(
+            "Day 1 of {} — the age has begun. Day 1's ORDER window opens in {}s: seal your orders then (or queue them now with `tf orders` and run `tf wait`).",
+            n["max_days"], n["seconds_to_next_phase"]
+        ),
         "reveal" => format!(
             "Day {} of {} — REVEAL window ({}s left): day {}'s orders are being revealed; day {} orders open after it. Numbers below are as of the end of day {}.",
             n["day"],
