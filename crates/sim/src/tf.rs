@@ -3,7 +3,7 @@
 //!
 //!   ug-sim tf key     --id FILE
 //!   ug-sim tf join    --world URL --id FILE --name NAME --focus Growers,Envoys
-//!   ug-sim tf brief   --world URL --id FILE [--rules] [--all]   (also reveals yesterday's orders when due)
+//!   ug-sim tf brief   --world URL --id FILE [--rules] [--all | --short]   (also reveals yesterday's orders when due)
 //!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
@@ -274,7 +274,7 @@ pub fn main(args: Vec<String>) {
             }
             save(&a, &net);
             let cfg = net.log.age().map(|a| a.config).unwrap_or_default();
-            print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg), a.get("all").is_some()));
+            print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg), a.get("all").is_some(), a.get("short").is_some()));
         }
         "keepers" => {
             let mut net = session(&a);
@@ -449,6 +449,10 @@ pub fn main(args: Vec<String>) {
                 }
                 save(&a, &net);
                 let s = net.snapshot();
+                if s["net"]["phase"] == "over" {
+                    println!("THE AGE IS OVER — run `tf brief` for the outcome (and `tf next` for the next age).");
+                    return;
+                }
                 if s["net"]["phase"] != p0 || s["net"]["phase_day"] != d0 {
                     println!(
                         "Phase changed: now {} of day {} ({}s left).",
@@ -487,7 +491,8 @@ fn s(v: &Value) -> String {
 
 /// Text briefing from a networked snapshot.
 /// `all`: list every community and chronicle line (otherwise big tables are trimmed).
-fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String {
+/// `short`: only your regions, the players, and news about you (for players who brief often).
+fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: bool) -> String {
     let mut o = String::new();
     let mut line = |t: String| {
         o.push_str(&t);
@@ -558,6 +563,24 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
                 "THE AGE IS OVER: {} — Accord authors: {}",
                 v["outcome"], v["authors"]
             ));
+            let su = &snap["succession"];
+            if su["over"] == true {
+                line(format!(
+                    "NEXT AGE: \"{}\" — {}",
+                    s(&su["next_name"]),
+                    if su["final"] == true {
+                        format!("settled; starts in {}s. Its address: `tf next --world …`", su["seconds_to_start"])
+                    } else {
+                        format!("votes close in {}s, it starts in {}s. Winning so far: {}", su["seconds_to_close"], su["seconds_to_start"], su["tally"])
+                    }
+                ));
+                if su["can_vote"] == true {
+                    line("  YOU ARE AN AUTHOR — vote with `tf vote --set key=value,…` (a value wins with more than half of the authors; anything not won carries over):".into());
+                    for m in su["menu"].as_array().into_iter().flatten() {
+                        line(format!("    {:<12} {}–{}  {}", s(&m["key"]), m["min"], m["max"], s(&m["what"])));
+                    }
+                }
+            }
         }
         let r = &me["res"];
         line(format!(
@@ -565,7 +588,7 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
             me["turns"], me["allowance"], me["bank_cap"], r["people"], r["trust"], r["supplies"], me["upkeep"], me["days_food"], r["credit"], r["knowledge"]
         ));
         line(format!(
-            "Exposure {} · Morale {} · {} · raids: {} houses likely, ~{}% each",
+            "Exposure {} · Morale {} · {} · raids: {}",
             me["exposure"],
             me["morale"],
             if me["protected"] == true {
@@ -573,8 +596,18 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
             } else {
                 "not protected".into()
             },
-            me["raid"]["houses"].as_array().map_or(0, |h| h.len()),
-            me["raid"]["chance_pct"]
+            {
+                let houses: Vec<String> = me["raid"]["houses"].as_array().into_iter().flatten().map(s).collect();
+                if houses.is_empty() {
+                    "none of the houses has you in its sights today".to_string()
+                } else {
+                    format!(
+                        "{} may raid you today, ~{}% chance each (it rises with exposure; LIE LOW lowers exposure)",
+                        houses.join(", "),
+                        me["raid"]["chance_pct"]
+                    )
+                }
+            }
         ));
         line(format!(
             "Per turn: Produce → {}s {}c {}k · issue progress {} (×2 with matching focus) · campaign grip {}",
@@ -601,6 +634,9 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
         line(String::new());
         line("REGIONS (grip Creditor/Watch/Patronage/Ministry)".into());
         for r in v["regions"].as_array().into_iter().flatten() {
+            if short && r["present"] != true {
+                continue;
+            }
             let g = &r["grip"];
             line(format!("[{}] {} — {}", r["id"], s(&r["name"]), s(&r["blurb"])));
             line(format!(
@@ -684,7 +720,7 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
             // Big tables: the top 15, every player, you, those you see exactly (allies, scouts),
             // and anyone with a betrayal mark; the rest are bots summed up below.
             let keep = all
-                || rank < 15
+                || (rank < 15 && !short)
                 || !bot
                 || c["me"] == true
                 || c["exact"] == true
@@ -747,7 +783,7 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
         line(format!("YESTERDAY'S CHRONICLE (day {})", ch["day"]));
         let events: Vec<&Value> = ch["events"].as_array().into_iter().flatten().collect();
         let me = s(&v["me"]["name"]);
-        let cap = if all { usize::MAX } else { 30 };
+        let cap = if all { usize::MAX } else if short { 5 } else { 30 };
         let mut shown = 0;
         for e in &events {
             // Past the cap, keep only lines that mention you.

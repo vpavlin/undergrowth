@@ -48,6 +48,33 @@ pub fn campaign_per_turn(w: &World, c: &Community) -> Vec<(House, i64)> {
         .collect()
 }
 
+/// The first region (by id) where `me` is one of the three weakest unprotected communities by
+/// total influence — the pool raiding bots pick from (`bots.rs`, Style::Raider) — and how many
+/// other communities are present there. None while protected or comfortably placed.
+fn among_weakest(w: &World, me: CommunityId) -> Option<(String, usize)> {
+    let total = |id: CommunityId| -> i64 { w.regions.iter().map(|r| r.influence_of(id)).sum() };
+    let mine = total(me);
+    for r in &w.regions {
+        if r.influence_of(me) <= 0 {
+            continue;
+        }
+        let rivals: Vec<CommunityId> = r
+            .influence
+            .keys()
+            .copied()
+            .filter(|&o| o != me && w.communities.get(&o).is_some_and(|c| !c.shattered && !c.is_protected(w.day)))
+            .collect();
+        if rivals.len() < 3 {
+            continue;
+        }
+        let weaker = rivals.iter().filter(|&&o| (total(o), o) < (mine, me)).count();
+        if weaker < 3 {
+            return Some((r.name.clone(), rivals.len()));
+        }
+    }
+    None
+}
+
 /// Houses likely to target this community today (engine targeting without jitter), and the raid cap.
 pub fn raid_outlook(w: &World, id: CommunityId) -> (Vec<House>, i64) {
     let strength: i64 = w
@@ -290,6 +317,12 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
                 "Your newcomer protection ends in {left} day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold at least one region strongly (RECRUIT there); spreading thin is how communities die."
             )));
         }
+    } else if let Some((weak_region, n)) = among_weakest(w, me) {
+        // Raiding communities go for the weakest unprotected rivals they share a region with.
+        out.push((1, "warn", format!(
+            "You're among the 3 weakest communities in {weak_region} ({n} others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out of thin regions."
+        )));
+        let _ = best;
     } else if let Some((v, r)) = best {
         if v < 100 {
             let rivals = r.influence.iter().filter(|(&k, &x)| k != me && x > v).count();

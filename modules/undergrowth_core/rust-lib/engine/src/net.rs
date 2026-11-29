@@ -1806,6 +1806,7 @@ impl<L: WorldLog> Net<L> {
             }
             // A seal of mine that was never revealed (so those orders didn't count).
             let day = rep.day;
+            let joined_before = f.world.communities[&id].protected_until.saturating_sub(age.config.protection_days) <= day;
             if let Ok(log) = self.known_log() {
                 let mine = log.iter().rev().find_map(|l| match &l.entry.body {
                     Body::Commit { day: d, cipher, digest, .. }
@@ -1815,6 +1816,11 @@ impl<L: WorldLog> Net<L> {
                     }
                     _ => None,
                 });
+                if mine.is_none() && joined_before && !f.world.communities[&id].shattered {
+                    adv("warn", format!(
+                        "You sealed NOTHING for day {} — your turns were banked, nothing happened. If `orders` refused your orders, the reason was in its output.",
+                        day + 1));
+                }
                 if let Some((cipher, digest)) = mine {
                     let opened = log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner }
                         if *d == day && owner.as_deref().unwrap_or(&l.entry.key) == me_key && open_orders(&cipher, &digest, key).is_some()));
