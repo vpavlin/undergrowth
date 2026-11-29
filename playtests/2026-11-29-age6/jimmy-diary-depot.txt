@@ -1,0 +1,82 @@
+14:41:44 day 1 revealed
+14:42:52 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":4,"turns":1}},{"TackleIssue":{"region":2,"issue":6,"turns":11}}],"say":"Overgrown Depot. Food '
+14:42:53 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 4, "turns": 1}}, {"TackleIssue": {"region": 2, "issue": 6, "turns": 11}}]
+    say: Overgrown Depot. Food first, then one region at a time. This week: night walks in Coldwater and a foothold in Eastvale.  -> Said.
+14:48:01 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":42,"turns":12}}],"say":"Overgrown Depot. Food banked first — four turns of it — '
+14:48:01 day 2 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 42, "turns": 12}}]
+    say: Overgrown Depot. Food banked first — four turns of it — then all hands on the rail-yard plots in Coldwater (issue 42, Gr -> Said.
+14:51:36 day 2 revealed
+14:52:59 day 3 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":42,"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":10}},{"Propose'
+14:52:59 day 3 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+14:53:03 day 3 reply 2: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":42,"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":10}}],"say":"O'
+14:53:03 day 3 SEALED attempt 2: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 42, "turns": 4}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}]
+    say: Overgrown Depot. Coldwater is ours this week: rail-yard plots finished today, then ten turns hammering the Ministry's gr -> Said.
+14:56:29 day 3 revealed
+14:58:02 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Ministry","turns":13}}],"say":"Overgrown Depot. Coldwater needs -106 and it is our'
+14:58:03 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 13}}]
+    say: Overgrown Depot. Coldwater needs -106 and it is ours. Thirteen turns on the Ministry's grip there — the only door that g -> Said.
+15:01:29 day 4 revealed
+15:03:03 day 5 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":2,"house":"Ministry","turns":13}},{"ProposePact":{"target":96,"kind":"Truce","bond":2,"days":'
+15:03:03 day 5 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 13}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 2, "days": 3}
+    say: Overgrown Depot. Coldwater is 15 grip from freedom — thirteen more turns into the Ministry's door there, and two into th -> Said.
+15:06:29 day 5 revealed
+15:08:18 day 6 reply 1: '{"orders":[{"AcceptPact":{"pact":11}},{"AcceptPact":{"pact":12}},{"Produce":{"turns":2}},{"TackleIssue":{"region":4,"issue":88,"turns":12}}],"say":"Ov'
+15:08:18 day 6 SEALED attempt 1: [{"AcceptPact": {"pact": 11}}, {"AcceptPact": {"pact": 12}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 4, "issue": 88, "turns": 12}}]
+    say: Overgrown Depot. Coldwater is off the map — good arithmetic, all of you. Truces accepted: Commune 87 and The Long Shelf, -> Said.
+15:11:34 day 6 revealed
+15:13:03 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":4,"issue":97,"turns":14}}],"say":"Overgrown Depot. Three doors open — good arithmetic. We '
+15:13:03 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 4, "issue": 97, "turns": 14}}]
+    say: Overgrown Depot. Three doors open — good arithmetic. We stay in Eastvale: the market without permits (issue 97, Growers, -> Said.
+15:16:29 day 7 revealed
+15:18:06 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":76,"turns":16}}],"say":"Overgrown Depot. We finish what we can put our hands on: Eastvale\'s night bus (i'
+15:18:07 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 76, "turns": 16}}]
+    say: Overgrown Depot. We finish what we can put our hands on: Eastvale's night bus (issue 76) is 48 short, our sixteen turns  -> Said.
+15:21:33 day 8 revealed
+15:23:04 day 9 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":8}},{"TackleIssue":{"region":4,"issue":115,"turns":4}}],"say":"Overgrown Depot. Hand'
+15:23:04 day 9 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 8}}, {"TackleIssue": {"region": 4, "issue": 115, "turns": 4}}]
+    say: Overgrown Depot. Hands beat speeches: eight turns of recruiting in Coldwater, our own street, because contests come on d -> Said.
+15:26:31 day 9 revealed
+15:28:04 day 10 reply 1: '{"orders":[{"AcceptPact":{"pact":38}},{"Produce":{"turns":7}},{"TackleIssue":{"region":4,"issue":115,"turns":8}}],"say":"Overgrown Depot. We close Eas'
+15:28:04 day 10 SEALED attempt 1: [{"AcceptPact": {"pact": 38}}, {"Produce": {"turns": 7}}, {"TackleIssue": {"region": 4, "issue": 115, "turns": 8}}]
+    say: Overgrown Depot. We close Eastvale's food co-op (issue 115): 78 short, our forty-six hands make 10 a turn, eight turns d -> Said.
+15:31:31 day 10 revealed
+15:33:03 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":101,"turns":12}}],"say":"Overgrown Depot. Protection is gone; Coldwater is our w'
+15:33:03 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 101, "turns": 12}}]
+    say: Overgrown Depot. Protection is gone; Coldwater is our wall and it stays held — one hundred and fifty-eight of us in the  -> Said.
+15:36:31 day 11 revealed
+15:38:00 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":4}},{"TackleIssue":{"region":2,"issue":101,"turns":8}}],"say":"Overgrown Depot. East'
+15:38:01 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 101, "turns": 8}}]
+    say: Overgrown Depot. Eastvale is gone — two pushes took thirty-one each, and we won't spend good hands on a street we can't  -> Said.
+15:41:28 day 12 revealed
+15:43:09 day 13 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":138,"turns":12}}],"say":"Overgrown Depot. The co-op is standing — that pantry fe'
+15:43:09 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 138, "turns": 12}}]
+    say: Overgrown Depot. The co-op is standing — that pantry feeds the district and nobody can close it. Coldwater stays our one -> Said.
+15:46:37 day 13 revealed
+15:48:00 day 14 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":164,"turns":13}}],"say":"Overgrown Depot. Coldwater is the wall, so the wall get'
+15:48:01 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 164, "turns": 13}}]
+    say: Overgrown Depot. Coldwater is the wall, so the wall gets built: the district that protects itself (issue 164, Wardens, t -> Said.
+15:51:29 day 14 revealed
+15:53:04 day 15 reply 1: '{"orders":[{"AcceptPact":{"pact":67}},{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":164,"turns":12}}],"say":"Overgrown Depot. Straight ac'
+15:53:04 day 15 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+15:53:09 day 15 reply 2: '{"orders":[{"AcceptPact":{"pact":67}},{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":164,"turns":12}}],"say":"Overgrown Depot. Commune 39,'
+15:53:10 day 15 SEALED attempt 2: [{"AcceptPact": {"pact": 67}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 164, "turns": 12}}]
+    say: Overgrown Depot. Commune 39, truce accepted — seal kept. Issue 164 gets another twelve turns; a tier-5 wall goes up slow -> Said.
+15:56:38 day 15 revealed
+15:58:03 day 16 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":164,"turns":13}}],"say":"Overgrown Depot. Nine doors open, one day held — now th'
+15:58:04 day 16 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 164, "turns": 13}}]
+    say: Overgrown Depot. Nine doors open, one day held — now the work is holding them, and Coldwater is ours to hold. Thirteen t -> Said.
+16:01:32 day 16 revealed
+16:03:02 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":164,"turns":1}},{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":160,"turns":12}}],"say":"Over'
+16:03:02 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 164, "turns": 1}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 160, "turns": 12}}]
+    say: Overgrown Depot. One turn finishes issue 164 — twenty-nine short, and a district that protects itself is the whole point -> Said.
+16:06:31 day 17 revealed
+16:08:03 day 18 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":4,"turns":6}},{"TackleIssue":{"region":4,"issue":182,"turns":6}}],"say":"Overgrown Depot. Elev'
+16:08:04 day 18 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 4, "turns": 6}}, {"TackleIssue": {"region": 4, "issue": 182, "turns": 6}}]
+    say: Overgrown Depot. Eleven doors and three days held — Coldwater is solid at 228 of us, so our hands go where the pantry gr -> Said.
+16:11:32 day 18 revealed
+16:13:03 day 19 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":4,"issue":182,"turns":12}}],"say":"Overgrown Depot. Four days held, one to go — nobody bre'
+16:13:03 day 19 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 4, "issue": 182, "turns": 12}}]
+    say: Overgrown Depot. Four days held, one to go — nobody break rank now. Four turns into the larder, because seventy-nine mou -> Said.
+16:16:32 day 19 revealed
+16:17:55 AGE OVER
+16:17:55 loop ends after 19 days

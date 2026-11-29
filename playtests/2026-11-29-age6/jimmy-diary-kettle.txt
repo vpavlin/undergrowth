@@ -1,0 +1,82 @@
+14:41:43 day 1 revealed
+14:42:49 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":1,"issue":5,"turns":10}}],"say":"Kettle Row here, frien'
+14:42:49 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 5, "turns": 10}}]
+    say: Kettle Row here, friends — Priya's one-region-at-a-time plan suits us, and Viktor, we'll take that truce. We're putting  -> Said.
+14:48:04 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":3,"turns":3}},{"TackleIssue":{"region":3,"issue":10,"turns":10}},{"ProposePact":{"target":91,"'
+14:48:04 day 2 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+14:48:09 day 2 reply 2: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":3,"turns":2}},{"TackleIssue":{"region":3,"issue":10,"turns":10}},{"ProposePact":{"target":91,"'
+14:48:09 day 2 SEALED attempt 2: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 3, "turns": 2}}, {"TackleIssue": {"region": 3, "issue": 10, "turns": 10}}, {"ProposePact": {"target": 91, "ki
+    say: Kettle Row here, friends — Brinemouth's tea is Priya's, so we've moved to Dunmere: night-shift meals (issue 10, Mutualis -> Said.
+14:51:35 day 2 revealed
+14:53:04 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":58,"turns":13}}],"say":"Kettle Row here — Priya, truce sealed and thank you; Bri'
+14:53:05 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 58, "turns": 13}}]
+    say: Kettle Row here — Priya, truce sealed and thank you; Brinemouth's library is all yours. We're on the lending circle on S -> Said.
+14:56:30 day 3 revealed
+14:58:01 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":73,"turns":13}}],"say":"Kettle Row here, and Coldwater is where we plant ourselv'
+14:58:01 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 73, "turns": 13}}]
+    say: Kettle Row here, and Coldwater is where we plant ourselves: the debt trap (issue 73, Mutualists, double pace) — buy back -> Said.
+15:01:37 day 4 revealed
+15:03:01 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Ministry","turns":13}}],"say":"Kettle Row here — Coldwater is fifteen grip from fr'
+15:03:01 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 13}}]
+    say: Kettle Row here — Coldwater is fifteen grip from freedom, so today we're on the Ministry's grip there with everyone else -> Said.
+15:06:37 day 5 revealed
+15:08:04 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":73,"turns":13}}],"say":"Kettle Row here, and Commune 39 — your alliance is accep'
+15:08:04 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 73, "turns": 13}}]
+    say: Kettle Row here, and Commune 39 — your alliance is accepted with both hands, bond and all, we'll seal it properly in Dip -> Said.
+15:11:30 day 6 revealed
+15:13:04 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":86,"turns":16}}],"say":"Kettle Row here — Brinemouth\'s debt trap is 92 short and we\'re putting all sixte'
+15:13:04 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 86, "turns": 16}}]
+    say: Kettle Row here — Brinemouth's debt trap is 92 short and we're putting all sixteen turns into it at double pace, because -> Said.
+15:16:30 day 7 revealed
+15:18:02 day 8 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":3,"issue":103,"turns":8}}],"say":"Kettle Row here — fir'
+15:18:02 day 8 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 103, "turns": 8}}]
+    say: Kettle Row here — first the larder, five turns into it, because three days of food is a raid I'd be running on myself. T -> Said.
+15:21:29 day 8 revealed
+15:23:02 day 9 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":3,"issue":103,"turns":12}}],"say":"Kettle Row here — four turns into the larder so we\'re n'
+15:23:02 day 9 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 3, "issue": 103, "turns": 12}}]
+    say: Kettle Row here — four turns into the larder so we're not eating tomorrow's bread, then twelve at double pace into Dunme -> Said.
+15:26:29 day 9 revealed
+15:28:02 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":3,"issue":103,"turns":9}}],"say":"Kettle Row here — lar'
+15:28:02 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 103, "turns": 9}}]
+    say: Kettle Row here — larder first (four turns), then three turns putting more of our own people on Brinemouth's streets bef -> Said.
+15:31:29 day 10 revealed
+15:33:05 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":138,"turns":10}}],"say":"Kettle Row here — la'
+15:33:05 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 138, "turns": 10}}]
+    say: Kettle Row here — larder first, four turns, because thirteen mouths a day is not a slogan. Then two turns of recruiting  -> Said.
+15:36:32 day 11 revealed
+15:38:04 day 12 reply 1: '{"orders":[{"Produce":{"turns":5}},{"BuildCommons":{"region":2,"kind":"Mesh"}},{"TackleIssue":{"region":2,"issue":138,"turns":10}}],"say":"Kettle Row '
+15:38:04 day 12 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 16. Fix the orders and run `tf orders` again.
+15:38:10 day 12 reply 2: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":2,"issue":138,"turns":11}}],"say":"Kettle Row here — five turns into the larder, because f'
+15:38:10 day 12 SEALED attempt 2: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 2, "issue": 138, "turns": 11}}]
+    say: Kettle Row here — five turns into the larder, because fourteen mouths and three days of grain is how a community ends qu -> Said.
+15:41:38 day 12 revealed
+15:43:04 day 13 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":6,"turns":3}},{"TackleIssue":{"region":6,"issue":152,"turns":6}}],"say":"Kettle Row here — sev'
+15:43:04 day 13 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 6, "turns": 3}}, {"TackleIssue": {"region": 6, "issue": 152, "turns": 6}}]
+    say: Kettle Row here — seven turns into the larder, because fourteen mouths eat faster than any campaign, then three turns pl -> Said.
+15:46:32 day 13 revealed
+15:48:07 day 14 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":3,"issue":147,"turns":6}}],"say":"Kettle Row here — Com'
+15:48:07 day 14 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 3, "issue": 147, "turns": 6}}]
+    say: Kettle Row here — Commune 82, you took sixteen of our feet in Brinemouth, so four turns go back into our own street; we  -> Said.
+15:51:35 day 14 revealed
+15:53:04 day 15 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":6,"issue":166,"turns":7}}],"say":"Kettle Row here — Com'
+15:53:04 day 15 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 6, "issue": 166, "turns": 7}}]
+    say: Kettle Row here — Commune 52 took forty-two of our feet in Dunmere, so we're honest about it: that street is thin and we -> Said.
+15:56:32 day 15 revealed
+15:58:03 day 16 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":8}},{"Produce":{"turns":8}}],"say":"Kettle Row here, plainly: Commune 61 and Commune 63 took eighty-two of o'
+15:58:04 day 16 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 8}}, {"Produce": {"turns": 8}}]
+    say: Kettle Row here, plainly: Commune 61 and Commune 63 took eighty-two of our feet in Brinemouth and we're down to sixty-fo -> Said.
+16:01:32 day 16 revealed
+16:03:03 day 17 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":2,"turns":8}}],"say":"Kettle Row here, and no fine words today. Ninety-one mouths eat thirty a'
+16:03:04 day 17 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 2, "turns": 8}}]
+    say: Kettle Row here, and no fine words today. Ninety-one mouths eat thirty a day and we hold two days of grain, so eight tur -> Said.
+16:06:32 day 17 revealed
+16:08:04 day 18 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":6}},{"Produce":{"turns":10}}],"say":"Kettle Row here, and the arithmetic is brutal: a hundred and six mouths'
+16:08:04 day 18 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 6}}, {"Produce": {"turns": 10}}]
+    say: Kettle Row here, and the arithmetic is brutal: a hundred and six mouths, one day of grain, and Commune 63 took forty of  -> Said.
+16:11:33 day 18 revealed
+16:13:01 day 19 reply 1: '{"orders":[{"Produce":{"turns":10}},{"LieLow":{"turns":2}},{"Recruit":{"region":2,"turns":4}}],"say":"Kettle Row here — a hundred and twenty-five mout'
+16:13:01 day 19 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"LieLow": {"turns": 2}}, {"Recruit": {"region": 2, "turns": 4}}]
+    say: Kettle Row here — a hundred and twenty-five mouths eat forty-one a day, so ten turns go into grain, and two into lying l -> Said.
+16:16:30 day 19 revealed
+16:17:53 AGE OVER
+16:17:53 loop ends after 19 days

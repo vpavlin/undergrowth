@@ -1,0 +1,78 @@
+14:41:45 day 1 revealed
+14:42:53 day 1 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":2}},{"TackleIssue":{"region":4,"issue":14,"turns":10}},{"Produce":{"turns":7}}],"say":"The Sixth Bell: one r'
+14:42:54 day 1 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 2}}, {"TackleIssue": {"region": 4, "issue": 14, "turns": 10}}, {"Produce": {"turns": 7}}]
+    say: The Sixth Bell: one region at a time, agreed — but pick the issue, not just the town. I'm in Eastvale teaching the block -> Said.
+14:48:08 day 2 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":41,"turns":14}},{"Produce":{"turns":3}}],"say":"The Sixth Bell: yeste'
+14:48:08 day 2 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 41, "turns": 14}}, {"Produce": {"turns": 3}}]
+    say: The Sixth Bell: yesterday Eastvale's cipher block got taught — 18 on the board. Today I'm in Coldwater, the weakest grip -> Said.
+14:51:34 day 2 revealed
+14:53:00 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":41,"turns":16}}],"say":"The Sixth Bell: Coldwater\'s bus cut goes over the line t'
+14:53:00 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 41, "turns": 16}}]
+    say: The Sixth Bell: Coldwater's bus cut goes over the line today — 84 in, 96 to go, sixteen turns of double progress, and it -> Said.
+14:56:36 day 3 revealed
+14:58:10 day 4 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":9,"turns":2}},{"TackleIssue":{"region":9,"issue":51,"turns":6}},{"Campaign":{"region":2,"house'
+14:58:10 day 4 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 9, "turns": 2}}, {"TackleIssue": {"region": 9, "issue": 51, "turns": 6}}, {"Campaign": {"region": 2, "house":
+    say: The Sixth Bell: Juniper Flats' rooftop mesh is 48 short — I'll close it in six turns, so nobody else lift a finger there -> Said.
+15:01:36 day 4 revealed
+15:03:03 day 5 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":2,"house":"Watch","turns":15}}],"say":"The Sixth Bell: Coldwater\'s Watch grip is 212 and I\'m '
+15:03:03 day 5 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 2, "house": "Watch", "turns": 15}}]
+    say: The Sixth Bell: Coldwater's Watch grip is 212 and I'm putting fifteen turns into it — -45 grip, and with Overgrown Depot -> Said.
+15:06:29 day 5 revealed
+15:08:20 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":10,"turns":3}},{"Campaign":{"region":10,"house":"Watch","turns":13}}],"say":"The Sixth Bell: C'
+15:08:20 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 10, "turns": 3}}, {"Campaign": {"region": 10, "house": "Watch", "turns": 13}}]
+    say: The Sixth Bell: Coldwater's door is open — that's one of nine, and the credit belongs to everyone who hit it. Next door  -> Said.
+15:11:36 day 6 revealed
+15:13:09 day 7 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":8,"turns":2}},{"TackleIssue":{"region":8,"issue":65,"turns":3}},{"Recruit":{"region":5,"turns"'
+15:13:09 day 7 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 8, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 65, "turns": 3}}, {"Recruit": {"region": 5, "turns": 
+    say: The Sixth Bell: new job for the network's bell — I close what's nearly closed. Every solve drops all four houses in that -> Said.
+15:16:36 day 7 revealed
+15:18:03 day 8 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":3,"issue":75,"turns":8}},{"TackleIssue":{"region":4,"issue":76,"turns":4}}],"say":"The Six'
+15:18:04 day 8 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 3, "issue": 75, "turns": 8}}, {"TackleIssue": {"region": 4, "issue": 76, "turns": 4}}]
+    say: The Sixth Bell: two finishes today. Dunmere's train-new-organisers is 86 short — eight turns at twelve a pace closes it, -> Said.
+15:21:30 day 8 revealed
+15:23:03 day 9 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":7,"turns":2}},{"TackleIssue":{"region":7,"issue":108,"turns":11}}],"say":"The Sixth Bell: the '
+15:23:03 day 9 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 7, "turns": 2}}, {"TackleIssue": {"region": 7, "issue": 108, "turns": 11}}]
+    say: The Sixth Bell: the finish line is Harrowgate. Its festival on the square is 124 short — two turns to put boots on the g -> Said.
+15:26:30 day 9 revealed
+15:28:09 day 10 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":110,"turns":3}},{"TackleIssue":{"region":3,'
+15:28:09 day 10 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 110, "turns": 3}}, {"TackleIssue": {"region": 3, "i
+    say: The Sixth Bell: Lowmarket's assemblies are 40 short — two turns of feet, three turns of work, and a tier-3 solve there t -> Said.
+15:31:37 day 10 revealed
+15:33:06 day 11 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":7,"issue":64,"turns":8}},{"Campaign":{"region":7,"house":"Watch","turns":2}}],"say":"The S'
+15:33:06 day 11 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 7, "issue": 64, "turns": 8}}, {"Campaign": {"region": 7, "house": "Watch", "turns": 2}}]
+    say: The Sixth Bell: two clean jobs in Harrowgate, since it's one point from the line. Its sign-up sheet is 126 short and my  -> Said.
+15:36:33 day 11 revealed
+15:38:10 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":7,"house":"Watch","turns":3}},{"TackleIssue":{"region":4,"issue":149,"turns":10}}],"say":"The'
+15:38:10 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 7, "house": "Watch", "turns": 3}}, {"TackleIssue": {"region": 4, "issue": 149, "turns": 10}}]
+    say: The Sixth Bell: the doors have to stay open, so three turns on Harrowgate's Watch from me — with Priya's four that's 40  -> Said.
+15:41:38 day 12 revealed
+15:43:03 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":4,"issue":149,"turns":13}}],"say":"The Sixth Bell: all thirteen working turns go into East'
+15:43:03 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 4, "issue": 149, "turns": 13}}]
+    say: The Sixth Bell: all thirteen working turns go into Eastvale's school building — it stands at 160 of 660, my hands are wo -> Said.
+15:46:31 day 13 revealed
+15:48:05 day 14 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":4,"house":"Watch","turns":4}},{"TackleIssue":{"region":9,"issue":143,"turns":9}}],"say":"The '
+15:48:06 day 14 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 4}}, {"TackleIssue": {"region": 9, "issue": 143, "turns": 9}}]
+    say: The Sixth Bell: Eastvale is four points off the line and I have fifty-nine people standing in it — four turns on the Wat -> Said.
+15:51:33 day 14 revealed
+15:53:04 day 15 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":7,"issue":134,"turns":2}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"i'
+15:53:05 day 15 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 7, "issue": 134, "turns": 2}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "iss
+    say: The Sixth Bell: door nine, and it costs two turns. Harrowgate's Ten Thousand Members stands at 1003 of 1020 — two turns  -> Said.
+15:56:33 day 15 revealed
+15:58:11 day 16 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Campaign":{"region":7,"house":"Watch","turns":8}},{"TackleIssue":{"region":0,"issue":122,"turns":4}}],"say":"The '
+15:58:11 day 16 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Campaign": {"region": 7, "house": "Watch", "turns": 8}}, {"TackleIssue": {"region": 0, "issue": 122, "turns": 4}}]
+    say: The Sixth Bell: Harrowgate is the ninth door and it's seven points out — eight turns on its Watch stack takes 32 off the -> Said.
+16:01:29 day 16 revealed
+16:03:06 day 17 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":11,"issue":169,"turns":6}},{"Campaign":{"region":3,"house":"Watch","turns":4}},{"TackleIss'
+16:03:07 day 17 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 11, "issue": 169, "turns": 6}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 4}}, {"TackleIssue"
+    say: The Sixth Bell: now it's holding, not opening. Lowmarket's Ten Thousand Members is 108 short — six turns of mine closes  -> Said.
+16:06:35 day 17 revealed
+16:08:09 day 18 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":0,"issue":190,"turns":6}},{"Campaign":{"region":0,"house":"Watch","turns":4}}],"say":"The '
+16:08:09 day 18 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 0, "issue": 190, "turns": 6}}, {"Campaign": {"region": 0, "house": "Watch", "turns": 4}}]
+    say: The Sixth Bell: eleven doors and three days held — nobody break ranks now. My larder is at two days with ninety-five mou -> Said.
+16:11:38 day 18 revealed
+16:13:04 day 19 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Campaign":{"region":7,"house":"Watch","turns":4}},{"TackleIssue":{"region":7,"issue":196,"turns":6}}],"say":"The '
+16:13:04 day 19 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Campaign": {"region": 7, "house": "Watch", "turns": 4}}, {"TackleIssue": {"region": 7, "issue": 196, "turns": 6}}]
+    say: The Sixth Bell: one day to run and the only enemy left is drift. Harrowgate is the thin door at 321 — four turns on its  -> Said.
+16:16:33 day 19 revealed
+16:17:53 AGE OVER
+16:17:53 loop ends after 19 days

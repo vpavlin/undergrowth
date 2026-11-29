@@ -1,0 +1,80 @@
+14:41:41 day 1 revealed
+14:43:05 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":33,"turns":10}},{"Recruit":{"region":8,"turns":3}},{"Produce":{"turns":3}},{"ProposePact":{"target":93,'
+14:43:05 day 1 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 33, "turns": 10}}, {"Recruit": {"region": 8, "turns": 3}}, {"Produce": {"turns": 3}}, {"ProposePact": {"target": 93, "k
+    say: Tram Shed Nine. Roofs in Lowmarket today — tarps, ladders, a list of who needs help first. Truce offered to Hearth & Ham -> Said.
+14:48:06 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":25,"turns":10}},{"Recruit":{"region":0,"turns":3}},{"Produce":{"turns":4}}],"say":"Tram Shed Nine. Vikto'
+14:48:07 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 25, "turns": 10}}, {"Recruit": {"region": 0, "turns": 3}}, {"Produce": {"turns": 4}}]
+    say: Tram Shed Nine. Viktor, truce sealed — your seal on ours. We're on the park in Ironbridge, bags and gloves, ten turns of -> Said.
+14:51:32 day 2 revealed
+14:53:06 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":69,"turns":12}},{"Produce":{"turns":5}},{"ProposePact":{"target":96,"kind":"Truce","bond":2,"days":3}}]'
+14:53:06 day 3 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+14:53:10 day 3 reply 2: '{"orders":[{"TackleIssue":{"region":11,"issue":69,"turns":12}},{"Produce":{"turns":4}},{"ProposePact":{"target":96,"kind":"Truce","bond":2,"days":3}}]'
+14:53:10 day 3 SEALED attempt 2: [{"TackleIssue": {"region": 11, "issue": 69, "turns": 12}}, {"Produce": {"turns": 4}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 2, "days": 3}}]
+    say: Tram Shed Nine. Ironbridge park is finished — 108 shared on the board. Now we stay home in Lowmarket: squat repair crew, -> Said.
+14:56:36 day 3 revealed
+14:58:10 day 4 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":10}},{"Produce":{"turns":3}}],"say":"Tram Shed Nine. '
+14:58:10 day 4 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 4}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}, {"Produce": {"turns": 3}}]
+    say: Tram Shed Nine. Lowmarket's squat crew is finished and standing. Now Coldwater — it's the nearest door to freedom, so we -> Said.
+15:01:36 day 4 revealed
+15:03:09 day 5 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":13}},{"Produce":{"turns":4}}],"say":"Tram Shed Nine. Long Shelf, seal kept both ways. Co'
+15:03:09 day 5 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 13}}, {"Produce": {"turns": 4}}]
+    say: Tram Shed Nine. Long Shelf, seal kept both ways. Coldwater is the door and it's fifteen points from open — so we put thi -> Said.
+15:06:35 day 5 revealed
+15:08:06 day 6 reply 1: '{"orders":[{"Recruit":{"region":10,"turns":3}},{"Campaign":{"region":10,"house":"Ministry","turns":10}},{"Produce":{"turns":4}}],"say":"Tram Shed Nine'
+15:08:06 day 6 SEALED attempt 1: [{"Recruit": {"region": 10, "turns": 3}}, {"Campaign": {"region": 10, "house": "Ministry", "turns": 10}}, {"Produce": {"turns": 4}}]
+    say: Tram Shed Nine. Coldwater's off the map — good work, all of it. Next door is Kettlemoor, thirty-six points from open, an -> Said.
+15:11:32 day 6 revealed
+15:13:30 day 7 reply 1: '{"orders":[{"Recruit":{"region":3,"turns":3}},{"TackleIssue":{"region":3,"issue":43,"turns":5}},{"TackleIssue":{"region":10,"issue":92,"turns":5}},{"P'
+15:13:30 day 7 SEALED attempt 1: [{"Recruit": {"region": 3, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 43, "turns": 5}}, {"TackleIssue": {"region": 10, "issue": 92, "turns": 5}}, {"Pr
+    say: Tram Shed Nine. Three doors open — now the arithmetic that finishes issues: a tier-2 solve cuts 32 off every house in th -> Said.
+15:16:36 day 7 revealed
+15:18:05 day 8 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":10,"issue":92,"turns":6}},{"TackleIssue":{"region":3,"issue":75,"turns":5}}],"say":"Tram S'
+15:18:05 day 8 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 10, "issue": 92, "turns": 6}}, {"TackleIssue": {"region": 3, "issue": 75, "turns": 5}}]
+    say: Tram Shed Nine. Two doors we can close ourselves: Kettlemoor's eviction notices (84 short, we finish them) and Dunmere's -> Said.
+15:21:31 day 8 revealed
+15:23:05 day 9 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":7,"turns":3}},{"TackleIssue":{"region":7,"issue":108,"turns":8}}],"say":"Tram Shed Nine. The c'
+15:23:05 day 9 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 7, "turns": 3}}, {"TackleIssue": {"region": 7, "issue": 108, "turns": 8}}]
+    say: Tram Shed Nine. The cheapest finish left on the map is Harrowgate's festival (108): 124 short, our hands are worth 16 a  -> Said.
+15:26:31 day 9 revealed
+15:28:07 day 10 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":11,"issue":110,"turns":5}},{"Recruit":{"region":11,"turns":7}}],"say":"Tram Shed Nine. Low'
+15:28:07 day 10 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 11, "issue": 110, "turns": 5}}, {"Recruit": {"region": 11, "turns": 7}}]
+    say: Tram Shed Nine. Lowmarket's assemblies (110) sit forty short and nobody's bot is closing them today — five turns from us -> Said.
+15:31:35 day 10 revealed
+15:33:06 day 11 reply 1: '{"orders":[{"Produce":{"turns":11}},{"TackleIssue":{"region":10,"issue":99,"turns":2}},{"TackleIssue":{"region":8,"issue":126,"turns":4}}],"say":"Tram'
+15:33:06 day 11 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"TackleIssue": {"region": 10, "issue": 99, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 126, "turns": 4}}]
+    say: Tram Shed Nine, plainly: we recruited hard and now a hundred and twenty-two people eat forty a day on two days of food.  -> Said.
+15:36:33 day 11 revealed
+15:38:07 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":11,"house":"Ministry","turns":11}}],"say":"Tram Shed Nine. Lowmarket is ten grip above the li'
+15:38:07 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 11}}]
+    say: Tram Shed Nine. Lowmarket is ten grip above the line and it is our street — so eleven turns go on the Ministry door ther -> Said.
+15:41:35 day 12 revealed
+15:43:07 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":5,"turns":3}},{"Campaign":{"region":5,"house":"Ministry","turns":5}},{"TackleIssue":{"region":'
+15:43:07 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 5, "turns": 3}}, {"Campaign": {"region": 5, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 7, 
+    say: Tram Shed Nine. Three turns close Harrowgate's eviction notices (154, 64 short, our hands make 26) — a tier-3 solve is 4 -> Said.
+15:46:35 day 13 revealed
+15:48:08 day 14 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":7,"house":"Ministry","turns":9}},{"TackleIssue":{"region":0,"issue":112,"turns":2}}],"say":"T'
+15:48:08 day 14 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 9}}, {"TackleIssue": {"region": 0, "issue": 112, "turns": 2}}]
+    say: Tram Shed Nine. Harrowgate has slipped to 364 — nine turns on its Ministry door (the only house that pays five) to put i -> Said.
+15:51:35 day 14 revealed
+15:53:08 day 15 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":7,"issue":134,"turns":1}},{"TackleIssue":{"region":0,"issue":112,"turns":10}}],"say":"Tram'
+15:53:08 day 15 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 7, "issue": 134, "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 112, "turns": 10}}]
+    say: Tram Shed Nine. Door nine, and it costs one turn: Harrowgate's ten thousand members (134) is seventeen short — one turn  -> Said.
+15:56:36 day 15 revealed
+15:58:05 day 16 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":7,"house":"Ministry","turns":6}},{"TackleIssue":{"region":7,"issue":167,"turns":5}}],"say":"T'
+15:58:05 day 16 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 7, "issue": 167, "turns": 5}}]
+    say: Tram Shed Nine. Nine doors and one day held — now the job is keeping them shut, not opening more. Harrowgate is seven gr -> Said.
+16:01:33 day 16 revealed
+16:03:04 day 17 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Campaign":{"region":3,"house":"Ministry","turns":4}},{"TackleIssue":{"region":0,"issue":122,"turns":6}}],"say":"T'
+16:03:04 day 17 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 4}}, {"TackleIssue": {"region": 0, "issue": 122, "turns": 6}}]
+    say: Tram Shed Nine. Two boxes are drifting: Dunmere at 353 and Ashford at 385. Four turns on Dunmere's Ministry door put it  -> Said.
+16:06:32 day 17 revealed
+16:08:09 day 18 reply 1: '{"orders":[{"Produce":{"turns":6}},{"LieLow":{"turns":3}},{"Campaign":{"region":11,"house":"Ministry","turns":8}}],"say":"Tram Shed Nine. Three days h'
+16:08:09 day 18 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"LieLow": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 8}}]
+    say: Tram Shed Nine. Three days held, two to go — from here the only enemy is drift. So: three turns lying low, because expos -> Said.
+16:11:38 day 18 revealed
+16:13:05 day 19 reply 1: '{"orders":[{"Produce":{"turns":6}},{"LieLow":{"turns":4}},{"Campaign":{"region":7,"house":"Ministry","turns":5}},{"TackleIssue":{"region":0,"issue":19'
+16:13:05 day 19 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"LieLow": {"turns": 4}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 0, "issue": 190, 
+    say: Tram Shed Nine. Four days held, one to run. Nothing new gets opened today: four turns lying low, because exposure 618 me -> Said.
+16:16:33 day 19 revealed
+16:17:54 AGE OVER
+16:17:54 loop ends after 19 days
