@@ -9,7 +9,7 @@
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
 //!   ug-sim tf status  --world URL
 //!   ug-sim tf vote    --world URL --id FILE --set days=30,regions=6   (Accord authors, after the age)
-//!   ug-sim tf next    --world URL --id FILE   (the next age's address; publishes it if needed)
+//!   ug-sim tf next    --world URL [--id FILE] [--show]   (the next age's address; publishes it if needed)
 //!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS]
 
 use crate::die;
@@ -170,7 +170,13 @@ pub fn main(args: Vec<String>) {
         }
         "next" => {
             // ADR-0030: the next age — publish it if nobody has yet, and print its address.
-            let net = session(&a);
+            // Works without --id (a throwaway identity: publishing needs no player).
+            let net = if a.get("id").is_some() {
+                session(&a)
+            } else {
+                let world = a.need("world");
+                Net::open(open_source(world), Identity::new(), world).unwrap_or_else(|e| die(&e))
+            };
             let info = net.succession_info();
             if info.is_null() {
                 die("This age has no succession rule.");
@@ -243,8 +249,11 @@ pub fn main(args: Vec<String>) {
             };
             let orders: Vec<Order> =
                 serde_json::from_str(&raw).unwrap_or_else(|e| die(&format!("orders must be a JSON array: {e}")));
-            net.set_orders(orders).unwrap_or_else(|e| die(&e));
-            let sealed = net.request_seal().unwrap_or_else(|e| die(&e));
+            net.set_orders(orders)
+                .unwrap_or_else(|e| die(&format!("NOTHING WAS SEALED — {e} Fix the orders and run `tf orders` again.")));
+            let sealed = net
+                .request_seal()
+                .unwrap_or_else(|e| die(&format!("NOTHING WAS SEALED — {e}")));
             save(&a, &net);
             let snap = net.snapshot();
             match sealed {
@@ -552,7 +561,7 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool) -> String 
         }
         let r = &me["res"];
         line(format!(
-            "Turns {} (+{}/day, cap {}) · People {} · Trust {} · Supplies {} (eat {}/day, {} days of food) · Credit {} · Knowledge {}",
+            "Turns to spend today: {} (orders may total at most this; +{}/day, unspent turns bank up to {}) · People {} · Trust {} · Supplies {} (eat {}/day, {} days of food) · Credit {} · Knowledge {}",
             me["turns"], me["allowance"], me["bank_cap"], r["people"], r["trust"], r["supplies"], me["upkeep"], me["days_food"], r["credit"], r["knowledge"]
         ));
         line(format!(

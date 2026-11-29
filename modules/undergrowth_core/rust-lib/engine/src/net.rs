@@ -1784,6 +1784,58 @@ impl<L: WorldLog> Net<L> {
         let sealed_ok = matches!(&self.state.sealed, Some((d, o)) if *d == phase_day && *o == self.state.pending);
         let mut advice: Vec<Value> = Vec::new();
         let mut adv = |level: &str, text: String| advice.push(json!({"level": level, "text": text}));
+        // What happened to me yesterday that's easy to miss in a crowded Chronicle.
+        if let (Some(id), Some(rep), false) = (me, f.reports.last(), over) {
+            let my_name = f.world.communities[&id].name.clone();
+            // Pushes: "A pushed <me> back in R, taking N influence."
+            let tag = format!(" pushed {my_name} back in ");
+            let pushes: Vec<String> = rep
+                .events
+                .iter()
+                .filter_map(|e| {
+                    let (who, rest) = e.split_once(&tag)?;
+                    let (region, rest) = rest.split_once(", taking ")?;
+                    let n = rest.split_whitespace().next()?;
+                    Some(format!("−{n} in {region} ({who})"))
+                })
+                .collect();
+            if !pushes.is_empty() {
+                adv("warn", format!(
+                    "Yesterday you were pushed back {} time(s): {}. Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.",
+                    pushes.len(), pushes.join(", ")));
+            }
+            // A seal of mine that was never revealed (so those orders didn't count).
+            let day = rep.day;
+            if let Ok(log) = self.known_log() {
+                let mine = log.iter().rev().find_map(|l| match &l.entry.body {
+                    Body::Commit { day: d, cipher, digest, .. }
+                        if *d == day && l.entry.key == me_key && age.phase(l.slot) == Some(Phase::Orders { day }) =>
+                    {
+                        Some((cipher.clone(), digest.clone()))
+                    }
+                    _ => None,
+                });
+                if let Some((cipher, digest)) = mine {
+                    let opened = log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner }
+                        if *d == day && owner.as_deref().unwrap_or(&l.entry.key) == me_key && open_orders(&cipher, &digest, key).is_some()));
+                    if !opened {
+                        adv("warn", format!(
+                            "Your orders for day {} were sealed but NEVER REVEALED, so they didn't count (and cost {} morale). A seal only counts if your client runs in the reveal window that follows — or a keeper reveals for you.",
+                            day + 1, crate::protocol::SILENT_MORALE));
+                    }
+                }
+            }
+        }
+        if let Some(id) = me {
+            for p in f.world.pacts.iter().filter(|p| p.status == PactStatus::Proposed) {
+                let name = |c: CommunityId| f.world.communities.get(&c).map(|c| c.name.clone()).unwrap_or_default();
+                if p.b == id {
+                    adv("tip", format!("{} offers you a {:?} (pact #{}, bond {}). It lapses unless you ACCEPT it today.", name(p.a), p.kind, p.id, p.bond));
+                } else if p.a == id {
+                    adv("tip", format!("Your {:?} offer to {} (pact #{}) waits for them to accept — it lapses after today. Tell them (TALK).", p.kind, name(p.b), p.id));
+                }
+            }
+        }
         match phase_name {
             // No live numbers in advice: it would change every poll. The clock is in the header.
             "waiting" if me.is_some() => adv("tip", format!(
@@ -2108,6 +2160,29 @@ mod tests {
         let s = pb.snapshot();
         assert_eq!(s["net"]["rejected"], 0);
         assert!(s["chronicle"].to_string().contains("Alpha") || s["view"]["day"] == 2);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_seal_that_was_never_revealed_is_reported_the_next_day() {
+        let dir = std::env::temp_dir().join(format!("ug-net-unrev-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(
+            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            900,
+        )
+        .unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mut pa = Net::open(TestLog { dir: dir.clone(), clock: clock.clone() }, Identity::new(), "x").unwrap();
+        pa.join("Alpha", vec![Focus::Growers]).unwrap();
+        clock.store(1015, Ordering::SeqCst);
+        pa.set_orders(vec![Order::Produce { turns: 4 }]).unwrap();
+        pa.commit().unwrap();
+        // Offline through the reveal window; back in day 2's order window.
+        clock.store(1075, Ordering::SeqCst);
+        let advice = pa.snapshot()["advice"].to_string();
+        assert!(advice.contains("NEVER REVEALED"), "{advice}");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

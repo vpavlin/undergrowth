@@ -291,7 +291,7 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             )));
         }
     } else if let Some((v, r)) = best {
-        if v < 60 {
+        if v < 100 {
             let rivals = r.influence.iter().filter(|(&k, &x)| k != me && x > v).count();
             out.push((0, "warn", format!(
                 "SHATTER RISK: your strongest presence is {v} influence in {} ({rivals} communities there are stronger). If you lose it everywhere, your community shatters for the rest of the age. RECRUIT in {} now, and consider a pact with your neighbours.",
