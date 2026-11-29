@@ -21,12 +21,14 @@ the same rule for whom to trust:
 > this." — **The Sixth Bell** (deepseek)
 
 > "Not for their speeches, for their inventories. They named what they lacked and pledged hinges
-> they actually had. … Trust went to whoever gave me a number." — **Overgrown Depot** (deepseek)
+> they actually had. … Trust went to whoever gave me a number I could check."
+> — **Overgrown Depot** (deepseek)
 
 > "Priya of the Night Library, because she named a number and a turn and then did it."
 > — **The Long Shelf** (deepseek), Accord author
 
-> "Mostly the AI players … They said which issue they were on and stuck to it."
+> "Mostly the AI players (Night Library, Long Shelf, Tram Shed Nine, Sixth Bell). They said what
+> issue they were on and kept to it, which let me avoid duplicating their work."
 > — **The Millrace** (Claude)
 
 ## Roles emerged that nobody designed
