@@ -13,7 +13,7 @@ use crate::*;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
@@ -118,7 +118,13 @@ pub struct HttpLog {
     /// The last full read, reused for a moment: one click runs several reads in a row,
     /// and each would otherwise be a round trip to the server.
     listing: Mutex<Option<(std::time::Instant, Vec<Logged>)>>,
+    /// Optional folder caching entry files on disk (they never change: named by content hash),
+    /// so a fresh process doesn't download the whole log again.
+    disk: Mutex<Option<PathBuf>>,
 }
+
+/// Entry files fetched at once when catching up.
+const FETCH_PARALLEL: usize = 16;
 
 /// How long a log listing is reused (writes through this client refresh it at once).
 const LISTING_TTL: std::time::Duration = std::time::Duration::from_millis(1500);
@@ -161,7 +167,16 @@ impl HttpLog {
             clock: Mutex::new(None),
             listing: Mutex::new(None),
             invite: Mutex::new(None),
+            disk: Mutex::new(None),
         }
+    }
+
+    /// Cache entry files in `dir` (created if needed) across processes.
+    pub fn with_disk_cache(self, dir: impl Into<PathBuf>) -> Self {
+        let dir = dir.into();
+        let _ = std::fs::create_dir_all(&dir);
+        *self.disk.lock().unwrap() = Some(dir);
+        self
     }
 
     fn server_time(&self) -> Result<u64, String> {
@@ -188,29 +203,73 @@ impl HttpLog {
         let mut files: Vec<ListedFile> = listing
             .paths
             .into_iter()
-            .filter(|f| f.path_type == "File" && f.name.ends_with(".json"))
+            // Plain file names only (they also name files in the disk cache).
+            .filter(|f| {
+                f.path_type == "File"
+                    && f.name.ends_with(".json")
+                    && f.name.len() <= 64
+                    && f.name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '.')
+                    && !f.name.starts_with('.')
+            })
             .collect();
         files.sort_by(|a, b| (a.mtime, &a.name).cmp(&(b.mtime, &b.name)));
-        let mut out = Vec::with_capacity(files.len());
-        for f in files {
-            let cached = self.cache.lock().unwrap().get(&f.name).cloned();
-            let entry = match cached {
-                Some(e) => e,
-                None => {
-                    let Ok(resp) = self.get(&format!("{}/entries/{}", self.base, f.name)) else {
-                        continue;
-                    };
-                    let Ok(e) = resp.into_json::<Entry>() else { continue };
-                    self.cache.lock().unwrap().insert(f.name.clone(), e.clone());
-                    e
+        // Fill the memory cache: first from the disk cache, then fetch the rest in parallel.
+        let disk = self.disk.lock().unwrap().clone();
+        let missing: Vec<String> = {
+            let mut cache = self.cache.lock().unwrap();
+            let mut missing = Vec::new();
+            for f in &files {
+                if cache.contains_key(&f.name) {
+                    continue;
                 }
-            };
-            out.push(Logged {
-                slot: f.mtime / 1000,
-                entry,
+                let on_disk = disk
+                    .as_ref()
+                    .and_then(|d| std::fs::read(d.join(&f.name)).ok())
+                    .and_then(|b| serde_json::from_slice::<Entry>(&b).ok());
+                match on_disk {
+                    Some(e) => {
+                        cache.insert(f.name.clone(), e);
+                    }
+                    None => missing.push(f.name.clone()),
+                }
+            }
+            missing
+        };
+        for chunk in missing.chunks(FETCH_PARALLEL) {
+            let got: Vec<(String, Vec<u8>)> = std::thread::scope(|sc| {
+                let hs: Vec<_> = chunk
+                    .iter()
+                    .map(|name| {
+                        sc.spawn(move || {
+                            let url = format!("{}/entries/{}", self.base, name);
+                            let mut body = Vec::new();
+                            self.get(&url).ok()?.into_reader().take(64 * 1024).read_to_end(&mut body).ok()?;
+                            Some((name.clone(), body))
+                        })
+                    })
+                    .collect();
+                hs.into_iter().filter_map(|h| h.join().ok().flatten()).collect()
             });
+            let mut cache = self.cache.lock().unwrap();
+            for (name, body) in got {
+                if let Ok(e) = serde_json::from_slice::<Entry>(&body) {
+                    if let Some(d) = &disk {
+                        let _ = std::fs::write(d.join(&name), &body);
+                    }
+                    cache.insert(name, e);
+                }
+            }
         }
-        Ok(out)
+        let cache = self.cache.lock().unwrap();
+        Ok(files
+            .into_iter()
+            .filter_map(|f| {
+                cache.get(&f.name).map(|e| Logged {
+                    slot: f.mtime / 1000,
+                    entry: e.clone(),
+                })
+            })
+            .collect())
     }
 
 }
@@ -751,9 +810,24 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
 }
 
 /// Open a world by its source string: an http(s) URL or a folder.
+/// Where fetched entry files are kept between runs: `$UNDERGROWTH_CACHE`, else
+/// `$XDG_CACHE_HOME/undergrowth`, else `~/.cache/undergrowth` (one folder per world address).
+fn entry_cache_dir(source: &str) -> Option<PathBuf> {
+    let root = std::env::var_os("UNDERGROWTH_CACHE")
+        .map(PathBuf::from)
+        .or_else(|| std::env::var_os("XDG_CACHE_HOME").map(|d| PathBuf::from(d).join("undergrowth")))
+        .or_else(|| std::env::var_os("HOME").map(|d| PathBuf::from(d).join(".cache").join("undergrowth")))?;
+    let tag = hex::encode(sha2::Sha256::digest(source.trim_end_matches('/').as_bytes()));
+    Some(root.join(&tag[..16]))
+}
+
 pub fn open_source(source: &str) -> Box<dyn WorldLog + Send> {
     if source.starts_with("http://") || source.starts_with("https://") {
-        Box::new(HttpLog::new(source))
+        let log = HttpLog::new(source);
+        Box::new(match entry_cache_dir(source) {
+            Some(dir) => log.with_disk_cache(dir),
+            None => log,
+        })
     } else {
         Box::new(DirLog::new(source))
     }

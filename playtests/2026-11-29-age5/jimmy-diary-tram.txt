@@ -1,0 +1,148 @@
+08:50:09 day 1 revealed
+08:50:43 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":3,"turns":9}}],"say":"Tram Shed Nine: roofs i'
+08:50:44 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 3, "turns": 9}}]
+    say: Tram Shed Nine: roofs in Greyport, repair cafe in Brinemouth. Truce offered to all, no Contests from us. Viktor, Ruth —  -> Said.
+08:55:44 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":18,"turns":10}},{"TackleIssue":{"region":1,"issue":37,"turns":3}},{"ProposePact"'
+08:55:46 day 2 refused attempt 1: ug-sim: These orders cost 18 turns but you have 17.
+08:55:53 day 2 reply 2: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":18,"turns":10}},{"TackleIssue":{"region":1,"issue":37,"turns":2}},{"ProposePact"'
+08:55:55 day 2 SEALED attempt 2: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 18, "turns": 10}}, {"TackleIssue": {"region": 1, "issue": 37, "turns": 2}}, {"ProposePact": {
+    say: Tram Shed Nine: Greyport roofs are 60/60 today — that one's done. Tool library starts in Brinemouth. Priya, truce sealed -> Said.
+08:59:25 day 2 revealed
+09:00:52 day 3 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":1,"issue":37,"turns":1}},{"TackleIssue":{"region":6,"issue":45,"turns":12}}],"say":"Tram S'
+09:00:56 day 3 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 1, "issue": 37, "turns": 1}}, {"TackleIssue": {"region": 6, "issue": 45, "turns": 12}}]
+    say: Tram Shed Nine: tool library in Brinemouth tops out today — Viktor, Ruth, that's ours together. Next: the arrivals desk  -> Said.
+09:04:20 day 3 revealed
+09:05:53 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":45,"turns":17}}],"say":"Tram Shed Nine: all 17 into the arrivals desk in Greyport — it stands at 174/180'
+09:05:58 day 4 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 45, "turns": 17}}]
+    say: Tram Shed Nine: all 17 into the arrivals desk in Greyport — it stands at 174/180 tonight, one turn closes it tomorrow. M -> Said.
+09:09:25 day 4 revealed
+09:10:58 day 5 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":45,"turns":1}},{"Recruit":{"region":10,"turns":3}},{"TackleIssue":{"region":10,"'
+09:11:04 day 5 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 45, "turns": 1}}, {"Recruit": {"region": 10, "turns": 3}}, {"TackleIssue": {"region": 10, "is
+    say: Tram Shed Nine: arrivals desk in Greyport closes with my first turn, then three turns recruiting in Kettlemoor to carry  -> Said.
+09:14:35 day 5 revealed
+09:16:18 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":73,"turns":1}},{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"is'
+09:16:26 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 73, "turns": 1}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issu
+    say: Tram Shed Nine: squat crew in Greyport closes on the first turn. Then I'm in Coldwater with Ruth — three turns recruitin -> Said.
+09:19:38 day 6 revealed
+09:21:33 day 7 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":9,"turns":3}},{"TackleIssue":{"region":9,"issue":86,"turns":9}}],"say":"Tram Shed Nine: five t'
+09:21:42 day 7 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 9, "turns": 3}}, {"TackleIssue": {"region": 9, "issue": 86, "turns": 9}}]
+    say: Tram Shed Nine: five turns on food first — we're all thin. Then Juniper Flats: three turns recruiting, nine on the old-g -> Said.
+09:24:29 day 7 revealed
+09:26:27 day 8 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":7,"turns":3}},{"TackleIssue":{"region":7,"issue":106,"turns":9}}],"say":"Tram Shed Nine: five '
+09:26:37 day 8 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 7, "turns": 3}}, {"TackleIssue": {"region": 7, "issue": 106, "turns": 9}}]
+    say: Tram Shed Nine: five turns on food — we're all thin, Mei, I'll take that spare food if it's still going. Then Harrowgate -> Said.
+09:29:35 day 8 revealed
+09:31:36 day 9 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":4,"turns":3}},{"TackleIssue":{"region":4,"issue":70,"turns":6}},{"ProposePact":{"target":94,"k'
+09:31:48 day 9 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 4, "turns": 3}}, {"TackleIssue": {"region": 4, "issue": 70, "turns": 6}}, {"ProposePact": {"target": 94, "kin
+    say: Tram Shed Nine: five turns on food. Then Eastvale — three turns recruiting, six on the night-bus hearing, and it closes  -> Said.
+09:34:35 day 9 revealed
+09:36:42 day 10 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":119,"turns":8}}],"say":"Tram Shed Nine: six'
+09:36:54 day 10 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 119, "turns": 8}}]
+    say: Tram Shed Nine: six turns on food — 87 mouths, we eat 29 a day, Kettle Row I'm asking again. Then Lowmarket: three turns -> Said.
+09:39:53 day 10 revealed
+09:41:33 day 11 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":7,"issue":124,"turns":9}},{"TackleIssue":{"region":6,"issue":105,"turns":3}}],"say":"Tram '
+09:41:47 day 11 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 7, "issue": 124, "turns": 9}}, {"TackleIssue": {"region": 6, "issue": 105, "turns": 3}}]
+    say: Tram Shed Nine: five turns on food — 102 mouths, 34 a day, Kettle Row and Sixth Bell I'm asking again. Then Harrowgate's -> Said.
+09:44:54 day 11 revealed
+09:46:32 day 12 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":10,"issue":133,"turns":10}},{"TackleIssue":{"region":10,"issue":125,"turns":2}}],"say":"Tr'
+09:46:48 day 12 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 10, "issue": 133, "turns": 10}}, {"TackleIssue": {"region": 10, "issue": 125, "turns": 2}}]
+    say: Tram Shed Nine: five on food, and thank you Kettle Row for the parcel — it buys us three days. Then Kettlemoor: ten turn -> Said.
+09:49:40 day 12 revealed
+09:51:26 day 13 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":10,"issue":125,"turns":1}},{"TackleIssue":{"region":1,"issue":90,"turns":11}}],"say":"Tram'
+09:51:42 day 13 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 10, "issue": 125, "turns": 1}}, {"TackleIssue": {"region": 1, "issue": 90, "turns": 11}}]
+    say: Tram Shed Nine: first turn closes Kettlemoor's festival at 665/660 — Commune 16, 24, that was your work, I just finished -> Said.
+09:54:43 day 13 revealed
+09:56:36 day 14 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":11,"issue":144,"turns":4}},{"Recruit":{"region":8,"turns":3}},{"TackleIssue":{"region":8,"'
+09:56:53 day 14 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 11, "issue": 144, "turns": 4}}, {"Recruit": {"region": 8, "turns": 3}}, {"TackleIssue": {"region": 8, "is
+    say: Tram Shed Nine: seven turns on food, store's full again. Then two closures: Lowmarket's care network (984/1020) takes fo -> Said.
+10:00:04 day 14 revealed
+10:02:01 day 15 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":7,"issue":150,"turns":2}},{"Recruit":{"region":5,"turns":2}},{"TackleIssue":{"region":5,"i'
+10:02:20 day 15 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 7, "issue": 150, "turns": 2}}, {"Recruit": {"region": 5, "turns": 2}}, {"TackleIssue": {"region": 5, "iss
+    say: Tram Shed Nine: Commune 42 and Commune 58, your alliances are accepted and sealed from my side. Two turns close Harrowga -> Said.
+10:05:11 day 15 revealed
+10:07:15 day 16 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":11,"issue":158,"turns":11}}],"say":"Tram Shed Nine: Mei\'s warning taken — Greyport stays m'
+10:07:36 day 16 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 11, "issue": 158, "turns": 11}}]
+    say: Tram Shed Nine: Mei's warning taken — Greyport stays my deep seat and I'm not thinning into new regions today. Six turns -> Said.
+10:10:04 day 16 revealed
+10:12:10 day 17 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":2,"issue":174,"turns":8}},{"TackleIssue":{"region":5,"issue":176,"turns":3}}],"say":"Tram '
+10:12:31 day 17 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 2, "issue": 174, "turns": 8}}, {"TackleIssue": {"region": 5, "issue": 176, "turns": 3}}]
+    say: Tram Shed Nine: Long Shelf is right — I stop spreading and finish two of my own. Eight turns close the Makers' Hall in C -> Said.
+10:15:04 day 17 revealed
+10:17:15 day 18 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":11,"issue":143,"turns":3}},{"TackleIssue":{"region":7,"issue":177,"turns":7}}],"say":"Tram'
+10:17:37 day 18 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 11, "issue": 143, "turns": 3}}, {"TackleIssue": {"region": 7, "issue": 177, "turns": 7}}]
+    say: Tram Shed Nine: seven turns on food, store deep again. Three turns close Lowmarket's 'Concord, hollowed out' at 1026/102 -> Said.
+10:20:15 day 18 revealed
+10:21:42 day 19 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":6,"issue":149,"turns":7}},{"TackleIssue":{"region":6,"issue":189,"turns":4}}],"say":"Tram '
+10:22:05 day 19 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 6, "issue": 149, "turns": 7}}, {"TackleIssue": {"region": 6, "issue": 189, "turns": 4}}]
+    say: Tram Shed Nine: building deep in my own seat, as we agreed. Seven turns close Greyport's ten thousand members at 1037/10 -> Said.
+10:25:22 day 19 revealed
+10:26:51 day 20 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":11,"issue":199,"turns":5}},{"TackleIssue":{"region":6,"issue":206,"turns":6}}],"say":"Tram'
+10:27:14 day 20 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 11, "issue": 199, "turns": 5}}, {"TackleIssue": {"region": 6, "issue": 206, "turns": 6}}]
+    say: Tram Shed Nine: five turns close Lowmarket's 'Every empty house lit' at 1030/1020 — Commune 22, 38, 86, that share is yo -> Said.
+10:30:01 day 20 revealed
+10:32:22 day 21 reply 1: '{"orders":[{"Produce":{"turns":5}},{"ProposePact":{"target":91,"kind":"Truce","bond":10,"days":10}},{"TackleIssue":{"region":6,"issue":206,"turns":11}'
+10:32:47 day 21 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 10, "days": 10}}, {"TackleIssue": {"region": 6, "issue": 206, "turns": 11}}]
+    say: Tram Shed Nine: Long Shelf, the twelve-day truce is on the table now — bond ten, keep my seals every reveal and I keep y -> Said.
+10:35:02 day 21 revealed
+10:37:28 day 22 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":6,"issue":217,"turns":11}}],"say":"Tram Shed Nine: Long Shelf, seal pact #102 this reveal '
+10:37:54 day 22 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 6, "issue": 217, "turns": 11}}]
+    say: Tram Shed Nine: Long Shelf, seal pact #102 this reveal — keep my seals and I keep yours, in writing; Sixth Bell, you're  -> Said.
+10:40:16 day 22 revealed
+10:41:51 day 23 reply 1: '{"orders":[{"Produce":{"turns":6}},{"ProposePact":{"target":94,"kind":"Truce","bond":10,"days":7}},{"TackleIssue":{"region":6,"issue":217,"turns":10}}'
+10:42:19 day 23 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 10, "days": 7}}, {"TackleIssue": {"region": 6, "issue": 217, "turns": 10}}]
+    say: Tram Shed Nine: Sixth Bell, the pact is on the table again in your name — bond ten, seven days, keep my seals every reve -> Said.
+10:45:22 day 23 revealed
+10:47:02 day 24 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":4,"issue":121,"turns":1}},{"TackleIssue":{"region":9,"issue":212,"turns":4}},{"TackleIssue'
+10:47:29 day 24 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 4, "issue": 121, "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 212, "turns": 4}}, {"TackleIssue": 
+    say: Tram Shed Nine: nine turns on food — 147 mouths eat 49 a day, no more empty stores. Then three closures, all by effort h -> Said.
+10:50:38 day 24 revealed
+10:52:26 day 25 reply 1: '{"orders":[{"Produce":{"turns":10}},{"ProposePact":{"target":94,"kind":"Truce","bond":10,"days":5}},{"TackleIssue":{"region":9,"issue":220,"turns":13}'
+10:52:56 day 25 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 10, "days": 5}}, {"TackleIssue": {"region": 9, "issue": 220, "turns": 13}},
+    say: Tram Shed Nine: yesterday's orders never revealed — no keeper, a day lost. Sixth Bell, pact is on the table again, five  -> Said.
+10:55:30 day 25 revealed
+10:57:18 day 26 reply 1: '{"orders":[{"Produce":{"turns":20}},{"ProposePact":{"target":94,"kind":"Truce","bond":10,"days":5}},{"TackleIssue":{"region":6,"issue":205,"turns":5}}'
+10:57:48 day 26 SEALED attempt 1: [{"Produce": {"turns": 20}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 10, "days": 5}}, {"TackleIssue": {"region": 6, "issue": 205, "turns": 5}}, 
+    say: Tram Shed Nine: 51 turns banked and no keeper for a third day — so here is the whole hand on the table. Twenty turns on  -> Said.
+11:00:26 day 26 revealed
+11:02:19 day 27 reply 1: '{"orders":[{"Produce":{"turns":24}},{"ProposePact":{"target":93,"kind":"Truce","bond":10,"days":4}},{"TackleIssue":{"region":8,"issue":230,"turns":2}}'
+11:02:50 day 27 SEALED attempt 1: [{"Produce": {"turns": 24}}, {"ProposePact": {"target": 93, "kind": "Truce", "bond": 10, "days": 4}}, {"TackleIssue": {"region": 8, "issue": 230, "turns": 2}}, 
+    say: Tram Shed Nine: store was at zero and 18 of ours walked — twenty-four turns on food, no argument. Overgrown Depot, pact  -> Said.
+11:05:33 day 27 revealed
+11:07:28 day 28 reply 1: '{"orders":[{"Produce":{"turns":20}},{"TackleIssue":{"region":10,"issue":257,"turns":31}}],"say":"Tram Shed Nine: no more half-measures and no more pac'
+11:08:00 day 28 SEALED attempt 1: [{"Produce": {"turns": 20}}, {"TackleIssue": {"region": 10, "issue": 257, "turns": 31}}]
+    say: Tram Shed Nine: no more half-measures and no more pacts that never seal. Twenty turns on food — the store was at zero an -> Said.
+11:10:47 day 28 revealed
+11:12:46 day 29 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":6,"issue":252,"turns":5}},{"TackleIssue":{"region":11,"issue":250,"turns":16}},{"TackleIss'
+11:13:20 day 29 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 6, "issue": 252, "turns": 5}}, {"TackleIssue": {"region": 11, "issue": 250, "turns": 16}}, {"TackleIssue"
+    say: Tram Shed Nine: Kettle Row, you offered to reveal for the bloc — name me yours and you're mine, in writing, that's the d -> Said.
+11:15:28 day 29 revealed
+11:17:27 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":7,"issue":240,"turns":16}},{"TackleIssue":{"region":10,"issue":266,"turns":23}},{"TackleIssue":{"region":10,"issue'
+11:18:02 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 7, "issue": 240, "turns": 16}}, {"TackleIssue": {"region": 10, "issue": 266, "turns": 23}}, {"TackleIssue": {"region": 10, "issue": 
+    say: Tram Shed Nine: last day, and the store is full so every turn goes to work. Sixteen turns close Harrowgate's ten thousan -> Said.
+11:20:58 day 30 revealed
+11:21:44 AGE OVER
+11:21:44 loop ends after 30 days
+11:22:51 AGE OVER
+11:22:51 loop ends after 0 days
+11:24:26 AGE OVER
+11:24:26 loop ends after 0 days
+11:26:01 AGE OVER
+11:26:01 loop ends after 0 days
+11:27:35 AGE OVER
+11:27:35 loop ends after 0 days
+11:29:12 AGE OVER
+11:29:12 loop ends after 0 days
+11:30:47 AGE OVER
+11:30:47 loop ends after 0 days
+11:32:22 AGE OVER
+11:32:22 loop ends after 0 days
+11:33:57 AGE OVER
+11:33:57 loop ends after 0 days
+11:35:32 AGE OVER
+11:35:32 loop ends after 0 days
+11:37:07 AGE OVER
+11:37:07 loop ends after 0 days
+11:38:42 AGE OVER
+11:38:42 loop ends after 0 days
+11:40:17 AGE OVER
+11:40:17 loop ends after 0 days

@@ -1,0 +1,148 @@
+08:49:10 day 1 revealed
+08:50:44 day 1 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":2,"turns":4}},{"TackleIssue":{"region":2,"issue":7,"turns":10}}],"say":"Kettle Row here, frien'
+08:50:45 day 1 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 2, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 7, "turns": 10}}]
+    say: Kettle Row here, friends — Priya, Tomas, Ruth, Viktor: we're putting our day into Coldwater, tea with the next street. N -> Said.
+08:55:53 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":4,"turns":3}},{"TackleIssue":{"region":4,"issue":14,"turns":1}},{"TackleIssue":{"region":4,"is'
+08:55:55 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 4, "turns": 3}}, {"TackleIssue": {"region": 4, "issue": 14, "turns": 1}}, {"TackleIssue": {"region": 4, "issu
+    say: Kettle Row here — Eastvale is ours today: the rent pot and that last cup of tea with the next street. Priya, if I go dar -> Said.
+08:59:25 day 2 revealed
+09:00:50 day 3 reply 1: '{"orders":[{"Recruit":{"region":5,"turns":3}},{"TackleIssue":{"region":4,"issue":12,"turns":1}},{"TackleIssue":{"region":5,"issue":44,"turns":12}}],"s'
+09:00:54 day 3 SEALED attempt 1: [{"Recruit": {"region": 5, "turns": 3}}, {"TackleIssue": {"region": 4, "issue": 12, "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 44, "turns": 12}}]
+    say: Kettle Row here — the rent pot in Eastvale closes today, and then our whole day goes to the childcare rota in Fernhollow -> Said.
+09:04:18 day 3 revealed
+09:05:53 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"ProposePact":{"target":99,"kind":"Truce","bond":2,"days":5}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"'
+09:05:58 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"ProposePact": {"target": 99, "kind": "Truce", "bond": 2, "days": 5}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"re
+    say: Kettle Row here, friends — Ashford's rent pot is today's work, with three turns set aside for bread. Priya, our truce is -> Said.
+09:09:25 day 4 revealed
+09:11:02 day 5 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":8,"issue":62,"turns":8}},{"TackleIssue":{"region":0,"issue":78,"turns":4}}],"say":"Kettle '
+09:11:08 day 5 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 8, "issue": 62, "turns": 8}}, {"TackleIssue": {"region": 0, "issue": 78, "turns": 4}}]
+    say: Kettle Row here, friends — the market feud in Ironbridge closes today, then it's a lending circle on Saltworks Street in -> Said.
+09:14:38 day 5 revealed
+09:16:19 day 6 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":78,"turns":12}}],"say":"Kettle Row here — Saltworks Street\'s lending circle in A'
+09:16:27 day 6 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 78, "turns": 12}}]
+    say: Kettle Row here — Saltworks Street's lending circle in Ashford is more than half built now, and four turns went to bread -> Said.
+09:19:38 day 6 revealed
+09:21:26 day 7 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":78,"turns":7}},{"TackleIssue":{"region":8,"issue":95,"turns":5}}],"say":"Kettle '
+09:21:35 day 7 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 78, "turns": 7}}, {"TackleIssue": {"region": 8, "issue": 95, "turns": 5}}]
+    say: Kettle Row here — Saltworks Street's lending circle closes today, then five turns into the neighbourhood pact in Ironbri -> Said.
+09:24:40 day 7 revealed
+09:26:03 day 8 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":5,"issue":83,"turns":12}}],"say":"Kettle Row here, friends — four turns into bread first ('
+09:26:12 day 8 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 5, "issue": 83, "turns": 12}}]
+    say: Kettle Row here, friends — four turns into bread first (we're all thin), then the rest of our day closes Fernhollow's si -> Said.
+09:29:30 day 8 revealed
+09:31:31 day 9 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":8,"issue":95,"turns":7}},{"ProposePact":{"target":94,"kind":"Truce","bond":2,"days":5}},{"'
+09:31:42 day 9 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 8, "issue": 95, "turns": 7}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 2, "days": 5}}, {"R
+    say: Kettle Row here — Ironbridge's neighbourhood pact closes today, then we thicken our roots there before the shields come  -> Said.
+09:34:51 day 9 revealed
+09:36:19 day 10 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":7,"turns":2}},{"TackleIssue":{"region":7,"issue":107,"turns":7}},{"Recruit":{"region":8,"turns'
+09:36:31 day 10 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 7, "turns": 2}}, {"TackleIssue": {"region": 7, "issue": 107, "turns": 7}}, {"Recruit": {"region": 8, "turns":
+    say: Kettle Row here — five turns into bread, then two turns of feet on the ground in Harrowgate so we can help close the fre -> Said.
+09:39:52 day 10 revealed
+09:41:26 day 11 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":2,"issue":102,"turns":4}},{"Recruit":{"region":8,"turns":3}},{"Aid":{"target":90,"turns":2'
+09:41:40 day 11 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 2, "issue": 102, "turns": 4}}, {"Recruit": {"region": 8, "turns": 3}}, {"Aid": {"target": 90, "turns": 2}
+    say: Kettle Row here — Coldwater's shopkeepers close today with four turns from us, and Tram Shed, there's a food parcel comi -> Said.
+09:44:48 day 11 revealed
+09:46:28 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":0,"issue":111,"turns":12}}],"say":"Kettle Row here — my food parcel to Tram Shed came back'
+09:46:42 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 0, "issue": 111, "turns": 12}}]
+    say: Kettle Row here — my food parcel to Tram Shed came back void, the store was too thin to draw on; I'll try again once the -> Said.
+09:50:01 day 12 revealed
+09:51:46 day 13 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":0,"issue":111,"turns":11}}],"say":"Kettle Row here — Ashford\'s neighbourhood pact stands a'
+09:52:02 day 13 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 0, "issue": 111, "turns": 11}}]
+    say: Kettle Row here — Ashford's neighbourhood pact stands at 300/380 and we'll close it tomorrow ourselves. Tram Shed got th -> Said.
+09:55:03 day 13 revealed
+09:56:53 day 14 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":0,"issue":111,"turns":7}},{"TackleIssue":{"region":4,"issue":135,"turns":4}}],"say":"Kettl'
+09:57:11 day 14 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 0, "issue": 111, "turns": 7}}, {"TackleIssue": {"region": 4, "issue": 135, "turns": 4}}]
+    say: Kettle Row here — Ashford's neighbourhood pact closes today, signed by every street on the block, and the rest of the da -> Said.
+09:59:53 day 14 revealed
+10:01:50 day 15 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":5,"issue":114,"turns":8}},{"TackleIssue":{"region":2,"issue":145,"turns":2}}],"say":"Kettl'
+10:02:08 day 15 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 5, "issue": 114, "turns": 8}}, {"TackleIssue": {"region": 2, "issue": 145, "turns": 2}}]
+    say: Kettle Row here — Fernhollow's Concord, hollowed out, closes today with our eight turns; a whole suburb's officials quie -> Said.
+10:04:58 day 15 revealed
+10:06:59 day 16 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":0,"issue":165,"turns":10}}],"say":"Kettle Row here — Mei\'s warning well taken: Ashford is '
+10:07:18 day 16 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 0, "issue": 165, "turns": 10}}]
+    say: Kettle Row here — Mei's warning well taken: Ashford is our home and our roots there are a hundred and twenty-six deep, s -> Said.
+10:10:18 day 16 revealed
+10:11:37 day 17 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":165,"turns":12}}],"say":"Kettle Row here — Priya, I can\'t take Harrowgate or Low'
+10:11:58 day 17 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 165, "turns": 12}}]
+    say: Kettle Row here — Priya, I can't take Harrowgate or Lowmarket this week without thinning myself into a ruin like Mei's;  -> Said.
+10:15:02 day 17 revealed
+10:17:13 day 18 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Aid":{"target":94,"turns":2}},{"TackleIssue":{"region":0,"issue":165,"turns":9}}],"say":"Kettle Row here — Sixth '
+10:17:35 day 18 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Aid": {"target": 94, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 165, "turns": 9}}]
+    say: Kettle Row here — Sixth Bell, two turns of our bread is on its way to you, no repayment needed between friends. The rest -> Said.
+10:20:12 day 18 revealed
+10:22:25 day 19 reply 1: '{"orders":[{"Produce":{"turns":1}},{"TackleIssue":{"region":0,"issue":165,"turns":17}}],"say":"Kettle Row here — Ashford\'s shopkeepers close today: ev'
+10:22:48 day 19 SEALED attempt 1: [{"Produce": {"turns": 1}}, {"TackleIssue": {"region": 0, "issue": 165, "turns": 17}}]
+    say: Kettle Row here — Ashford's shopkeepers close today: every stall on the high street now trades with the parallel, permit -> Said.
+10:24:58 day 19 revealed
+10:27:15 day 20 reply 1: '{"orders":[{"Produce":{"turns":10}},{"TackleIssue":{"region":0,"issue":200,"turns":6}}],"say":"Kettle Row here — the harvest comes first today, ten tu'
+10:27:40 day 20 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"TackleIssue": {"region": 0, "issue": 200, "turns": 6}}]
+    say: Kettle Row here — the harvest comes first today, ten turns into the fields; seventy-eight of us on one day of store is n -> Said.
+10:30:28 day 20 revealed
+10:32:01 day 21 reply 1: '{"orders":[{"Produce":{"turns":18}},{"TackleIssue":{"region":0,"issue":200,"turns":14}},{"ProposePact":{"target":91,"kind":"Truce","bond":10,"days":12'
+10:32:26 day 21 refused attempt 1: ug-sim: These orders cost 33 turns but you have 32.
+10:32:50 day 21 window closing (87s) — skipping to fallback
+10:35:19 day 21 revealed
+10:36:57 day 22 reply 1: '{"orders":[{"Produce":{"turns":30}},{"TackleIssue":{"region":0,"issue":200,"turns":18}},{"ProposePact":{"target":94,"kind":"Truce","bond":10,"days":12'
+10:37:23 day 22 refused attempt 1: ug-sim: These orders cost 50 turns but you have 48.
+10:37:55 day 22 reply 2: '{"orders":[{"Produce":{"turns":30}},{"TackleIssue":{"region":0,"issue":200,"turns":16}},{"ProposePact":{"target":94,"kind":"Truce","bond":10,"days":12'
+10:38:22 day 22 SEALED attempt 2: [{"Produce": {"turns": 30}}, {"TackleIssue": {"region": 0, "issue": 200, "turns": 16}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 10, "days": 12}}
+    say: Kettle Row here — thirty turns into the fields today, we've been starving our own people and losing days to an empty sto -> Said.
+10:40:07 day 22 revealed
+10:42:35 day 23 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":200,"turns":15}},{"Aid":{"target":94,"turns":1}}],"say":"Kettle Row here — the store is deep at last, th'
+10:43:03 day 23 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 200, "turns": 15}}, {"Aid": {"target": 94, "turns": 1}}]
+    say: Kettle Row here — the store is deep at last, thanks to the unnamed communes who sent us four hundred and sixty supplies; -> Said.
+10:45:28 day 23 revealed
+10:47:11 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":200,"turns":4}},{"TackleIssue":{"region":4,"issue":121,"turns":1}},{"Recruit":{"region":3,"turns":3}},{"'
+10:47:39 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 200, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 121, "turns": 1}}, {"Recruit": {"region": 3, "turns": 3}}, {"T
+    say: Kettle Row here — Ashford's mutual fund and Eastvale's shopkeepers both close today, then we put feet in Dunmere to help -> Said.
+10:50:08 day 24 revealed
+10:52:45 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":225,"turns":16}}],"say":"Kettle Row here — every turn goes into Coldwater\'s city-wide accord, 999 by nig'
+10:53:15 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 225, "turns": 16}}]
+    say: Kettle Row here — every turn goes into Coldwater's city-wide accord, 999 by nightfall with the Quiet Mill's hands on it  -> Said.
+10:55:09 day 25 revealed
+10:57:51 day 26 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":120,"turns":16}}],"say":"Kettle Row here — every turn into Dunmere\'s sick fund, a pool so no household f'
+10:58:22 day 26 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 120, "turns": 16}}]
+    say: Kettle Row here — every turn into Dunmere's sick fund, a pool so no household falls to one illness; twenty-two turns to  -> Said.
+11:00:19 day 26 revealed
+11:02:09 day 27 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":120,"turns":6}},{"TackleIssue":{"region":8,"issue":230,"turns":3}},{"TackleIssue":{"region":2,"issue":24'
+11:02:41 day 27 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 120, "turns": 6}}, {"TackleIssue": {"region": 8, "issue": 230, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 245,
+    say: Kettle Row here — six turns close Dunmere's sick fund, three finish Ironbridge's district charter, and the rest go into  -> Said.
+11:05:23 day 27 revealed
+11:07:20 day 28 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":238,"turns":12}},{"Recruit":{"region":6,"turns":2}},{"TackleIssue":{"region":6,"issue":251,"turns":10}},'
+11:07:53 day 28 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 238, "turns": 12}}, {"Recruit": {"region": 6, "turns": 2}}, {"TackleIssue": {"region": 6, "issue": 251, "turns": 10}}, {
+    say: Kettle Row here — twelve turns close Dunmere's hollowed-out Concord with Night Library, two turns of feet and ten more c -> Said.
+11:10:40 day 28 revealed
+11:12:38 day 29 reply 1: '{"orders":[{"TackleIssue":{"region":7,"issue":241,"turns":32}},{"TackleIssue":{"region":8,"issue":190,"turns":16}}],"say":"Kettle Row here — thirty-tw'
+11:13:12 day 29 SEALED attempt 1: [{"TackleIssue": {"region": 7, "issue": 241, "turns": 32}}, {"TackleIssue": {"region": 8, "issue": 190, "turns": 16}}]
+    say: Kettle Row here — thirty-two turns close Harrowgate's hollowed-out Concord, a whole district's clerks working for their  -> Said.
+11:15:20 day 29 revealed
+11:17:21 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":190,"turns":15}},{"ProposePact":{"target":90,"kind":"Truce","bond":5,"days":5}}],"say":"Kettle Row here,'
+11:17:55 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 190, "turns": 15}}, {"ProposePact": {"target": 90, "kind": "Truce", "bond": 5, "days": 5}}]
+    say: Kettle Row here, on the last day — Tram Shed, the pact is on the table in your name: you keep my seals, I keep yours, in -> Said.
+11:20:50 day 30 revealed
+11:21:35 AGE OVER
+11:21:35 loop ends after 30 days
+11:22:53 AGE OVER
+11:22:53 loop ends after 0 days
+11:24:28 AGE OVER
+11:24:28 loop ends after 0 days
+11:26:03 AGE OVER
+11:26:03 loop ends after 0 days
+11:27:38 AGE OVER
+11:27:38 loop ends after 0 days
+11:29:14 AGE OVER
+11:29:14 loop ends after 0 days
+11:30:49 AGE OVER
+11:30:49 loop ends after 0 days
+11:32:25 AGE OVER
+11:32:25 loop ends after 0 days
+11:33:59 AGE OVER
+11:33:59 loop ends after 0 days
+11:35:34 AGE OVER
+11:35:34 loop ends after 0 days
+11:37:09 AGE OVER
+11:37:09 loop ends after 0 days
+11:38:44 AGE OVER
+11:38:44 loop ends after 0 days
+11:40:19 AGE OVER
+11:40:19 loop ends after 0 days

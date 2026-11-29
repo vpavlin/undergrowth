@@ -1,0 +1,148 @@
+08:49:11 day 1 revealed
+08:50:45 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":28,"turns":10}},{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":2}}],"say":"Overgrown Depot here '
+08:50:46 day 1 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 28, "turns": 10}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 2}}]
+    say: Overgrown Depot here — Growers and Wardens. Putting ten turns into the seed swap in Juniper Flats, four into food, two i -> Said.
+08:55:47 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":6,"turns":10}},{"Produce":{"turns":6}},{"ProposePact":{"target":99,"kind":"Truce","bond":2,"days":5}}],"'
+08:55:50 day 2 refused attempt 1: ug-sim: These orders cost 17 turns but you have 16.
+08:55:56 day 2 reply 2: '{"orders":[{"TackleIssue":{"region":2,"issue":6,"turns":10}},{"Produce":{"turns":5}},{"ProposePact":{"target":99,"kind":"Truce","bond":2,"days":5}}],"'
+08:55:58 day 2 SEALED attempt 2: [{"TackleIssue": {"region": 2, "issue": 6, "turns": 10}}, {"Produce": {"turns": 5}}, {"ProposePact": {"target": 99, "kind": "Truce", "bond": 2, "days": 5}}]
+    say: Overgrown Depot. Ten turns into 'Walk each other home' in Coldwater, five into food. Priya, you keep my orders — I keep  -> Said.
+08:59:16 day 2 revealed
+09:01:08 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":40,"turns":12}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. Twelve turns into the rail-yard plots i'
+09:01:12 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 40, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. Twelve turns into the rail-yard plots in Coldwater — Ruth, we share the field, no Contest. Four into fo -> Said.
+09:04:22 day 3 revealed
+09:05:57 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":40,"turns":9}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":65,"turns":1}},{"'
+09:06:02 day 4 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 40, "turns": 9}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 65, "turns": 1}}, {"R
+    say: Overgrown Depot. Nine turns finish the Coldwater rail-yard plots; then a light touch on Lowmarket's storerooms and Ironb -> Said.
+09:09:29 day 4 revealed
+09:11:01 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":49,"turns":9}},{"TackleIssue":{"region":9,"issue":63,"turns":4}},{"Produce":{"turns":3}}],"say":"Overgro'
+09:11:07 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 49, "turns": 9}}, {"TackleIssue": {"region": 9, "issue": 63, "turns": 4}}, {"Produce": {"turns": 3}}]
+    say: Overgrown Depot. Ninth Bell — understood, I'm out of Coldwater and Kettlemoor today. I finish 'Know your rights' in Juni -> Said.
+09:14:38 day 5 revealed
+09:16:22 day 6 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":8}},{"TackleIssue":{"region":9,"issue":63,"turns":8}}],"say":"Overgrown Depot. Priya ask'
+09:16:30 day 6 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 8}}, {"TackleIssue": {"region": 9, "issue": 63, "turns": 8}}]
+    say: Overgrown Depot. Priya asked for Growers on Coldwater's Ministry — eight turns there, holding what we freed. Other eight -> Said.
+09:19:40 day 6 revealed
+09:20:59 day 7 reply 1: '{"orders":[{"Recruit":{"region":10,"turns":2}},{"TackleIssue":{"region":10,"issue":98,"turns":12}},{"Produce":{"turns":2}}],"say":"Overgrown Depot. Lo'
+09:21:08 day 7 SEALED attempt 1: [{"Recruit": {"region": 10, "turns": 2}}, {"TackleIssue": {"region": 10, "issue": 98, "turns": 12}}, {"Produce": {"turns": 2}}]
+    say: Overgrown Depot. Long Shelf — the Juniper plots are already solved, don't waste turns there. I'm coming into Kettlemoor  -> Said.
+09:24:32 day 7 revealed
+09:26:29 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":76,"turns":13}},{"Produce":{"turns":3}}],"say":"Overgrown Depot. Thirteen turns into the back-alley cou'
+09:26:39 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 76, "turns": 13}}, {"Produce": {"turns": 3}}]
+    say: Overgrown Depot. Thirteen turns into the back-alley courier in Kettlemoor — it should close today; Commune 16, 24, add i -> Said.
+09:29:37 day 8 revealed
+09:31:03 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":98,"turns":13}},{"Recruit":{"region":10,"turns":2}},{"ProposePact":{"target":94,"kind":"Truce","bond":2'
+09:31:14 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 98, "turns": 13}}, {"Recruit": {"region": 10, "turns": 2}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 2, 
+    say: Overgrown Depot. Sixth Bell — truce offered formally, seal it and I'm yours to keep seals too. Thirteen turns finish the -> Said.
+09:34:43 day 9 revealed
+09:36:18 day 10 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":9,"turns":3}},{"TackleIssue":{"region":8,"issue":115,"turns":7}}],"say":"Overgrown Depot. Six '
+09:36:31 day 10 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 9, "turns": 3}}, {"TackleIssue": {"region": 8, "issue": 115, "turns": 7}}]
+    say: Overgrown Depot. Six turns on food — six days in the store is too few for anyone. Three into Juniper roots before the sh -> Said.
+09:39:51 day 10 revealed
+09:41:26 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":8,"turns":2}},{"TackleIssue":{"region":8,"issue":131,"turns":10}}],"say":"Overgrown Depot. Shi'
+09:41:40 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 8, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 131, "turns": 10}}]
+    say: Overgrown Depot. Shields are down and I'm not Contests anyone. Four turns on food, two thickening Ironbridge, ten on 'Wa -> Said.
+09:44:47 day 11 revealed
+09:46:32 day 12 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":12}},{"TackleIssue":{"region":11,"issue":126,"turns":1}},{"Produce":{"turns":3}}],"say":'
+09:46:47 day 12 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 12}}, {"TackleIssue": {"region": 11, "issue": 126, "turns": 1}}, {"Produce": {"turns": 3}}]
+    say: Overgrown Depot. Priya asked Growers for Ministry in Juniper — twelve turns there, it's my seat and it's close. One turn -> Said.
+09:50:04 day 12 revealed
+09:51:50 day 13 reply 1: '{"orders":[{"Recruit":{"region":3,"turns":2}},{"TackleIssue":{"region":3,"issue":129,"turns":12}},{"Produce":{"turns":2}}],"say":"Overgrown Depot. Mei'
+09:52:07 day 13 SEALED attempt 1: [{"Recruit": {"region": 3, "turns": 2}}, {"TackleIssue": {"region": 3, "issue": 129, "turns": 12}}, {"Produce": {"turns": 2}}]
+    say: Overgrown Depot. Mei asked Growers for Dunmere — I'm in: two turns putting roots down, twelve on 'Power the parallel'. T -> Said.
+09:54:43 day 13 revealed
+09:56:35 day 14 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":131,"turns":3}},{"TackleIssue":{"region":3,"issue":146,"turns":11}},{"Produce":{"turns":2}}],"say":"Over'
+09:56:52 day 14 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 131, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 146, "turns": 11}}, {"Produce": {"turns": 2}}]
+    say: Overgrown Depot. Three turns close 'Watch the Watch' in Ironbridge — Commune 72, Free Kitchen, that share is yours too.  -> Said.
+10:00:03 day 14 revealed
+10:01:59 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":152,"turns":12}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. Twelve turns on Kettlemoor\'s power gr'
+10:02:18 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 152, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. Twelve turns on Kettlemoor's power grid with the Millrace — Ruth, we split it by effort. Four on food.  -> Said.
+10:05:10 day 15 revealed
+10:07:14 day 16 reply 1: '{"orders":[{"Recruit":{"region":9,"turns":2}},{"TackleIssue":{"region":10,"issue":178,"turns":10}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. Te'
+10:07:34 day 16 SEALED attempt 1: [{"Recruit": {"region": 9, "turns": 2}}, {"TackleIssue": {"region": 10, "issue": 178, "turns": 10}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. Ten turns opening 'The undergrowth routes' in Kettlemoor — nobody else is on it, so it's mine to carry. -> Said.
+10:10:03 day 16 revealed
+10:12:13 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":178,"turns":10}},{"Produce":{"turns":4}},{"Recruit":{"region":9,"turns":2}}],"say":"Overgrown Depot. Pr'
+10:12:35 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 178, "turns": 10}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 9, "turns": 2}}]
+    say: Overgrown Depot. Priya: I can't carry Harrowgate or Lowmarket, my feet there are too thin to be worth anything. Ten turn -> Said.
+10:15:08 day 17 revealed
+10:17:18 day 18 reply 1: '{"orders":[{"Recruit":{"region":7,"turns":2}},{"TackleIssue":{"region":7,"issue":177,"turns":6}},{"Produce":{"turns":6}},{"Recruit":{"region":9,"turns'
+10:17:41 day 18 SEALED attempt 1: [{"Recruit": {"region": 7, "turns": 2}}, {"TackleIssue": {"region": 7, "issue": 177, "turns": 6}}, {"Produce": {"turns": 6}}, {"Recruit": {"region": 9, "turns":
+    say: Overgrown Depot. Long Shelf — I'm coming into Harrowgate: two turns of roots, then six to close 'Power the parallel' at  -> Said.
+10:20:18 day 18 revealed
+10:21:45 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":191,"turns":12}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. I\'m building my own thing in my own de'
+10:22:08 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 191, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. I'm building my own thing in my own deep district: Juniper Flats, 'Grain from the valley' — a standing  -> Said.
+10:25:24 day 19 revealed
+10:26:58 day 20 reply 1: '{"orders":[{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":199,"turns":16}},{"Produce":{"turns":8}},{"Recruit":{"region":9,"tu'
+10:27:22 day 20 SEALED attempt 1: [{"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 199, "turns": 16}}, {"Produce": {"turns": 8}}, {"Recruit": {"region": 9, "turn
+    say: Overgrown Depot. My orders went missing yesterday — no keeper. Sixth Bell, seal this truce and keep my seals; I keep you -> Said.
+10:30:08 day 20 revealed
+10:32:31 day 21 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":198,"turns":4}},{"TackleIssue":{"region":11,"issue":209,"turns":9}},{"Produce":{"turns":3}}],"say":"Ove'
+10:32:56 day 21 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 198, "turns": 4}}, {"TackleIssue": {"region": 11, "issue": 209, "turns": 9}}, {"Produce": {"turns": 3}}]
+    say: Overgrown Depot. Four turns close Kettlemoor's care network at 1028/1020, nine close Lowmarket's ten thousand at 1030/10 -> Said.
+10:35:14 day 21 revealed
+10:36:50 day 22 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":202,"turns":12}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. I\'m carrying my own piece now: Coldwat'
+10:37:16 day 22 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 202, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. I'm carrying my own piece now: Coldwater's 'A district that protects itself' — Wardens, my focus, twelv -> Said.
+10:40:13 day 22 revealed
+10:41:52 day 23 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":172,"turns":16}}],"say":"Overgrown Depot. Everything into Lowmarket\'s undergrowth routes — 662/1020 now'
+10:42:18 day 23 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 172, "turns": 16}}]
+    say: Overgrown Depot. Everything into Lowmarket's undergrowth routes — 662/1020 now, my sixteen turns make it 1014 tonight. C -> Said.
+10:45:21 day 23 revealed
+10:47:02 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":231,"turns":12}},{"Produce":{"turns":4}}],"say":"Overgrown Depot. Twelve turns close Lowmarket\'s power '
+10:47:30 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 231, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Overgrown Depot. Twelve turns close Lowmarket's power grid — 753/1020, that's 1041 and it cuts every house by eighty, wh -> Said.
+10:50:40 day 24 revealed
+10:52:25 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":222,"turns":18}},{"Produce":{"turns":13}},{"ProposePact":{"target":94,"kind":"Truce","bond":2,"days":5}'
+10:52:54 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 222, "turns": 18}}, {"Produce": {"turns": 13}}, {"ProposePact": {"target": 94, "kind": "Truce", "bond": 2, "days": 5}}]
+    say: Overgrown Depot. Sixth Bell — pact on the table, keep my seals and I keep yours; I've lost two days to silence. Eighteen -> Said.
+10:55:28 day 25 revealed
+10:57:16 day 26 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":222,"turns":16}},{"TackleIssue":{"region":10,"issue":243,"turns":14}},{"Produce":{"turns":17}},{"Propos'
+10:57:46 day 26 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 222, "turns": 16}}, {"TackleIssue": {"region": 10, "issue": 243, "turns": 14}}, {"Produce": {"turns": 17}}, {"ProposePa
+    say: Overgrown Depot. Forty-eight turns because my seals keep going dark. Sixth Bell — pact on the table, reveal for me and I -> Said.
+11:00:24 day 26 revealed
+11:02:15 day 27 reply 1: '{"orders":[{"Produce":{"turns":15}},{"TackleIssue":{"region":8,"issue":230,"turns":3}},{"TackleIssue":{"region":10,"issue":249,"turns":30}}],"say":"Ov'
+11:02:46 day 27 SEALED attempt 1: [{"Produce": {"turns": 15}}, {"TackleIssue": {"region": 8, "issue": 230, "turns": 3}}, {"TackleIssue": {"region": 10, "issue": 249, "turns": 30}}]
+    say: Overgrown Depot. Two days of bread left, so fifteen turns go to the fields first. Three turns close Ironbridge's distric -> Said.
+11:05:28 day 27 revealed
+11:07:21 day 28 reply 1: '{"orders":[{"Produce":{"turns":20}},{"TackleIssue":{"region":10,"issue":257,"turns":14}},{"TackleIssue":{"region":11,"issue":258,"turns":14}}],"say":"'
+11:07:54 day 28 SEALED attempt 1: [{"Produce": {"turns": 20}}, {"TackleIssue": {"region": 10, "issue": 257, "turns": 14}}, {"TackleIssue": {"region": 11, "issue": 258, "turns": 14}}]
+    say: Overgrown Depot. One day of bread and eighteen might walk — twenty turns to the fields first, no argument. Fourteen clos -> Said.
+11:10:41 day 28 revealed
+11:12:37 day 29 reply 1: '{"orders":[{"Produce":{"turns":18}},{"TackleIssue":{"region":11,"issue":250,"turns":30}}],"say":"Overgrown Depot. One day of bread and I won\'t lose pe'
+11:13:11 day 29 SEALED attempt 1: [{"Produce": {"turns": 18}}, {"TackleIssue": {"region": 11, "issue": 250, "turns": 30}}]
+    say: Overgrown Depot. One day of bread and I won't lose people on the last day — eighteen turns to the fields. The other thir -> Said.
+11:15:18 day 29 revealed
+11:17:22 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":266,"turns":16}}],"say":"Overgrown Depot, last day. All sixteen into Kettlemoor\'s care network — 769 to'
+11:17:57 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 266, "turns": 16}}]
+    say: Overgrown Depot, last day. All sixteen into Kettlemoor's care network — 769 to 961, and fifty-nine points from anyone wi -> Said.
+11:20:53 day 30 revealed
+11:21:38 AGE OVER
+11:21:38 loop ends after 30 days
+11:22:55 AGE OVER
+11:22:55 loop ends after 0 days
+11:24:29 AGE OVER
+11:24:29 loop ends after 0 days
+11:26:04 AGE OVER
+11:26:04 loop ends after 0 days
+11:27:39 AGE OVER
+11:27:39 loop ends after 0 days
+11:29:13 AGE OVER
+11:29:13 loop ends after 0 days
+11:30:50 AGE OVER
+11:30:50 loop ends after 0 days
+11:32:25 AGE OVER
+11:32:25 loop ends after 0 days
+11:34:00 AGE OVER
+11:34:00 loop ends after 0 days
+11:35:35 AGE OVER
+11:35:35 loop ends after 0 days
+11:37:09 AGE OVER
+11:37:09 loop ends after 0 days
+11:38:45 AGE OVER
+11:38:45 loop ends after 0 days
+11:40:21 AGE OVER
+11:40:21 loop ends after 0 days

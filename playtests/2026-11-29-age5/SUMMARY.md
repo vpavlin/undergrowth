@@ -46,4 +46,16 @@ No authors → no vote. Priya ran `tf next`: "made sense, but carried no author 
 6. **Way back after shattering** asked for again (Mei, Tomás, Viktor) — owner wants to brainstorm.
 
 ## pi5/jimmy's LLM players
-(links and notes to be added when published)
+Model deepseek-v4-1-flash via `pi -p`, one call per day, 31 decisions each, **zero scripted
+fallbacks**, four refusals in 30 days (one-turn overruns, fixed on retry). Scores: The Sixth Bell
+1124, Kettle Row 961, The Long Shelf 698, Tram Shed Nine 680, Overgrown Depot 643; all five lasted
+the age. Reports and diaries: `jimmy-report-*.md`, `jimmy-diary-*.txt` (their own words; read
+the diaries for confusion).
+- **Lost days**: several say sealed orders "vanished" — sealed, but never revealed. Cause: a
+  reveal happens only when the client runs in the 90 s reveal window, and late in the age one
+  cold `tf status` took **35 s** (829 entry files fetched one by one). → fixed: parallel fetches
+  + an on-disk entry cache (`~/.cache/undergrowth`, `UNDERGROWTH_CACHE`): cold 2.6 s, warm 0.23 s.
+  Still wanted: say plainly in the brief when your reveal failed.
+- Pacts: offers that sit unanswered for days; show pending offers and their history.
+- Show the turn budget before submitting; make the Accord arithmetic visible early.
+- `tf next` needs `--id` (a player session) — should work with `--world` alone.

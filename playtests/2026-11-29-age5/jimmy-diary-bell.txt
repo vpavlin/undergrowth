@@ -1,0 +1,148 @@
+08:49:11 day 1 revealed
+08:50:46 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":11,"turns":4}},{"TackleIssue":{"region":10,"issue":30,"turns":12}}],"say":"Sixth Bell here — W'
+08:50:48 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 11, "turns": 4}}, {"TackleIssue": {"region": 10, "issue": 30, "turns": 12}}]
+    say: Sixth Bell here — Weavers and Organisers. Kettlemoor's phone tree goes up first; Lowmarket, we're knocking. Tomas, Priya -> Said.
+08:56:03 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":5}},{"TackleIssue":{"region":11,"issue":35,"turns":2}},{"TackleIssue":{"region":10,'
+08:56:06 day 2 refused attempt 1: ug-sim: These orders cost 22 turns but you have 19.
+08:56:13 day 2 reply 2: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":11,"turns":4}},{"TackleIssue":{"region":11,"issue":35,"turns":2}},{"TackleIssue":{"region":10,'
+08:56:16 day 2 SEALED attempt 2: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 11, "turns": 4}}, {"TackleIssue": {"region": 11, "issue": 35, "turns": 2}}, {"TackleIssue": {"region": 10, "i
+    say: Sixth Bell: Tomas — you keep my seals, I'll keep yours; truce stands with everyone on the board. Lowmarket clerk's lunch -> Said.
+08:59:21 day 2 revealed
+09:00:44 day 3 reply 1: '{"orders":[{"Produce":{"turns":11}},{"TackleIssue":{"region":10,"issue":51,"turns":8}}],"say":"Sixth Bell: food is thin — eleven turns into the fields'
+09:00:48 day 3 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"TackleIssue": {"region": 10, "issue": 51, "turns": 8}}]
+    say: Sixth Bell: food is thin — eleven turns into the fields today, the rest into Kettlemoor's welcome desk (120/180, we fini -> Said.
+09:04:25 day 3 revealed
+09:05:54 day 4 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":2,"turns":5}},{"TackleIssue":{"region":2,"issue":55,"turns":4}},{"TackleIssue":{"region":11,"i'
+09:05:59 day 4 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 2, "turns": 5}}, {"TackleIssue": {"region": 2, "issue": 55, "turns": 4}}, {"TackleIssue": {"region": 11, "iss
+    say: Sixth Bell: closing the bus cut in Coldwater with Hearth & Hammer and Commune 80 — 154/180, four turns from done, and I' -> Said.
+09:09:28 day 4 revealed
+09:10:59 day 5 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":11,"issue":77,"turns":9}},{"TackleIssue":{"region":10,"issue":64,"turns":5}}],"say":"Sixth'
+09:11:05 day 5 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 11, "issue": 77, "turns": 9}}, {"TackleIssue": {"region": 10, "issue": 64, "turns": 5}}]
+    say: Sixth Bell: Mei — 20 supplies landed, thank you, I owe you Weavers' hands. Long Shelf: yes, a campaign needs feet on the -> Said.
+09:14:35 day 5 revealed
+09:16:20 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":10,"house":"Watch","turns":12}},{"TackleIssue":{"region":10,"issue":75,"turns":4}}],"say":"Si'
+09:16:27 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 10, "house": "Watch", "turns": 12}}, {"TackleIssue": {"region": 10, "issue": 75, "turns": 4}}]
+    say: Sixth Bell: Kettlemoor frees today — twelve turns cutting the Watch's grip there, and I need the Patronage (578) and Min -> Said.
+09:19:38 day 6 revealed
+09:21:30 day 7 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":11,"house":"Watch","turns":9}},{"TackleIssue":{"region":10,"issue":75,"turns":6}}],"say":"Six'
+09:21:39 day 7 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 11, "house": "Watch", "turns": 9}}, {"TackleIssue": {"region": 10, "issue": 75, "turns": 6}}]
+    say: Sixth Bell: Kettlemoor holds — Patronage and Ministry still high, keep them coming down. Lowmarket is next and I'm cutti -> Said.
+09:24:45 day 7 revealed
+09:26:06 day 8 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":10,"turns":4}},{"TackleIssue":{"region":2,"issue":103,"turns":10}}],"say":"Sixth Bell: Kettlem'
+09:26:16 day 8 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 10, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 103, "turns": 10}}]
+    say: Sixth Bell: Kettlemoor is my seat and I'm thickening it before day 11 — four turns recruiting there, so Overgrown Depot  -> Said.
+09:29:34 day 8 revealed
+09:31:35 day 9 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":2,"issue":103,"turns":10}}],"say":"Sixth Bell: nine turns on food — 78 mouths eat 26 a day'
+09:31:46 day 9 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 2, "issue": 103, "turns": 10}}]
+    say: Sixth Bell: nine turns on food — 78 mouths eat 26 a day and I won't let anyone starve. The other ten finish Coldwater's  -> Said.
+09:34:34 day 9 revealed
+09:36:38 day 10 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":10,"turns":2}},{"TackleIssue":{"region":11,"issue":119,"turns":9}}],"say":"Sixth Bell: truces '
+09:36:51 day 10 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 10, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 119, "turns": 9}}]
+    say: Sixth Bell: truces accepted from Tram Shed, Long Shelf, Kettle Row and Overgrown Depot — sealed from my side, and I keep -> Said.
+09:39:49 day 10 revealed
+09:41:23 day 11 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":8,"turns":2}},{"TackleIssue":{"region":8,"issue":108,"turns":1}},{"TackleIssue":{"region":10,"'
+09:41:37 day 11 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 8, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 108, "turns": 1}}, {"TackleIssue": {"region": 10, "is
+    say: Sixth Bell: two turns recruiting in Ironbridge, then the message board there closes at once (374/380, one turn) — Riverw -> Said.
+09:44:42 day 11 revealed
+09:46:21 day 12 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":11,"issue":126,"turns":1}},{"Recruit":{"region":9,"turns":2}},{"TackleIssue":{"region":9,"'
+09:46:35 day 12 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 11, "issue": 126, "turns": 1}}, {"Recruit": {"region": 9, "turns": 2}}, {"TackleIssue": {"region": 9, "is
+    say: Sixth Bell: Lowmarket's neighbourhood grid closes with one turn from me — 652/660, Commune 73 and 89, the share is yours -> Said.
+09:49:51 day 12 revealed
+09:51:35 day 13 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":10,"issue":125,"turns":1}},{"Recruit":{"region":3,"turns":2}},{"TackleIssue":{"region":2,"'
+09:51:50 day 13 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 10, "issue": 125, "turns": 1}}, {"Recruit": {"region": 3, "turns": 2}}, {"TackleIssue": {"region": 2, "is
+    say: Sixth Bell: one turn closes Kettlemoor's festival (643/660) — Commune 16, 24, Tram Shed, the share's yours and the squar -> Said.
+09:54:51 day 13 revealed
+09:56:43 day 14 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":3,"turns":3}},{"Campaign":{"region":3,"house":"Watch","turns":8}}],"say":"Sixth Bell: Dunmere '
+09:57:00 day 14 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 3, "turns": 3}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 8}}]
+    say: Sixth Bell: Dunmere is the cheapest region on the board and the whole bloc is already in it — so I'm putting three turns -> Said.
+10:00:11 day 14 revealed
+10:02:07 day 15 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":3,"turns":3}},{"Recruit":{"region":10,"turns":2}},{"TackleIssue":{"region":3,"issue":167,"turn'
+10:02:27 day 15 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 3, "turns": 3}}, {"Recruit": {"region": 10, "turns": 2}}, {"TackleIssue": {"region": 3, "issue": 167, "turns"
+    say: Sixth Bell: Mei's shattering is the lesson of the age — thin influence is a death sentence. Kettlemoor is my seat and I' -> Said.
+10:05:17 day 15 revealed
+10:06:33 day 16 reply 1: '{"orders":[{"Produce":{"turns":11}},{"Recruit":{"region":3,"turns":2}},{"TackleIssue":{"region":3,"issue":167,"turns":6}}],"say":"Sixth Bell: 166 mout'
+10:06:53 day 16 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"Recruit": {"region": 3, "turns": 2}}, {"TackleIssue": {"region": 3, "issue": 167, "turns": 6}}]
+    say: Sixth Bell: 166 mouths eat 55 a day and my store is nearly bare — eleven turns into the fields, no exceptions. Two turns -> Said.
+10:09:50 day 16 revealed
+10:11:55 day 17 reply 1: '{"orders":[{"Produce":{"turns":12}},{"Recruit":{"region":10,"turns":3}},{"TackleIssue":{"region":8,"issue":162,"turns":4}}],"say":"Sixth Bell: two rai'
+10:12:14 day 17 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"Recruit": {"region": 10, "turns": 3}}, {"TackleIssue": {"region": 8, "issue": 162, "turns": 4}}]
+    say: Sixth Bell: two raids in two days and 181 mouths on 66 supplies — twelve turns into the fields, three thickening Kettlem -> Said.
+10:15:17 day 17 revealed
+10:16:39 day 18 reply 1: '{"orders":[{"Produce":{"turns":13}},{"TackleIssue":{"region":10,"issue":164,"turns":6}}],"say":"Sixth Bell: 201 mouths eat 67 a day and I have 83 supp'
+10:17:02 day 18 SEALED attempt 1: [{"Produce": {"turns": 13}}, {"TackleIssue": {"region": 10, "issue": 164, "turns": 6}}]
+    say: Sixth Bell: 201 mouths eat 67 a day and I have 83 supplies — thirteen turns into the fields and no more recruiting until -> Said.
+10:20:10 day 18 revealed
+10:22:24 day 19 reply 1: '{"orders":[{"Produce":{"turns":12}},{"TackleIssue":{"region":11,"issue":184,"turns":7}}],"say":"Sixth Bell: Kettle Row, that bread is a kindness I\'ll '
+10:22:47 day 19 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"TackleIssue": {"region": 11, "issue": 184, "turns": 7}}]
+    say: Sixth Bell: Kettle Row, that bread is a kindness I'll remember and repay — two hundred and two mouths eat sixty-seven a  -> Said.
+10:24:57 day 19 revealed
+10:27:14 day 20 reply 1: '{"orders":[{"Produce":{"turns":12}},{"TackleIssue":{"region":11,"issue":199,"turns":7}}],"say":"Sixth Bell: Lowmarket\'s \'Every empty house lit\' stands'
+10:27:39 day 20 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"TackleIssue": {"region": 11, "issue": 199, "turns": 7}}]
+    say: Sixth Bell: Lowmarket's 'Every empty house lit' stands at 890/1020 — seven turns from me closes it, and Commune 22, 38 a -> Said.
+10:30:28 day 20 revealed
+10:32:03 day 21 reply 1: '{"orders":[{"Produce":{"turns":33}},{"TackleIssue":{"region":11,"issue":209,"turns":3}},{"TackleIssue":{"region":10,"issue":198,"turns":2}}],"say":"Si'
+10:32:28 day 21 SEALED attempt 1: [{"Produce": {"turns": 33}}, {"TackleIssue": {"region": 11, "issue": 209, "turns": 3}}, {"TackleIssue": {"region": 10, "issue": 198, "turns": 2}}]
+    say: Sixth Bell: four supplies and 204 mouths — thirty-three turns into the fields today, nothing else matters more. The last -> Said.
+10:35:21 day 21 revealed
+10:36:58 day 22 reply 1: '{"orders":[{"Recruit":{"region":8,"turns":3}},{"TackleIssue":{"region":8,"issue":181,"turns":9}},{"TackleIssue":{"region":11,"issue":213,"turns":7}}],'
+10:37:24 day 22 SEALED attempt 1: [{"Recruit": {"region": 8, "turns": 3}}, {"TackleIssue": {"region": 8, "issue": 181, "turns": 9}}, {"TackleIssue": {"region": 11, "issue": 213, "turns": 7}}]
+    say: Sixth Bell: the anonymous communes who sent four hundred and sixty supplies — my thanks, and my hands to you when you as -> Said.
+10:40:22 day 22 revealed
+10:42:00 day 23 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":172,"turns":17}},{"Recruit":{"region":8,"turns":2}}],"say":"Sixth Bell: Ruth is right and I\'m following'
+10:42:28 day 23 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 172, "turns": 17}}, {"Recruit": {"region": 8, "turns": 2}}]
+    say: Sixth Bell: Ruth is right and I'm following her — issues cut grip, campaigns just nibble. Seventeen turns into Lowmarket -> Said.
+10:45:32 day 23 revealed
+10:47:13 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":231,"turns":13}},{"TackleIssue":{"region":10,"issue":221,"turns":25}}],"say":"Sixth Bell: my last day w'
+10:47:42 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 231, "turns": 13}}, {"TackleIssue": {"region": 10, "issue": 221, "turns": 25}}]
+    say: Sixth Bell: my last day was lost again — no seal, no reveal. Tram Shed, Kettle Row, Long Shelf, Overgrown Depot, Priya:  -> Said.
+10:50:12 day 24 revealed
+10:52:49 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":183,"turns":10}},{"TackleIssue":{"region":11,"issue":235,"turns":9}}],"say":"Sixth Bell: one guaranteed'
+10:53:19 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 183, "turns": 10}}, {"TackleIssue": {"region": 11, "issue": 235, "turns": 9}}]
+    say: Sixth Bell: one guaranteed close today — Kettlemoor's 'Concord, hollowed out' at 824/1020, ten turns from me finishes it -> Said.
+10:55:14 day 25 revealed
+10:57:00 day 26 reply 1: '{"orders":[{"LieLow":{"turns":3}},{"TackleIssue":{"region":11,"issue":223,"turns":5}},{"TackleIssue":{"region":10,"issue":243,"turns":11}}],"say":"Six'
+10:57:31 day 26 SEALED attempt 1: [{"LieLow": {"turns": 3}}, {"TackleIssue": {"region": 11, "issue": 223, "turns": 5}}, {"TackleIssue": {"region": 10, "issue": 243, "turns": 11}}]
+    say: Sixth Bell: exposure 735 and raids at 73% a house — three turns lying low, and I'm telling the bloc plainly: someone inf -> Said.
+11:00:48 day 26 revealed
+11:02:36 day 27 reply 1: '{"orders":[{"LieLow":{"turns":2}},{"TackleIssue":{"region":8,"issue":230,"turns":1}},{"TackleIssue":{"region":10,"issue":249,"turns":17}},{"TackleIssu'
+11:03:08 day 27 SEALED attempt 1: [{"LieLow": {"turns": 2}}, {"TackleIssue": {"region": 8, "issue": 230, "turns": 1}}, {"TackleIssue": {"region": 10, "issue": 249, "turns": 17}}, {"TackleIssue":
+    say: Sixth Bell: the silence keeps eating my days — a keeper, any keeper, and I reveal for you every night. Two turns lying l -> Said.
+11:05:51 day 27 revealed
+11:07:44 day 28 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":258,"turns":6}},{"TackleIssue":{"region":10,"issue":257,"turns":16}},{"TackleIssue":{"region":3,"issue"'
+11:08:18 day 28 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 258, "turns": 6}}, {"TackleIssue": {"region": 10, "issue": 257, "turns": 16}}, {"TackleIssue": {"region": 3, "issue": 2
+    say: Sixth Bell: 57 turns banked and three days left — four closures today, all by effort honestly split: Lowmarket's council -> Said.
+11:10:23 day 28 revealed
+11:12:20 day 29 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":250,"turns":9}},{"TackleIssue":{"region":2,"issue":261,"turns":14}},{"TackleIssue":{"region":10,"issue"'
+11:12:51 day 29 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 250, "turns": 9}}, {"TackleIssue": {"region": 2, "issue": 261, "turns": 14}}, {"TackleIssue": {"region": 10, "issue": 2
+    say: Sixth Bell: last full day and 57 turns banked — three closures, all honest splits: Lowmarket's ten thousand members (668 -> Said.
+11:15:43 day 29 revealed
+11:17:44 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":266,"turns":12}},{"TackleIssue":{"region":10,"issue":273,"turns":11}},{"TackleIssue":{"region":11,"issu'
+11:18:19 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 266, "turns": 12}}, {"TackleIssue": {"region": 10, "issue": 273, "turns": 11}}, {"TackleIssue": {"region": 11, "issue":
+    say: Sixth Bell: last day, and I'm spending it three ways. Twelve turns close Kettlemoor's care network (769/1020), eleven cl -> Said.
+11:20:30 day 30 revealed
+11:21:14 AGE OVER
+11:21:14 loop ends after 30 days
+11:22:55 AGE OVER
+11:22:55 loop ends after 0 days
+11:24:30 AGE OVER
+11:24:30 loop ends after 0 days
+11:26:05 AGE OVER
+11:26:05 loop ends after 0 days
+11:27:40 AGE OVER
+11:27:40 loop ends after 0 days
+11:29:15 AGE OVER
+11:29:15 loop ends after 0 days
+11:30:51 AGE OVER
+11:30:51 loop ends after 0 days
+11:32:26 AGE OVER
+11:32:26 loop ends after 0 days
+11:34:00 AGE OVER
+11:34:00 loop ends after 0 days
+11:35:36 AGE OVER
+11:35:36 loop ends after 0 days
+11:37:11 AGE OVER
+11:37:11 loop ends after 0 days
+11:38:47 AGE OVER
+11:38:47 loop ends after 0 days
+11:40:21 AGE OVER
+11:40:21 loop ends after 0 days
