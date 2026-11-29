@@ -1,0 +1,72 @@
+19:24:39 day 1 revealed
+19:26:00 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":6}},{"TackleIssue":{"region":2,"issue":8,"turns":6}},{"ProposePact":{"target":92,"ki'
+19:26:00 day 1 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+19:26:04 day 1 reply 2: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":2,"turns":6}},{"TackleIssue":{"region":2,"issue":8,"turns":6}},{"ProposePact":{"target":92,"ki'
+19:26:04 day 1 SEALED attempt 2: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 2, "turns": 6}}, {"TackleIssue": {"region": 2, "issue": 8, "turns": 6}}, {"ProposePact": {"target": 92, "kind
+    say: Overgrown Depot here: growers and wardens, stores checked and counted. I'm working the rent pot (#8) at Coldwater — don' -> Said.
+19:30:59 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"issue":8,"turns":8}},{"ProposePact":{"target":96,"ki'
+19:31:00 day 2 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 8, "turns": 8}}, {"ProposePact": {"target": 96, "kind
+    say: Overgrown Depot: rent pot (#8) at Coldwater is mine, 8 turns in — stay off Coldwater and it stays friendly. The Long She -> Said.
+19:34:35 day 2 revealed
+19:35:58 day 3 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":55,"turns":13}},{"ProposePact":{"target":97,"kind":"Truce","bond":2,"days":5}}],'
+19:35:58 day 3 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 55, "turns": 13}}, {"ProposePact": {"target": 97, "kind": "Truce", "bond": 2, "days": 5}}]
+    say: Overgrown Depot: Kettle Row, the truce is sealed — keeper both ways. Tram Shed Nine, same offer stands from me; say yes  -> Said.
+19:39:34 day 3 revealed
+19:40:59 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":55,"turns":12}},{"ProposePact":{"target":96,"kind":"Truce","bond":2,"days":6}},{'
+19:41:00 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 55, "turns": 12}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 2, "days": 6}}, {"
+    say: Overgrown Depot: Long Shelf, the truce is offered again — sign it and we keep each other. Tram Shed Nine, yes: keepers b -> Said.
+19:44:36 day 4 revealed
+19:46:02 day 5 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":85,"turns":5}},{"Campaign":{"region":2,"house":"Ministry","turns":9}}],"say":"Ov'
+19:46:02 day 5 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 85, "turns": 5}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 9}}]
+    say: Overgrown Depot: rail-yard plots are in the ground — thank you, Sixth Bell, for leaving them to me. Now Coldwater: I'm o -> Said.
+19:49:28 day 5 revealed
+19:51:01 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":100,"turns":11}},{"ProposePact":{"target":95,"kind":"Tru'
+19:51:01 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 100, "turns": 11}}, {"ProposePact": {"target": 95, "kind": "Truce"
+    say: Overgrown Depot: Coldwater's free — now we make it worth something. Opening the permit-free market (#100), my focus: ele -> Said.
+19:54:27 day 6 revealed
+19:56:00 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":100,"turns":14}}],"say":"Overgrown Depot: permit-free market (#100) is 150 of 38'
+19:56:00 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 100, "turns": 14}}]
+    say: Overgrown Depot: permit-free market (#100) is 150 of 380 in — fourteen more turns today, growers bring crates and scales -> Said.
+19:59:36 day 7 revealed
+20:01:02 day 8 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":6}},{"TackleIssue":{"region":2,"issue":109,"turns":9}},{"Aid":{"target":99,"turns":1}}],"say":"Overgrown Dep'
+20:01:02 day 8 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 6}}, {"TackleIssue": {"region": 2, "issue": 109, "turns": 9}}, {"Aid": {"target": 99, "turns": 1}}]
+    say: Overgrown Depot: protection ends in three days, so I'm thickening Coldwater — six turns recruiting, nine into Watch the  -> Said.
+20:04:28 day 8 revealed
+20:06:01 day 9 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"issue":109,"turns":9}}],"say":"Overgrown Depot: fift'
+20:06:01 day 9 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 109, "turns": 9}}]
+    say: Overgrown Depot: fifty mouths now, so five turns into stores, three onto Coldwater's rolls, nine into Watch the Watch (# -> Said.
+20:09:28 day 9 revealed
+20:11:00 day 10 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":2,"issue":137,"turns":10}}],"say":"Overgrown Depot: fifty-three mouths, so six turns into '
+20:11:00 day 10 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 2, "issue": 137, "turns": 10}}]
+    say: Overgrown Depot: fifty-three mouths, so six turns into stores and ten into Grain from the valley (#137) — a standing dea -> Said.
+20:14:27 day 10 revealed
+20:16:00 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":137,"turns":10}}],"say":"Overgrown Depot: pro'
+20:16:00 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 137, "turns": 10}}]
+    say: Overgrown Depot: protection's off, so Coldwater gets two turns on the rolls and four in the stores; the other ten go int -> Said.
+20:19:27 day 11 revealed
+20:21:01 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"issue":137,"turns":9}}],"say":"Overgrown Depot: four'
+20:21:01 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 137, "turns": 9}}]
+    say: Overgrown Depot: four turns into grain stores, three onto Coldwater's rolls, nine into Grain from the valley (#137, 348  -> Said.
+20:24:29 day 12 revealed
+20:26:01 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":2,"issue":137,"turns":10}}],"say":"Overgrown Depot: sixty-six mouths eat twenty-two a day,'
+20:26:02 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 2, "issue": 137, "turns": 10}}]
+    say: Overgrown Depot: sixty-six mouths eat twenty-two a day, so six turns into stores and ten into Grain from the valley (#13 -> Said.
+20:29:29 day 13 revealed
+20:30:59 day 14 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":2,"issue":137,"turns":10}}],"say":"Overgrown Depot: barn before promises — six turns into '
+20:30:59 day 14 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 2, "issue": 137, "turns": 10}}]
+    say: Overgrown Depot: barn before promises — six turns into stores, ten into Grain from the valley (#137 at 646 of 1020). Col -> Said.
+20:34:37 day 14 revealed
+20:36:02 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":137,"turns":9}},{"Produce":{"turns":7}}],"say":"Overgrown Depot: nine turns close Grain from the valley '
+20:36:02 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 137, "turns": 9}}, {"Produce": {"turns": 7}}]
+    say: Overgrown Depot: nine turns close Grain from the valley (#137) — that's the barn tied to the valley farms for good, and  -> Said.
+20:39:30 day 15 revealed
+20:41:02 day 16 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":183,"turns":10}},{"Produce":{"turns":4}},{"Aid":{"target":99,"turns":1}},{"Aid":{"target":95,"turns":1}}'
+20:41:02 day 16 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 183, "turns": 10}}, {"Produce": {"turns": 4}}, {"Aid": {"target": 99, "turns": 1}}, {"Aid": {"target": 95, "turns": 1}}]
+    say: Overgrown Depot: grain goes out by cart today — Sixth Bell and Tram Shed Nine, take a load each and pay when you can. My -> Said.
+20:44:30 day 16 revealed
+20:46:03 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":183,"turns":12}},{"Produce":{"turns":6}}],"say":"Overgrown Depot: plain talk — my two cart-loads came ba'
+20:46:03 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 183, "turns": 12}}, {"Produce": {"turns": 6}}]
+    say: Overgrown Depot: plain talk — my two cart-loads came back void, the ledger took nothing, so I can't send grain that way  -> Said.
+20:49:31 day 17 revealed
+20:50:54 AGE OVER
+20:50:54 loop ends after 17 days

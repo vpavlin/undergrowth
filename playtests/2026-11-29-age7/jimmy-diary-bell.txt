@@ -1,0 +1,70 @@
+19:24:40 day 1 revealed
+19:26:50 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":3,"turns":4}},{"TackleIssue":{"region":3,"issue":10,"turns":10}}],"say":"The Sixth Bell here —'
+19:26:50 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 3, "turns": 4}}, {"TackleIssue": {"region": 3, "issue": 10, "turns": 10}}]
+    say: The Sixth Bell here — Weavers and Organisers. I'm claiming Dunmere (phone tree #10 today, then the clerk and the checkpo -> Said.
+19:31:11 day 2 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":6,"turns":4}},{"TackleIssue":{"region":6,"issue":18,"turns":10}}],"say":"The Sixth Bell: phone'
+19:31:12 day 2 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 6, "turns": 4}}, {"TackleIssue": {"region": 6, "issue": 18, "turns": 10}}]
+    say: The Sixth Bell: phone tree #10 solved in Dunmere. Today I'm opening Greyport — door-knocking Ferry Lane (#18) — so pleas -> Said.
+19:34:27 day 2 revealed
+19:36:10 day 3 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":4,"turns":4}},{"TackleIssue":{"region":4,"issue":12,"turns":8}}],"say":"The Sixth Bell: Greypo'
+19:36:10 day 3 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 4, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 12, "turns": 8}}]
+    say: The Sixth Bell: Greyport door-knocking is done and Greyport's grip is now the lowest on the board — that's the first reg -> Said.
+19:39:36 day 3 revealed
+19:41:34 day 4 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":7,"turns":6}},{"TackleIssue":{"region":6,"issue":19,"turns":5}},{"Pro'
+19:41:35 day 4 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 7, "turns": 6}}, {"TackleIssue": {"region": 6, "issue": 19, "turns": 5}}, {"Prod
+    say: The Sixth Bell: working the two regions nearest the line. Coldwater — park cleanup #7 is mine, six turns and done (Overg -> Said.
+19:44:30 day 4 revealed
+19:46:04 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":91,"turns":15,"knowledge":5}},{"Produce":{"turns":4}}],"say":"The Sixth Bell: closing Greyport today — t'
+19:46:04 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 91, "turns": 15, "knowledge": 5}}, {"Produce": {"turns": 4}}]
+    say: The Sixth Bell: closing Greyport today — the sign-up sheet #91, fifteen turns, and its grip goes under the line. That's  -> Said.
+19:49:30 day 5 revealed
+19:51:15 day 6 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":1}},{"TackleIssue":{"region":0,"issue":53,"turns":15,"knowledge":5}},{"Produce":{"turns":3}}],"say":"The Six'
+19:51:15 day 6 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 53, "turns": 15, "knowledge": 5}}, {"Produce": {"turns": 3}}]
+    say: The Sixth Bell: Greyport and Coldwater both under the line — two freed. Today I open Ashford on the bus cut #53, fifteen -> Said.
+19:54:31 day 6 revealed
+19:56:14 day 7 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":3,"issue":101,"turns":9}},{"Campaign":{"region":3,"house":"Watch","turns":6}}],"say":"The '
+19:56:14 day 7 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 3, "issue": 101, "turns": 9}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 6}}]
+    say: The Sixth Bell: Dunmere is 83 off the line. I finish #101 (train new organisers) today and then take the Watch's grip do -> Said.
+19:59:30 day 7 revealed
+20:01:18 day 8 reply 1: '{"orders":[{"Trade":{"credit":30}},{"Campaign":{"region":3,"house":"Watch","turns":18}}],"say":"The Sixth Bell: Dunmere is 28 off the line, so my whol'
+20:01:18 day 8 SEALED attempt 1: [{"Trade": {"credit": 30}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 18}}]
+    say: The Sixth Bell: Dunmere is 28 off the line, so my whole day goes behind the Watch's grip there — eighteen turns, and the -> Said.
+20:04:35 day 8 revealed
+20:06:21 day 9 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":19}}],"say":"The Sixth Bell: Dunmere is freed, and I mean to keep it that way — nineteen tu'
+20:06:21 day 9 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 19}}]
+    say: The Sixth Bell: Dunmere is freed, and I mean to keep it that way — nineteen turns against the Watch's grip in my own dis -> Said.
+20:09:27 day 9 revealed
+20:11:13 day 10 reply 1: '{"orders":[{"AcceptPact":{"pact":40}},{"AcceptPact":{"pact":42}},{"Produce":{"turns":3}},{"Recruit":{"region":3,"turns":3}},{"Campaign":{"region":4,"h'
+20:11:13 day 10 SEALED attempt 1: [{"AcceptPact": {"pact": 40}}, {"AcceptPact": {"pact": 42}}, {"Produce": {"turns": 3}}, {"Recruit": {"region": 3, "turns": 3}}, {"Campaign": {"region": 4, "hous
+    say: The Sixth Bell: Priya, Long Shelf — both truces signed on my side. Long Shelf, stand keeper for me and say so plainly; I -> Said.
+20:14:30 day 10 revealed
+20:16:11 day 11 reply 1: '{"orders":[{"AcceptPact":{"pact":50}},{"Trade":{"credit":30}},{"TackleIssue":{"region":3,"issue":110,"turns":17,"knowledge":30}}],"say":"The Sixth Bel'
+20:16:11 day 11 SEALED attempt 1: [{"AcceptPact": {"pact": 50}}, {"Trade": {"credit": 30}}, {"TackleIssue": {"region": 3, "issue": 110, "turns": 17, "knowledge": 30}}]
+    say: The Sixth Bell: Kettle Row's truce signed — that's three houses papered with me and I'll sign with anyone else who asks. -> Said.
+20:19:28 day 11 revealed
+20:21:08 day 12 reply 1: '{"orders":[{"AcceptPact":{"pact":69}},{"Produce":{"turns":7}},{"Campaign":{"region":4,"house":"Watch","turns":11}}],"say":"The Sixth Bell: Ruth, truce'
+20:21:08 day 12 SEALED attempt 1: [{"AcceptPact": {"pact": 69}}, {"Produce": {"turns": 7}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 11}}]
+    say: The Sixth Bell: Ruth, truce signed — four houses papered with me now. Honest arithmetic: seventy-eight mouths eat twenty -> Said.
+20:24:36 day 12 revealed
+20:26:08 day 13 reply 1: '{"orders":[{"Produce":{"turns":7}},{"LieLow":{"turns":10}},{"Campaign":{"region":4,"house":"Watch","turns":2}}],"say":"The Sixth Bell: someone at this'
+20:26:09 day 13 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"LieLow": {"turns": 10}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 2}}]
+    say: The Sixth Bell: someone at this table has taken the Patronage's coin and informed on me twice — my exposure has doubled  -> Said.
+20:29:36 day 13 revealed
+20:31:07 day 14 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Campaign":{"region":4,"house":"Watch","turns":12}}],"say":"The Sixth Bell: nine freed, one day held — now we hold'
+20:31:08 day 14 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 12}}]
+    say: The Sixth Bell: nine freed, one day held — now we hold four more. Eastvale is the seam: average 364, fifteen off the lin -> Said.
+20:34:35 day 14 revealed
+20:36:08 day 15 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Campaign":{"region":0,"house":"Watch","turns":10}}],"say":"The Sixth Bell: clock at 2/5 — three days to hold. Eve'
+20:36:09 day 15 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Campaign": {"region": 0, "house": "Watch", "turns": 10}}]
+    say: The Sixth Bell: clock at 2/5 — three days to hold. Every district of mine sits well under the line, so my turns go where -> Said.
+20:39:37 day 15 revealed
+20:41:05 day 16 reply 1: '{"orders":[{"Produce":{"turns":9}},{"LieLow":{"turns":10}}],"say":"The Sixth Bell: Commune 85 was caught informing on me — so the table has its answer'
+20:41:06 day 16 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"LieLow": {"turns": 10}}]
+    say: The Sixth Bell: Commune 85 was caught informing on me — so the table has its answer, and my exposure is 970 with four ho -> Said.
+20:44:34 day 16 revealed
+20:46:05 day 17 reply 1: '{"orders":[{"Produce":{"turns":9}},{"LieLow":{"turns":10}}],"say":"The Sixth Bell: one more day on the clock. All four of my districts sit deep under '
+20:46:05 day 17 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"LieLow": {"turns": 10}}]
+    say: The Sixth Bell: one more day on the clock. All four of my districts sit deep under the line — Dunmere 16, Coldwater 167, -> Said.
+20:49:33 day 17 revealed
+20:50:53 AGE OVER
+20:50:53 loop ends after 17 days

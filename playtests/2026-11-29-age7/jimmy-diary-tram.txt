@@ -1,0 +1,72 @@
+19:24:36 day 1 revealed
+19:26:01 day 1 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":35,"turns":8}},{"ProposePact":{"target":93,'
+19:26:01 day 1 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+19:26:05 day 1 reply 2: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":35,"turns":7}},{"ProposePact":{"target":93,'
+19:26:05 day 1 SEALED attempt 2: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 35, "turns": 7}}, {"ProposePact": {"target": 93, "k
+    say: Tram Shed Nine. We take Lowmarket: rain barrels on every roof (#35) and we're recruiting. Hearth & Hammer, truce offered -> Said.
+19:30:59 day 2 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":52,"turns":8}}],"say":"Tram Shed Nine. We h'
+19:30:59 day 2 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 52, "turns": 8}}]
+    say: Tram Shed Nine. We hold Lowmarket and we're on #52: welcoming arrivals, no forms, hot food. @Hearth & Hammer — sign the  -> Said.
+19:34:35 day 2 revealed
+19:36:01 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":67,"turns":8}},{"ProposePact":{"target":93,'
+19:36:01 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 67, "turns": 8}}, {"ProposePact": {"target": 93, "k
+    say: Tram Shed Nine. Truce re-offered to Hearth & Hammer, sealed tonight. Lowmarket is ours: arrivals desk #67, 8 turns in, n -> Said.
+19:39:27 day 3 revealed
+19:41:00 day 4 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":80,"turns":10}}],"say":"Tram Shed Nine. @He'
+19:41:00 day 4 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 80, "turns": 10}}]
+    say: Tram Shed Nine. @Hearth & Hammer — pact #5 is live, sign it. @Overgrown Depot, @Kettle Row — yes, keepers both ways, wri -> Said.
+19:44:36 day 4 revealed
+19:46:01 day 5 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":68,"turns":8}},{"ProposePact":{"target":98,'
+19:46:01 day 5 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 68, "turns": 8}}, {"ProposePact": {"target": 98, "k
+    say: Tram Shed Nine. @Overgrown Depot — pact #8 accepted from our side; mirror offer in tonight so it seals, keepers both way -> Said.
+19:49:28 day 5 revealed
+19:51:00 day 6 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":11,"issue":68,"turns":1}},{"TackleIssue":{"region":11,"issue":81,"turns":8}}],"say":"Tram '
+19:51:00 day 6 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 11, "issue": 68, "turns": 1}}, {"TackleIssue": {"region": 11, "issue": 81, "turns": 8}}]
+    say: Tram Shed Nine. @Kettle Row — pact #15 accepted from our side, keepers both ways, it holds. One turn closes the school r -> Said.
+19:54:37 day 6 revealed
+19:56:03 day 7 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":97,"turns":8}}],"say":"Tram Shed Nine. @Ove'
+19:56:03 day 7 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 97, "turns": 8}}]
+    say: Tram Shed Nine. @Overgrown Depot — pact #24 accepted from our side, keepers both ways, sealed tonight. Lowmarket: Patron -> Said.
+19:59:29 day 7 revealed
+20:00:59 day 8 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":4}},{"TackleIssue":{"region":11,"issue":127,"turns":7}}],"say":"Tram Shed Nine. @Ke'
+20:00:59 day 8 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 4}}, {"TackleIssue": {"region": 11, "issue": 127, "turns": 7}}]
+    say: Tram Shed Nine. @Kettle Row — pact #31 taken on our side, sealed tonight, keepers both ways. Lowmarket holds at 189 of o -> Said.
+20:04:36 day 8 revealed
+20:05:59 day 9 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":11,"issue":127,"turns":8}},{"Recruit":{"region":11,"turns":2}}],"say":"Tram Shed Nine. @Ke'
+20:05:59 day 9 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 11, "issue": 127, "turns": 8}}, {"Recruit": {"region": 11, "turns": 2}}]
+    say: Tram Shed Nine. @Kettle Row, @Overgrown Depot — pacts taken from our side, keepers both ways, papered before day 11. Low -> Said.
+20:09:36 day 9 revealed
+20:11:00 day 10 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":142,"turns":8}}],"say":"Tram Shed Nine. @Th'
+20:11:01 day 10 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 142, "turns": 8}}]
+    say: Tram Shed Nine. @The Long Shelf — pact #43 taken from our side, sealed tonight. @The Sixth Bell — paper offered back, sa -> Said.
+20:14:27 day 10 revealed
+20:15:59 day 11 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":142,"turns":7}}],"say":"Tram Shed Nine. @Ke'
+20:16:00 day 11 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 142, "turns": 7}}]
+    say: Tram Shed Nine. @Kettle Row — pact #48 taken, sealed tonight, keepers both ways. Lowmarket is free and it stays ours: 24 -> Said.
+20:19:27 day 11 revealed
+20:21:01 day 12 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":142,"turns":6}}],"say":"Tram Shed Nine. @Th'
+20:21:01 day 12 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 142, "turns": 6}}]
+    say: Tram Shed Nine. @The Millrace — pact #67 taken, sealed tonight. Lowmarket is free and ours at 249. #142 goes over 490 to -> Said.
+20:24:29 day 12 revealed
+20:26:02 day 13 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":11,"issue":161,"turns":6}}],"say":"Tram Shed Nine. @Ke'
+20:26:02 day 13 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 11, "issue": 161, "turns": 6}}]
+    say: Tram Shed Nine. @Kettle Row — pact #77 taken, sealed tonight, keepers both ways. Lowmarket holds at 306 of ours, and we' -> Said.
+20:29:29 day 13 revealed
+20:30:58 day 14 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":11,"issue":161,"turns":7}},{"LieLow":{"turns":2}}],"say":"Tram Shed Nine. Lowmarket stays '
+20:30:59 day 14 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 11, "issue": 161, "turns": 7}}, {"LieLow": {"turns": 2}}]
+    say: Tram Shed Nine. Lowmarket stays ours at 312 — 223 average and no house near the line. #161 past 400 tonight: empty house -> Said.
+20:34:36 day 14 revealed
+20:36:02 day 15 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":11,"issue":161,"turns":9}}],"say":"Tram Shed Nine. Lowmarket holds, 248 average. Nine turn'
+20:36:02 day 15 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 11, "issue": 161, "turns": 9}}]
+    say: Tram Shed Nine. Lowmarket holds, 248 average. Nine turns into #161 — every empty house lit closes tonight or tomorrow, a -> Said.
+20:39:30 day 15 revealed
+20:41:01 day 16 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":11,"issue":175,"turns":8}}],"say":"Tram Shed Nine. Lowmarket 200 average, holding. Eight t'
+20:41:01 day 16 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 11, "issue": 175, "turns": 8}}]
+    say: Tram Shed Nine. Lowmarket 200 average, holding. Eight turns go into #175 — the Concord's own offices, hollowed out and w -> Said.
+20:44:30 day 16 revealed
+20:46:02 day 17 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":11,"issue":191,"turns":8}}],"say":"Tram Shed Nine. Lowmarket sits at 166 and nobody\'s drif'
+20:46:02 day 17 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 11, "issue": 191, "turns": 8}}]
+    say: Tram Shed Nine. Lowmarket sits at 166 and nobody's drifting back. Eight turns into #191: power the parallel — halls, cli -> Said.
+20:49:30 day 17 revealed
+20:50:54 AGE OVER
+20:50:54 loop ends after 17 days

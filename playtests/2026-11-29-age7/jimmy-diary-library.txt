@@ -1,0 +1,70 @@
+19:24:37 day 1 revealed
+19:26:26 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":0,"issue":0,"turns":8}}],"say":"The Long Shelf takes As'
+19:26:26 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 0, "turns": 8}}]
+    say: The Long Shelf takes Ashford, nothing else: issue #0, messages the Watch can't read — ciphers taught in the reading room -> Said.
+19:31:03 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":0,"turns":12}}],"say":"Second day at Ashford: the cipher class finishes today — '
+19:31:03 day 2 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 0, "turns": 12}}]
+    say: Second day at Ashford: the cipher class finishes today — 36 progress left, 12 turns in, no one else on the board. Ashfor -> Said.
+19:34:29 day 2 revealed
+19:36:16 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":0,"house":"Patronage","turns":13}}],"say":"Day three in Ashford: the repair café and the bus '
+19:36:16 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 0, "house": "Patronage", "turns": 13}}]
+    say: Day three in Ashford: the repair café and the bus hearing both want trades I don't have, so my turns go into the Patrona -> Said.
+19:39:32 day 3 revealed
+19:41:07 day 4 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":69,"turns":14,"knowledge":20}}],"say":"Day four: Ashford has a focus issue at la'
+19:41:07 day 4 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 69, "turns": 14, "knowledge": 20}}]
+    say: Day four: Ashford has a focus issue at last — #69, the closed library on Mill Lane. 14 turns in, twenty crates of our ow -> Said.
+19:44:33 day 4 revealed
+19:46:05 day 5 reply 1: '{"orders":[{"AcceptPact":{"pact":7}},{"TackleIssue":{"region":0,"issue":82,"turns":15,"knowledge":20}}],"say":"Day five. Overgrown Depot: pact #7 is s'
+19:46:05 day 5 SEALED attempt 1: [{"AcceptPact": {"pact": 7}}, {"TackleIssue": {"region": 0, "issue": 82, "turns": 15, "knowledge": 20}}]
+    say: Day five. Overgrown Depot: pact #7 is signed — my seal with yours at last, and my keeper offer was never a bluff. In Ash -> Said.
+19:49:31 day 5 revealed
+19:51:03 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":0,"house":"Patronage","turns":13}}],"say":"Day six, and honest arithmetic: Ashford has no Arc'
+19:51:03 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 0, "house": "Patronage", "turns": 13}}]
+    say: Day six, and honest arithmetic: Ashford has no Archivists issue since the night school closed, so 13 turns go into the P -> Said.
+19:54:29 day 6 revealed
+19:55:59 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":107,"turns":16,"knowledge":26}}],"say":"Day seven. The night school has renumbered to #107 and reopened '
+19:55:59 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 107, "turns": 16, "knowledge": 26}}]
+    say: Day seven. The night school has renumbered to #107 and reopened in Ashford: all 16 turns plus every crate of notes I hav -> Said.
+19:59:36 day 7 revealed
+20:01:03 day 8 reply 1: '{"orders":[{"ProposePact":{"target":91,"kind":"Truce","bond":2,"days":6}},{"TackleIssue":{"region":0,"issue":107,"turns":13}},{"Produce":{"turns":2}}]'
+20:01:03 day 8 SEALED attempt 1: [{"ProposePact": {"target": 91, "kind": "Truce", "bond": 2, "days": 6}}, {"TackleIssue": {"region": 0, "issue": 107, "turns": 13}}, {"Produce": {"turns": 2}}]
+    say: Day eight. Night school #107 stands at 302 of 380; 13 turns of mine is 78 and closes it exactly — my share will be 200,  -> Said.
+20:04:30 day 8 revealed
+20:06:02 day 9 reply 1: '{"orders":[{"ProposePact":{"target":99,"kind":"Truce","bond":2,"days":7}},{"ProposePact":{"target":95,"kind":"Truce","bond":2,"days":7}},{"Recruit":{"'
+20:06:02 day 9 SEALED attempt 1: [{"ProposePact": {"target": 99, "kind": "Truce", "bond": 2, "days": 7}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 2, "days": 7}}, {"Recruit": {"r
+    say: Day nine. Paper before day eleven, as Priya says: truces, bond 2 and seven days, are in the box for the Sixth Bell and T -> Said.
+20:09:29 day 9 revealed
+20:11:02 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":136,"turns":12,"knowledge":10}}],"say":"Day ten. Sixth Bell, and Tram Shed Nine,'
+20:11:02 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 136, "turns": 12, "knowledge": 10}}]
+    say: Day ten. Sixth Bell, and Tram Shed Nine, and Priya too: pacts #42 and #43 are sitting in the box in your names, bond 2,  -> Said.
+20:14:29 day 10 revealed
+20:16:02 day 11 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":136,"turns":4,"knowledge":2}},{"Recruit":{"region":0,"turns":4}},{"Campaign":{"region":0,"house":"Patron'
+20:16:03 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 136, "turns": 4, "knowledge": 2}}, {"Recruit": {"region": 0, "turns": 4}}, {"Campaign": {"region": 0, "house": "Patronag
+    say: Day eleven, and plainly: Sixth Bell, I stand keeper for you, and I keep the word in writing as I keep it in fact. The ni -> Said.
+20:19:30 day 11 revealed
+20:21:14 day 12 reply 1: '{"orders":[{"Recruit":{"region":9,"turns":1}},{"Campaign":{"region":9,"house":"Patronage","turns":11}},{"Recruit":{"region":0,"turns":2}},{"Produce":{'
+20:21:14 day 12 SEALED attempt 1: [{"Recruit": {"region": 9, "turns": 1}}, {"Campaign": {"region": 9, "house": "Patronage", "turns": 11}}, {"Recruit": {"region": 0, "turns": 2}}, {"Produce": {"t
+    say: Day twelve. Mei, Priya: yes — I am in Juniper Flats. One turn recruiting gives me presence there and only three influenc -> Said.
+20:24:31 day 12 revealed
+20:26:04 day 13 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Patronage","turns":11}},{"Recruit":{"region":0,"turns":2}},{"Produce":{"turns":3}}],"say":"Day thirteen. J'
+20:26:04 day 13 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Patronage", "turns": 11}}, {"Recruit": {"region": 0, "turns": 2}}, {"Produce": {"turns": 3}}]
+    say: Day thirteen. Juniper Flats is at average 357 and needs eight; my eleven turns against its Patronage take 33 grip, and t -> Said.
+20:29:32 day 13 revealed
+20:31:06 day 14 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":0,"turns":1}},{"Campaign":{"region":0,"house":"Patronage","turns":7}}],"say":"Day fourteen, re'
+20:31:07 day 14 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 0, "turns": 1}}, {"Campaign": {"region": 0, "house": "Patronage", "turns": 7}}]
+    say: Day fourteen, recorded plainly: I was pushed out of Juniper Flats — three influence to nothing in a night — so a region  -> Said.
+20:34:34 day 14 revealed
+20:36:05 day 15 reply 1: '{"orders":[{"LieLow":{"turns":3}},{"TackleIssue":{"region":0,"issue":176,"turns":13,"knowledge":50}}],"say":"Day fifteen. Ashford is now the twelfth r'
+20:36:05 day 15 SEALED attempt 1: [{"LieLow": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 176, "turns": 13, "knowledge": 50}}]
+    say: Day fifteen. Ashford is now the twelfth region and it needs 109 off its average, so I am opening the one piece of work t -> Said.
+20:39:33 day 15 revealed
+20:41:05 day 16 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":3}},{"Produce":{"turns":5}},{"Campaign":{"region":0,"house":"Patronage","turns":6}},{"LieLow":{"turns":2}}],'
+20:41:05 day 16 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 3}}, {"Produce": {"turns": 5}}, {"Campaign": {"region": 0, "house": "Patronage", "turns": 6}}, {"LieLow": {"turns": 2}}]
+    say: Day sixteen. Three of five held; two quiet days and the Accord stands. Ashford still needs 107 and my grain issue will n -> Said.
+20:44:33 day 16 revealed
+20:46:03 day 17 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":0,"house":"Patronage","turns":8}},{"LieLow":{"turns":2}}],"say":"Day seventeen, four of five '
+20:46:04 day 17 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 0, "house": "Patronage", "turns": 8}}, {"LieLow": {"turns": 2}}]
+    say: Day seventeen, four of five held. Two things on the record. First, Hearth & Hammer is shattered — a hundred and ninety m -> Said.
+20:49:32 day 17 revealed
+20:50:55 AGE OVER
+20:50:55 loop ends after 17 days

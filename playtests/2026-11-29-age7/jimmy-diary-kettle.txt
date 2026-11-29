@@ -1,0 +1,74 @@
+19:24:38 day 1 revealed
+19:26:04 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":4,"turns":9}},{"ProposePact":{"target":92,"ki'
+19:26:04 day 1 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+19:26:09 day 1 reply 2: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":4,"turns":8}},{"ProposePact":{"target":92,"ki'
+19:26:09 day 1 SEALED attempt 2: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 4, "turns": 8}}, {"ProposePact": {"target": 92, "kind
+    say: Kettle Row here, neighbours — Tomas, Priya, Ruth, Viktor, Mei — truce offered to all of you gladly, and to Saltroad in w -> Said.
+19:31:00 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":39,"turns":12}},{"ProposePact":{"target":98,"kind":"Truce","bond":2,"days":5}}],'
+19:31:00 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 39, "turns": 12}}, {"ProposePact": {"target": 98, "kind": "Truce", "bond": 2, "days": 5}}]
+    say: Kettle Row here. Tomas — my written truce to Saltroad is still on the table, say yes and it holds. Overgrown Depot, I'll -> Said.
+19:34:36 day 2 revealed
+19:36:00 day 3 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":1,"issue":54,"turns":11}},{"ProposePact":{"target":91,"kind":"Truce","bond":2,"days":5}}],'
+19:36:00 day 3 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 1, "issue": 54, "turns": 11}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 2, "days": 5}}]
+    say: Kettle Row here, and glad of this web we're knitting — Tomas, Priya, Ruth, Overgrown Depot, Tram Shed Nine. My written t -> Said.
+19:39:36 day 3 revealed
+19:41:01 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":54,"turns":13}}],"say":"Kettle Row here, and good morning to you all. Priya, tha'
+19:41:01 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 54, "turns": 13}}]
+    say: Kettle Row here, and good morning to you all. Priya, thank you for the seal — it holds from my side. Tomas, I keep your  -> Said.
+19:44:27 day 4 revealed
+19:46:02 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"ProposePact":{"target":95,"kind":"Truce","bond":2,"days":6}},{"TackleIssue":{"region":1,"issue":70,"turns":12}}],'
+19:46:02 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 2, "days": 6}}, {"TackleIssue": {"region": 1, "issue": 70, "turns": 12}}]
+    say: Kettle Row here. Tram Shed Nine — yes, keepers both ways, my offer is in writing tonight; Overgrown Depot, ours too, and -> Said.
+19:49:29 day 5 revealed
+19:51:01 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":99,"turns":13}}],"say":"Kettle Row here and glad of it — Tram Shed Nine, my truc'
+19:51:01 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 99, "turns": 13}}]
+    say: Kettle Row here and glad of it — Tram Shed Nine, my truce is on the table and lapses tonight, sign it and keepers hold b -> Said.
+19:54:28 day 6 revealed
+19:56:02 day 7 reply 1: '{"orders":[{"Produce":{"turns":3}},{"ProposePact":{"target":95,"kind":"Truce","bond":3,"days":6}},{"TackleIssue":{"region":1,"issue":99,"turns":12}}],'
+19:56:02 day 7 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 3, "days": 6}}, {"TackleIssue": {"region": 1, "issue": 99, "turns": 12}}]
+    say: Kettle Row here, good morning to this fine web of us. Tram Shed Nine — our pact lapsed before it sealed, so here it is a -> Said.
+19:59:29 day 7 revealed
+20:01:03 day 8 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":1,"issue":99,"turns":9}},{"ProposePact":{"target":95,"k'
+20:01:03 day 8 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 99, "turns": 9}}, {"ProposePact": {"target": 95, "kin
+    say: Kettle Row here — Tram Shed Nine and Overgrown Depot, both offers are in writing again tonight, sign and keepers hold bo -> Said.
+20:04:30 day 8 revealed
+20:06:02 day 9 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":1,"house":"Creditor","turns":13}}],"say":"Kettle Row here, and Brinemouth is twenty off the l'
+20:06:02 day 9 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 13}}]
+    say: Kettle Row here, and Brinemouth is twenty off the line — Ruth, I'm throwing all my turns at the Creditor's grip today, s -> Said.
+20:09:28 day 9 revealed
+20:11:03 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"ProposePact":{"target":95,"kind":"Truce","bond":3,"days":8}},{"ProposePact":{"target":98,"kind":"Truce","bond":3,'
+20:11:03 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 3, "days": 8}}, {"ProposePact": {"target": 98, "kind": "Truce", "bond": 3, "
+    say: Kettle Row here, and Brinemouth is free — thank you Ruth, and all of you. Truces are in the box tonight for Tram Shed Ni -> Said.
+20:14:30 day 10 revealed
+20:15:59 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":5}},{"TackleIssue":{"region":1,"issue":130,"turns":7}}],"say":"Kettle Row here — Rut'
+20:16:00 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 5}}, {"TackleIssue": {"region": 1, "issue": 130, "turns": 7}}]
+    say: Kettle Row here — Ruth, Tomas, Viktor, congratulations, eight regions free and one to go. Tram Shed Nine, Overgrown Depo -> Said.
+20:19:27 day 11 revealed
+20:21:03 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"ProposePact":{"target":90,"kind":"Truce","bond":5,"days":15}},{"ProposePact":{"target":95,"kind":"Truce","bond":3'
+20:21:03 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"ProposePact": {"target": 90, "kind": "Truce", "bond": 5, "days": 15}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 3, 
+    say: Kettle Row here — Ruth, your truce is mirrored back tonight, sign and it holds fifteen days. Tram Shed Nine, Overgrown D -> Said.
+20:24:30 day 12 revealed
+20:26:01 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":129,"turns":8}}],"say":"Kettle Row here — my '
+20:26:01 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 129, "turns": 8}}]
+    say: Kettle Row here — my larder is three days and fifty-three mouths is a growing habit, so half my day goes into the waterf -> Said.
+20:29:29 day 13 revealed
+20:31:02 day 14 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":1,"issue":129,"turns":7}}],"say":"Kettle Row here — nin'
+20:31:02 day 14 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 129, "turns": 7}}]
+    say: Kettle Row here — nine free and clock at one of five, so this is the week we don't wobble. Sixty-one mouths eat twenty a -> Said.
+20:34:30 day 14 revealed
+20:36:01 day 15 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":1,"issue":129,"turns":8}}],"say":"Kettle Row here — ele'
+20:36:01 day 15 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 129, "turns": 8}}]
+    say: Kettle Row here — eleven free, two days held, three to go. Nobody in Brinemouth is anywhere near the line (152 average), -> Said.
+20:39:29 day 15 revealed
+20:41:00 day 16 reply 1: '{"orders":[{"Produce":{"turns":7}},{"BuildCommons":{"region":1,"kind":"Mesh"}},{"TackleIssue":{"region":1,"issue":182,"turns":8}}],"say":"Kettle Row h'
+20:41:00 day 16 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 16. Fix the orders and run `tf orders` again.
+20:41:05 day 16 reply 2: '{"orders":[{"Produce":{"turns":6}},{"BuildCommons":{"region":1,"kind":"Mesh"}},{"TackleIssue":{"region":1,"issue":182,"turns":7}}],"say":"Kettle Row h'
+20:41:05 day 16 SEALED attempt 2: [{"Produce": {"turns": 6}}, {"BuildCommons": {"region": 1, "kind": "Mesh"}}, {"TackleIssue": {"region": 1, "issue": 182, "turns": 7}}]
+    say: Kettle Row here — three of five held, and Brinemouth sits at 81 average, so the clock holds itself here. I'm putting a h -> Said.
+20:44:33 day 16 revealed
+20:46:01 day 17 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":1,"issue":182,"turns":5}}],"say":"Kettle Row here — fou'
+20:46:02 day 17 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 182, "turns": 5}}]
+    say: Kettle Row here — four of five held, one more quiet day and the Accord stands. Viktor, I'm sorry the bots ate your house -> Said.
+20:49:30 day 17 revealed
+20:50:54 AGE OVER
+20:50:54 loop ends after 17 days
