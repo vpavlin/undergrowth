@@ -2263,7 +2263,7 @@ Rectangle {
                         Btn { anchors.verticalCenter: parent.verticalCenter; label: root.pairBusy ? "PAIRING…" : "PAIR"; c: pal.magenta; enabledBtn: !root.pairBusy; onHit: root.pairTake() }
                     }
                     T { width: parent.width; wrapMode: Text.Wrap; text: root.pairStatus(); color: root.pairing.apply_error || root.pairing.state === "failed" ? pal.red : (root.pairing.applied ? pal.green : pal.amber); font.pixelSize: 13 }
-                    T { width: parent.width; wrapMode: Text.Wrap; text: "This device's own key (" + (root.snap.identity ? root.snap.identity.fingerprint : "…") + ") is put aside, not deleted."; color: pal.dim; font.pixelSize: 11 }
+                    T { visible: !root.pairing.applied; width: parent.width; wrapMode: Text.Wrap; text: "This device's own key (" + (root.snap.identity ? root.snap.identity.fingerprint : "…") + ") is put aside, not deleted."; color: pal.dim; font.pixelSize: 11 }
                 }
             }
         }
