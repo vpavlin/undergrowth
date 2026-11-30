@@ -275,6 +275,9 @@ pub fn main(args: Vec<String>) {
             save(&a, &net);
             let cfg = net.log.age().map(|a| a.config).unwrap_or_default();
             print!("{}", render(&net.snapshot(), a.get("rules").is_some().then_some(&cfg), a.get("all").is_some(), a.get("short").is_some()));
+            // You've now seen the talk and mentions: don't warn about the same ones again.
+            let _ = net.mark_read();
+            save(&a, &net);
         }
         "keepers" => {
             let mut net = session(&a);
@@ -515,7 +518,15 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
             "The age has not started: {}s to go. Join now to be there from day 1.",
             n["starts_in"]
         ),
-        "over" => format!("Day {} of {} — THE AGE IS OVER. No further orders.", n["day"], n["max_days"]),
+        "over" => {
+            // The Accord can end the age early: say on which day, not "day 30".
+            let ended = snap["view"]["outcome"].as_object().and_then(|o| o.values().next()).and_then(|v| v["day"].as_u64());
+            match (snap["view"]["outcome"].get("Accord"), ended) {
+                (Some(_), Some(d)) => format!("THE ACCORD ENDED THE AGE on day {d} of {}. No further orders.", n["max_days"]),
+                (_, Some(d)) => format!("THE AGE IS OVER (day {d} of {}). No further orders.", n["max_days"]),
+                _ => format!("Day {} of {} — THE AGE IS OVER. No further orders.", n["day"], n["max_days"]),
+            }
+        }
         // The age opens with an empty reveal window: nothing to reveal yet.
         "reveal" if n["phase_day"] == 1 => format!(
             "Day 1 of {} — the age has begun. Day 1's ORDER window opens in {}s: seal your orders then (or queue them now with `tf orders` and run `tf wait`).",

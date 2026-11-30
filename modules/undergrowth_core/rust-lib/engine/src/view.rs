@@ -151,7 +151,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
 
     let mut warnings = Vec::new();
     if !c.shattered {
-        if days_food < 3 {
+        if days_food < 2 {
             warnings.push("Food runs out within 2 days — members will leave.");
         }
         if c.morale < 300 {
@@ -347,7 +347,17 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
     if pending.is_empty() {
         out.push((0, "tip", "No orders yet. A solid opening: RECRUIT in a second region, PRODUCE for food, then put the rest of your turns into ONE issue marked ★ your focus.".into()));
     }
-    if days_food < 2 {
+    // Growth that outruns food: feeding everyone eats the turns that hold influence.
+    let per_turn = produce_yield(c).0.max(1);
+    let feed_turns = (upkeep + per_turn - 1) / per_turn;
+    let allowance = daily_allowance(cfg, c);
+    if c.res.people >= 60 && feed_turns * 3 >= allowance {
+        out.push((1, "warn", format!(
+            "Your {} people eat {upkeep} supplies a day — about {feed_turns} of your {allowance} daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that outgrow their food lose the turns that keep them alive.",
+            c.res.people
+        )));
+    }
+    if days_food < 3 {
         out.push((1, "warn", format!("Food lasts about {days_food} day(s) even with today's orders. Add PRODUCE (P) or TRADE credit (X) — starving members leave.")));
     }
     if c.morale < 400 && !pending.iter().any(|o| matches!(o, Order::Gather { .. })) {

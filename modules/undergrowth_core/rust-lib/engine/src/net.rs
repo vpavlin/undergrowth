@@ -1063,6 +1063,9 @@ impl<L: WorldLog> Net<L> {
                 }
             }
         }
+        if f.world.communities[&me].shattered {
+            return Err("Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say), advise the table, and keep other players' seals by being online in reveal windows.".into());
+        }
         let turns = f.world.communities[&me].turns;
         let total: i64 = orders.iter().map(|o| o.turn_cost()).sum();
         if total > turns {
