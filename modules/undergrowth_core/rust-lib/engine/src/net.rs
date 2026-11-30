@@ -2116,6 +2116,8 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             // `"table_scale": false` turns it off.
             table_density_pm: if spec["table_scale"].as_bool().unwrap_or(true) { 2000 } else { 0 },
             table_days: if spec["table_scale"].as_bool().unwrap_or(true) { 60 } else { 0 },
+            // How many consecutive days the freed regions must hold before the Accord is ratified.
+            accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(Config::default().accord_defence_days),
             ..Config::default()
         },
         regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),

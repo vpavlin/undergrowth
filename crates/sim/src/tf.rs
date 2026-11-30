@@ -10,7 +10,7 @@
 //!   ug-sim tf status  --world URL
 //!   ug-sim tf vote    --world URL --id FILE --set days=30,regions=6   (Accord authors, after the age)
 //!   ug-sim tf next    --world URL [--id FILE] [--show]   (the next age's address; publishes it if needed)
-//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS]
+//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS --hold-days N]
 
 use crate::die;
 use serde_json::{json, Value};
@@ -134,6 +134,7 @@ pub fn main(args: Vec<String>) {
                 "regions": a.num("regions").unwrap_or(6), "seed": a.num("seed").unwrap_or(now),
                 "max_players": a.num("max-players").unwrap_or(64),
                 "table_scale": a.get("no-table-scale").is_none(),
+                "hold_days": a.num("hold-days"),
                 "succession": a.num("succession").map(|b| json!({"break_secs": b, "name": a.get("name").unwrap_or("Test flight")})),
                 "start_at": now + a.num("start-in").unwrap_or(0),
                 "reveal_services": a.get("reveal-service").map(|f| {
