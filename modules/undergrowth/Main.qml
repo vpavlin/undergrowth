@@ -445,6 +445,7 @@ Rectangle {
     component Rule: Rectangle {
         property color c: pal.magenta
         height: 2
+        implicitHeight: 2  // layouts size by implicit height: without it the next line overlaps the rule
         gradient: Gradient {
             orientation: Gradient.Horizontal
             GradientStop { position: 0.0; color: c }
