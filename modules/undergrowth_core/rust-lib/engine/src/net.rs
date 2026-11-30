@@ -1876,7 +1876,12 @@ impl<L: WorldLog> Net<L> {
             for p in f.world.pacts.iter().filter(|p| p.status == PactStatus::Proposed) {
                 let name = |c: CommunityId| f.world.communities.get(&c).map(|c| c.name.clone()).unwrap_or_default();
                 if p.b == id {
-                    adv("tip", format!("{} offers you a {:?} (pact #{}, bond {}). It lapses unless you ACCEPT it today.", name(p.a), p.kind, p.id, p.bond));
+                    let accepting = self.state.pending.iter().any(|o| matches!(o, Order::AcceptPact { pact } if *pact == p.id));
+                    if !accepting {
+                        adv("tip", format!("{} offers you a {:?} (pact #{}, bond {}). It lapses unless you ACCEPT it today.", name(p.a), p.kind, p.id, p.bond));
+                    } else if !sealed_ok {
+                        adv("tip", format!("You're accepting {}'s {:?} (pact #{}) — seal today's orders to make it count.", name(p.a), p.kind, p.id));
+                    }
                 } else if p.a == id {
                     adv("tip", format!("Your {:?} offer to {} (pact #{}) waits for them to accept — it lapses after today. Tell them (TALK).", p.kind, name(p.b), p.id));
                 }
