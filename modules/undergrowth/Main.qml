@@ -88,6 +88,46 @@ Rectangle {
     }
     function revealedCount() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" }).length : 0 }
     function sealedYesterday() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" || p.reveal === "waiting" }).length : 0 }
+    // Progressive disclosure (ADR-0035): little by default, "details ›" opens the rest.
+    property string detailsTitle: ""
+    property string detailsBody: ""
+    function showDetails(title, body) { root.detailsTitle = title; root.detailsBody = body }
+    function issueDetails(i) {
+        var per = i.my_per_turn || 1
+        var alone = Math.ceil(i.remaining / per)
+        var who = (i.contributors || []).map(function (c) { return c.name + " " + c.value }).join(", ")
+        return (i.title ? i.title + "\n" + (i.story || "") + "\n\n" : "")
+            + "NEEDS     " + i.need + (i.my_focus ? "  (your focus: ×2)" : "") + "\n"
+            + "PROGRESS  " + i.progress + " / " + i.required + "  — " + i.remaining + " to go\n"
+            + "YOU       +" + per + " per turn  (1 + people/10, people capped at 200; ×2 if it needs your focus;\n"
+            + "          +1 per knowledge you spend)  → about " + alone + " of your turns alone\n"
+            + "WHEN DONE every house's grip in this region drops by " + i.grip_cut + "; the score (about " + (4 * i.grip_cut) + ")\n"
+            + "          is shared by how much each community put in. Unfinished issues cut nothing.\n"
+            + "WORKING   " + (who || "nobody yet") + "\n"
+            + (who ? "\nTalk to them (TALK 7): finishing together is faster, and joint solves earn extra trust." : "")
+    }
+    function yesterdayItems() {
+        var c = snap.chronicle || [], me = v ? v.me.name : ""
+        if (!c.length || !me) return []
+        var mine = (c[0].events || []).filter(function (e) { return e.indexOf(me) >= 0 })
+        var solved = (c[0].events || []).filter(function (e) { return e.indexOf(" solved ") >= 0 && e.indexOf(me) < 0 })
+        return mine.concat((c[0].private || []).map(function (e) { return "(private) " + e }))
+                   .concat(solved.length ? ["AT THE TABLE — issues solved:"].concat(solved) : [])
+    }
+    function yesterdaySummary() {
+        var c = snap.chronicle || [], me = v ? v.me.name : ""
+        if (!c.length || !me) return ""
+        var ev = c[0].events || []
+        var pushed = ev.filter(function (e) { return e.indexOf(" pushed " + me + " back") >= 0 }).length
+        var solved = ev.filter(function (e) { return e.indexOf(" solved ") >= 0 }).length
+        var dp = v.me.res.people - v.me.yesterday.people
+        var parts = []
+        if (yesterdayItems().length) parts.push(yesterdayItems().length + " thing" + (yesterdayItems().length === 1 ? "" : "s") + " about you")
+        if (pushed) parts.push("pushed back " + pushed + "×")
+        if (dp) parts.push("people " + (dp > 0 ? "+" : "") + dp)
+        if (solved) parts.push(solved + " issue" + (solved === 1 ? "" : "s") + " solved at the table")
+        return "Yesterday (day " + c[0].day + "): " + (parts.length ? parts.join(" · ") : "quiet")
+    }
     function sealedCount() { return root.net ? root.net.players.filter(function (p) { return p.sealed }).length : 0 }
     function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
     // Countdowns tick locally from deadlines, so the polled state doesn't change
@@ -393,6 +433,7 @@ Rectangle {
     Timer { id: leaveTimer; interval: 5000; onTriggered: root.confirmLeave = false }
 
     Keys.onPressed: function (e) {
+        if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
         if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus) return
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
@@ -891,6 +932,17 @@ Rectangle {
                                 }
                             }
                         }
+                        // one quiet line about yesterday; details on demand (ADR-0035)
+                        Row {
+                            visible: !!v && root.yesterdaySummary() !== ""
+                            spacing: 12
+                            T { text: root.yesterdaySummary(); color: pal.dim; font.pixelSize: 12 }
+                            T {
+                                visible: root.yesterdayItems().length > 0
+                                text: "details ›"; color: pal.cyan; font.pixelSize: 12; font.underline: ydMa.containsMouse
+                                MouseArea { id: ydMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("YESTERDAY", root.yesterdayItems().join("\n\n") + "\n\nThe whole day: CHRONICLE (5).") }
+                            }
+                        }
                         // resources
                         RowLayout {
                             Layout.fillWidth: true
@@ -1120,7 +1172,14 @@ Rectangle {
                                             x: 10; y: 6; spacing: 4
                                             T { text: (modelData.title || ("Issue #" + modelData.id)) + (modelData.chain ? "   · " + modelData.chain + " " + modelData.step + "/" + modelData.steps : ""); color: modelData.my_focus ? pal.amber : pal.text; font.pixelSize: 14; font.bold: true; width: regionCol.width - 150; elide: Text.ElideRight }
                                             T { text: modelData.story || ""; color: pal.dim; font.pixelSize: 12; width: regionCol.width - 150; elide: Text.ElideRight }
-                                            T { text: "#" + modelData.id + " · needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "  · solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.dim; font.pixelSize: 12 }
+                                            Row {
+                                                spacing: 12
+                                                T { text: "#" + modelData.id + " · needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "  · solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.dim; font.pixelSize: 12 }
+                                                T {
+                                                    text: "details ›"; color: pal.cyan; font.pixelSize: 12; font.underline: idMa.containsMouse
+                                                    MouseArea { id: idMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("ISSUE #" + modelData.id, root.issueDetails(modelData)) }
+                                                }
+                                            }
                                             Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 } }
                                         }
                                         Btn {
@@ -1792,6 +1851,34 @@ Rectangle {
             lineHeight: 0.85
             text: "  .-~~~-.\n ( o   o )\n  '-.^.-'\n    | |\n   SPORE" + (root.sporeHidden ? " (" + root.sporeItems.length + ")" : "")
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeHidden = !root.sporeHidden; root.forceActiveFocus() } }
+        }
+    }
+
+    // The details panel (ADR-0035): opened by "details ›" links, closed by a click or Esc.
+    Rectangle {
+        anchors.fill: parent
+        visible: root.detailsTitle !== ""
+        color: Qt.rgba(0, 0, 0, 0.7)
+        z: 100
+        MouseArea { anchors.fill: parent; onClicked: root.detailsTitle = "" }
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 80, 860); height: Math.min(parent.height - 80, dCol.implicitHeight + 40)
+            color: pal.panel; border.color: pal.cyan; border.width: 1; radius: 2
+            MouseArea { anchors.fill: parent }  // clicks inside don't close it
+            Column {
+                id: dCol
+                x: 20; y: 20; width: parent.width - 40; spacing: 12
+                Row {
+                    spacing: 20
+                    T { text: root.detailsTitle; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
+                    Btn { label: "CLOSE"; hint: "Esc"; c: pal.dim; onHit: root.detailsTitle = "" }
+                }
+                Flickable {
+                    width: parent.width; height: Math.min(dText.implicitHeight, 560); contentHeight: dText.implicitHeight; clip: true
+                    T { id: dText; width: parent.width; wrapMode: Text.Wrap; text: root.detailsBody; font.pixelSize: 13 }
+                }
+            }
         }
     }
 }

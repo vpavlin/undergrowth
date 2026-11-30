@@ -197,6 +197,8 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                     "id": i.id, "tier": i.tier, "need": i.need, "progress": i.progress,
                     "required": i.required, "remaining": i.required - i.progress,
                     "grip_cut": cfg.issue_grip * i.tier * w.cut_scale_pm() / 1000, "my_focus": c.has(i.need),
+                    // Progress one of my turns adds (RULES §4): 1 + people/10 (cap 200), ×2 on my focus.
+                    "my_per_turn": (1 + c.res.people.min(200) / 10) * if c.has(i.need) { 2 } else { 1 },
                     "contributors": i.contributions.iter().map(|(k, v)| json!({"id": k, "name": w.communities[k].name, "value": v})).collect::<Vec<_>>(),
                 })}).collect::<Vec<_>>(),
             })
