@@ -671,77 +671,79 @@ Rectangle {
     }
     function realLayout(regions) {
         var pos = [], edges = []
+        // stretch the map to the panel: from its own extent, not the 0..1000 square
+        var xs = regions.map(function (r) { return r.pos[0] }), ys = regions.map(function (r) { return r.pos[1] })
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys)
         regions.forEach(function (r, i) {
-            pos.push([0.06 + 0.88 * r.pos[0] / 1000, 0.1 + 0.78 * r.pos[1] / 1000])
+            pos.push([0.1 + 0.8 * (r.pos[0] - x0) / Math.max(1, x1 - x0), 0.1 + 0.8 * (r.pos[1] - y0) / Math.max(1, y1 - y0)])
             ;(r.borders || []).forEach(function (b) { if (b > r.id) edges.push([i, b]) })
         })
         return { pos: pos, edges: edges }
     }
+    // The map as an underground transit diagram: stations are regions, tunnels are borders.
     component RegionMap: Item {
         id: rm
         property var regions: v ? v.regions : []
         // rules-6 ages carry the real map (positions and borders); older ones get a drawn layout.
         property var layout: v && v.has_map && regions.length && regions[0].pos ? root.realLayout(regions) : root.mapLayout(regions.length)
-        implicitHeight: regions.length <= 3 ? 130 : (regions.length <= 8 ? 220 : 300)
+        readonly property int sw: 124   // station size
+        readonly property int sh: 38
+        implicitHeight: regions.length <= 3 ? 140 : (regions.length <= 8 ? 250 : 330)
+        // the station's top-left corner, kept inside the panel
+        function sx(i) { var p = rm.layout.pos[i] || [0.5, 0.5]; return Math.max(0, Math.min(width - sw, p[0] * width - sw / 2)) }
+        function sy(i) { var p = rm.layout.pos[i] || [0.5, 0.5]; return Math.max(0, Math.min(height - sh, p[1] * height - sh / 2)) }
         Canvas {
-            id: threads
+            id: tunnels
             anchors.fill: parent
             onPaint: {
                 var ctx = getContext("2d"); ctx.reset()
-                ctx.lineWidth = 1.5
+                ctx.lineJoin = "round"; ctx.lineCap = "round"
                 rm.layout.edges.forEach(function (e) {
-                    var a = rm.layout.pos[e[0]], b = rm.layout.pos[e[1]]
-                    var both = rm.regions[e[0]].freed && rm.regions[e[1]].freed
-                    ctx.strokeStyle = both ? "rgba(57,255,20,0.55)" : "rgba(57,255,20,0.16)"
-                    ctx.beginPath()
-                    ctx.moveTo(a[0] * width, a[1] * height)
-                    // a slight bend, like a root
-                    ctx.quadraticCurveTo((a[0] + b[0]) / 2 * width + 8, (a[1] + b[1]) / 2 * height - 6, b[0] * width, b[1] * height)
-                    ctx.stroke()
+                    var a = rm.regions[e[0]], b = rm.regions[e[1]]
+                    var mine = a.my_influence > 0 && b.my_influence > 0, near = a.my_influence > 0 || b.my_influence > 0
+                    var free = a.freed && b.freed
+                    var x1 = rm.sx(e[0]) + rm.sw / 2, y1 = rm.sy(e[0]) + rm.sh / 2, x2 = rm.sx(e[1]) + rm.sw / 2, y2 = rm.sy(e[1]) + rm.sh / 2
+                    ctx.strokeStyle = mine ? "#00e5ff" : near ? "rgba(0,229,255,0.55)" : free ? "rgba(57,255,20,0.5)" : "rgba(111,138,120,0.40)"
+                    ctx.lineWidth = mine ? 5 : near ? 4 : 3
+                    // straight, a 45° bend, straight — like a line diagram
+                    var dx = x2 - x1, dy = y2 - y1, d = Math.min(Math.abs(dx), Math.abs(dy))
+                    var mid = x1 + (dx - Math.sign(dx) * d) / 2
+                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(mid, y1)
+                    ctx.lineTo(mid + Math.sign(dx) * d, y2); ctx.lineTo(x2, y2); ctx.stroke()
                 })
             }
         }
-        onRegionsChanged: threads.requestPaint()
-        onWidthChanged: threads.requestPaint()
+        onRegionsChanged: tunnels.requestPaint()
+        onWidthChanged: tunnels.requestPaint()
+        onHeightChanged: tunnels.requestPaint()
         Repeater {
             model: rm.regions
-            delegate: Item {
+            delegate: Rectangle {
                 id: node
                 required property var modelData
                 required property int index
-                property var p: rm.layout.pos[index] || [0.5, 0.5]
-                property real heat: Math.max(0, Math.min(1, (modelData.avg_grip - 150) / 700))  // 0 free … 1 held
-                property color ink: modelData.freed ? pal.green : Qt.rgba(1, 0.75 - 0.6 * heat, 0.1, 1)
-                x: p[0] * rm.width - 22; y: p[1] * rm.height - 22
-                width: 44; height: 44
-                // With a map: regions you can't grow into yet are faint.
-                opacity: v && v.has_map && node.modelData.can_recruit === false ? 0.45 : 1
-                Rectangle {  // the pulse of a freed region
-                    anchors.centerIn: parent
-                    width: 44; height: 44; radius: 22
-                    color: "transparent"; border.color: node.ink; border.width: 1
-                    visible: node.modelData.freed
-                    SequentialAnimation on opacity { running: node.modelData.freed; loops: Animation.Infinite; NumberAnimation { from: 0.8; to: 0.1; duration: 1600 } NumberAnimation { from: 0.1; to: 0.8; duration: 1600 } }
-                }
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: 30; height: 30; radius: 15
-                    color: Qt.rgba(node.ink.r, node.ink.g, node.ink.b, 0.18)
-                    border.color: node.ink; border.width: 2
-                }
-                Rectangle {  // you are here
-                    anchors.centerIn: parent
-                    property real sz: Math.max(5, Math.min(16, 4 + node.modelData.my_influence / 15))
-                    width: sz; height: sz; radius: sz / 2
-                    color: pal.cyan
-                    visible: node.modelData.my_influence > 0
-                }
-                T { anchors.horizontalCenter: parent.horizontalCenter; y: -14; visible: !!v && node.modelData.id === v.me.home; text: "⌂"; color: pal.cyan; font.pixelSize: 12 }
-                T {
-                    anchors.horizontalCenter: parent.horizontalCenter; y: 44
-                    property bool crackdown: !!v && !!v.crackdown && v.crackdown.today && v.crackdown.region === node.modelData.id
-                    text: (crackdown ? "⚡ " : "") + node.modelData.name + (node.modelData.freed ? " ✓" : " −" + node.modelData.to_free)
-                    color: crackdown ? pal.red : node.modelData.freed ? pal.green : pal.dim; font.pixelSize: 10
+                property bool crackdown: !!v && !!v.crackdown && v.crackdown.today && v.crackdown.region === modelData.id
+                property bool mine: modelData.my_influence > 0
+                property bool home: !!v && modelData.id === v.me.home
+                x: rm.sx(index); y: rm.sy(index); width: rm.sw; height: rm.sh
+                color: pal.panel
+                border.color: crackdown ? pal.red : modelData.freed ? pal.green : mine ? pal.cyan : pal.dim
+                border.width: crackdown || mine ? 2 : 1
+                // With a map: stations you can't grow into yet are faint.
+                opacity: v && v.has_map && modelData.can_recruit === false ? 0.45 : 1
+                Column {
+                    x: 5; y: 3; spacing: 1
+                    T {
+                        width: rm.sw - 10; elide: Text.ElideRight
+                        text: (node.crackdown ? "⚡" : node.mine ? "● " : "  ") + node.modelData.name + (node.home ? " ⌂" : "")
+                        color: node.crackdown ? pal.red : node.modelData.freed ? pal.green : node.mine ? pal.cyan : pal.text
+                        font.pixelSize: 11; font.bold: node.mine
+                    }
+                    T {   // the Concord's grip, as shading; "free" once it's under the line
+                        text: { var n = Math.round(node.modelData.avg_grip / 100), s = ""; for (var i = 0; i < 10; i++) s += i < n ? (i < 3 ? "░" : i < 6 ? "▒" : "▓") : "·"; return node.modelData.freed ? s.substring(0, 4) + " free" : s + " −" + node.modelData.to_free }
+                        color: node.modelData.freed ? pal.green : node.modelData.avg_grip > 550 ? pal.red : pal.amber
+                        font.pixelSize: 10
+                    }
                 }
                 MouseArea {
                     anchors.fill: parent; cursorShape: Qt.PointingHandCursor
@@ -1310,7 +1312,7 @@ Rectangle {
                                 Column {
                                     spacing: 8
                                     RegionMap { width: parent.parent.width - 24 }
-                                    T { width: parent.parent.width - 24; wrapMode: Text.Wrap; text: "red = the Concord holds it · green = free (avg grip below " + (v ? v.accord.threshold : 350) + ") · ● you · ⌂ home · click a region" + (v && v.has_map ? " · the links are borders: you grow only into regions next to yours (faint = out of reach)" : ""); color: pal.dim; font.pixelSize: 11 }
+                                    T { width: parent.parent.width - 24; wrapMode: Text.Wrap; text: "stations = regions · ░▒▓ = the Concord's grip · green = free (avg grip below " + (v ? v.accord.threshold : 350) + ") · ● you · ⌂ home · click a region" + (v && v.has_map ? " · tunnels are borders: you grow only into stations next to yours (faint = out of reach)" : ""); color: pal.dim; font.pixelSize: 11 }
                                     Item { width: 1; height: 14 }
                                     Rule { width: 520; c: pal.green }
                                     T { text: "THE UNDERGROWTH · " + root.growthLabel(); color: pal.green; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
