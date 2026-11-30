@@ -608,10 +608,10 @@ Rectangle {
                     T { text: v ? (v.outcome ? "THE AGE IS OVER" : "turns " + turnsLeft() + " left of " + v.me.turns) : ""; color: v && v.outcome ? pal.magenta : pal.dim; font.pixelSize: 11 }
                     T {
                         visible: root.isNet && !!v && !v.outcome
-                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed") + " · " + root.sealedCount() + " of " + root.net.players.length + " sealed"
+                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? (root.net.seal_current === false ? " · CHANGED — RE-SEAL" : " · SEALED ✓") : " · not sealed") + " · " + root.sealedCount() + " of " + root.net.players.length + " sealed"
                               : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()) + " · " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed")
                               : root.net.phase === "over" ? "THE AGE IS OVER" : "starts in " + root.clock(root.phaseLeft())
-                        color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today ? pal.green : pal.amber) : pal.violet
+                        color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today && root.net.seal_current !== false ? pal.green : pal.amber) : pal.violet
                         font.pixelSize: 11; font.bold: true
                     }
                 }
@@ -1012,8 +1012,8 @@ Rectangle {
                                                 required property var modelData
                                                 // Reveal window: ▣ revealed · ■ sealed, waiting · □ didn't seal. Otherwise: today's seals.
                                                 property string rv: modelData.reveal || ""
-                                                text: (rv === "revealed" ? "▣ " : rv === "waiting" ? "■ " : rv === "none" ? "□ " : modelData.sealed ? "■ " : "□ ") + modelData.name + (modelData.me ? " (you)" : "")
-                                                color: rv === "revealed" ? pal.green : rv === "waiting" ? pal.amber : rv === "none" ? pal.dim : modelData.sealed ? pal.green : pal.dim
+                                                text: (rv === "revealed" ? "▣ " : rv === "waiting" ? "■ " : rv === "none" ? "□ " : modelData.sealed ? "■ " : "□ ") + modelData.name + (modelData.me ? (modelData.sealed && root.net.seal_current === false ? " (you — changed, re-seal)" : " (you)") : "")
+                                                color: rv === "revealed" ? pal.green : rv === "waiting" ? pal.amber : rv === "none" ? pal.dim : modelData.sealed ? (modelData.me && root.net.seal_current === false ? pal.amber : pal.green) : pal.dim
                                                 font.pixelSize: 12
                                             }
                                         }
@@ -1699,7 +1699,7 @@ Rectangle {
                 T { text: root.misses > 3 ? "⚠ can't reach undergrowth_core" : (root.busy ? "… working" : "●"); color: root.misses > 3 ? pal.red : (root.busy ? pal.amber : pal.green); font.pixelSize: 12 }
                 T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–7 screens · ? help · " + (root.isNet ? "S seal orders" : "E end day") + " · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
                 Btn { visible: !!v && !v.outcome && !root.isNet; label: root.confirmEnd ? "CONFIRM END DAY" : "END DAY"; hint: "E"; c: root.confirmEnd ? pal.magenta : pal.red; onHit: root.endDay() }
-                Btn { visible: !!v && !v.outcome && root.isNet; label: root.inFlight === "seal_orders" ? "SEALING…" : root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders" && root.inFlight !== "seal_orders"; onHit: root.sealOrders() }
+                Btn { visible: !!v && !v.outcome && root.isNet; label: root.inFlight === "seal_orders" ? "SEALING…" : root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today && root.net.seal_current !== false ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders" && root.inFlight !== "seal_orders"; onHit: root.sealOrders() }
                 Btn { visible: !!v && !!v.outcome; label: root.isNet ? "LEAVE WORLD" : "NEW AGE"; c: pal.green; onHit: root.act("abandon", [], "The world is cleared.") }
                 T { text: snap.engine ? "engine " + snap.engine : ""; color: pal.faint; font.pixelSize: 11 }
             }

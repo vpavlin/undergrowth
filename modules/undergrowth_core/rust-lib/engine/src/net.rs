@@ -1970,6 +1970,8 @@ impl<L: WorldLog> Net<L> {
                 "day_slots": age.day_slots,
                 "reveal_slots": age.reveal_slots,
                 "sealed_today": phase_name == "orders" && self.state.keys.contains_key(&phase_day) && sealed.contains(&me_key),
+                // The seal matches the orders on screen (false: edited since sealing — re-seal).
+                "seal_current": sealed_ok,
                 "sealed_current": sealed_ok,
                 "seal_when_open": self.state.seal_when_open,
                 "players": players,
