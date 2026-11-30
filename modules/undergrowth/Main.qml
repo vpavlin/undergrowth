@@ -605,6 +605,93 @@ Rectangle {
             Repeater { model: root.focuses; delegate: FocusCard { required property string modelData; name: modelData } }
         }
     }
+    // The map (Overview): regions as glowing nodes joined by mycelium threads, coloured by the
+    // Concord's grip (red held → amber close → green free); freed regions pulse; your presence is a
+    // cyan spore sized by influence; ⌂ marks home. Click a region to open it.
+    // Map layout for n regions: rows that fit the count, gently staggered and jittered so it reads
+    // like a growth rather than a grid; threads join row neighbours and the nearest node below.
+    function mapLayout(n) {
+        var rows = n <= 3 ? 1 : (n <= 8 ? 2 : 3), per = Math.ceil(n / rows), pos = [], edges = []
+        for (var i = 0; i < n; i++) {
+            var row = Math.floor(i / per), col = i % per, inRow = Math.min(per, n - row * per)
+            var x = (col + 0.5 + (row % 2 ? 0.25 : -0.1)) / inRow
+            var y = (row + 0.5) / rows + ((i * 37) % 9 - 4) / 100
+            pos.push([Math.max(0.07, Math.min(0.93, x)), Math.max(0.12, Math.min(0.85, y))])
+            if (col > 0) edges.push([i - 1, i])
+            if (i + per < n) edges.push([i, i + per])
+            if (col > 0 && i + per - 1 < n && i + per - 1 >= (row + 1) * per) edges.push([i, i + per - 1])
+        }
+        return { pos: pos, edges: edges }
+    }
+    component RegionMap: Item {
+        id: rm
+        property var regions: v ? v.regions : []
+        property var layout: root.mapLayout(regions.length)
+        implicitHeight: regions.length <= 3 ? 130 : (regions.length <= 8 ? 220 : 300)
+        Canvas {
+            id: threads
+            anchors.fill: parent
+            onPaint: {
+                var ctx = getContext("2d"); ctx.reset()
+                ctx.lineWidth = 1.5
+                rm.layout.edges.forEach(function (e) {
+                    var a = rm.layout.pos[e[0]], b = rm.layout.pos[e[1]]
+                    var both = rm.regions[e[0]].freed && rm.regions[e[1]].freed
+                    ctx.strokeStyle = both ? "rgba(57,255,20,0.55)" : "rgba(57,255,20,0.16)"
+                    ctx.beginPath()
+                    ctx.moveTo(a[0] * width, a[1] * height)
+                    // a slight bend, like a root
+                    ctx.quadraticCurveTo((a[0] + b[0]) / 2 * width + 8, (a[1] + b[1]) / 2 * height - 6, b[0] * width, b[1] * height)
+                    ctx.stroke()
+                })
+            }
+        }
+        onRegionsChanged: threads.requestPaint()
+        onWidthChanged: threads.requestPaint()
+        Repeater {
+            model: rm.regions
+            delegate: Item {
+                id: node
+                required property var modelData
+                required property int index
+                property var p: rm.layout.pos[index] || [0.5, 0.5]
+                property real heat: Math.max(0, Math.min(1, (modelData.avg_grip - 150) / 700))  // 0 free … 1 held
+                property color ink: modelData.freed ? pal.green : Qt.rgba(1, 0.75 - 0.6 * heat, 0.1, 1)
+                x: p[0] * rm.width - 22; y: p[1] * rm.height - 22
+                width: 44; height: 44
+                Rectangle {  // the pulse of a freed region
+                    anchors.centerIn: parent
+                    width: 44; height: 44; radius: 22
+                    color: "transparent"; border.color: node.ink; border.width: 1
+                    visible: node.modelData.freed
+                    SequentialAnimation on opacity { running: node.modelData.freed; loops: Animation.Infinite; NumberAnimation { from: 0.8; to: 0.1; duration: 1600 } NumberAnimation { from: 0.1; to: 0.8; duration: 1600 } }
+                }
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 30; height: 30; radius: 15
+                    color: Qt.rgba(node.ink.r, node.ink.g, node.ink.b, 0.18)
+                    border.color: node.ink; border.width: 2
+                }
+                Rectangle {  // you are here
+                    anchors.centerIn: parent
+                    property real sz: Math.max(5, Math.min(16, 4 + node.modelData.my_influence / 15))
+                    width: sz; height: sz; radius: sz / 2
+                    color: pal.cyan
+                    visible: node.modelData.my_influence > 0
+                }
+                T { anchors.horizontalCenter: parent.horizontalCenter; y: -14; visible: !!v && node.modelData.id === v.me.home; text: "⌂"; color: pal.cyan; font.pixelSize: 12 }
+                T {
+                    anchors.horizontalCenter: parent.horizontalCenter; y: 44
+                    text: node.modelData.name + (node.modelData.freed ? " ✓" : " −" + node.modelData.to_free)
+                    color: node.modelData.freed ? pal.green : pal.dim; font.pixelSize: 10
+                }
+                MouseArea {
+                    anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                    onClicked: { root.regionSel = node.index; root.issueSel = 0; root.page = 2 }
+                }
+            }
+        }
+    }
     // A horizontal meter made of block characters.
     component Meter: T {
         property real value: 0
@@ -1135,21 +1222,8 @@ Rectangle {
                                 accent: pal.cyan
                                 Column {
                                     spacing: 8
-                                    Repeater {
-                                        model: v ? v.regions : []
-                                        delegate: Column {
-                                            required property var modelData
-                                            spacing: 2
-                                            Row {
-                                                spacing: 8
-                                                T { text: (modelData.freed ? "◆ " : "◇ ") + (v && modelData.id === v.me.home ? modelData.name + " ⌂" : modelData.name).padEnd(12, " "); color: modelData.freed ? pal.green : pal.text; font.bold: modelData.freed }
-                                                Meter { value: modelData.avg_grip; cells: 18; c: modelData.freed ? pal.green : pal.red }
-                                                T { text: modelData.freed ? "FREED" : "-" + modelData.to_free; color: modelData.freed ? pal.green : pal.dim; font.pixelSize: 12 }
-                                                T { text: modelData.my_influence > 0 ? "● you " + modelData.my_influence : ""; color: pal.cyan; font.pixelSize: 12 }
-                                            }
-                                        }
-                                    }
-                                    T { text: "grip bar = the Concord's hold. below " + (v ? v.accord.threshold : 350) + " a region is free."; color: pal.dim; font.pixelSize: 11 }
+                                    RegionMap { width: parent.parent.width - 24 }
+                                    T { width: parent.parent.width - 24; wrapMode: Text.Wrap; text: "red = the Concord holds it · green = free (avg grip below " + (v ? v.accord.threshold : 350) + ") · ● you · ⌂ home · click a region"; color: pal.dim; font.pixelSize: 11 }
                                     Item { width: 1; height: 14 }
                                     Rule { width: 520; c: pal.green }
                                     T { text: "THE UNDERGROWTH · " + root.growthLabel(); color: pal.green; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
