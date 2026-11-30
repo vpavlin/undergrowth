@@ -196,6 +196,23 @@ fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng, raider_
         return out;
     }
 
+    // rules-6: defend a freed region the Concord has announced a crackdown on, if we're there.
+    if let Some(cd) = &world.crackdown {
+        if cd.day == world.day && here.contains(&cd.region) && style != Style::Raider {
+            let r = &world.regions[cd.region as usize];
+            let house = *House::ALL.iter().max_by_key(|h| (r.grip[h.idx()], h.idx())).unwrap();
+            spend(
+                Order::Campaign {
+                    region: cd.region,
+                    house,
+                    turns: (t / 3).max(1),
+                },
+                &mut t,
+                &mut out,
+            );
+        }
+    }
+
     // Keep commons we depend on alive.
     for &rid in &here {
         for m in world.regions[rid as usize]

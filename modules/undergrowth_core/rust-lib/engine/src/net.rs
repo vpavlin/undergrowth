@@ -95,7 +95,7 @@ impl WorldLog for DirLog {
     }
 
     fn append(&self, entry: &Entry) -> Result<(), String> {
-        let line = serde_json::to_string(&Logged {
+        let line = serde_json::to_string(&Logged { heard: false,
             slot: self.now_slot()?,
             entry: entry.clone(),
         })
@@ -273,7 +273,7 @@ impl HttpLog {
         Ok(files
             .into_iter()
             .filter_map(|f| {
-                cache.get(&f.name).map(|e| Logged {
+                cache.get(&f.name).map(|e| Logged { heard: false,
                     slot: f.mtime / 1000,
                     entry: e.clone(),
                 })
@@ -306,7 +306,7 @@ pub fn read_served_dir(dir: &std::path::Path) -> Vec<Logged> {
         .into_iter()
         .filter_map(|(ms, _, path)| {
             let entry: Entry = serde_json::from_slice(&std::fs::read(path).ok()?).ok()?;
-            Some(Logged { slot: ms / 1000, entry })
+            Some(Logged { heard: false, slot: ms / 1000, entry })
         })
         .collect()
 }
@@ -723,7 +723,7 @@ impl<L: WorldLog> Bearers<L> {
             if !talk && !in_hub && relay_worthy(&age, &e.body, now) {
                 let _ = self.hub.append(&e);
             }
-            heard.push(Logged { slot: now, entry: e });
+            heard.push(Logged { heard: true, slot: now, entry: e });
             *self.heard_in.lock().unwrap() += 1;
         }
         let n = heard.len();
@@ -790,7 +790,7 @@ impl<L: WorldLog> WorldLog for Bearers<L> {
             let now = self.now_slot().unwrap_or_else(|_| unix_now());
             let mut heard = self.heard.lock().unwrap();
             if !heard.iter().any(|l| l.entry.sig == e.sig) {
-                heard.push(Logged {
+                heard.push(Logged { heard: true,
                     slot: now,
                     entry: e.clone(),
                 });
@@ -2123,6 +2123,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         .as_u64()
         .unwrap_or(day_secs / 5)
         .clamp(10, day_secs / 2);
+    let balance = spec["balance"].as_bool().unwrap_or(true);
     Ok(AgeConfig {
         name: spec["name"].as_str().unwrap_or("An age").to_string(),
         config: Config {
@@ -2134,6 +2135,14 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             table_days: if spec["table_scale"].as_bool().unwrap_or(true) { 60 } else { 0 },
             // How many consecutive days the freed regions must hold before the Accord is ratified.
             accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(Config::default().accord_defence_days),
+            // rules-6 (ADR-0037), the balance package: crackdowns once a third of the regions are
+            // free, public talk raises exposure, two Accord author seats for players.
+            // `"balance": false` turns it off.
+            crackdown_grip: if balance { 200 } else { 0 },
+            crackdown_from_pm: if balance { 333 } else { 0 },
+            talk_exposure: if balance { 10 } else { 0 },
+            talk_exposure_cap: if balance { 3 } else { 0 },
+            player_author_seats: if balance { 2 } else { 0 },
             ..Config::default()
         },
         regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
@@ -2379,7 +2388,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 5);
+        assert_eq!(age.rules_level(), 6);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

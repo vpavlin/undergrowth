@@ -58,10 +58,10 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     recruit(world, &accepted);
     let completed = issues(world, &accepted, &mut ev);
     commons(world, &accepted, &mut ev);
-    campaigns(world, &accepted, &mut ev);
+    let defence = campaigns(world, &accepted, &mut ev);
     conflict(world, &accepted, &mut rng, &mut ev);
     intel(world, &accepted, &mut rng, &mut ev, &mut private, &mut secrets);
-    concord(world, &mut rng, &mut ev, &mut private);
+    concord(world, &mut rng, &mut ev, &mut private, &defence);
     bribes(world, &mut rng, &mut private);
     upkeep(world, &mut ev);
     shatter(world, &mut ev);
@@ -761,7 +761,10 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
     }
 }
 
-fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
+/// Returns the grip each region's campaigns cut today, before clamping (rules-6: it blunts a
+/// crackdown there, so holding a freed region with campaigns counts even at grip 0).
+fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<RegionId, i64> {
+    let mut defence: BTreeMap<RegionId, i64> = BTreeMap::new();
     for (cid, o) in each(orders) {
         let Order::Campaign { region, house, turns } = *o else {
             continue;
@@ -787,7 +790,9 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
         r.respite_until[house.idx()] = r.respite_until[house.idx()].max(day + 1 + w.config.campaign_respite_days);
         let g = &mut r.grip[house.idx()];
         let before = *g;
-        *g -= power * w.config.campaign_grip_pct / 100 * scale / 1000;
+        let cut = power * w.config.campaign_grip_pct / 100 * scale / 1000;
+        *defence.entry(region).or_insert(0) += cut;
+        *g -= cut;
         clamp_permille(g);
         let removed = before - *g;
         w.communities.get_mut(&cid).unwrap().score += removed;
@@ -803,6 +808,7 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
             r.grip[house.idx()]
         ));
     }
+    defence
 }
 
 fn conflict(w: &mut World, orders: &Orders, rng: &mut Rng, ev: &mut Vec<String>) {
@@ -1067,7 +1073,13 @@ fn bribes(w: &mut World, rng: &mut Rng, private: &mut Vec<(CommunityId, String)>
 
 // ------------------------------------------------------------------ concord
 
-fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, private: &mut Vec<(CommunityId, String)>) {
+fn concord(
+    w: &mut World,
+    rng: &mut Rng,
+    ev: &mut Vec<String>,
+    private: &mut Vec<(CommunityId, String)>,
+    defence: &BTreeMap<RegionId, i64>,
+) {
     let day = w.day;
     let strength: i64 = w
         .communities
@@ -1163,6 +1175,8 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, private: &mut Vec
         }
     }
 
+    crackdowns(w, rng, ev, defence);
+
     // Recovery: legitimacy slowly returns; grip and compliance creep back.
     w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
     clamp_permille(&mut w.concord.legitimacy);
@@ -1177,6 +1191,69 @@ fn concord(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, private: &mut Vec
         }
         r.compliance = (r.compliance + 2).min(1000);
     }
+}
+
+/// rules-6: the Concord pushes back. Today's announced crackdown lands (every house's grip in that
+/// region rises by `crackdown_grip`, less what campaigns there cut today), then the next one is
+/// announced — against one of the two freed regions closest to falling back — so the table has a
+/// day to decide whether to defend it.
+fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTreeMap<RegionId, i64>) {
+    let size = w.config.crackdown_grip;
+    if size <= 0 {
+        return;
+    }
+    let day = w.day;
+    if let Some(cd) = w.crackdown.take() {
+        if cd.day == day {
+            let blunted = defence.get(&cd.region).copied().unwrap_or(0).min(size);
+            let hit = size - blunted;
+            let r = &mut w.regions[cd.region as usize];
+            if hit > 0 {
+                for g in r.grip.iter_mut() {
+                    *g = (*g + hit).min(1000);
+                }
+                r.compliance = (r.compliance + hit / 2).min(1000);
+                ev.push(if blunted > 0 {
+                    format!(
+                        "The Concord cracked down in {}: every house's grip +{hit} (campaigns there blunted {blunted} of {size}).",
+                        r.name
+                    )
+                } else {
+                    format!("The Concord cracked down in {}: every house's grip +{hit}. Nobody defended it.", r.name)
+                });
+            } else {
+                ev.push(format!(
+                    "The undergrowth held {} against the Concord's crackdown: campaigns there blunted all of it.",
+                    r.name
+                ));
+            }
+        } else if cd.day > day {
+            w.crackdown = Some(cd);
+            return;
+        }
+    }
+    if w.outcome.is_some() {
+        return;
+    }
+    let threshold = w.config.accord_grip_threshold;
+    let mut freed: Vec<(i64, RegionId)> = w
+        .regions
+        .iter()
+        .filter(|r| r.avg_grip() < threshold)
+        .map(|r| (threshold - r.avg_grip(), r.id))
+        .collect();
+    let total = w.regions.len() as i64;
+    if freed.is_empty() || (freed.len() as i64) * 1000 < w.config.crackdown_from_pm * total {
+        return;
+    }
+    freed.sort();
+    let pick = freed[rng.below(freed.len().min(2) as i64) as usize].1;
+    let r = &w.regions[pick as usize];
+    ev.push(format!(
+        "The Concord gathers its houses against {}: tomorrow it cracks down there (+{size} grip to every house) — campaigns in {} tomorrow blunt it.",
+        r.name, r.name
+    ));
+    w.crackdown = Some(Crackdown { region: pick, day: day + 1 });
 }
 
 fn capitalise(s: &str) -> String {
@@ -1285,6 +1362,31 @@ fn refill_turns(w: &mut World) {
     }
 }
 
+/// Who would author the Accord if it were ratified now: the top three by score, with
+/// `player_author_seats` (rules-6) kept for the best-scoring players.
+pub fn authors_now(w: &World) -> Vec<CommunityId> {
+    let mut ranked: Vec<(i64, CommunityId)> =
+        w.communities.values().filter(|c| !c.shattered).map(|c| (c.score, c.id)).collect();
+    ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+    let seats = w.config.player_author_seats.clamp(0, 3) as usize;
+    let mut authors: Vec<CommunityId> = ranked
+        .iter()
+        .filter(|(score, id)| *score > 0 && w.players.contains(id))
+        .take(seats)
+        .map(|&(_, id)| id)
+        .collect();
+    for &(_, id) in &ranked {
+        if authors.len() >= 3 {
+            break;
+        }
+        if !authors.contains(&id) {
+            authors.push(id);
+        }
+    }
+    authors.sort_by_key(|id| ranked.iter().position(|(_, x)| x == id));
+    authors
+}
+
 fn accord(w: &mut World, ev: &mut Vec<String>) {
     let freed = w
         .regions
@@ -1301,14 +1403,7 @@ fn accord(w: &mut World, ev: &mut Vec<String>) {
         }
         if w.accord_streak >= w.config.accord_defence_days {
             w.outcome = Some(Outcome::Accord { day: w.day + 1 });
-            let mut ranked: Vec<(i64, CommunityId)> = w
-                .communities
-                .values()
-                .filter(|c| !c.shattered)
-                .map(|c| (c.score, c.id))
-                .collect();
-            ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-            w.accord_authors = ranked.iter().take(3).map(|&(_, id)| id).collect();
+            w.accord_authors = authors_now(w);
             let names: Vec<String> = w.accord_authors.iter().map(|&id| name(w, id)).collect();
             ev.push(format!(
                 "The Accord is ratified and holds. The Concord's age is over. Its authors: {}.",

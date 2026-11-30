@@ -24,7 +24,7 @@ pub mod view;
 pub use config::Config;
 pub use model::*;
 pub use orders::Order;
-pub use recalc::{preview, recalculate, seal, DayReport};
+pub use recalc::{authors_now, preview, recalculate, seal, DayReport};
 pub use setup::CommunitySpec;
 
 use sha2::{Digest, Sha256};

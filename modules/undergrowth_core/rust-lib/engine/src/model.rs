@@ -175,6 +175,13 @@ pub struct Region {
     pub respite_until: [u32; 4],
 }
 
+/// A crackdown announced for `day` against one freed region (rules-6).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Crackdown {
+    pub region: RegionId,
+    pub day: u32,
+}
+
 impl World {
     /// The active pact between two communities, if any.
     pub fn pact_between(&self, x: CommunityId, y: CommunityId) -> Option<&Pact> {
@@ -340,6 +347,12 @@ pub struct World {
     /// off the public record until the age ends (the archive opens).
     #[serde(default)]
     pub sealed: Vec<String>,
+    /// rules-6: the player communities (set by the fold; for author seats). Omitted when empty.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub players: Vec<CommunityId>,
+    /// rules-6: the crackdown the Concord has announced. Omitted when none.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub crackdown: Option<Crackdown>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

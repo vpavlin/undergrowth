@@ -100,6 +100,24 @@ pub struct Config {
     /// 0 = no limit (older ages): one push can take everything.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub contest_take_pct: i64,
+    /// rules-6 (the balance package): once enough regions are free, the Concord announces a
+    /// crackdown on one freed region for the next day, raising every house's grip there by this
+    /// much — less what campaigns there that day cut. 0 = no crackdowns (older ages).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub crackdown_grip: i64,
+    /// Share of regions (permille) that must be free before crackdowns begin. 0 = from the first.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub crackdown_from_pm: i64,
+    /// rules-6, "the Watch listens": exposure a player gains per public message in the log. 0 = off.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub talk_exposure: i64,
+    /// Public messages per day that count (0 = 3).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub talk_exposure_cap: i64,
+    /// rules-6: Accord author seats kept for player communities (the best-scoring players take
+    /// them first; bots fill the rest). 0 = by score alone (older ages).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub player_author_seats: i64,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -154,6 +172,11 @@ impl Default for Config {
             table_days: 0,
             contest_cap: 0,
             contest_take_pct: 0,
+            crackdown_grip: 0,
+            crackdown_from_pm: 0,
+            talk_exposure: 0,
+            talk_exposure_cap: 0,
+            player_author_seats: 0,
         }
     }
 }

@@ -348,8 +348,11 @@ impl UndergrowthCoreModule for Core {
             let v: serde_json::Value = serde_json::from_str(&spec).map_err(|e| e.to_string())?;
             let mut cfg = serde_json::to_value(Config::default()).unwrap();
             if let Some(over) = v.get("config").and_then(|c| c.as_object()) {
+                // Keys left out of the defaults (zero-omitted, newer rules) are accepted too;
+                // an unknown key fails when the config is read back.
+                let obj = cfg.as_object_mut().unwrap();
                 for (k, val) in over {
-                    *cfg.get_mut(k).ok_or(format!("unknown config key {k}"))? = val.clone();
+                    obj.insert(k.clone(), val.clone());
                 }
             }
             let config: Config = serde_json::from_value(cfg).map_err(|e| e.to_string())?;

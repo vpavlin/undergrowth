@@ -131,6 +131,8 @@ impl World {
             scouts: Vec::new(),
             offers: Vec::new(),
             sealed: Vec::new(),
+            players: Vec::new(),
+            crackdown: None,
             prev_root: String::new(),
         }
     }

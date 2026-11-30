@@ -33,13 +33,14 @@ pub struct NpcInfo {
 /// rules-3 (ADR-0026): per-age encryption keys, private groups, talk opened with the archive.
 /// rules-4 (ADR-0032): grip cuts scale with communities per region and the age's length.
 /// rules-5 (ADR-0034): commits may carry a drand-timelocked copy of the key (`tl`).
-pub const RULES_VERSION: &str = "rules-5";
+/// rules-6 (ADR-0037): the balance package — crackdowns, the Watch listens, player author seats.
+pub const RULES_VERSION: &str = "rules-6";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 5;
+pub const SUPPORTED_RULES: u32 = 6;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -247,6 +248,10 @@ pub struct Entry {
 pub struct Logged {
     pub slot: u64,
     pub entry: Entry,
+    /// Heard over gossip only (not in the shared log): shown, never counted by rules that need
+    /// every client to agree (it carries this client's arrival time).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub heard: bool,
 }
 
 fn signing_bytes(world_id: &str, key: &str, body: &Body) -> Vec<u8> {
@@ -665,6 +670,8 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     // (day, key): the key posted a valid entry in the reveal window after `day`.
     let mut active: std::collections::BTreeSet<(u32, String)> = Default::default();
     let mut says = Vec::new();
+    // rules-6: public messages in the shared log (not gossip-only), for "the Watch listens".
+    let mut public_talk: Vec<(u64, String)> = Vec::new();
     let mut disclosures: Vec<(String, String)> = Vec::new();
     let mut bundles: Vec<BundleNote> = Vec::new();
     let mut votes: Vec<(u64, String, BTreeMap<String, i64>)> = Vec::new();
@@ -727,6 +734,9 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 true
             }
             (Body::Say { to, text }, _) => {
+                if to.is_none() && !l.heard {
+                    public_talk.push((l.slot, e.key.clone()));
+                }
                 says.push((
                     l.slot,
                     e.key.clone(),
@@ -856,6 +866,28 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             }
         }
         let player_ids: Vec<CommunityId> = players.values().copied().collect();
+        // rules-6: the world knows its players (reserved Accord author seats).
+        if world.config.player_author_seats > 0 {
+            world.players = player_ids.clone();
+        }
+        // rules-6, "the Watch listens": public messages in the log during this day raise the
+        // speaker's exposure (private and group messages don't).
+        if world.config.talk_exposure > 0 {
+            let cap = if world.config.talk_exposure_cap > 0 { world.config.talk_exposure_cap } else { 3 };
+            let (from, until) = (age.day_start(day), age.day_start(day + 1));
+            let mut heard: BTreeMap<CommunityId, i64> = BTreeMap::new();
+            for (slot, key) in public_talk.iter().filter(|(slot, _)| *slot >= from && *slot < until) {
+                let _ = slot;
+                if let Some(&id) = players.get(key) {
+                    *heard.entry(id).or_insert(0) += 1;
+                }
+            }
+            for (id, n) in heard {
+                if let Some(c) = world.communities.get_mut(&id) {
+                    c.exposure = (c.exposure + n.min(cap) * world.config.talk_exposure).min(1000);
+                }
+            }
+        }
         for (id, o) in bots::all_orders(&world, age.npc_raiders) {
             if !player_ids.contains(&id) {
                 orders.insert(id, o);
@@ -1054,7 +1086,7 @@ mod tests {
     }
 
     fn join(a: &AgeConfig, s: &[u8; 32], name: &str, slot: u64) -> Logged {
-        Logged {
+        Logged { heard: false,
             slot,
             entry: sign(
                 &a.world_id(),
@@ -1070,7 +1102,7 @@ mod tests {
 
     fn commit(a: &AgeConfig, s: &[u8; 32], day: u32, orders: &[Order], key: &[u8; 32], slot: u64) -> Logged {
         let (cipher, digest) = seal_orders(orders, key);
-        Logged {
+        Logged { heard: false,
             slot,
             entry: sign(
                 &a.world_id(),
@@ -1087,7 +1119,7 @@ mod tests {
     }
 
     fn reveal(a: &AgeConfig, s: &[u8; 32], day: u32, key: &[u8; 32], slot: u64) -> Logged {
-        Logged {
+        Logged { heard: false,
             slot,
             entry: sign(
                 &a.world_id(),
@@ -1212,7 +1244,7 @@ mod tests {
         let a = age();
         let log = vec![
             join(&a, &A, "Alpha", 1),
-            Logged {
+            Logged { heard: false,
                 slot: 2,
                 entry: sign(
                     &a.world_id(),
@@ -1240,7 +1272,7 @@ mod tests {
     }
 
     fn entry(a: &AgeConfig, s: &[u8; 32], body: Body, slot: u64) -> Logged {
-        Logged {
+        Logged { heard: false,
             slot,
             entry: sign(&a.world_id(), body, s),
         }
@@ -1287,6 +1319,33 @@ mod tests {
             join(a, &K, "Keeper", 2),
             join(a, &B, "Other", 3),
         ]
+    }
+
+    #[test]
+    fn the_watch_listens_to_public_talk_in_the_log_only() {
+        let mut a = age();
+        a.config.talk_exposure = 10;
+        let (p, q) = ([7u8; 32], [8u8; 32]);
+        let mut log = vec![join(&a, &p, "Loud", 90), join(&a, &q, "Quiet", 91)];
+        for slot in [101, 103, 105, 107] {
+            log.push(say(&a, &p, slot)); // four public messages on day 0: three count
+        }
+        let mut gossip = say(&a, &q, 109);
+        gossip.heard = true; // heard over gossip only: never counted
+        log.push(gossip);
+        let f = fold(&a, &log, 125);
+        let id = |s: &[u8; 32]| f.players[&public_key_hex(s)];
+        let exp = |s: &[u8; 32]| f.world.communities[&id(s)].exposure;
+        assert_eq!(exp(&p) - exp(&q), 30);
+        // Without the rule (a different age, so a fresh log): talk costs nothing.
+        let b = age();
+        let mut log = vec![join(&b, &p, "Loud", 90), join(&b, &q, "Quiet", 91)];
+        for slot in [101, 103, 105, 107] {
+            log.push(say(&b, &p, slot));
+        }
+        let f = fold(&b, &log, 125);
+        let exp = |s: &[u8; 32]| f.world.communities[&f.players[&public_key_hex(s)]].exposure;
+        assert_eq!(exp(&p), exp(&q));
     }
 
     fn say(a: &AgeConfig, s: &[u8; 32], slot: u64) -> Logged {

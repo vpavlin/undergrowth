@@ -174,7 +174,7 @@ fn make_world(o: &Opts, seed: u64) -> World {
     .unwrap();
     for (k, v) in &o.set {
         // Optional keys are omitted from JSON when off, so they may be absent here.
-        const OPTIONAL: [&str; 5] = ["distinct_needs", "table_density_pm", "table_days", "contest_cap", "contest_take_pct"];
+        const OPTIONAL: [&str; 10] = ["distinct_needs", "table_density_pm", "table_days", "contest_cap", "contest_take_pct", "crackdown_grip", "crackdown_from_pm", "talk_exposure", "talk_exposure_cap", "player_author_seats"];
         if config.get(k).is_none() && !OPTIONAL.contains(&k.as_str()) {
             die(&format!("unknown config key {k}"));
         }

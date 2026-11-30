@@ -270,7 +270,16 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
         "accord": {
             "freed": freed, "total": w.regions.len(), "need": need,
             "threshold": cfg.accord_grip_threshold, "held": w.accord_streak, "hold_days": cfg.accord_defence_days,
+            // Who would author it if it were ratified now (rules-6 reserves seats for players).
+            "authors_now": crate::recalc::authors_now(w).iter().map(|id| json!({"id": id, "name": w.communities[id].name, "score": w.communities[id].score})).collect::<Vec<_>>(),
+            "player_seats": cfg.player_author_seats,
         },
+        // rules-6: the announced crackdown, and what public talk costs.
+        "crackdown": w.crackdown.as_ref().map(|cd| json!({
+            "region": cd.region, "name": w.regions[cd.region as usize].name, "today": cd.day == w.day, "grip": cfg.crackdown_grip,
+        })),
+        "talk_exposure": cfg.talk_exposure,
+        "talk_exposure_cap": if cfg.talk_exposure_cap > 0 { cfg.talk_exposure_cap } else { 3 },
         "me": {
             "id": c.id, "name": c.name, "focus": c.focus, "home": c.home, "score": c.score,
             "home_name": w.regions.get(c.home as usize).map(|r| r.name.clone()).unwrap_or_default(),
@@ -424,6 +433,36 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             "{} is barely free (average grip {}, freed below {}): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.",
             r.name, r.avg_grip(), cfg.accord_grip_threshold
         )));
+    }
+
+    // rules-6: a crackdown is coming to a freed region today — everyone sees it; those present
+    // can blunt it with campaigns there.
+    if let Some(cd) = w.crackdown.as_ref().filter(|cd| cd.day == w.day) {
+        let r = &w.regions[cd.region as usize];
+        let here = r.influence_of(me) > 0;
+        let planned: i64 = pending
+            .iter()
+            .filter_map(|o| match *o {
+                Order::Campaign { region, turns, .. } if region == cd.region => Some(turns),
+                _ => None,
+            })
+            .sum();
+        out.push((1, "warn", if !here {
+            format!(
+                "CRACKDOWN TODAY in {}: the Concord adds +{} grip to every house there unless campaigns in {} blunt it. You have no presence there — ask those who do.",
+                r.name, cfg.crackdown_grip, r.name
+            )
+        } else if planned > 0 {
+            format!(
+                "CRACKDOWN TODAY in {}: your {planned} campaign turn(s) there help blunt it (+{} grip to every house otherwise).",
+                r.name, cfg.crackdown_grip
+            )
+        } else {
+            format!(
+                "CRACKDOWN TODAY in {}: the Concord adds +{} grip to every house there unless campaigns there blunt it. You're present — CAMPAIGN there (any house) to defend it.",
+                r.name, cfg.crackdown_grip
+            )
+        }));
     }
 
     // Issues: focus beats spreading.
