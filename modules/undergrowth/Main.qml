@@ -90,6 +90,12 @@ Rectangle {
         if (root.net.phase === "orders") return root.phaseLeft() + root.net.reveal_slots
         return root.phaseLeft() + root.net.day_slots  // in a reveal window: the whole next day, then its reveal
     }
+    // My own reveal in this window, in words: the first thing to know after the order window.
+    function myRevealState() { if (!root.net) return ""; var me = root.net.players.filter(function (p) { return p.me }); return me.length ? (me[0].reveal || "") : "" }
+    function myReveal() {
+        var st = myRevealState()
+        return st === "revealed" ? "YOUR ORDERS: REVEALED ✓" : st === "waiting" ? "YOURS: SEALED — REVEALING…" : st === "none" ? "YOU DIDN'T SEAL DAY " + (root.net.phase_day - 1) : ""
+    }
     function revealedCount() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" }).length : 0 }
     function sealedYesterday() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" || p.reveal === "waiting" }).length : 0 }
     // Progressive disclosure (ADR-0035): little by default, "details ›" opens the rest.
@@ -616,9 +622,12 @@ Rectangle {
                     T {
                         visible: root.isNet && !!v && !v.outcome
                         text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? (root.net.seal_current === false ? " · CHANGED — RE-SEAL" : " · SEALED ✓") : " · not sealed") + " · " + root.sealedCount() + " of " + root.net.players.length + " sealed"
-                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()) + " · " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed")
+                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()) + " · " + root.myReveal() + " · " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed")
                               : root.net.phase === "over" ? "THE AGE IS OVER" : "starts in " + root.clock(root.phaseLeft())
-                        color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today && root.net.seal_current !== false ? pal.green : pal.amber) : pal.violet
+                        color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today && root.net.seal_current !== false ? pal.green : pal.amber)
+                               : root.net.phase === "reveal" && root.myRevealState() === "revealed" ? pal.green
+                               : root.net.phase === "reveal" && root.myRevealState() === "waiting" ? pal.amber
+                               : root.net.phase === "reveal" && root.myRevealState() === "none" ? pal.red : pal.violet
                         font.pixelSize: 11; font.bold: true
                     }
                 }
