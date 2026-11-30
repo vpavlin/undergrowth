@@ -1120,9 +1120,9 @@ Rectangle {
                                                 required property string modelData
                                                 required property int index
                                                 spacing: 2
-                                                T { text: root.sigils[index]; color: root.houseColor(modelData); font.pixelSize: 22; lineHeight: 0.95 }
-                                                T { text: modelData.toUpperCase(); color: root.houseColor(modelData); font.pixelSize: 11; font.bold: true }
-                                                T { text: "grip " + root.houseAvg(index); color: pal.dim; font.pixelSize: 11 }
+                                                T { anchors.horizontalCenter: parent.horizontalCenter; text: root.sigils[index]; color: root.houseColor(modelData); font.pixelSize: 22; lineHeight: 0.95 }
+                                                T { anchors.horizontalCenter: parent.horizontalCenter; text: modelData.toUpperCase(); color: root.houseColor(modelData); font.pixelSize: 11; font.bold: true }
+                                                T { anchors.horizontalCenter: parent.horizontalCenter; text: "grip " + root.houseAvg(index); color: pal.dim; font.pixelSize: 11 }
                                             }
                                         }
                                     }
