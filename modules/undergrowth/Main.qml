@@ -471,7 +471,7 @@ Rectangle {
 
     Keys.onPressed: function (e) {
         if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
-        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus) return
+        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus) return
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
         if (k === Qt.Key_Question || k === Qt.Key_F1) { root.page = 6; e.accepted = true; return }
@@ -1618,6 +1618,32 @@ Rectangle {
                                 }
                             }
                         }
+                        // search: filter every message you can read by a word — a region, a name, an issue
+                        Flow {
+                            Layout.fillWidth: true
+                            visible: root.isNet
+                            spacing: 8
+                            T { text: "search ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
+                            TextField {
+                                id: talkSearch
+                                width: 220; height: 26
+                                placeholderText: "a region, a name, a word…"
+                                font.family: pal.mono; font.pixelSize: 12; color: pal.text; selectByMouse: true
+                                background: Rectangle { color: pal.panel2; border.color: talkSearch.activeFocus ? pal.amber : pal.faint; border.width: 1 }
+                                onTextChanged: root.talkQuery = text
+                                Keys.onEscapePressed: { text = ""; root.forceActiveFocus() }
+                            }
+                            Repeater {
+                                // one click: you, your home, the regions you're in
+                                model: root.searchChips()
+                                delegate: Btn {
+                                    required property string modelData
+                                    label: modelData; c: root.talkQuery.toLowerCase() === modelData.toLowerCase() ? pal.amber : pal.dim
+                                    onHit: talkSearch.text = (root.talkQuery.toLowerCase() === modelData.toLowerCase() ? "" : modelData)
+                                }
+                            }
+                            T { visible: root.talkQuery !== ""; text: root.shownTalk().length + " message" + (root.shownTalk().length === 1 ? "" : "s"); color: pal.amber; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
+                        }
                         // recipients: pick one or several players for a private message / group
                         Flow {
                             Layout.fillWidth: true
@@ -1839,7 +1865,20 @@ Rectangle {
         }
         return out.slice(0, 10)
     }
-    function shownTalk() { var said = snap.said || []; return root.convSel ? said.filter(function (m) { return m.conv === root.convSel }) : said }
+    property string talkQuery: ""
+    function shownTalk() {
+        var said = snap.said || [], q = root.talkQuery.trim().toLowerCase()
+        var list = root.convSel ? said.filter(function (m) { return m.conv === root.convSel }) : said
+        return q === "" ? list : list.filter(function (m) { return JSON.stringify(m).toLowerCase().indexOf(q) >= 0 })
+    }
+    // Search shortcuts: your name, your home, the regions you're present in.
+    function searchChips() {
+        if (!v) return []
+        var out = [v.me.name]
+        if (v.me.home_name) out.push(v.me.home_name)
+        ;(v.regions || []).forEach(function (r) { if (r.present && out.indexOf(r.name) < 0) out.push(r.name) })
+        return out
+    }
     function mention(name) {
         var w = name.split(/[^A-Za-z0-9]+/).filter(function (x) { return x.length >= 3 && x.toLowerCase() !== "the" })
         talkInput.text = (talkInput.text ? talkInput.text + " " : "") + "@" + (w.length ? w[0] : name) + " "
