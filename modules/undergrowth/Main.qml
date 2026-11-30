@@ -732,7 +732,23 @@ Rectangle {
                         T { visible: !!root.net && !root.net.error; text: root.net && !root.net.error ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                         Rule { width: 640; c: pal.cyan }
                         // joining
-                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world when the current day is resolved — in about " + (root.net ? root.clock(root.joinLeft()) : "") + ". Until then this screen waits."; color: pal.green; font.pixelSize: 14 }
+                        // Joined, waiting to be admitted: make the wait unmistakable.
+                        Rectangle {
+                            visible: !!root.net && root.net.status === "joining"
+                            width: 900; height: waitCol.implicitHeight + 28
+                            color: Qt.rgba(pal.green.r, pal.green.g, pal.green.b, 0.08)
+                            border.color: pal.green; border.width: 2; radius: 2
+                            Column {
+                                id: waitCol
+                                x: 16; y: 14; width: parent.width - 32; spacing: 8
+                                T { text: "✓ YOU HAVE JOINED — WAITING TO ENTER THE WORLD"; color: pal.green; font.pixelSize: 18; font.bold: true; font.letterSpacing: 1 }
+                                T { text: root.net ? "in " + root.clock(root.joinLeft()) : ""; color: pal.green; font.pixelSize: 30; font.bold: true }
+                                T {
+                                    width: parent.width; wrapMode: Text.Wrap; color: pal.text; font.pixelSize: 13
+                                    text: "New communities enter when the current day is resolved. Nothing to do until then — this screen turns into the game by itself. You can close Basecamp and come back; your place is kept."
+                                }
+                            }
+                        }
                         // visitor: join form
                         Column {
                             spacing: 10
@@ -776,7 +792,17 @@ Rectangle {
                         }
                         T { visible: !!root.net && root.net.players.length > 40; text: root.net ? "… and " + (root.net.players.length - 40) + " more" : ""; color: pal.dim; font.pixelSize: 12 }
                         T { visible: !!root.net && root.net.players.length === 0; text: "Nobody yet. Be the first."; color: pal.dim; font.pixelSize: 12 }
-                        Btn { label: "BACK"; c: pal.dim; onHit: root.act("abandon", [], "") }
+                        Btn {
+                            // Before joining: just close this world. After joining: you only leave this screen —
+                            // your join stays in the world and reopening the address brings you back.
+                            label: !root.net || root.net.status !== "joining" ? "CANCEL" : (root.confirmLeave ? "CONFIRM: LEAVE (your join stays)" : "LEAVE THIS WORLD")
+                            c: root.confirmLeave ? pal.red : pal.dim
+                            onHit: {
+                                if (root.net && root.net.status === "joining" && !root.confirmLeave) { root.confirmLeave = true; leaveTimer.restart(); return }
+                                root.confirmLeave = false
+                                root.act("abandon", [], "")
+                            }
+                        }
                     }
                 }
 
