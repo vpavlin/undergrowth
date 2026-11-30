@@ -36,6 +36,33 @@ Rectangle {
     }
     readonly property var houses: ["Creditor", "Watch", "Patronage", "Ministry"]
     readonly property var focuses: ["Weavers", "Archivists", "Growers", "Makers", "Mutualists", "Organisers", "Wardens", "Envoys"]
+    // Who each focus is, what it gives you, and why you'd pick it (RULES §2.3).
+    readonly property var focusInfo: ({
+        Weavers: { who: "Networkers who knit people and news together — messengers, mesh-builders, the ones who know who knows whom.",
+                   edge: "+2 turns every day: more of everything.", counters: "the Watch (surveillance)",
+                   good: "Flexible; the most turns at the table.", bad: "No production bonus." },
+        Archivists: { who: "Keepers of records, libraries and evidence — they remember what the Concord wants forgotten.",
+                   edge: "PRODUCE gives +2 knowledge per turn; knowledge speeds up issues.", counters: "the Patronage (corruption)",
+                   good: "Finishes hard issues fast.", bad: "Short on food and credit." },
+        Growers: { who: "Gardeners and farmers who feed the street — seed swaps, allotments, kitchens.",
+                   edge: "PRODUCE gives +3 supplies per turn.", counters: "the Ministry of Continuity (stagnation)",
+                   good: "Never starves; can feed allies.", bad: "Little credit or knowledge." },
+        Makers: { who: "Repairers, builders and tinkerers — tool libraries, workshops, fixing what others throw away.",
+                   edge: "PRODUCE gives +1 supplies and +1 credit per turn.", counters: "the Ministry of Continuity (stagnation)",
+                   good: "Balanced economy; good at commons.", bad: "No single big strength." },
+        Mutualists: { who: "Mutual aid and shared money — lending circles, co-ops, debt strikes.",
+                   edge: "PRODUCE gives +2 credit per turn; credit buys food (TRADE) and posts pact bonds.", counters: "Creditor House (debt)",
+                   good: "Rich in credit; good at pacts and trade.", bad: "Credit isn't food — trade it." },
+        Organisers: { who: "People who bring people — meetings, door-knocking, getting a street to show up.",
+                   edge: "+1 turn a day, and RECRUIT brings in twice as many people.", counters: "none directly",
+                   good: "Grows fast; holds regions with influence.", bad: "Growth costs food and draws the Concord's eye." },
+        Wardens: { who: "Those who keep the community safe — safe houses, watching the watchers, walking each other home.",
+                   edge: "Half the exposure from recruiting and campaigns; LIE LOW twice as strong; raids 25% less likely; +50% defence when pushed; spies against you get caught more.", counters: "none directly",
+                   good: "Hard to raid, hard to push out.", bad: "No production bonus." },
+        Envoys: { who: "Go-betweens who build trust between communities — alliances, shared projects.",
+                   edge: "AID you send arrives +25% and earns about twice the score and trust; extra trust from joint solves.", counters: "none directly",
+                   good: "Thrives at a cooperative table.", bad: "Needs others to work with." }
+    })
 
     // Any click anywhere gives the game keyboard focus (shortcuts work right away).
     MouseArea { anchors.fill: parent; z: -1; onPressed: function (m) { root.forceActiveFocus(); m.accepted = false } }
@@ -437,6 +464,37 @@ Rectangle {
         }
         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { if (b.enabledBtn) b.hit(); root.forceActiveFocus() } }
     }
+    // A focus to pick: who they are, what they give you, which house they counter, good and bad.
+    component FocusCard: Rectangle {
+        id: fc
+        property string name: ""
+        property var info: root.focusInfo[name] || ({})
+        property bool picked: root.pickedFocus.indexOf(name) >= 0
+        width: 370
+        implicitHeight: fcCol.implicitHeight + 16
+        radius: 2
+        color: picked ? Qt.rgba(pal.magenta.r, pal.magenta.g, pal.magenta.b, 0.12) : (fcMa.containsMouse ? pal.panel2 : "transparent")
+        border.color: picked ? pal.magenta : pal.faint
+        border.width: 1
+        Column {
+            id: fcCol
+            x: 8; y: 8; width: parent.width - 16; spacing: 3
+            T { text: (fc.picked ? "◆ " : "◇ ") + fc.name.toUpperCase(); color: fc.picked ? pal.magenta : pal.cyan; font.bold: true; font.pixelSize: 13 }
+            T { width: parent.width; wrapMode: Text.Wrap; text: fc.info.who || ""; color: pal.text; font.pixelSize: 11 }
+            T { width: parent.width; wrapMode: Text.Wrap; text: "▸ " + (fc.info.edge || "") + "  Issues needing " + fc.name + " go twice as fast for you."; color: pal.green; font.pixelSize: 11 }
+            T { width: parent.width; wrapMode: Text.Wrap; text: "▸ Campaigns count double against: " + (fc.info.counters || "—"); color: pal.amber; font.pixelSize: 11 }
+            T { width: parent.width; wrapMode: Text.Wrap; text: "+ " + (fc.info.good || "") + "   − " + (fc.info.bad || ""); color: pal.dim; font.pixelSize: 11 }
+        }
+        MouseArea { id: fcMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: { root.toggleFocus(fc.name); root.forceActiveFocus() } }
+    }
+    component FocusPicker: Column {
+        spacing: 6
+        T { text: "WHO ARE YOU? pick one or two focuses — they set what you're good at. Two that complement each other work best (e.g. Growers feed, Envoys bind)."; color: pal.dim; font.pixelSize: 12; width: 760; wrapMode: Text.Wrap }
+        Flow {
+            width: 760; spacing: 8
+            Repeater { model: root.focuses; delegate: FocusCard { required property string modelData; name: modelData } }
+        }
+    }
     // A horizontal meter made of block characters.
     component Meter: T {
         property real value: 0
@@ -564,12 +622,17 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                // ---------- No world: start screen
-                Item {
+                // ---------- No world: start screen (scrolls: the focus cards are tall)
+                Flickable {
                     anchors.fill: parent
                     anchors.margins: 24
                     visible: root.snap.mode !== "practice" && root.snap.mode !== "net"
+                    contentHeight: startCol.height + 24
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                     Column {
+                        id: startCol
                         spacing: 18
                         T {
                             color: pal.green
@@ -607,20 +670,7 @@ Rectangle {
                                 Keys.onEscapePressed: root.forceActiveFocus()
                             }
                         }
-                        T { text: "focus (pick up to two) ›"; color: pal.dim }
-                        Flow {
-                            width: 760
-                            spacing: 8
-                            Repeater {
-                                model: root.focuses
-                                delegate: Btn {
-                                    required property string modelData
-                                    label: modelData.toUpperCase()
-                                    c: root.pickedFocus.indexOf(modelData) >= 0 ? pal.magenta : pal.dim
-                                    onHit: root.toggleFocus(modelData)
-                                }
-                            }
-                        }
+                        FocusPicker {}
                         Btn { label: "BEGIN THE AGE"; hint: "ENTER"; c: pal.green; onHit: root.startWorld() }
                         Item { width: 1; height: 8 }
                         Rule { width: 640; c: pal.magenta }
@@ -631,7 +681,7 @@ Rectangle {
                             TextField {
                                 id: worldAddr
                                 cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: worldAddr.activeFocus }
-                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-3"
+                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-9b"
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: worldAddr.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
                                 Keys.onReturnPressed: root.act("net_open", [worldAddr.text], "World opened.")
@@ -643,12 +693,17 @@ Rectangle {
                     }
                 }
 
-                // ---------- Lobby: in a networked world but not (yet) playing
-                Item {
+                // ---------- Lobby: in a networked world but not (yet) playing (scrolls)
+                Flickable {
                     anchors.fill: parent
                     anchors.margins: 24
                     visible: root.isNet && !v
+                    contentHeight: lobbyCol.height + 24
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+                    ScrollBar.vertical: ScrollBar { policy: ScrollBar.AsNeeded }
                     Column {
+                        id: lobbyCol
                         spacing: 14
                         T { text: root.net ? "▓▒░ " + (root.net.age || "this world") + " ░▒▓" : ""; color: pal.magenta; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2 }
                         T { text: root.net && root.net.error ? "⚠ " + root.net.error : ""; visible: !!root.net && !!root.net.error; color: pal.red; width: 900; wrapMode: Text.WordWrap }
@@ -697,13 +752,7 @@ Rectangle {
                                     Keys.onEscapePressed: root.forceActiveFocus()
                                 }
                             }
-                            Flow {
-                                width: 760; spacing: 8
-                                Repeater {
-                                    model: root.focuses
-                                    delegate: Btn { required property string modelData; label: modelData.toUpperCase(); c: root.pickedFocus.indexOf(modelData) >= 0 ? pal.magenta : pal.dim; onHit: root.toggleFocus(modelData) }
-                                }
-                            }
+                            FocusPicker {}
                             Btn { label: root.inFlight === "net_join" ? "JOINING…" : "JOIN THE AGE"; c: pal.green; enabledBtn: root.inFlight !== "net_join"; onHit: root.joinWorld() }
                         }
                         Rule { width: 640; c: pal.amber }

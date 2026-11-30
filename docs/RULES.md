@@ -76,6 +76,18 @@ matching issues go twice as fast.
 
 Every focus: an issue that **needs** your focus gets **double progress** from your turns.
 
+**Who they are** (and why you'd pick them):
+- **Weavers** — networkers who knit people and news together. Most turns at the table; no production bonus.
+- **Archivists** — keepers of records and evidence. Knowledge finishes hard issues fast; short on food and credit.
+- **Growers** — gardeners and farmers who feed the street. Never starve, can feed allies; little credit or knowledge.
+- **Makers** — repairers, builders, tinkerers. A balanced economy, good at commons; no single big strength.
+- **Mutualists** — mutual aid and shared money. Rich in credit for trade and pact bonds; credit isn't food.
+- **Organisers** — people who bring people. Grow fast and hold regions; growth costs food and draws the Concord's eye.
+- **Wardens** — those who keep the community safe. Hard to raid and hard to push out; no production bonus.
+- **Envoys** — go-betweens who build trust. Thrive at a cooperative table; need others to work with.
+
+Two that complement each other work best (e.g. Growers feed, Envoys bind).
+
 ---
 
 ## 3. Turns and the day
