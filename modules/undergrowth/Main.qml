@@ -360,7 +360,7 @@ Rectangle {
     function navAlert(n) { return (n === 7 && unreadTalk() > 0) || (n === 4 && offersToMe().length > 0 && root.page !== 4) }
     function navBadge(n) {
         if (n === 3 && root.pending.length) return "  ·" + root.pending.length
-        if (n === 4 && offersToMe().length) return "  ● offer"
+        if (n === 4 && offersToMe().length) return "  ●" + offersToMe().length
         if (n === 7 && unreadMentions()) return "  @" + unreadMentions()
         if (n === 7 && unreadPrivate()) return "  🔒" + unreadPrivate()
         if (n === 7 && unreadTalk()) return "  ·" + unreadTalk()
