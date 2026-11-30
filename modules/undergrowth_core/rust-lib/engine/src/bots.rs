@@ -376,7 +376,13 @@ fn best_issue(world: &World, c: &Community, here: &[RegionId]) -> Option<(Region
 
 fn expand_target(world: &World, c: &Community, rng: &mut Rng) -> RegionId {
     if rng.chance(250) {
-        rng.below(world.regions.len() as i64) as RegionId
+        let r = rng.below(world.regions.len() as i64) as RegionId;
+        // rules-6: with a map, grow only along borders (the same draw, so older ages are unchanged).
+        if world.can_recruit(c.id, r) {
+            r
+        } else {
+            c.home
+        }
     } else {
         c.home
     }

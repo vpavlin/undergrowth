@@ -24,6 +24,7 @@ pub mod view;
 pub use config::Config;
 pub use model::*;
 pub use orders::Order;
+pub use setup::{generate_map, region_names};
 pub use recalc::{authors_now, preview, recalculate, seal, DayReport};
 pub use setup::CommunitySpec;
 

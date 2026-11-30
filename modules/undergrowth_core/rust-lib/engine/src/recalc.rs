@@ -141,6 +141,12 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
         Order::Recruit { region, .. } | Order::Campaign { region, .. } if !region_ok(region) => {
             reject(w, cid, o, "no such region")
         }
+        Order::Recruit { region, .. } if !w.can_recruit(cid, region) => reject(
+            w,
+            cid,
+            o,
+            "that region doesn't border any region you (or an ally) are in — grow along the map's borders",
+        ),
         Order::TackleIssue { region, issue, .. } => {
             if !region_ok(region) {
                 return reject(w, cid, o, "no such region");

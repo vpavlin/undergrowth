@@ -210,6 +210,27 @@ impl World {
         let r = &self.regions[region as usize];
         r.influence_of(c) > 0 || self.allies(c).iter().any(|&a| r.influence_of(a) > 0)
     }
+
+    /// The regions bordering `region` on the map (rules-6; none without a map).
+    pub fn borders(&self, region: RegionId) -> Vec<RegionId> {
+        self.config
+            .links
+            .iter()
+            .filter_map(|&[a, b]| if a == region { Some(b) } else if b == region { Some(a) } else { None })
+            .collect()
+    }
+
+    /// rules-6: may `c` RECRUIT in `region`? Without a map, anywhere. With one: at home, where it
+    /// (or an ally) is present, or next to such a region.
+    pub fn can_recruit(&self, c: CommunityId, region: RegionId) -> bool {
+        if self.config.links.is_empty() || (region as usize) >= self.regions.len() {
+            return true;
+        }
+        if self.communities.get(&c).is_some_and(|x| x.home == region) || self.present(c, region) {
+            return true;
+        }
+        self.borders(region).into_iter().any(|r| self.present(c, r))
+    }
 }
 
 impl Region {

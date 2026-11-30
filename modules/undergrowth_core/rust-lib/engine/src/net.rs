@@ -2117,7 +2117,13 @@ fn newer_rules(age: &AgeConfig) -> Result<(), String> {
 /// `{"name", "npcs": n, "regions": n, "days", "seed", "day_secs", "reveal_secs", "start_at", "max_players"}`
 pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
     let n_npcs = spec["npcs"].as_u64().unwrap_or(3).min(200) as usize;
-    let n_regions = spec["regions"].as_u64().unwrap_or(6).clamp(3, REGIONS.len() as u64) as usize;
+    // rules-6: new ages get a map (borders, positions) and region names drawn from the pool;
+    // `"map": false` keeps the old fixed names and no borders.
+    let with_map = spec["map"].as_bool().unwrap_or(true);
+    let seed = spec["seed"].as_u64().unwrap_or(now);
+    let max_regions = if with_map { crate::setup::REGION_POOL.len() } else { REGIONS.len() } as u64;
+    let n_regions = spec["regions"].as_u64().unwrap_or(6).clamp(3, max_regions) as usize;
+    let (map, links) = if with_map { crate::setup::generate_map(n_regions, seed) } else { (Vec::new(), Vec::new()) };
     let day_secs = spec["day_secs"].as_u64().unwrap_or(86_400).max(30);
     let reveal_secs = spec["reveal_secs"]
         .as_u64()
@@ -2127,7 +2133,9 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
     Ok(AgeConfig {
         name: spec["name"].as_str().unwrap_or("An age").to_string(),
         config: Config {
-            seed: spec["seed"].as_u64().unwrap_or(now),
+            seed,
+            links,
+            map,
             max_days: spec["days"].as_u64().unwrap_or(30).clamp(5, 150) as u32,
             // rules-4 (ADR-0032): grip cuts scale to the table and the age's length.
             // `"table_scale": false` turns it off.
@@ -2145,7 +2153,11 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             player_author_seats: if balance { 2 } else { 0 },
             ..Config::default()
         },
-        regions: REGIONS[..n_regions].iter().map(|s| s.to_string()).collect(),
+        regions: if with_map {
+            crate::setup::region_names(n_regions, seed)
+        } else {
+            REGIONS[..n_regions].iter().map(|s| s.to_string()).collect()
+        },
         npcs: (0..n_npcs).map(npc_info).collect(),
         npc_raiders: 150,
         max_players: spec["max_players"].as_u64().unwrap_or(64) as usize,

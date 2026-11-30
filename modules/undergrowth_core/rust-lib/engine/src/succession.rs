@@ -119,6 +119,14 @@ pub fn next_age(age: &AgeConfig, fold: &Fold) -> Option<AgeConfig> {
             .map(|i| age.regions.get(i).cloned().unwrap_or_else(|| REGIONS[i % REGIONS.len()].to_string()))
             .collect();
     }
+    // rules-6: an age with a map gets a new one, and new region names, every age.
+    if !age.config.links.is_empty() {
+        let n = next.regions.len();
+        let (map, links) = crate::setup::generate_map(n, next.config.seed);
+        next.config.map = map;
+        next.config.links = links;
+        next.regions = crate::setup::region_names(n, next.config.seed);
+    }
     if let Some(n) = get("npcs") {
         next.npcs = (0..n as usize).map(|i| age.npcs.get(i).cloned().unwrap_or_else(|| npc_info(i))).collect();
     }

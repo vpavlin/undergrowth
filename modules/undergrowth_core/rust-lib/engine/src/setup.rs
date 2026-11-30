@@ -171,3 +171,99 @@ impl World {
         id
     }
 }
+
+/// rules-6: a map for `n` regions from `seed`: positions (x, y in 0..1000) and borders. Integer
+/// geometry only (every client must draw the same map). The borders are the shortest spanning
+/// tree (so the map is connected) plus more short borders that cross none, up to 3 each, and up
+/// to 4 for a region left with one.
+pub fn generate_map(n: usize, seed: u64) -> (Vec<[i64; 2]>, Vec<[u32; 2]>) {
+    let mut rng = Rng::new(seed ^ 0x6d61_7073_6865_6574);
+    let d2 = |a: [i64; 2], b: [i64; 2]| (a[0] - b[0]).pow(2) + (a[1] - b[1]).pow(2);
+    let mut pos: Vec<[i64; 2]> = Vec::new();
+    let mut min2 = 620 * 620 / n.max(1) as i64;
+    while pos.len() < n {
+        let mut placed = false;
+        for _ in 0..400 {
+            let p = [rng.range(70, 930), rng.range(90, 910)];
+            if pos.iter().all(|&q| d2(p, q) >= min2) {
+                pos.push(p);
+                placed = true;
+                break;
+            }
+        }
+        if !placed {
+            min2 = min2 * 3 / 4; // crowded: relax the spacing
+        }
+    }
+    let mut pairs: Vec<(i64, u32, u32)> = Vec::new();
+    for a in 0..n {
+        for b in a + 1..n {
+            pairs.push((d2(pos[a], pos[b]), a as u32, b as u32));
+        }
+    }
+    pairs.sort();
+    let orient = |a: [i64; 2], b: [i64; 2], c: [i64; 2]| ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])).signum();
+    let crosses = |links: &[[u32; 2]], a: u32, b: u32| {
+        links.iter().any(|&[c, d]| {
+            if c == a || c == b || d == a || d == b {
+                return false;
+            }
+            let (p1, p2, p3, p4) = (pos[a as usize], pos[b as usize], pos[c as usize], pos[d as usize]);
+            orient(p1, p2, p3) * orient(p1, p2, p4) < 0 && orient(p3, p4, p1) * orient(p3, p4, p2) < 0
+        })
+    };
+    // Spanning tree (Kruskal): the Euclidean minimum spanning tree never crosses itself.
+    let mut group: Vec<usize> = (0..n).collect();
+    fn find(g: &mut Vec<usize>, x: usize) -> usize {
+        let mut r = x;
+        while g[r] != r {
+            r = g[r];
+        }
+        g[x] = r;
+        r
+    }
+    let mut links: Vec<[u32; 2]> = Vec::new();
+    let mut deg = vec![0usize; n];
+    for &(_, a, b) in &pairs {
+        let (ra, rb) = (find(&mut group, a as usize), find(&mut group, b as usize));
+        if ra != rb {
+            group[ra] = rb;
+            links.push([a, b]);
+            deg[a as usize] += 1;
+            deg[b as usize] += 1;
+        }
+    }
+    for cap in [3usize, 4] {
+        for &(_, a, b) in &pairs {
+            let (ua, ub) = (a as usize, b as usize);
+            let wanted = if cap == 3 { deg[ua] < 3 && deg[ub] < 3 } else { (deg[ua] < 2 || deg[ub] < 2) && deg[ua] < 4 && deg[ub] < 4 };
+            if wanted && !links.iter().any(|l| *l == [a, b]) && !crosses(&links, a, b) {
+                links.push([a, b]);
+                deg[ua] += 1;
+                deg[ub] += 1;
+            }
+        }
+    }
+    links.sort();
+    (pos, links)
+}
+
+/// Region names for new ages: drawn per age from this pool (original names).
+pub const REGION_POOL: [&str; 40] = [
+    "Ashford", "Brinemouth", "Coldwater", "Dunmere", "Eastvale", "Fernhollow", "Greyport", "Harrowgate",
+    "Ironbridge", "Juniper Flats", "Kettlemoor", "Lowmarket", "Millbank", "Nettlecombe", "Oxbow", "Pellbury",
+    "Quarry End", "Rookwood", "Saltmarsh", "Tanners Row", "Upwell", "Vetch Hill", "Wickhaven", "Yarrow Cross",
+    "Alder Reach", "Bellstone", "Cinder Lane", "Driftwick", "Elmstead", "Foxglove Yard", "Gullhaven", "Hopfield",
+    "Inkwell", "Lanternside", "Mossgate", "Northlock", "Orchard Rise", "Pumphouse", "Rushmere", "Stillwater",
+];
+
+/// `n` distinct names from the pool, shuffled by `seed`.
+pub fn region_names(n: usize, seed: u64) -> Vec<String> {
+    let mut rng = Rng::new(seed ^ 0x6e61_6d65_7300);
+    let mut pool: Vec<&str> = REGION_POOL.to_vec();
+    for i in (1..pool.len()).rev() {
+        let j = rng.below(i as i64 + 1) as usize;
+        pool.swap(i, j);
+    }
+    pool.into_iter().take(n.min(REGION_POOL.len())).map(String::from).collect()
+}

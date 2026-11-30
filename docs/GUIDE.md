@@ -53,6 +53,11 @@ Unspent turns are banked (up to three days' worth), so a quiet day isn't wasted.
 | friends | AID, pacts (Diplomacy), TALK |
 
 ## Picking a region
+- **The map's links are borders** (new ages): you can only RECRUIT next to where you already are
+  (or an ally is). Plan a path: home → a neighbour → the region you want. Faint regions on the
+  map are out of reach for now.
+- A region that borders many others is a crossroads — worth holding, and worth pushing others out
+  of.
 - **Home first.** Then a region next to your work where an issue matches your focus.
 - Look at the map's grip bars: a region close to freedom ("needs −40") is where your turns count
   most for the Accord.

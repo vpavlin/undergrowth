@@ -1,4 +1,4 @@
-# ADR-0037: The balance package — crackdowns, the Watch listens, player author seats (rules-6)
+# ADR-0037: The balance package — crackdowns, the Watch listens, player author seats, the map (rules-6)
 
 - **Status:** Accepted
 - **Date:** 2026-11-30
@@ -19,6 +19,11 @@
 - **Player author seats.** `player_author_seats` (2) of the three authors are the best-scoring
   players (the fold records `World::players`); the rest by score. The Overview shows
   `authors_now` during the age.
+- **The map** (added the same day, at the owner's request): new ages get region positions and
+  borders generated from the seed (`setup::generate_map`: shortest spanning tree plus more short,
+  non-crossing borders; 1–4 per region) and names drawn from a pool of 40 (`region_names`). RECRUIT
+  needs presence (yours or an ally's) in the region or a bordering one, or the region is home.
+  Bots grow along borders. Succession ages get a new map and names. Contests can now cut rivals off.
 - All are config fields omitted when zero; new ages (`age_from_spec`) switch them on by default.
 
 ## Consequences

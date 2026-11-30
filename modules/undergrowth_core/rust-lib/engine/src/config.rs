@@ -118,6 +118,13 @@ pub struct Config {
     /// them first; bots fill the rest). 0 = by score alone (older ages).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub player_author_seats: i64,
+    /// rules-6: the map's borders (pairs of region ids). RECRUIT needs presence (yours or an
+    /// ally's) in the region or in one bordering it. Empty = no borders (older ages).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<[u32; 2]>,
+    /// Where each region sits on the map (x, y in 0..1000), to draw it. Empty with no borders.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub map: Vec<[i64; 2]>,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -177,6 +184,8 @@ impl Default for Config {
             talk_exposure: 0,
             talk_exposure_cap: 0,
             player_author_seats: 0,
+            links: Vec::new(),
+            map: Vec::new(),
         }
     }
 }

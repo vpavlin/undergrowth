@@ -24,6 +24,14 @@ wins or loses that together — but only the top contributors write the Accord.
 
 ---
 
+### 1.1 The map (rules-6)
+
+New ages have a **map**: each region borders 1–4 others (the links on the Overview's map), drawn
+fresh for every age from its seed, with region names drawn from a larger pool. Borders decide
+where you can **grow**: you can RECRUIT only at home, where you or an ally are present, or in a
+region bordering one of those. Pushing a community out of a region (Contest) can cut it off from
+the regions beyond. Everything else (issues, campaigns, contests) already needs presence there.
+
 ## 2. Your community
 
 ### 2.1 Starting position
@@ -138,7 +146,7 @@ turns to put in.
 | **Aid** | 1 | Give supplies, credit and/or knowledge to another community. **Private** to the two of you. Recipient +20 morale. You earn score (total/15, Envoys total/8) and trust (total/50, Envoys total/25). |
 | **Gather** | ×turns | Per turn: +40 morale for 3 supplies. Limited by the supplies you have. |
 | **Lie low** | ×turns | −15 exposure per turn (Wardens −30). |
-| **Recruit** | ×turns | In any region (no presence needed): +3 influence per turn there; +8 exposure per turn (Wardens +4); new people = 2 per turn (Organisers 4) × a reach factor, plus up to 1 per turn from the diaspora. Reach = (1600 − region compliance − legitimacy/2) / 1000, kept between 0.2 and 1.5 — so recruiting is slow under a compliant, legitimate Concord and fast once it weakens. |
+| **Recruit** | ×turns | In your home, a region where you (or an ally) are present, or — **rules-6, ages with a map** — a region **bordering** one of those (older ages: any region): +3 influence per turn there; +8 exposure per turn (Wardens +4); new people = 2 per turn (Organisers 4) × a reach factor, plus up to 1 per turn from the diaspora. Reach = (1600 − region compliance − legitimacy/2) / 1000, kept between 0.2 and 1.5 — so recruiting is slow under a compliant, legitimate Concord and fast once it weakens. |
 | **Tackle issue** | ×turns | Progress per turn = 1 + people/10 (people capped at 200), **×2 if the issue needs your focus**. Optionally spend knowledge: +1 progress each. Needs presence in the region (yours, an ally's, or a Recruit earlier in the same list). See §5. |
 | **Build commons** | 3 | Costs 20 supplies, 10 credit, 10 knowledge. One **pledge** toward a Mesh, Vault or Ledger in a region where you're present; +30 score. See §6. |
 | **Maintain** | ×turns | +50 health per turn to a built commons where you're present. |

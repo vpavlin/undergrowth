@@ -123,9 +123,13 @@ impl Practice {
             .filter(|f: &Vec<Focus>| !f.is_empty() && f.len() <= 2)
             .unwrap_or(vec![Focus::Weavers, Focus::Archivists]);
 
+        // A practice world gets a map too: borders to grow along, drawn from the seed.
+        let (map, links) = crate::setup::generate_map(n_regions, seed);
         let config = Config {
             seed,
             max_days: days,
+            map,
+            links,
             ..Config::default()
         };
         let mut specs = vec![CommunitySpec {
@@ -140,7 +144,7 @@ impl Practice {
                 home: (i % n_regions) as RegionId,
             });
         }
-        let regions = REGION_NAMES[..n_regions].iter().map(|s| s.to_string()).collect();
+        let regions = crate::setup::region_names(n_regions, seed);
         self.loaded = true;
         self.session = Some(Session {
             world: World::new(config, regions, specs),

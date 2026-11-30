@@ -178,6 +178,10 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                 "to_free": (r.avg_grip() - cfg.accord_grip_threshold + 1).max(0),
                 "compliance": r.compliance,
                 "my_influence": r.influence_of(me),
+                // rules-6: the map — borders, position, and whether we can grow here.
+                "borders": w.borders(r.id),
+                "pos": cfg.map.get(r.id as usize),
+                "can_recruit": w.can_recruit(me, r.id),
                 // People one RECRUIT turn brings here (RULES: 2, ×2 Organisers, × how reachable
                 // the region is: low compliance and low Concord legitimacy help).
                 // ×10, so the view can show one decimal (one turn often brings less than a person).
@@ -279,6 +283,7 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
             "region": cd.region, "name": w.regions[cd.region as usize].name, "today": cd.day == w.day, "grip": cfg.crackdown_grip,
         })),
         "talk_exposure": cfg.talk_exposure,
+        "has_map": !cfg.links.is_empty(),
         "talk_exposure_cap": if cfg.talk_exposure_cap > 0 { cfg.talk_exposure_cap } else { 3 },
         "me": {
             "id": c.id, "name": c.name, "focus": c.focus, "home": c.home, "score": c.score,

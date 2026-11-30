@@ -87,3 +87,59 @@ fn players_take_the_reserved_author_seats() {
     w.config.player_author_seats = 0;
     assert_eq!(authors_now(&w), vec![0, 1, 2], "older ages: by score alone");
 }
+
+#[test]
+fn generated_maps_are_connected_uncrossed_and_deterministic() {
+    for n in [3usize, 6, 12, 20, 40] {
+        for seed in 0..20u64 {
+            let (pos, links) = generate_map(n, seed);
+            assert_eq!(pos.len(), n);
+            assert_eq!((pos.clone(), links.clone()), generate_map(n, seed));
+            // connected
+            let mut seen = vec![false; n];
+            let mut stack = vec![0usize];
+            while let Some(x) = stack.pop() {
+                if std::mem::replace(&mut seen[x], true) {
+                    continue;
+                }
+                for &[a, b] in &links {
+                    if a as usize == x { stack.push(b as usize) }
+                    if b as usize == x { stack.push(a as usize) }
+                }
+            }
+            assert!(seen.iter().all(|&s| s), "n={n} seed={seed} not connected");
+            // degree 1..=4, and 2+ for most regions
+            let deg = |i: usize| links.iter().filter(|l| l[0] as usize == i || l[1] as usize == i).count();
+            assert!((0..n).all(|i| (1..=4).contains(&deg(i))), "n={n} seed={seed}");
+            // no two borders cross
+            let o = |a: [i64; 2], b: [i64; 2], c: [i64; 2]| ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])).signum();
+            for (i, &[a, b]) in links.iter().enumerate() {
+                for &[c, d] in &links[i + 1..] {
+                    if [c, d].contains(&a) || [c, d].contains(&b) {
+                        continue;
+                    }
+                    let (p1, p2, p3, p4) = (pos[a as usize], pos[b as usize], pos[c as usize], pos[d as usize]);
+                    assert!(!(o(p1, p2, p3) * o(p1, p2, p4) < 0 && o(p3, p4, p1) * o(p3, p4, p2) < 0), "crossing n={n} seed={seed}");
+                }
+            }
+        }
+    }
+    assert_ne!(generate_map(12, 1).1, generate_map(12, 2).1, "different ages, different maps");
+    assert_ne!(region_names(12, 1), region_names(12, 2));
+}
+
+#[test]
+fn recruiting_follows_the_borders() {
+    let mut cfg = cfg();
+    cfg.links = vec![[0, 1]];
+    let regions = vec!["North".into(), "South".into(), "Far".into()];
+    let specs = vec![CommunitySpec { name: "C0".into(), focus: vec![Focus::Growers], home: 0 }];
+    let mut w = World::new(cfg, regions, specs);
+    w.regions[0].influence.insert(0, 50);
+    assert!(w.can_recruit(0, 0) && w.can_recruit(0, 1), "home and its neighbour");
+    assert!(!w.can_recruit(0, 2), "Far borders nothing we hold");
+    let rep = day(&mut w, vec![(0, vec![Order::Recruit { region: 2, turns: 2 }])]);
+    assert!(rep.events.iter().chain(rep.private.iter().map(|(_, m)| m)).any(|e| e.contains("border")), "{:?}", rep);
+    w.config.links.clear();
+    assert!(w.can_recruit(0, 2), "no map: anywhere");
+}
