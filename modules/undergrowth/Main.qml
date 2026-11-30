@@ -331,6 +331,8 @@ Rectangle {
     property int commSel: 0
     property bool confirmEnd: false
     property int codexTab: 0
+    // HINTS ON: helper lines and the SPORE tips; OFF: a clean screen for players who'd rather work it out.
+    property bool hints: true
     readonly property var pages: [
         { n: 1, label: "OVERVIEW", c: pal.green },
         { n: 2, label: "REGIONS", c: pal.cyan },
@@ -675,6 +677,7 @@ Rectangle {
                     T { visible: root.isNet; text: root.net ? "world " + root.net.world_id.substring(0, 8) + " · " + root.net.players.length + " players" : ""; color: pal.dim; font.pixelSize: 11 }
                     T { visible: root.isNet; text: root.snap.identity ? "you: " + root.snap.identity.fingerprint : ""; color: pal.amber; font.pixelSize: 11 }
                     Item { width: 1; height: 8 }
+                    Btn { label: root.hints ? "HINTS: ON" : "HINTS: OFF"; c: root.hints ? pal.green : pal.dim; onHit: root.hints = !root.hints }
                     Btn {
                         visible: !!v
                         label: root.confirmLeave ? "REALLY LEAVE?" : (root.isNet ? "LEAVE WORLD" : "ABANDON PRACTICE")
@@ -1102,7 +1105,7 @@ Rectangle {
                     Panel {
                         Layout.preferredWidth: 260
                         Layout.fillHeight: true
-                        title: "REGIONS ↑↓"
+                        title: "REGIONS · ↑↓ keys"
                         accent: pal.cyan
                         Column {
                             spacing: 4
@@ -1159,6 +1162,13 @@ Rectangle {
                                     }
                                 }
                                 T { text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + root.topInfluence(selRegion()) : ""; color: pal.dim; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap }
+                                // Your presence here, and what RECRUIT would give (hints).
+                                T {
+                                    visible: root.hints && !!selRegion()
+                                    text: !selRegion() ? "" : "YOU HERE: " + (selRegion().my_influence || 0) + " influence" + (selRegion().my_influence ? "" : " (none — recruit here to act here)")
+                                          + "   ·   RECRUIT +1 → about +" + ((selRegion().recruit_per_turn_x10 || 0) / 10).toFixed(1) + " people, +3 influence, +" + (v && v.me.focus.indexOf("Wardens") >= 0 ? 4 : 8) + " exposure"
+                                    color: pal.green; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap
+                                }
                                 Row {
                                     spacing: 8
                                     Btn { label: "RECRUIT +1"; hint: "R"; c: pal.green; enabledBtn: !!v && !v.outcome; onHit: root.addOrder({ Recruit: { region: selRegion().id, turns: 1 } }, "+1 Recruit in " + selRegion().name) }
@@ -1272,12 +1282,17 @@ Rectangle {
                             spacing: 10
                             Btn { width: 270; label: "PRODUCE +1"; hint: "P"; c: pal.green; onHit: root.addOrder({ Produce: { turns: 1 } }, "+1 Produce") }
                             T { text: v ? "  → " + v.me.yield.supplies + "s " + v.me.yield.credit + "c " + v.me.yield.knowledge + "k per turn" : ""; color: pal.dim; font.pixelSize: 12 }
+                            T {
+                                visible: root.hints && !!v
+                                width: 270; wrapMode: Text.Wrap; font.pixelSize: 12; color: pal.amber
+                                text: !v ? "" : "  you eat " + v.me.upkeep + "/day → " + Math.ceil(v.me.upkeep / Math.max(1, v.me.yield.supplies)) + " turn(s) of PRODUCE keep you fed (" + v.me.days_food + " days in store)"
+                            }
                             Btn { width: 270; label: "GATHER +1"; hint: "G"; c: pal.cyan; onHit: root.addOrder({ Gather: { turns: 1 } }, "+1 Gather") }
-                            T { text: v ? "  → +" + v.costs.gather_morale + " morale for " + v.costs.gather_supplies + " supplies" : ""; color: pal.dim; font.pixelSize: 12 }
+                            T { width: 270; wrapMode: Text.Wrap; text: v ? "  → +" + v.costs.gather_morale + " morale for " + v.costs.gather_supplies + " supplies" + (root.hints ? " — only when morale is low" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                             Btn { width: 270; label: "LIE LOW +1"; hint: "L"; c: pal.violet; onHit: root.addOrder({ LieLow: { turns: 1 } }, "+1 Lie low") }
-                            T { text: "  → −15 exposure per turn"; color: pal.dim; font.pixelSize: 12 }
+                            T { width: 270; wrapMode: Text.Wrap; text: "  → −15 exposure per turn" + (root.hints ? " — fewer raids" : ""); color: pal.dim; font.pixelSize: 12 }
                             Btn { width: 270; label: "TRADE 10 CREDIT"; hint: "X"; c: pal.magenta; onHit: root.addOrder({ Trade: { credit: 10 } }, "+10 credit to trade") }
-                            T { text: v ? "  → " + (v.costs.trade_rate_pct / 10) + " supplies per 10 credit" : ""; color: pal.dim; font.pixelSize: 12 }
+                            T { width: 270; wrapMode: Text.Wrap; text: v ? "  → " + (v.costs.trade_rate_pct / 10) + " supplies per 10 credit" + (root.hints ? " — when food runs short" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                             Item { width: 1; height: 16 }
                             Rule { width: 270; c: pal.red }
                             Btn {
@@ -1804,7 +1819,8 @@ Rectangle {
     property int sporeIdx: 0
     property bool sporeHidden: false
     property string sporeSeen: ""
-    property var sporeItems: snap.advice || []
+    // HINTS off: SPORE keeps only warnings (things you're about to lose), no tips.
+    property var sporeItems: (snap.advice || []).filter(function (a) { return root.hints || a.level === "warn" })
     // Advice counts as new only if its words change — countdowns and other
     // numbers tick every poll and must not make SPORE react.
     onSporeItemsChanged: {

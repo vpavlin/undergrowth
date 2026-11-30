@@ -178,6 +178,11 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                 "to_free": (r.avg_grip() - cfg.accord_grip_threshold + 1).max(0),
                 "compliance": r.compliance,
                 "my_influence": r.influence_of(me),
+                // People one RECRUIT turn brings here (RULES: 2, ×2 Organisers, × how reachable
+                // the region is: low compliance and low Concord legitimacy help).
+                // ×10, so the view can show one decimal (one turn often brings less than a person).
+                "recruit_per_turn_x10": (if c.has(Focus::Organisers) { 4 } else { 2 })
+                    * (1600 - r.compliance - w.concord.legitimacy / 2).clamp(200, 1500) / 100,
                 "present": w.present(me, r.id),
                 "influence": infl.iter().map(|(v, k)| json!({
                     "id": k, "name": w.communities[k].name, "value": v, "me": *k == me,
