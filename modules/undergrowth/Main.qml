@@ -762,7 +762,7 @@ Rectangle {
                                 TextField {
                                     id: joinName
                                 cursorDelegate: Rectangle { width: 2; color: pal.green; visible: joinName.activeFocus }
-                                    width: 320; text: "The Lantern Co-op"
+                                    width: 320; text: ""; placeholderText: "your community's name (required)"
                                     color: pal.text; font.family: pal.mono; font.pixelSize: 14; selectByMouse: true
                                     background: Rectangle { color: pal.panel2; border.color: joinName.activeFocus ? pal.green : pal.faint; border.width: 1 }
                                     Keys.onReturnPressed: root.joinWorld()

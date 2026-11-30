@@ -981,6 +981,17 @@ impl<L: WorldLog> Net<L> {
         if self.me(&f).is_some() || f.joining.contains(&self.identity.public_key()) {
             return Err("You have already joined this age.".into());
         }
+        // A name too close to one already here (case, spaces, a leading "The") confuses everyone.
+        let norm = |n: &str| -> String {
+            let n = n.trim().to_lowercase();
+            n.strip_prefix("the ").unwrap_or(&n).chars().filter(|c| c.is_alphanumeric()).collect()
+        };
+        if name.trim().is_empty() {
+            return Err("Choose a name for your community.".into());
+        }
+        if let Some(c) = f.world.communities.values().find(|c| norm(&c.name) == norm(name)) {
+            return Err(format!("\"{}\" is already at the table — choose a name that's clearly different.", c.name));
+        }
         if now >= age.end_slot() {
             return Err("This age is over.".into());
         }
