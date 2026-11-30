@@ -281,6 +281,11 @@ Rectangle {
         else if (delta < 0) list.splice(i, 1)
         pushOrders(list, "")
     }
+    // Index of today's AcceptPact for pact `id` among the pending orders, or -1.
+    function acceptIndex(id) {
+        for (var i = 0; i < root.pending.length; i++) { var o = root.pending[i]; if (o.AcceptPact && o.AcceptPact.pact === id) return i }
+        return -1
+    }
     function removeOrder(i) { var list = JSON.parse(JSON.stringify(root.pending)); list.splice(i, 1); pushOrders(list, "Order removed.") }
     function regionName(id) { if (!v) return "?"; for (var i = 0; i < v.regions.length; i++) if (v.regions[i].id === id) return v.regions[i].name; return "?" }
     function commName(id) { if (!v) return "?"; for (var i = 0; i < v.communities.length; i++) if (v.communities[i].id === id) return v.communities[i].name; return "?" }
@@ -1018,7 +1023,10 @@ Rectangle {
                                             required property var modelData
                                             spacing: 10
                                             T { anchors.verticalCenter: parent.verticalCenter; text: "✉ " + modelData.a_name + " offers a " + modelData.days + "-day " + modelData.kind.toUpperCase() + " (bond " + modelData.bond + ")"; color: pal.amber; font.pixelSize: 13 }
-                                            Btn { label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " today.") }
+                                            // Accepted (in today's orders) → say so, offer UNDO; otherwise ACCEPT.
+                                            T { visible: root.acceptIndex(modelData.id) >= 0; anchors.verticalCenter: parent.verticalCenter; text: "✓ ACCEPTING — in today's orders"; color: pal.green; font.pixelSize: 12; font.bold: true }
+                                            Btn { visible: root.acceptIndex(modelData.id) >= 0; label: "UNDO"; c: pal.dim; onHit: root.removeOrder(root.acceptIndex(modelData.id)) }
+                                            Btn { visible: root.acceptIndex(modelData.id) < 0; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
                                         }
                                     }
                                     Repeater {
@@ -1357,7 +1365,9 @@ Rectangle {
                                         color: modelData.to_me ? pal.amber : (modelData.mine ? pal.cyan : pal.dim)
                                         text: "#" + modelData.id + " " + modelData.kind.toUpperCase() + "  " + modelData.a_name + " ↔ " + modelData.b_name + "  bond " + modelData.bond + (modelData.status === "active" ? "  until day " + modelData.until_day : "  OFFER")
                                     }
-                                    Btn { visible: modelData.to_me; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accept pact #" + modelData.id) }
+                                    T { visible: modelData.to_me && root.acceptIndex(modelData.id) >= 0; anchors.verticalCenter: parent.verticalCenter; text: "✓ accepting"; color: pal.green; font.pixelSize: 12 }
+                                    Btn { visible: modelData.to_me && root.acceptIndex(modelData.id) >= 0; label: "UNDO"; c: pal.dim; onHit: root.removeOrder(root.acceptIndex(modelData.id)) }
+                                    Btn { visible: modelData.to_me && root.acceptIndex(modelData.id) < 0; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
                                     Btn { visible: modelData.mine && modelData.status === "active"; label: "BREAK"; c: pal.red; onHit: root.addOrder({ BreakPact: { pact: modelData.id } }, "Break pact #" + modelData.id + " — everyone will know.") }
                                 }
                             }
