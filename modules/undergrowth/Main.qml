@@ -250,8 +250,12 @@ Rectangle {
     function turnsLeft() { return v ? v.me.turns - (snap.pending_turns || 0) : 0 }
     function pushOrders(list, msg) { act("set_orders", [JSON.stringify(list)], msg) }
     // Add turns to an order (merging with an existing one of the same kind/target).
+    // During a reveal window the world on screen is still yesterday's (it updates when the window
+    // ends), so orders built on it would be stale: e.g. accepting an offer already resolved.
+    function revealing() { return root.isNet && !!root.net && root.net.phase === "reveal" && root.net.phase_day > 1 }
     function addOrder(o, msg) {
         if (!v) return
+        if (root.revealing()) { say("Yesterday's orders are being revealed — the world updates in " + root.clock(root.phaseLeft()) + ". Orders open after that.", pal.violet); return }
         o = JSON.parse(JSON.stringify(o))
         var free = turnsLeft(), body = orderBody(o)
         if (body.turns !== undefined) {
@@ -1026,7 +1030,7 @@ Rectangle {
                                             // Accepted (in today's orders) → say so, offer UNDO; otherwise ACCEPT.
                                             T { visible: root.acceptIndex(modelData.id) >= 0; anchors.verticalCenter: parent.verticalCenter; text: "✓ ACCEPTING — in today's orders"; color: pal.green; font.pixelSize: 12; font.bold: true }
                                             Btn { visible: root.acceptIndex(modelData.id) >= 0; label: "UNDO"; c: pal.dim; onHit: root.removeOrder(root.acceptIndex(modelData.id)) }
-                                            Btn { visible: root.acceptIndex(modelData.id) < 0; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
+                                            Btn { visible: root.acceptIndex(modelData.id) < 0 && !root.revealing(); label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
                                         }
                                     }
                                     Repeater {
@@ -1367,7 +1371,7 @@ Rectangle {
                                     }
                                     T { visible: modelData.to_me && root.acceptIndex(modelData.id) >= 0; anchors.verticalCenter: parent.verticalCenter; text: "✓ accepting"; color: pal.green; font.pixelSize: 12 }
                                     Btn { visible: modelData.to_me && root.acceptIndex(modelData.id) >= 0; label: "UNDO"; c: pal.dim; onHit: root.removeOrder(root.acceptIndex(modelData.id)) }
-                                    Btn { visible: modelData.to_me && root.acceptIndex(modelData.id) < 0; label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
+                                    Btn { visible: modelData.to_me && root.acceptIndex(modelData.id) < 0 && !root.revealing(); label: "ACCEPT"; c: pal.green; onHit: root.addOrder({ AcceptPact: { pact: modelData.id } }, "Accepting pact #" + modelData.id + " — seal (or re-seal) today's orders to make it count.") }
                                     Btn { visible: modelData.mine && modelData.status === "active"; label: "BREAK"; c: pal.red; onHit: root.addOrder({ BreakPact: { pact: modelData.id } }, "Break pact #" + modelData.id + " — everyone will know.") }
                                 }
                             }
