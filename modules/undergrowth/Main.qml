@@ -273,6 +273,25 @@ Rectangle {
         return true
     }
     function turnsLeft() { return v ? v.me.turns - (snap.pending_turns || 0) : 0 }
+    // Knowledge not yet promised to an issue today.
+    function knowledgeLeft() {
+        if (!v) return 0
+        var used = 0
+        root.pending.forEach(function (o) { if (o.TackleIssue) used += o.TackleIssue.knowledge || 0 })
+        return Math.max(0, v.me.res.knowledge - used)
+    }
+    // Put up to 10 knowledge into today's tackle of `issue` (creating a 1-turn tackle if there's none).
+    function addKnowledge(region, issue) {
+        if (root.revealing()) { say("Yesterday's orders are being revealed — the world updates in " + root.clock(root.phaseLeft()) + ".", pal.violet); return }
+        var k = Math.min(10, root.knowledgeLeft())
+        if (k <= 0) { say("No knowledge left to spend — PRODUCE makes it (Archivists make most).", pal.amber); return }
+        var list = JSON.parse(JSON.stringify(root.pending))
+        for (var i = 0; i < list.length; i++) {
+            var t = list[i].TackleIssue
+            if (t && t.issue === issue) { t.knowledge = (t.knowledge || 0) + k; pushOrders(list, "+" + k + " knowledge into issue #" + issue + " (+" + k + " progress)"); return }
+        }
+        addOrder({ TackleIssue: { region: region, issue: issue, turns: 1, knowledge: k } }, "+1 Tackle #" + issue + " with " + k + " knowledge")
+    }
     function pushOrders(list, msg) { act("set_orders", [JSON.stringify(list)], msg) }
     // Add turns to an order (merging with an existing one of the same kind/target).
     // During a reveal window the world on screen is still yesterday's (it updates when the window
@@ -1254,11 +1273,22 @@ Rectangle {
                                             }
                                             Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 } }
                                         }
-                                        Btn {
+                                        Column {
                                             anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                                            label: "TACKLE +1"; c: pal.amber
-                                            enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
-                                            onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + modelData.id)
+                                            spacing: 4
+                                            Btn {
+                                                width: 150
+                                                label: "TACKLE +1"; c: pal.amber
+                                                enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
+                                                onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + modelData.id)
+                                            }
+                                            // Knowledge: each point adds +1 progress on top of your turns (Archivists make lots of it).
+                                            Btn {
+                                                width: 150
+                                                label: "+10 KNOWLEDGE"; c: pal.violet
+                                                enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present && root.knowledgeLeft() > 0
+                                                onHit: root.addKnowledge(selRegion().id, modelData.id)
+                                            }
                                         }
                                     }
                                 }
