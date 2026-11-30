@@ -84,6 +84,19 @@ Unspent turns are banked (up to three days' worth), so a quiet day isn't wasted.
 - **Ignore the reveal window** → your orders don't count. *Choose a keeper.*
 - **Leave issues unfinished** → no grip cut, no score. *Finish one at a time.*
 
+## Strategies that were tested (age 10: ten AI players, one strategy each)
+- **Follow the tips** (the ⚠ lines and SPORE): scored highest of all and became an Accord author.
+  If you only remember one thing from this guide, it's this.
+- **Wide** — presence everywhere, campaigns to keep regions free: second-best score and the most
+  help to the shared win, *if* you keep ~7 turns a day on food and lie low after heavy campaigning.
+- **Balanced** (this guide): solid. **Opportunist**: few bribe offers come; it turns into scoring
+  big focus issues alone.
+- **Fortress** (one region) and **Turtle** (lie low, truces, aid): safe — never shattered — but
+  scored about half of the top and did little for the Accord.
+- **Closer** (finish others' issues) and **Campaigner** (one house every day): strong at what they
+  do, but both **shattered** — they spread thin or never built depth. Do either *from* 2–3 strong
+  regions.
+
 ## Playbooks by focus
 - **Weavers** — the most turns at the table. Be the closer: finish what others started; campaign
   the Watch.

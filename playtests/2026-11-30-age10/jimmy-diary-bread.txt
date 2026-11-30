@@ -1,0 +1,122 @@
+13:16:39 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":0,"turns":10}},{"Produce":{"turns":6}},{"Aid":{"target":91,"supplies":8,"credit":0,"knowledge":0}}],"say'
+13:16:39 day 1 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+13:16:42 day 1 reply 2: '{"orders":[{"TackleIssue":{"region":0,"issue":0,"turns":10}},{"Produce":{"turns":5}},{"Aid":{"target":91,"supplies":8,"credit":0,"knowledge":0}}],"say'
+13:16:42 day 1 SEALED attempt 2: [{"TackleIssue": {"region": 0, "issue": 0, "turns": 10}}, {"Produce": {"turns": 5}}, {"Aid": {"target": 91, "supplies": 8, "credit": 0, "knowledge": 0}}]
+    say: Bread Line here — Growers and Envoys. Day one we're at the seed swap in Ashford, and we've sent Quiet Ferns a crate of s -> Said.
+13:20:18 day 1 revealed
+13:21:46 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":36,"turns":12}},{"Produce":{"turns":3}},{"Aid":{"target":98,"supplies":10,"credit":0,"knowledge":0}}],"s'
+13:21:46 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 36, "turns": 12}}, {"Produce": {"turns": 3}}, {"Aid": {"target": 98, "supplies": 10, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: 12 turns into the market feud mediation in Ashford (36/180 by nightfall — Closers, it'll be past 70% tomorro -> Said.
+13:25:22 day 2 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:25:22 day 2 revealed
+13:26:48 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":36,"turns":12}},{"Produce":{"turns":3}},{"Aid":{"target":92,"supplies":10,"credit":0,"knowledge":0}}],"s'
+13:26:48 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 36, "turns": 12}}, {"Produce": {"turns": 3}}, {"Aid": {"target": 92, "supplies": 10, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: 12 more turns into the Ashford market feud — 144/180 by nightfall, Closers, it's yours to finish at 80%. 10  -> Said.
+13:30:24 day 3 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:30:24 day 3 revealed
+13:31:48 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":36,"turns":1}},{"ProposePact":{"target":91,"kind":"Truce","bond":5,"days":10}},{"ProposePact":{"target":'
+13:31:48 day 4 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 36, "turns": 1}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 5, "days": 10}}, {"ProposePact": {"target": 98
+    say: Bread Line: market feud finished in Ashford today — 180/180, thanks Commune 33 and Ines. Truce formally proposed to Quie -> Said.
+13:35:15 day 4 revealed
+13:36:46 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":81,"turns":15}},{"Produce":{"turns":2}},{"Aid":{"target":92,"supplies":12,"credit":0,"knowledge":0}}],"s'
+13:36:46 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 81, "turns": 15}}, {"Produce": {"turns": 2}}, {"Aid": {"target": 92, "supplies": 12, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: 15 turns into #81 the neighbourhood pact in Ashford — 90/380 by nightfall, it's my focus. 12 more supplies t -> Said.
+13:40:23 day 5 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+13:40:23 day 5 revealed
+13:41:48 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":81,"turns":13}},{"Produce":{"turns":2}},{"Aid":{"target":98,"supplies":12,"credit":0,"knowledge":0}}],"s'
+13:41:48 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 81, "turns": 13}}, {"Produce": {"turns": 2}}, {"Aid": {"target": 98, "supplies": 12, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: 13 turns into #81 in Ashford → 168/380 by nightfall, then it's 70%+ and I'll name it for the Closers. 12 sup -> Said.
+13:45:15 day 6 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:45:15 day 6 revealed
+13:46:46 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":81,"turns":13}},{"Produce":{"turns":2}},{"Aid":{"target":92,"supplies":15,"credit":0,"knowledge":0}}],"s'
+13:46:46 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 81, "turns": 13}}, {"Produce": {"turns": 2}}, {"Aid": {"target": 92, "supplies": 15, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: 13 turns into #81 → 246/380 in Ashford, still grinding. 15 supplies to Long Roads, now 80 mouths and the big -> Said.
+13:50:23 day 7 revealed
+13:51:42 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:51:49 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":81,"turns":12}},{"Recruit":{"region":0,"turns":2}},{"Produce":{"turns":1}},{"Aid":{"target":98,"supplies'
+13:51:49 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 81, "turns": 12}}, {"Recruit": {"region": 0, "turns": 2}}, {"Produce": {"turns": 1}}, {"Aid": {"target": 98, "supplies":
+    say: Bread Line: 12 turns into #81 → 318/380 in Ashford, so it closes tomorrow. I'm also recruiting in Ashford — protection e -> Said.
+13:55:15 day 8 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+13:55:15 day 8 revealed
+13:56:41 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:56:48 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":81,"turns":11}},{"Produce":{"turns":3}},{"Recruit":{"region":0,"turns":1}},{"Aid":{"target":92,"supplies'
+13:56:48 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 81, "turns": 11}}, {"Produce": {"turns": 3}}, {"Recruit": {"region": 0, "turns": 1}}, {"Aid": {"target": 92, "supplies":
+    say: Bread Line: #81 closes today in Ashford — 384/380, the neighbourhood pact is written and witnessed. 12 supplies to Long  -> Said.
+14:00:15 day 9 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+14:00:15 day 9 revealed
+14:01:40 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+14:01:48 day 10 reply 1: '{"orders":[{"Produce":{"turns":12}},{"Recruit":{"region":0,"turns":3}},{"Aid":{"target":98,"supplies":15,"credit":0,"knowledge":0}}],"say":"Bread Line'
+14:01:48 day 10 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"Recruit": {"region": 0, "turns": 3}}, {"Aid": {"target": 98, "supplies": 15, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: larder work today — 12 turns produce, because 38 mouths and only 6 days of food is how communities die quiet -> Said.
+14:05:15 day 10 WARN: ⚠ The Wedge mentioned you at the table — open TALK (7).
+14:05:15 day 10 revealed
+14:06:40 day 11 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:06:48 day 11 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":5}},{"Produce":{"turns":8}},{"Aid":{"target":98,"supplies":15,"credit":0,"knowledge":0}},{"Aid":{"target":92'
+14:06:48 day 11 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 5}}, {"Produce": {"turns": 8}}, {"Aid": {"target": 98, "supplies": 15, "credit": 0, "knowledge": 0}}, {"Aid": {"target": 92,
+    say: Bread Line: I'm one of the three weakest in Ashford, so today is 5 turns recruiting at home and 8 on food — I'm not raid -> Said.
+14:10:15 day 11 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+14:10:15 day 11 revealed
+14:11:41 day 12 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:11:48 day 12 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":6}},{"Produce":{"turns":9}},{"Aid":{"target":98,"supplies":15,"credit":0,"knowledge":0}},{"Aid":{"target":97'
+14:11:48 day 12 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 6}}, {"Produce": {"turns": 9}}, {"Aid": {"target": 98, "supplies": 15, "credit": 0, "knowledge": 0}}, {"Aid": {"target": 97,
+    say: Bread Line: still one of the three thinnest in Ashford, so 6 turns recruiting here and 9 on food. 15 supplies to Greenho -> Said.
+14:15:15 day 12 revealed
+14:16:41 day 13 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:16:49 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":147,"turns":9}},{"Recruit":{"region":0,"turns":2}},{"Produce":{"turns":4}},{"Aid":{"target":99,"supplies'
+14:16:50 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 147, "turns": 9}}, {"Recruit": {"region": 0, "turns": 2}}, {"Produce": {"turns": 4}}, {"Aid": {"target": 99, "supplies":
+    say: Bread Line: a Growers issue finally opened in Ashford — #147 'Grain from the valley', 1020 to fill, my focus, so 12 a tu -> Said.
+14:20:17 day 13 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:20:17 day 13 revealed
+14:21:40 day 14 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:21:48 day 14 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":147,"turns":10}},{"Produce":{"turns":4}},{"Recruit":{"region":0,"turns":1}},{"Aid":{"target":95,"supplie'
+14:21:49 day 14 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 147, "turns": 10}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 0, "turns": 1}}, {"Aid": {"target": 95, "supplies"
+    say: Bread Line: 10 turns into #147 → 266/1020 in Ashford, plus 4 on food so 62 of us keep eating. 20 supplies and 10 credit  -> Said.
+14:25:17 day 14 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:25:17 day 14 revealed
+14:26:42 day 15 WARN: ⚠ You're among the 3 weakest communities in Ashford (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:26:48 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":147,"turns":13}},{"Produce":{"turns":3}},{"Aid":{"target":98,"supplies":15,"credit":0,"knowledge":0}}],"'
+14:26:49 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 147, "turns": 13}}, {"Produce": {"turns": 3}}, {"Aid": {"target": 98, "supplies": 15, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: #147 closes today — 13 turns takes it past 1020, tier-5, and it's the bread deal for the whole block. 3 on f -> Said.
+14:30:16 day 15 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:30:16 day 15 revealed
+14:31:42 day 16 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:31:42 day 16 WARN: ⚠ Ashford is barely free (average grip 329, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:31:49 day 16 reply 1: '{"orders":[{"Campaign":{"region":0,"house":"Ministry","turns":8}},{"Produce":{"turns":7}},{"Aid":{"target":99,"supplies":25,"credit":0,"knowledge":0}}'
+14:31:49 day 16 SEALED attempt 1: [{"Campaign": {"region": 0, "house": "Ministry", "turns": 8}}, {"Produce": {"turns": 7}}, {"Aid": {"target": 99, "supplies": 25, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: Ashford is free at 329 and I intend to keep it free — 8 turns on the Ministry bar (281 → ~250) so the creep  -> Said.
+14:35:17 day 16 revealed
+14:36:43 day 17 WARN: ⚠ You're among the 3 weakest communities in Ashford (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:36:49 day 17 reply 1: '{"orders":[{"Campaign":{"region":0,"house":"Ministry","turns":6}},{"TackleIssue":{"region":0,"issue":152,"turns":4}},{"Produce":{"turns":5}},{"Aid":{"'
+14:36:50 day 17 SEALED attempt 1: [{"Campaign": {"region": 0, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 0, "issue": 152, "turns": 4}}, {"Produce": {"turns": 5}}, {"Aid": {"ta
+    say: Bread Line: holding Ashford — 6 turns on the Ministry bar (246 → ~222) so the creep can't take us back over, and 4 turns -> Said.
+14:40:18 day 17 revealed
+14:41:41 day 18 WARN: ⚠ You're among the 3 weakest communities in Ashford (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:41:49 day 18 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Campaign":{"region":0,"house":"Ministry","turns":5}},{"TackleIssue":{"region":0,"issue":179,"turns":3}},{"Aid":{"'
+14:41:50 day 18 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 0, "issue": 179, "turns": 3}}, {"Aid": {"ta
+    say: Bread Line: 30 supplies to Greenhorn — you skipped food to close the net, so this is what the table is for, no repayment -> Said.
+14:45:18 day 18 revealed
+14:46:41 day 19 WARN: ⚠ You're among the 3 weakest communities in Ashford (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:46:49 day 19 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Campaign":{"region":0,"house":"Ministry","turns":5}},{"TackleIssue":{"region":0,"issue":179,"turns":4}},{"Aid":{"'
+14:46:49 day 19 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 0, "issue": 179, "turns": 4}}, {"Aid": {"ta
+    say: Bread Line: Accord is at nine — now it's five days of holding. 5 turns on Ashford's Ministry bar, 4 into #179 so Greenho -> Said.
+14:50:17 day 19 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:50:17 day 19 revealed
+14:51:41 day 20 WARN: ⚠ You're among the 3 weakest communities in Ashford (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:51:47 day 20 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":179,"turns":8}},{"Produce":{"turns":7}},{"Campaign":{"region":0,"house":"Ministry","turns":1}},{"Aid":{"'
+14:51:48 day 20 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 179, "turns": 8}}, {"Produce": {"turns": 7}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 1}}, {"Aid": {"ta
+    say: Bread Line: 8 turns into #179 (757 → ~813) so the charter signs this week, 7 producing food, 1 on Ashford's Ministry bar -> Said.
+14:55:17 day 20 revealed
+14:56:43 day 21 WARN: ⚠ You're among the 3 weakest communities in Ashford (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:56:50 day 21 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":80,"turns":8}},{"Produce":{"turns":6}},{"Campaign":{"region":0,"house":"Ministry","turns":1}},{"Aid":{"t'
+14:56:51 day 21 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 80, "turns": 8}}, {"Produce": {"turns": 6}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 1}}, {"Aid": {"tar
+    say: Bread Line: Ashford is at 166 average, the safest freed region on the board — so I'm spending turns on the small one nob -> Said.
+15:00:19 day 21 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+15:00:19 day 21 revealed
+15:01:43 day 22 WARN: ⚠ You're among the 3 weakest communities in Ashford (26 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+15:01:50 day 22 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":214,"turns":8}},{"Produce":{"turns":7}},{"Aid":{"target":92,"supplies":20,"credit":0,"knowledge":0}}],"s'
+15:01:51 day 22 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 214, "turns": 8}}, {"Produce": {"turns": 7}}, {"Aid": {"target": 92, "supplies": 20, "credit": 0, "knowledge": 0}}]
+    say: Bread Line: one more held night and the Accord is done, so nobody changes plan — Ashford is at 123 and Greenhorn's on it -> Said.
+15:05:20 day 22 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+15:05:20 day 22 revealed
+15:06:43 AGE OVER
+15:06:43 loop ends after 22 days

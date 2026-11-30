@@ -1,0 +1,135 @@
+13:16:40 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":11,"turns":10}},{"Recruit":{"region":3,"turns":3}},{"Produce":{"turns":4}}],"say":"Crowbar here. I\'m a r'
+13:16:40 day 1 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 11, "turns": 10}}, {"Recruit": {"region": 3, "turns": 3}}, {"Produce": {"turns": 4}}]
+    say: Crowbar here. I'm a raider and I'll say it plainly: I intend to push the houses out of Dunmere and then out of the next  -> Said.
+13:20:16 day 1 revealed
+13:21:49 day 2 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":3,"turns":6}},{"Campaign":{"region":3,"house":"Ministry","turns":6}}],"say":"Crowbar, day two.'
+13:21:49 day 2 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 3, "turns": 6}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 6}}]
+    say: Crowbar, day two. I'm recruiting and digging into Dunmere's Ministry bar — no secret about it. Quiet Ferns, Silver Tongu -> Said.
+13:25:25 day 2 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:25:25 day 2 revealed
+13:26:46 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":60,"turns":11}}],"say":"Crowbar, day three: 11 turns into #60 \\"Welcome the new '
+13:26:46 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 60, "turns": 11}}]
+    say: Crowbar, day three: 11 turns into #60 "Welcome the new arrivals" in Dunmere — my focus, so it moves fast. Bunker, truce  -> Said.
+13:30:22 day 3 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:30:22 day 3 revealed
+13:31:50 day 4 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":43,"turns":6}},{"Campaign":{"region":3,"house":"Patronage","turns":5}}],"say":"C'
+13:31:50 day 4 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 43, "turns": 6}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 5}}]
+    say: Crowbar: truces accepted from The Bunker, The Bread Line, Plain Dealing, Quiet Ferns, Silver Tongue and Greenhorn — all  -> Said.
+13:35:16 day 4 revealed
+13:36:47 day 5 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":72,"turns":6}},{"Campaign":{"region":3,"house":"Watch","turns":5}}],"say":"Crowb'
+13:36:48 day 5 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 72, "turns": 6}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 5}}]
+    say: Crowbar: Silver Tongue truce accepted, Marco — trade with me any time. Today 6 turns into Dunmere's #72 newspaper (72/38 -> Said.
+13:40:24 day 5 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+13:40:24 day 5 revealed
+13:41:46 day 6 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":3,"issue":72,"turns":8}},{"Campaign":{"region":3,"house":"Watch","turns":4}}],"say":"Crowb'
+13:41:46 day 6 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 3, "issue": 72, "turns": 8}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 4}}]
+    say: Crowbar: Marco, pact #21 accepted — 20-day truce, good. 8 turns into Dunmere's #72 (213/380, closing it fast with Seedba -> Said.
+13:45:22 day 6 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:45:22 day 6 revealed
+13:46:48 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":72,"turns":6}},{"Campaign":{"region":3,"house":"Creditor","turns":7}},{"Produce":{"turns":4}}],"say":"Cr'
+13:46:48 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 72, "turns": 6}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 7}}, {"Produce": {"turns": 4}}]
+    say: Crowbar: #72 finishes today — 6 turns mine on top of the communes'. Then I'm swinging at Dunmere's Creditor bar (663, th -> Said.
+13:50:24 day 7 revealed
+13:51:41 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:51:46 day 8 reply 1: '{"orders":[{"Recruit":{"region":3,"turns":5}},{"Campaign":{"region":3,"house":"Creditor","turns":8}},{"Produce":{"turns":4}}],"say":"Crowbar: Dunmere '
+13:51:46 day 8 SEALED attempt 1: [{"Recruit": {"region": 3, "turns": 5}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 8}}, {"Produce": {"turns": 4}}]
+    say: Crowbar: Dunmere is 43 grip from freedom — 8 turns on the Creditor bar today, and I'm recruiting hard in Dunmere so nobo -> Said.
+13:55:23 day 8 WARN: ⚠ The Wedge mentioned you at the table — open TALK (7).
+13:55:23 day 8 revealed
+13:56:40 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:56:46 day 9 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":3,"turns":5}},{"Campaign":{"region":3,"house":"Creditor","turns":6}}],"say":"Crowbar: Dunmere\''
+13:56:46 day 9 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 3, "turns": 5}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 6}}]
+    say: Crowbar: Dunmere's Creditor bar drops again today — 6 turns on it, 5 recruiting in Dunmere, 6 on food because 55 mouths  -> Said.
+14:00:23 day 9 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+14:00:23 day 9 revealed
+14:01:43 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+14:01:43 day 10 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:01:49 day 10 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":3,"house":"Creditor","turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":4}}],"say":"'
+14:01:49 day 10 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 4}}]
+    say: Crowbar: 77 mouths, so 8 turns of food today and no more recruiting — lesson taken. The other 9 turns go on Dunmere's Cr -> Said.
+14:05:15 day 10 revealed
+14:06:41 day 11 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:06:49 day 11 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Contest":{"region":3,"target":70,"turns":4}},{"Campaign":{"region":3,"house":"Creditor","turns":2}},{"Campaign":{'
+14:06:49 day 11 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Contest": {"region": 3, "target": 70, "turns": 4}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 2}}, {"Campaign": {"r
+    say: Crowbar, day 11, protection gone and I said I'd name it: 4 turns of CONTEST against Commune 70 in Dunmere. Nothing perso -> Said.
+14:10:16 day 11 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:10:16 day 11 revealed
+14:11:42 day 12 WARN: ⚠ You're among the 3 weakest communities in Dunmere (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:11:42 day 12 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:11:42 day 12 WARN: ⚠ Dunmere is barely free (average grip 330, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:11:50 day 12 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Recruit":{"region":3,"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":4}},{"Campaign":{"region":3,"hou'
+14:11:50 day 12 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Recruit": {"region": 3, "turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 4}}, {"Campaign": {"region": 3, "house
+    say: Crowbar: my contest on Commune 70 was void — they have no presence in Dunmere, so no damage done and no harm meant. One  -> Said.
+14:15:17 day 12 revealed
+14:16:42 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −18 in Dunmere (Commune 25). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:16:42 day 13 WARN: ⚠ You're among the 3 weakest communities in Dunmere (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:16:42 day 13 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:16:42 day 13 WARN: ⚠ Dunmere is barely free (average grip 329, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:16:49 day 13 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":3,"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":3}},{"Contest":{"region":3,"targ'
+14:16:49 day 13 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 3, "turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 3}}, {"Contest": {"region": 3, "target
+    say: Crowbar: Commune 25 pushed me for 18 in Dunmere, so they get it back — 2 turns of contest, named in advance as promised. -> Said.
+14:20:16 day 13 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:20:16 day 13 revealed
+14:21:42 day 14 WARN: ⚠ You're among the 3 weakest communities in Dunmere (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:21:42 day 14 WARN: ⚠ Your 131 people eat 43 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:21:42 day 14 WARN: ⚠ Dunmere is barely free (average grip 349, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:21:49 day 14 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Recruit":{"region":3,"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":5}}],"say":"Crowbar: three cont'
+14:21:49 day 14 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Recruit": {"region": 3, "turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 5}}]
+    say: Crowbar: three contests in a row void — the communities pushing me clearly hold no influence inside Dunmere, so hitting  -> Said.
+14:25:17 day 14 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:25:17 day 14 revealed
+14:26:40 day 15 WARN: ⚠ You're among the 3 weakest communities in Dunmere (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:26:40 day 15 WARN: ⚠ Your 155 people eat 51 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:26:47 day 15 reply 1: '{"orders":[{"Produce":{"turns":12}},{"Campaign":{"region":3,"house":"Watch","turns":5}}],"say":"Crowbar: 155 of us eat 51 a day, so 12 turns of food t'
+14:26:47 day 15 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 5}}]
+    say: Crowbar: 155 of us eat 51 a day, so 12 turns of food today — and no more recruiting, I've learned that lesson the expens -> Said.
+14:30:15 day 15 revealed
+14:31:41 day 16 WARN: ⚠ You're among the 3 weakest communities in Dunmere (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:31:41 day 16 WARN: ⚠ Your 155 people eat 51 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:31:47 day 16 reply 1: '{"orders":[{"Produce":{"turns":11}},{"Campaign":{"region":3,"house":"Creditor","turns":3}},{"Campaign":{"region":3,"house":"Watch","turns":3}}],"say":'
+14:31:47 day 16 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 3}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 3}}]
+    say: Crowbar: 11 turns of food, 6 split on Dunmere's two tallest bars (Creditor 560, Watch 355). Dunmere is 7 grip from slipp -> Said.
+14:35:16 day 16 revealed
+14:36:42 day 17 WARN: ⚠ You're among the 3 weakest communities in Dunmere (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:36:42 day 17 WARN: ⚠ Your 155 people eat 51 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:36:42 day 17 WARN: ⚠ Dunmere is barely free (average grip 340, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:36:48 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":173,"turns":9}},{"Produce":{"turns":6}},{"Campaign":{"region":3,"house":"Watch","turns":2}}],"say":"Crow'
+14:36:48 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 173, "turns": 9}}, {"Produce": {"turns": 6}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 2}}]
+    say: Crowbar: a focus issue finally opened in Dunmere — #173 'Train new organisers', 32 a turn for me, 9 turns in today. That -> Said.
+14:40:16 day 17 revealed
+14:41:42 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −18 in Dunmere (Commune 18). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:41:42 day 18 WARN: ⚠ You're among the 3 weakest communities in Dunmere (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:41:42 day 18 WARN: ⚠ Your 155 people eat 51 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:41:48 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":173,"turns":4}},{"Produce":{"turns":8}},{"Campaign":{"region":3,"house":"Ministry","turns":5}}],"say":"C'
+14:41:49 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 173, "turns": 4}}, {"Produce": {"turns": 8}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 5}}]
+    say: Crowbar: #173 closes today — 4 turns finishes the organisers' school and Dunmere gets twenty people who can run a meetin -> Said.
+14:45:17 day 18 revealed
+14:46:43 day 19 WARN: ⚠ You're among the 3 weakest communities in Dunmere (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:46:43 day 19 WARN: ⚠ Your 158 people eat 52 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:46:50 day 19 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Campaign":{"region":3,"house":"Ministry","turns":6}},{"Aid":{"target":96,"supplies":0,"credit":80,"knowledge":60}'
+14:46:50 day 19 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 6}}, {"Aid": {"target": 96, "supplies": 0, "credit": 80, "knowledge": 60}}]
+    say: Crowbar: 9 on food, 6 on Dunmere's Ministry bar. And my first debt paid: 80 credit and 60 knowledge to The Bread Line —  -> Said.
+14:50:18 day 19 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:50:18 day 19 revealed
+14:51:41 day 20 WARN: ⚠ You're among the 3 weakest communities in Dunmere (26 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:51:41 day 20 WARN: ⚠ Your 158 people eat 52 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:51:48 day 20 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Campaign":{"region":3,"house":"Ministry","turns":8}}],"say":"Crowbar: ten on food, eight on Dunmere\'s Ministry b'
+14:51:48 day 20 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 8}}]
+    say: Crowbar: ten on food, eight on Dunmere's Ministry bar (426) — that bar is what keeps my region under the line, and holdi -> Said.
+14:55:17 day 20 revealed
+14:56:40 day 21 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Dunmere (Commune 27). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:56:40 day 21 WARN: ⚠ You're among the 3 weakest communities in Dunmere (28 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+14:56:40 day 21 WARN: ⚠ Your 158 people eat 52 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:56:46 day 21 reply 1: '{"orders":[{"Produce":{"turns":11}},{"Campaign":{"region":3,"house":"Ministry","turns":3}},{"Campaign":{"region":3,"house":"Creditor","turns":3}}],"sa'
+14:56:46 day 21 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 3}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 3}}]
+    say: Crowbar: 11 on food — 158 of us eat 52 a day and I want a larder that outlasts the age — and 6 on Dunmere's Ministry and -> Said.
+15:00:15 day 21 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+15:00:15 day 21 revealed
+15:01:41 day 22 WARN: ⚠ You're among the 3 weakest communities in Dunmere (28 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+15:01:41 day 22 WARN: ⚠ Your 158 people eat 52 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+15:01:48 day 22 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Campaign":{"region":3,"house":"Ministry","turns":4}},{"Campaign":{"region":3,"house":"Creditor","turns":3}}],"sa'
+15:01:48 day 22 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 4}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 3}}]
+    say: Crowbar: Dunmere is at 279 and one held day from mattering — so 4 turns on Ministry (377), 3 on Creditor (485), the two  -> Said.
+15:05:18 day 22 revealed
+15:06:41 AGE OVER
+15:06:41 loop ends after 22 days

@@ -1,0 +1,117 @@
+13:16:54 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":2,"turns":5}},{"TackleIssue":{"region":2,"issue":8,"turns":9}}],"say":"Greenhorn here — first '
+13:16:54 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 2, "turns": 5}}, {"TackleIssue": {"region": 2, "issue": 8, "turns": 9}}]
+    say: Greenhorn here — first day and first game for me, so I'll be plain: I'm new, I'm in Coldwater, and I'm starting by clean -> Said.
+13:20:19 day 1 revealed
+13:21:49 day 2 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"issue":42,"turns":11}}],"say":"Greenhorn: thanks to '
+13:21:49 day 2 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 42, "turns": 11}}]
+    say: Greenhorn: thanks to the neighbours who finished the park with me — that was a good first day. Today I'm on #42, the mes -> Said.
+13:25:25 day 2 revealed
+13:26:57 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":0,"turns":4}},{"TackleIssue":{"region":0,"issue":37,"turns":9}}],"say":"Greenhorn, still new a'
+13:26:57 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 0, "turns": 4}}, {"TackleIssue": {"region": 0, "issue": 37, "turns": 9}}]
+    say: Greenhorn, still new and following the brief: it says Ashford's bus cut (#37) is the issue my trades double, so I'm send -> Said.
+13:30:23 day 3 revealed
+13:31:52 day 4 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":0,"issue":37,"turns":9}},{"ProposePact":{"target":91,"k'
+13:31:52 day 4 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 37, "turns": 9}}, {"ProposePact": {"target": 91, "kin
+    say: Greenhorn: Ola, here's the truce offer you asked for — take it and it's sealed. Same to Bread Line, Bunker, Silver Tongu -> Said.
+13:35:18 day 4 revealed
+13:36:51 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":57,"turns":16}}],"say":"Greenhorn, day five. Bread Line — truce accepted, thank '
+13:36:51 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 57, "turns": 16}}]
+    say: Greenhorn, day five. Bread Line — truce accepted, thank you; Silver Tongue, same to you. I'm putting everything into Ash -> Said.
+13:40:17 day 5 WARN: ⚠ The Bread Line mentioned you at the table — open TALK (7).
+13:40:17 day 5 revealed
+13:41:49 day 6 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":0,"issue":57,"turns":2}},{"TackleIssue":{"region":2,"issue":71,"turns":5}},{"Recruit":{"re'
+13:41:49 day 6 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 0, "issue": 57, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 71, "turns": 5}}, {"Recruit": {"regi
+    say: Greenhorn: two to close today — #57 the night bus in Ashford (160/180) and #71 the message board in Coldwater (338/380), -> Said.
+13:45:15 day 6 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:45:15 day 6 revealed
+13:46:41 day 7 WARN: ⚠ Coldwater is barely free (average grip 329, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+13:46:51 day 7 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":6,"turns":9}},{"TackleIssue":{"region":2,"issue":59,"turns":6}}],"say":"Greenhor'
+13:46:51 day 7 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 6, "turns": 9}}, {"TackleIssue": {"region": 2, "issue": 59, "turns": 6}}]
+    say: Greenhorn: Coldwater is freed but only just (329, line is 350), so I'm staying home to keep it free — 9 turns should clo -> Said.
+13:50:18 day 7 WARN: ⚠ The Wedge mentioned you at the table — open TALK (7).
+13:50:18 day 7 revealed
+13:51:41 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:51:47 day 8 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":2,"turns":4}},{"TackleIssue":{"region":2,"issue":108,"turns":9}}],"say":"Greenhorn: that warni'
+13:51:47 day 8 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 2, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 108, "turns": 9}}]
+    say: Greenhorn: that warning about day 11 is the first thing I've really understood — I need a region that's mine. So I'm rec -> Said.
+13:55:24 day 8 WARN: ⚠ The Bread Line mentioned you at the table — open TALK (7).
+13:55:24 day 8 revealed
+13:56:40 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:56:40 day 9 WARN: ⚠ Your 81 people eat 27 supplies a day — about 7 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+13:56:46 day 9 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":2,"issue":108,"turns":12}}],"say":"Bread Line is my keeper — the table can witness it, sin'
+13:56:47 day 9 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 2, "issue": 108, "turns": 12}}]
+    say: Bread Line is my keeper — the table can witness it, since I still can't find the Diplomacy tab. Per the food warning I'v -> Said.
+14:00:23 day 9 revealed
+14:01:40 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+14:01:40 day 10 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:01:47 day 10 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Recruit":{"region":2,"turns":4}},{"TackleIssue":{"region":0,"issue":96,"turns":5}}],"say":"Greenhorn: my focus i'
+14:01:47 day 10 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Recruit": {"region": 2, "turns": 4}}, {"TackleIssue": {"region": 0, "issue": 96, "turns": 5}}]
+    say: Greenhorn: my focus issue got finished by the pack yesterday, so today is food first (larder at 4 days, 10 turns), 4 tur -> Said.
+14:05:24 day 10 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:05:24 day 10 revealed
+14:06:40 day 11 WARN: ⚠ Your 104 people eat 34 supplies a day — about 7 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:06:47 day 11 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":0,"issue":131,"turns":12}}],"say":"Greenhorn, day eleven, no protection any more. The brie'
+14:06:47 day 11 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 0, "issue": 131, "turns": 12}}]
+    say: Greenhorn, day eleven, no protection any more. The brief points me at #131 'Phones that don't report home' in Ashford —  -> Said.
+14:10:24 day 11 revealed
+14:11:41 day 12 WARN: ⚠ Your 104 people eat 34 supplies a day — about 7 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:11:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":0,"issue":131,"turns":12}}],"say":"Greenhorn, day twelve. Same plan as yesterday, honestly'
+14:11:47 day 12 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 0, "issue": 131, "turns": 12}}]
+    say: Greenhorn, day twelve. Same plan as yesterday, honestly: 7 turns into food so 104 of us keep eating, 12 into #131, which -> Said.
+14:15:25 day 12 revealed
+14:16:42 day 13 WARN: ⚠ Your 113 people eat 37 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:16:48 day 13 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":2,"issue":117,"turns":12}}],"say":"Greenhorn, day thirteen. Wedge getting shattered is a w'
+14:16:49 day 13 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 2, "issue": 117, "turns": 12}}]
+    say: Greenhorn, day thirteen. Wedge getting shattered is a warning I'll take: 12 turns of my own into Coldwater's #117 pact ( -> Said.
+14:20:16 day 13 revealed
+14:21:42 day 14 WARN: ⚠ Your 114 people eat 38 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:21:49 day 14 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":0,"issue":152,"turns":11}}],"say":"Greenhorn, day fourteen. Ashford is 71 from the line, s'
+14:21:49 day 14 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 0, "issue": 152, "turns": 11}}]
+    say: Greenhorn, day fourteen. Ashford is 71 from the line, so I'm starting #152 'The undergrowth net' there — Weavers, my foc -> Said.
+14:25:17 day 14 revealed
+14:26:40 day 15 WARN: ⚠ Your 114 people eat 38 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:26:46 day 15 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":0,"house":"Watch","turns":11}}],"say":"Greenhorn, day fifteen. Bread Line said stop recruitin'
+14:26:47 day 15 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 0, "house": "Watch", "turns": 11}}]
+    say: Greenhorn, day fifteen. Bread Line said stop recruiting for a week, so no recruiting. Ashford needs 64 off its average a -> Said.
+14:30:15 day 15 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:30:15 day 15 revealed
+14:31:41 day 16 WARN: ⚠ Your 114 people eat 38 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:31:41 day 16 WARN: ⚠ Ashford is barely free (average grip 329, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:31:47 day 16 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":0,"issue":152,"turns":13}}],"say":"Greenhorn: Quiet Ferns, Bread Line — 60 and 15 supplies'
+14:31:48 day 16 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 0, "issue": 152, "turns": 13}}]
+    say: Greenhorn: Quiet Ferns, Bread Line — 60 and 15 supplies arrived, thank you, my larder is at eight days now. So the brief -> Said.
+14:35:16 day 16 revealed
+14:36:42 day 17 WARN: ⚠ Your 114 people eat 38 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:36:49 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":152,"turns":19}}],"say":"Greenhorn, day seventeen: all 19 turns into #152, because that\'s 444 left and 1'
+14:36:50 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 152, "turns": 19}}]
+    say: Greenhorn, day seventeen: all 19 turns into #152, because that's 444 left and 19 turns at 24 is the only way it closes t -> Said.
+14:40:18 day 17 revealed
+14:41:41 day 18 WARN: ⚠ Your 128 people eat 42 supplies a day — about 9 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:41:48 day 18 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":0,"issue":179,"turns":11}}],"say":"Greenhorn: Quiet Ferns, 75 supplies arrived and my lard'
+14:41:48 day 18 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 0, "issue": 179, "turns": 11}}]
+    say: Greenhorn: Quiet Ferns, 75 supplies arrived and my larder's back to six days — I owe you one. Top of the table now, whic -> Said.
+14:45:16 day 18 revealed
+14:46:42 day 19 WARN: ⚠ Your 128 people eat 42 supplies a day — about 9 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:46:50 day 19 reply 1: '{"orders":[{"Produce":{"turns":6}},{"LieLow":{"turns":5}},{"TackleIssue":{"region":0,"issue":179,"turns":8}}],"say":"Greenhorn: someone informed on me'
+14:46:50 day 19 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"LieLow": {"turns": 5}}, {"TackleIssue": {"region": 0, "issue": 179, "turns": 8}}]
+    say: Greenhorn: someone informed on me and my exposure is 317 — around a one-in-three chance each house raids me today, so th -> Said.
+14:50:19 day 19 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:50:19 day 19 revealed
+14:51:42 day 20 WARN: ⚠ Your 128 people eat 42 supplies a day — about 9 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:51:48 day 20 reply 1: '{"orders":[{"Produce":{"turns":6}},{"LieLow":{"turns":2}},{"TackleIssue":{"region":0,"issue":179,"turns":11}}],"say":"Greenhorn: 263 off the charter a'
+14:51:48 day 20 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"LieLow": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 179, "turns": 11}}]
+    say: Greenhorn: 263 off the charter and 11 turns at 26 is the whole thing, so #179 should be signed tonight — tier-5, and Ash -> Said.
+14:55:17 day 20 revealed
+14:56:40 day 21 WARN: ⚠ Your 134 people eat 44 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:56:47 day 21 reply 1: '{"orders":[{"Produce":{"turns":8}},{"LieLow":{"turns":5}},{"Campaign":{"region":0,"house":"Creditor","turns":6}}],"say":"Greenhorn: the Ministry took '
+14:56:47 day 21 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"LieLow": {"turns": 5}}, {"Campaign": {"region": 0, "house": "Creditor", "turns": 6}}]
+    say: Greenhorn: the Ministry took 47 supplies off me yesterday, so 5 turns lying low and 8 on food. Then 6 turns on Ashford's -> Said.
+15:00:15 day 21 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+15:00:15 day 21 revealed
+15:01:41 day 22 WARN: ⚠ Your 134 people eat 44 supplies a day — about 8 of your 19 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+15:01:48 day 22 reply 1: '{"orders":[{"LieLow":{"turns":8}},{"Produce":{"turns":11}}],"say":"Greenhorn: I got informed on again, exposure 358, and two houses raided me yesterda'
+15:01:48 day 22 SEALED attempt 1: [{"LieLow": {"turns": 8}}, {"Produce": {"turns": 11}}]
+    say: Greenhorn: I got informed on again, exposure 358, and two houses raided me yesterday — credit gone, a leader bought off. -> Said.
+15:05:18 day 22 revealed
+15:06:41 AGE OVER
+15:06:41 loop ends after 22 days

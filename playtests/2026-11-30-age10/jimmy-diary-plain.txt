@@ -1,0 +1,118 @@
+13:16:40 day 1 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":2}},{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":3,"turns":12}}],"say":"Plain Dealing here — w'
+13:16:40 day 1 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 2}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 3, "turns": 12}}]
+    say: Plain Dealing here — working Brinemouth only. Putting the day into #3 'The rent pot': 36/60 by nightfall, done tomorrow. -> Said.
+13:20:16 day 1 revealed
+13:21:49 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":39,"turns":17}},{"ProposePact":{"target":99,"kind":"Truce","bond":5,"days":20}}],"say":"Plain Dealing, s'
+13:21:49 day 2 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+13:21:52 day 2 reply 2: '{"orders":[{"TackleIssue":{"region":1,"issue":39,"turns":17}}],"say":"Plain Dealing, still Brinemouth only. All 17 turns into #39 \'Stop the bus cut\' —'
+13:21:53 day 2 SEALED attempt 2: [{"TackleIssue": {"region": 1, "issue": 39, "turns": 17}}]
+    say: Plain Dealing, still Brinemouth only. All 17 turns into #39 'Stop the bus cut' — my focus, so it's 102/180 by nightfall; -> Said.
+13:25:18 day 2 revealed
+13:26:46 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":39,"turns":13}},{"Produce":{"turns":4}}],"say":"Plain Dealing, Brinemouth again. 13 turns finishes #39 \''
+13:26:46 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 39, "turns": 13}}, {"Produce": {"turns": 4}}]
+    say: Plain Dealing, Brinemouth again. 13 turns finishes #39 'Stop the bus cut' (102/180 → 180) — that's a tier-2 issue closed -> Said.
+13:30:22 day 3 revealed
+13:31:50 day 4 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":15}},{"Produce":{"turns":2}}],"say":"Plain Dealing, day four, Brinemouth. No focus issue'
+13:31:50 day 4 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: Plain Dealing, day four, Brinemouth. No focus issue open here, so I go at the house my focus counters: 15 turns on the M -> Said.
+13:35:16 day 4 revealed
+13:36:49 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":82,"turns":15}},{"Produce":{"turns":2}}],"say":"Plain Dealing, Brinemouth, staying put. New focus issue '
+13:36:50 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 82, "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: Plain Dealing, Brinemouth, staying put. New focus issue here: #82 'Get the streetlights back' — 15 turns ×6 (Organisers  -> Said.
+13:40:16 day 5 revealed
+13:41:52 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":82,"turns":15}},{"Produce":{"turns":2}}],"say":"Plain Dealing, day six, still Brinemouth and still #82. '
+13:41:52 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 82, "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: Plain Dealing, day six, still Brinemouth and still #82. 15 turns ×6 = 192/380 tonight; I'm grinding it to 380 by day eig -> Said.
+13:45:19 day 6 revealed
+13:46:51 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":82,"turns":17}}],"say":"Plain Dealing, day seven, Brinemouth. All 17 turns on #82 again — 282/380 tonigh'
+13:46:51 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 82, "turns": 17}}]
+    say: Plain Dealing, day seven, Brinemouth. All 17 turns on #82 again — 282/380 tonight, and 17 more tomorrow closes it for go -> Said.
+13:50:18 day 7 revealed
+13:51:41 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:51:46 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":82,"turns":17}}],"say":"Plain Dealing, day eight: all 17 turns on #82 and the streetlights come back on '
+13:51:46 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 82, "turns": 17}}]
+    say: Plain Dealing, day eight: all 17 turns on #82 and the streetlights come back on in Brinemouth — 384/380, closed. That's  -> Said.
+13:55:23 day 8 revealed
+13:56:40 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:56:48 day 9 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Recruit":{"region":1,"turns":4}},{"Campaign":{"region":1,"house":"Ministry","turns":3}}],"say":"Plain Dealing, d'
+13:56:49 day 9 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Recruit": {"region": 1, "turns": 4}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 3}}]
+    say: Plain Dealing, day nine, Brinemouth only. Larder was down to 34 and I've got 31 mouths, so today is mostly food: 10 turn -> Said.
+14:00:15 day 9 revealed
+14:01:41 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+14:01:49 day 10 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":13}},{"Produce":{"turns":4}}],"say":"Plain Dealing, day ten. Brinemouth is only 43 grip '
+14:01:49 day 10 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 13}}, {"Produce": {"turns": 4}}]
+    say: Plain Dealing, day ten. Brinemouth is only 43 grip from freedom — nearest thing to a win I can reach. So 13 turns on the -> Said.
+14:05:16 day 10 revealed
+14:06:42 day 11 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:06:50 day 11 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Campaign":{"region":1,"house":"Ministry","turns":5}},{"Recruit":{"region":1,"turns":3}}],"say":"Plain Dealing, da'
+14:06:50 day 11 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 5}}, {"Recruit": {"region": 1, "turns": 3}}]
+    say: Plain Dealing, day eleven. Brinemouth is FREED — avg grip 306, under the line. Now the work is holding it: bars creep ba -> Said.
+14:10:17 day 11 revealed
+14:11:42 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −32 in Brinemouth (Commune 18). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:11:42 day 12 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:11:51 day 12 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":1,"issue":132,"turns":5}}],"say":"Plain Dealing, day tw'
+14:11:51 day 12 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 132, "turns": 5}}]
+    say: Plain Dealing, day twelve. Brinemouth held at avg 268 — but I got pushed for 32 influence yesterday and I'm still one of -> Said.
+14:15:18 day 12 revealed
+14:16:41 day 13 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:16:48 day 13 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":1,"turns":4}},{"Campaign":{"region":1,"house":"Ministry","turns":5}}],"say":"Plain Dealing, da'
+14:16:48 day 13 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 1, "turns": 4}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 5}}]
+    say: Plain Dealing, day thirteen. Brinemouth is holding (avg 295) and I want it to keep holding: 5 turns on the Ministry bar  -> Said.
+14:20:16 day 13 revealed
+14:21:41 day 14 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Brinemouth (Commune 13). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:21:41 day 14 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:21:41 day 14 WARN: ⚠ Your 99 people eat 33 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:21:41 day 14 WARN: ⚠ Brinemouth is barely free (average grip 330, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+14:21:48 day 14 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Campaign":{"region":1,"house":"Ministry","turns":6}},{"TackleIssue":{"region":1,"issue":132,"turns":2}}],"say":"P'
+14:21:49 day 14 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 1, "issue": 132, "turns": 2}}]
+    say: Plain Dealing, day fourteen. I over-recruited — 99 mouths eat 33 a day and that was my own mistake, so no more recruitin -> Said.
+14:25:17 day 14 revealed
+14:26:42 day 15 WARN: ⚠ Yesterday you were pushed back 1 time(s): −2 in Brinemouth (Commune 61). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:26:42 day 15 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:26:42 day 15 WARN: ⚠ Your 99 people eat 33 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:26:49 day 15 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":8}},{"Produce":{"turns":7}},{"TackleIssue":{"region":1,"issue":132,"turns":2}}],"say":"P'
+14:26:49 day 15 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 8}}, {"Produce": {"turns": 7}}, {"TackleIssue": {"region": 1, "issue": 132, "turns": 2}}]
+    say: Plain Dealing, day fifteen. Brinemouth slipped back over the line — avg 353, needs 4 — so 8 turns on the Ministry bar (1 -> Said.
+14:30:17 day 15 revealed
+14:31:42 day 16 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:31:42 day 16 WARN: ⚠ Your 99 people eat 33 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:31:52 day 16 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":132,"turns":15}},{"Produce":{"turns":2}}],"say":"Plain Dealing, day sixteen. Brinemouth is safely freed '
+14:31:52 day 16 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 132, "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: Plain Dealing, day sixteen. Brinemouth is safely freed (avg 283, compliance down to 2) so the port needs no more campaig -> Said.
+14:35:20 day 16 revealed
+14:36:40 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −18 in Brinemouth (Commune 83). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:36:40 day 17 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:36:40 day 17 WARN: ⚠ Your 99 people eat 33 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+14:36:46 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":132,"turns":17}}],"say":"Plain Dealing, day seventeen. #132 sits at 697/1020 and 17 turns at 20 a turn f'
+14:36:46 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 132, "turns": 17}}]
+    say: Plain Dealing, day seventeen. #132 sits at 697/1020 and 17 turns at 20 a turn finishes it — the district charter gets si -> Said.
+14:40:24 day 17 revealed
+14:41:42 day 18 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:41:49 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":180,"turns":17}}],"say":"Plain Dealing, day eighteen. New charter opened in Brinemouth — #180, same job,'
+14:41:50 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 180, "turns": 17}}]
+    say: Plain Dealing, day eighteen. New charter opened in Brinemouth — #180, same job, and I'm starting it with all 17 turns, 2 -> Said.
+14:45:18 day 18 revealed
+14:46:41 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Brinemouth (Commune 86). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:46:41 day 19 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:46:52 day 19 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":14}},{"Produce":{"turns":3}}],"say":"Plain Dealing, day nineteen. We\'re at 9 of 9 region'
+14:46:53 day 19 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 3}}]
+    say: Plain Dealing, day nineteen. We're at 9 of 9 regions — the game now is HOLDING them, and Brinemouth's bars crept 20 each -> Said.
+14:50:21 day 19 revealed
+14:51:41 day 20 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (28 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:51:49 day 20 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":180,"turns":10}},{"Produce":{"turns":7}}],"say":"Plain Dealing, day twenty. #180 the district charter is'
+14:51:50 day 20 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 180, "turns": 10}}, {"Produce": {"turns": 7}}]
+    say: Plain Dealing, day twenty. #180 the district charter is at 812/1020 — 10 turns at 22 finishes it, so the charter gets si -> Said.
+14:55:18 day 20 revealed
+14:56:41 day 21 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+14:56:41 day 21 WARN: ⚠ Your 114 people eat 38 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+14:56:48 day 21 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":13}},{"Produce":{"turns":4}}],"say":"Plain Dealing, day twenty-one. Accord 11 of 12, 3 o'
+14:56:48 day 21 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 13}}, {"Produce": {"turns": 4}}]
+    say: Plain Dealing, day twenty-one. Accord 11 of 12, 3 of 5 held days — Brinemouth has to stay under 350 for two more nights, -> Said.
+15:00:17 day 21 revealed
+15:01:43 day 22 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+15:01:51 day 22 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":1,"house":"Patronage","turns":5}},{"LieLow":{"turns":4}}],"say":"Plain Dealing, day twenty-tw'
+15:01:51 day 22 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 1, "house": "Patronage", "turns": 5}}, {"LieLow": {"turns": 4}}]
+    say: Plain Dealing, day twenty-two. One more night and Brinemouth's hold is banked — avg 273, that's safe. Two raids yesterda -> Said.
+15:05:20 day 22 revealed
+15:06:40 AGE OVER
+15:06:40 loop ends after 22 days

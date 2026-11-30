@@ -1,0 +1,128 @@
+13:16:35 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":11,"house":"Creditor","turns":12}}],"say":"The Wedge hits the Creditor house in Lowmarket tod'
+13:16:36 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 12}}]
+    say: The Wedge hits the Creditor house in Lowmarket today — 12 turns of campaign on the bazaar quarter. 4 turns into food so  -> Said.
+13:20:21 day 1 revealed
+13:21:46 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":13}},{"ProposePact":{"target":91,"kind":"Truce","bond":5,"days"'
+13:21:46 day 2 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 17 turns but you have 16. Fix the orders and run `tf orders` again.
+13:21:51 day 2 reply 2: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":13}}],"say":"Day two: The Wedge is on the Creditor house in Low'
+13:21:51 day 2 SEALED attempt 2: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 13}}]
+    say: Day two: The Wedge is on the Creditor house in Lowmarket again — 13 turns of campaign, 3 on food. Creditor grip 684→614, -> Said.
+13:25:17 day 2 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:25:17 day 2 revealed
+13:26:48 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":13}}],"say":"Day three, same target: 13 turns of campaign on th'
+13:26:48 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 13}}]
+    say: Day three, same target: 13 turns of campaign on the Creditor house in Lowmarket, 3 turns into food. Creditor grip is 684 -> Said.
+13:30:24 day 3 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:30:24 day 3 revealed
+13:31:44 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":12}},{"ProposePact":{"target":91,"kind":"Truce","bond":5,"days"'
+13:31:45 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 12}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 5, "days": 1
+    say: Day four, same target: 12 turns of campaign on the Creditor house in Lowmarket plus 3 on food — Creditor grip 684→614→55 -> Said.
+13:35:21 day 4 revealed
+13:36:45 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":13}}],"say":"Day five, Lowmarket again: 13 turns of campaign on'
+13:36:46 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 13}}]
+    say: Day five, Lowmarket again: 13 turns of campaign on the Creditor house, 3 into food. Creditor grip 684→614→553→478→407, r -> Said.
+13:40:22 day 5 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+13:40:22 day 5 revealed
+13:41:48 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":11,"house":"Creditor","turns":14}}],"say":"Day six, Lowmarket, all in: 14 turns of campaign o'
+13:41:48 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 14}}]
+    say: Day six, Lowmarket, all in: 14 turns of campaign on the Creditor house (Patronage is already 0, Creditor at 319), 2 turn -> Said.
+13:45:24 day 6 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+13:45:24 day 6 revealed
+13:46:41 day 7 WARN: ⚠ Lowmarket is barely free (average grip 344, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+13:46:46 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":11,"house":"Creditor","turns":14}}],"say":"Day seven: Lowmarket is FREED — first region under'
+13:46:46 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 14}}]
+    say: Day seven: Lowmarket is FREED — first region under the line. Now we hold it: 14 turns of campaign on the Creditor house  -> Said.
+13:50:23 day 7 revealed
+13:51:42 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:51:42 day 8 WARN: ⚠ Lowmarket is barely free (average grip 333, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+13:51:49 day 8 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":11,"house":"Creditor","turns":14}}],"say":"Day eight: holding Lowmarket. 14 turns of campaign'
+13:51:49 day 8 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 14}}]
+    say: Day eight: holding Lowmarket. 14 turns of campaign on the Creditor house (Creditor 190, Patronage 0), 2 on food so the l -> Said.
+13:55:15 day 8 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+13:55:15 day 8 revealed
+13:56:41 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+13:56:41 day 9 WARN: ⚠ Exposure 530 — the Concord raids the visible. LIE LOW (L) for a day or two.
+13:56:47 day 9 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":11,"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":11}}],"say":"Day nine: stil'
+13:56:47 day 9 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 11, "turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 11}}]
+    say: Day nine: still Lowmarket, still the Creditor house — 11 turns of campaign (Creditor 85, Patronage 0), 3 turns recruitin -> Said.
+14:00:23 day 9 WARN: ⚠ Greenhorn mentioned you at the table — open TALK (7).
+14:00:23 day 9 revealed
+14:01:40 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+14:01:40 day 10 WARN: ⚠ Exposure 590 — the Concord raids the visible. LIE LOW (L) for a day or two.
+14:01:46 day 10 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":11,"turns":2}},{"Campaign":{"region":11,"house":"Creditor","turns":9}}],"say":"Day ten: Lowmar'
+14:01:46 day 10 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 11, "turns": 2}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 9}}]
+    say: Day ten: Lowmarket again. 9 turns of campaign on the Creditor house (Creditor 44, Patronage 0), 2 turns recruiting in th -> Said.
+14:05:23 day 10 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:05:23 day 10 revealed
+14:06:40 day 11 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+14:06:40 day 11 WARN: ⚠ Exposure 630 — the Concord raids the visible. LIE LOW (L) for a day or two.
+14:06:40 day 11 WARN: ⚠ Exposure is high — the Concord is likely to raid you. Lie low.
+14:06:48 day 11 reply 1: '{"orders":[{"Produce":{"turns":5}},{"LieLow":{"turns":3}},{"Recruit":{"region":11,"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":5}}]'
+14:06:49 day 11 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"LieLow": {"turns": 3}}, {"Recruit": {"region": 11, "turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}}]
+    say: Day eleven: Lowmarket, Creditor house, but a smaller push — 5 campaign turns (Creditor and Patronage already at 0, so ev -> Said.
+14:10:15 day 11 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:10:15 day 11 revealed
+14:11:41 day 12 WARN: ⚠ Yesterday you were pushed back 2 time(s): −56 in Lowmarket (Commune 30), −28 in Lowmarket (Commune 61). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you'r
+14:11:41 day 12 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+14:11:41 day 12 WARN: ⚠ Exposure 609 — the Concord raids the visible. LIE LOW (L) for a day or two.
+14:11:41 day 12 WARN: ⚠ Exposure is high — the Concord is likely to raid you. Lie low.
+14:11:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":7}},{"Campaign":{"region":11,"house":"Creditor","turns":5}}],"say":"Day twelve, Low'
+14:11:48 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 11, "turns": 7}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}}]
+    say: Day twelve, Lowmarket, and we got shoved twice yesterday — Commune 30 and Commune 61 took 84 influence off us. So: 7 tur -> Said.
+14:15:15 day 12 revealed
+14:16:40 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −61 in Lowmarket (Commune 37). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+14:16:40 day 13 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:16:49 day 13 reply 1: '{"orders":[],"say":"The Wedge is shattered — Commune 37 took the last of our influence in Lowmarket and our people have scattered. No turns left to sp'
+14:16:54 day 13 reply 2: '{"orders":[{"Aid":{"target":96,"supplies":30,"credit":50,"knowledge":20}},{"Aid":{"target":98,"supplies":21,"credit":50,"knowledge":16}},{"Aid":{"targ'
+14:16:55 day 13 refused attempt 2: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:16:55 day 13 shattered: not sealing, talking only
+14:20:22 day 13 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:20:22 day 13 revealed
+14:21:42 day 14 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:21:49 day 14 reply 1: '{"orders":[{"Aid":{"target":96,"supplies":40,"credit":100,"knowledge":51}}],"say":"Still shattered, still no turns, so the estate goes where it feeds '
+14:21:50 day 14 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:21:50 day 14 shattered: not sealing, talking only
+14:25:17 day 14 WARN: ⚠ Plain Dealing mentioned you at the table — open TALK (7).
+14:25:17 day 14 revealed
+14:26:43 day 15 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:26:48 day 15 reply 1: '{"orders":[{"Aid":{"target":96,"supplies":71,"credit":143,"knowledge":51}}],"say":"Everything we still own goes to Bread Line: 71 supplies, 143 credit'
+14:26:48 day 15 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:26:48 day 15 shattered: not sealing, talking only
+14:30:15 day 15 revealed
+14:31:41 day 16 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:31:48 day 16 reply 1: '{"orders":[{"Aid":{"target":98,"supplies":71,"credit":143,"knowledge":51}}],"say":"Greenhorn gets our whole estate — 71 food, 143 credit, 51 knowledge'
+14:31:48 day 16 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:31:48 day 16 shattered: not sealing, talking only
+14:35:16 day 16 revealed
+14:36:42 day 17 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:36:48 day 17 reply 1: '{"orders":[{"Aid":{"target":99,"supplies":71,"credit":143,"knowledge":51}}],"say":"Our last estate goes to Crowbar (99): 71 food, 143 credit, 51 knowl'
+14:36:48 day 17 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:36:48 day 17 shattered: not sealing, talking only
+14:40:16 day 17 revealed
+14:41:41 day 18 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:41:47 day 18 reply 1: '{"orders":[{"Aid":{"target":98,"supplies":71,"credit":143,"knowledge":51}}],"say":"Greenhorn (98), take all of it: 71 food, 143 credit, 51 knowledge —'
+14:41:47 day 18 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:41:47 day 18 shattered: not sealing, talking only
+14:45:15 day 18 revealed
+14:46:41 day 19 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:46:48 day 19 reply 1: '{"orders":[{"Aid":{"target":96,"supplies":71,"credit":143,"knowledge":51}}],"say":"Bread Line, all of it: 71 food, 143 credit, 51 knowledge — you\'re t'
+14:46:48 day 19 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:46:48 day 19 shattered: not sealing, talking only
+14:50:16 day 19 revealed
+14:51:42 day 20 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:51:48 day 20 reply 1: '{"orders":[{"Aid":{"target":97,"supplies":71,"credit":143,"knowledge":51}}],"say":"Plain Dealing, all of it: 71 food, 143 credit, 51 knowledge — you\'r'
+14:51:48 day 20 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:51:48 day 20 shattered: not sealing, talking only
+14:55:17 day 20 revealed
+14:56:43 day 21 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+14:56:48 day 21 reply 1: '{"orders":[{"Aid":{"target":91,"supplies":71,"credit":143,"knowledge":51}}],"say":"Ola of Quiet Ferns, all of ours to you: 71 food, 143 credit, 51 kno'
+14:56:48 day 21 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+14:56:48 day 21 shattered: not sealing, talking only
+15:00:17 day 21 revealed
+15:01:43 day 22 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+15:01:48 day 22 reply 1: '{"orders":[{"Aid":{"target":92,"supplies":71,"credit":143,"knowledge":51}}],"say":"Long Roads, all of it: 71 food, 143 credit, 51 knowledge — 100 mout'
+15:01:49 day 22 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+15:01:49 day 22 shattered: not sealing, talking only
+15:05:18 day 22 revealed
+15:06:41 AGE OVER
+15:06:41 loop ends after 22 days
