@@ -34,17 +34,23 @@ pub fn relayed_round_at(unix_secs: u64) -> u64 {
     r.div_ceil(RELAY_STEP) * RELAY_STEP
 }
 
-/// The value inside a module answer: the raw value, or {"value": …}, possibly a JSON string.
+/// The value inside a module answer: the raw value, or wrapped as {"value": …} or {"result": …}
+/// (possibly as JSON strings, possibly nested) — Basecamp versions differ.
 fn value(v: &serde_json::Value) -> serde_json::Value {
-    let v = match v {
-        serde_json::Value::String(s) => serde_json::from_str(s).unwrap_or(v.clone()),
-        other => other.clone(),
-    };
-    match v.get("value") {
-        Some(serde_json::Value::String(s)) => serde_json::from_str(s).unwrap_or(serde_json::Value::String(s.clone())),
-        Some(inner) => inner.clone(),
-        None => v,
+    let mut v = v.clone();
+    for _ in 0..4 {
+        if let serde_json::Value::String(s) = &v {
+            match serde_json::from_str(s) {
+                Ok(parsed) => v = parsed,
+                Err(_) => return v,
+            }
+        }
+        match v.get("value").or_else(|| v.get("result")) {
+            Some(inner) if v.get("ciphertext").is_none() && v.get("plaintext").is_none() && v.get("ok").is_none() => v = inner.clone(),
+            _ => return v,
+        }
     }
+    v
 }
 
 fn run(rx: mpsc::Receiver<Req>) {
@@ -60,6 +66,9 @@ fn run(rx: mpsc::Receiver<Req>) {
                         let v = value(&serde_json::json!(x));
                         v["ciphertext"].as_str().map(String::from).ok_or_else(|| format!("drand_core seal: {v}"))
                     });
+                if let Err(e) = &r {
+                    eprintln!("undergrowth: timelock seal failed: {e}");
+                }
                 let _ = reply.send(r);
             }
             Req::Open(ct, reply) => {
@@ -115,5 +124,21 @@ mod tests {
         assert_eq!(super::relayed_round_at(t), 34_350_021);
         assert_eq!(super::relayed_round_at(t + 1), 34_350_024);
         assert_eq!(super::relayed_round_at(t) % 3, 0);
+    }
+}
+
+#[cfg(test)]
+mod unwrap_tests {
+    #[test]
+    fn answers_unwrap_in_every_shape() {
+        let inner = r#"{"ciphertext":"X","ok":true}"#;
+        for raw in [
+            serde_json::json!(inner),
+            serde_json::json!({"result": inner}),
+            serde_json::json!({"value": inner}),
+            serde_json::json!(serde_json::json!({"result": inner}).to_string()),
+        ] {
+            assert_eq!(super::value(&raw)["ciphertext"], "X", "{raw}");
+        }
     }
 }
