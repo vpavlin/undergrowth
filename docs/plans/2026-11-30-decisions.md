@@ -5,7 +5,9 @@ went from 2/11 survivors (age 4) to 8/10 and won the Accord twice (ages 6, 7). W
 a design decision.
 
 ## 1. A defence order against pushes (Contest)
-Asked for in every report since age 4. Today the only answer to a push is to RECRUIT afterwards.
+Asked for in every report since age 4. Age 8 measured the warnings: Claude players act on them
+(recruit, lie low, move), deepseek players only trim — none can *hold* a region, so the warning
+has nothing to point at (`playtests/2026-11-29-age8/SUMMARY.md`). Today the only answer to a push is to RECRUIT afterwards.
 Options:
 - **Hold ground** (×turns, one region): pushes against you there today are weaker (e.g. defence
   + 2 per turn). Cheap, reactive, uses turns that would otherwise grow you. *Recommended to

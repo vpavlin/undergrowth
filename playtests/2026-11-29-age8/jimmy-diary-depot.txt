@@ -1,0 +1,130 @@
+22:25:56 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":3}},{"TackleIssue":{"region":2,"issue":6,"turns":9,"knowledge":6}}],"say":"Overgrown'
+22:25:56 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 3}}, {"TackleIssue": {"region": 2, "issue": 6, "turns": 9, "knowledge": 6}}]
+    say: Overgrown Depot here. Growers and wardens; we count in days of food and we keep what we hold. Coldwater is ours — issue  -> Said.
+22:28:22 day 1 revealed
+22:29:54 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":40,"turns":13,"knowledge":11}}],"say":"Overgrown Depot. Saltroad, good: you take'
+22:29:55 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 40, "turns": 13, "knowledge": 11}}]
+    say: Overgrown Depot. Saltroad, good: you take 'Know your rights' (#39) in Coldwater, I take the rail yard plots (#40) — no o -> Said.
+22:33:20 day 2 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:33:20 day 2 revealed
+22:34:40 day 3 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:34:50 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":40,"turns":16}}],"say":"Overgrown Depot. The rail yard beds (#40) close today: Coldwater gets plots that'
+22:34:50 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 40, "turns": 16}}]
+    say: Overgrown Depot. The rail yard beds (#40) close today: Coldwater gets plots that answer to nobody's rent. Saltroad on Kn -> Said.
+22:38:16 day 3 revealed
+22:39:38 day 4 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:40:05 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Ministry","turns":13}}],"say":"Overgrown Depot. Coldwater\'s Creditor and Watch are'
+22:40:05 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 13}}]
+    say: Overgrown Depot. Coldwater's Creditor and Watch are already under 350 — what holds this region is the Ministry at 638 an -> Said.
+22:43:21 day 4 revealed
+22:44:37 day 5 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:44:49 day 5 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":39,"turns":6}},{"Campaign":{"region":2,"house":"Ministry","turns":8}}],"say":"Ov'
+22:44:49 day 5 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 39, "turns": 6}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 8}}]
+    say: Overgrown Depot. Coldwater's block is one number: Patronage grip 702. Creditor and Watch are down to 228 and 214; the Mi -> Said.
+22:48:15 day 5 revealed
+22:49:37 day 6 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:49:37 day 6 WARN: ⚠ Coldwater is barely free (average grip 342, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+22:49:49 day 6 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":12}}],"say":"Overgrown Depot. Coldwater is free at 342 and I mea'
+22:49:50 day 6 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 12}}]
+    say: Overgrown Depot. Coldwater is free at 342 and I mean to keep it free: the average is what counts, so the Ministry at 504 -> Said.
+22:53:16 day 6 revealed
+22:54:38 day 7 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:54:50 day 7 reply 1: '{"orders":[{"Produce":{"turns":1}},{"BuildCommons":{"region":2,"kind":"Mesh"}},{"Campaign":{"region":2,"house":"Ministry","turns":12}}],"say":"Overgro'
+22:54:50 day 7 SEALED attempt 1: [{"Produce": {"turns": 1}}, {"BuildCommons": {"region": 2, "kind": "Mesh"}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 12}}]
+    say: Overgrown Depot. Coldwater stays free at 285. Today I pledge our region's Mesh — the second pledge — so Coldwater's expo -> Said.
+22:58:16 day 7 revealed
+22:59:39 day 8 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:59:39 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+22:59:51 day 8 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":2,"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":10}}],"say":"Overgrown Depot.'
+22:59:51 day 8 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 2, "turns": 4}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}]
+    say: Overgrown Depot. The Coldwater Mesh is running — 940 health, ours, built with Commune 65 — so exposure falls here and th -> Said.
+23:03:18 day 8 revealed
+23:04:38 day 9 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:04:38 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:04:49 day 9 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":2,"house":"Ministry","turns":10}}],"say":"Overgrown Depot. Plain arithmetic first: 38 of us e'
+23:04:50 day 9 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}]
+    say: Overgrown Depot. Plain arithmetic first: 38 of us eat twelve a day, so six turns go to food and we hold nine days in the -> Said.
+23:08:16 day 9 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:08:16 day 9 revealed
+23:09:39 day 10 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:09:39 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:09:53 day 10 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Aid":{"target":95,"turns":1,"supplies":30}},{"Campaign":{"region":2,"house":"Ministry","turns":10}}],"say":"Overg'
+23:09:53 day 10 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Aid": {"target": 95, "turns": 1, "supplies": 30}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}]
+    say: Overgrown Depot. Thirty supplies are on the road to Tram Shed this morning — weighed, not promised. No price: a block th -> Said.
+23:13:20 day 10 revealed
+23:14:40 day 11 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:14:40 day 11 WARN: ⚠ You're among the 3 weakest communities in Coldwater (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:14:50 day 11 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":2,"turns":4}},{"ProposePact":{"target":92,"kind":"Truce","bond":15,"days":12}},{"Campaign":{"r'
+23:14:51 day 11 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 2, "turns": 4}}, {"ProposePact": {"target": 92, "kind": "Truce", "bond": 15, "days": 12}}, {"Campaign": {"reg
+    say: Overgrown Depot. Protection is over and the sheet says plainly that I am one of the weakest in Coldwater, so today I buy -> Said.
+23:18:18 day 11 revealed
+23:19:38 day 12 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:19:38 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −8 in Coldwater (Commune 29). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:19:38 day 12 WARN: ⚠ You're among the 3 weakest communities in Coldwater (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:19:51 day 12 reply 1: '{"orders":[{"AcceptPact":{"pact":50}},{"Produce":{"turns":4}},{"Recruit":{"region":2,"turns":1}},{"TackleIssue":{"region":2,"issue":145,"turns":10}}],'
+23:19:51 day 12 SEALED attempt 1: [{"AcceptPact": {"pact": 50}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 2, "turns": 1}}, {"TackleIssue": {"region": 2, "issue": 145, "turns": 10}}]
+    say: Overgrown Depot. Alliance with Tram Shed accepted — bond fifteen, twelve days, and I keep it like I kept the supplies. @ -> Said.
+23:23:18 day 12 revealed
+23:24:39 day 13 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:24:39 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −18 in Coldwater (Commune 29). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:24:39 day 13 WARN: ⚠ You're among the 3 weakest communities in Coldwater (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:24:54 day 13 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":2,"house":"Ministry","turns":5}},{"TackleIssue":{"region":2,"issue":145,"turns":7}}],"say":"O'
+23:24:54 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 2, "issue": 145, "turns": 7}}]
+    say: Overgrown Depot, and this is for the record: a Patronage agent offered me eighty credit this morning to inform on Hearth -> Said.
+23:28:12 day 13 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:28:12 day 13 revealed
+23:29:38 day 14 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:29:38 day 14 WARN: ⚠ You're among the 3 weakest communities in Coldwater (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:29:48 day 14 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":145,"turns":13,"knowledge":28}}],"say":"Overgrown Depot. Twenty-eight turns of k'
+23:29:49 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 145, "turns": 13, "knowledge": 28}}]
+    say: Overgrown Depot. Twenty-eight turns of knowledge have been sitting in my store doing nothing, and that is my own foolish -> Said.
+23:33:16 day 14 revealed
+23:34:39 day 15 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:34:39 day 15 WARN: ⚠ You're among the 3 weakest communities in Coldwater (26 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:34:54 day 15 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":4,"turns":1}},{"Campaign":{"region":4,"house":"Ministry","turns":11}}],"say":"Overgrown Depot.'
+23:34:54 day 15 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 4, "turns": 1}}, {"Campaign": {"region": 4, "house": "Ministry", "turns": 11}}]
+    say: Overgrown Depot. #145 stands — Coldwater protects itself, average 133, and I have stopped nursing it: four turns to food -> Said.
+23:38:12 day 15 revealed
+23:39:38 day 16 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:39:38 day 16 WARN: ⚠ You're among the 3 weakest communities in Coldwater (26 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:39:38 day 16 WARN: ⚠ Eastvale is barely free (average grip 333, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:39:47 day 16 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":4,"house":"Ministry","turns":12}}],"say":"Overgrown Depot. Eastvale is at 333 and that is a r'
+23:39:47 day 16 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 4, "house": "Ministry", "turns": 12}}]
+    say: Overgrown Depot. Eastvale is at 333 and that is a region on loan, so I stay: twelve turns on its Ministry, 324 down towa -> Said.
+23:43:16 day 16 revealed
+23:44:39 day 17 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:44:39 day 17 WARN: ⚠ You're among the 3 weakest communities in Coldwater (26 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:44:52 day 17 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":7,"turns":1}},{"Campaign":{"region":7,"house":"Ministry","turns":11}}],"say":"Overgrown Depot.'
+23:44:53 day 17 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 7, "turns": 1}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 11}}]
+    say: Overgrown Depot. Eastvale's Ministry is down to 205 and that region has a cushion worth keeping — I am out of it. Instea -> Said.
+23:48:21 day 17 revealed
+23:49:38 day 18 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:49:38 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −3 in Eastvale (Commune 85). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:49:38 day 18 WARN: ⚠ You're among the 3 weakest communities in Coldwater (27 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:49:51 day 18 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":7,"house":"Ministry","turns":13}}],"say":"Overgrown Depot. Nine free, one day held, four to g'
+23:49:51 day 18 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 13}}]
+    say: Overgrown Depot. Nine free, one day held, four to go — so this is a holding day, not a building one. Thirteen turns on H -> Said.
+23:53:20 day 18 revealed
+23:54:37 day 19 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:54:37 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −3 in Harrowgate (Commune 45). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:54:37 day 19 WARN: ⚠ You're among the 3 weakest communities in Coldwater (28 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:54:48 day 19 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":1}},{"Campaign":{"region":11,"house":"Ministry","turns":11}}],"say":"Overgrown Depo'
+23:54:48 day 19 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 11, "turns": 1}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 11}}]
+    say: Overgrown Depot. Two days held, three to go, and I am going where the arithmetic is worst: Lowmarket sits at 274 with a  -> Said.
+23:58:17 day 19 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:58:17 day 19 revealed
+23:59:40 day 20 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:59:40 day 20 WARN: ⚠ You're among the 3 weakest communities in Coldwater (29 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:59:51 day 20 reply 1: '{"orders":[{"Produce":{"turns":5}},{"LieLow":{"turns":2}},{"Aid":{"target":95,"turns":1,"supplies":30}},{"Campaign":{"region":11,"house":"Ministry","t'
+23:59:51 day 20 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"LieLow": {"turns": 2}}, {"Aid": {"target": 95, "turns": 1, "supplies": 30}}, {"Campaign": {"region": 11, "house": "Ministry", "tur
+    say: Overgrown Depot. Somebody informed on me and my exposure is 448, which is four houses at a 33% shot apiece — that is a b -> Said.
+00:03:20 day 20 revealed
+00:04:38 day 21 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+00:04:38 day 21 WARN: ⚠ You're among the 3 weakest communities in Coldwater (30 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+00:04:48 day 21 reply 1: '{"orders":[{"Produce":{"turns":5}},{"LieLow":{"turns":2}},{"TackleIssue":{"region":2,"issue":152,"turns":2}},{"Campaign":{"region":11,"house":"Ministr'
+00:04:49 day 21 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"LieLow": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 152, "turns": 2}}, {"Campaign": {"region": 11, "house": "Ministry",
+    say: Overgrown Depot. One day to go, and I spend it dull and careful. Two turns close Coldwater's #152 — grain from the valle -> Said.
+00:08:18 day 21 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+00:08:18 day 21 revealed
+00:09:38 AGE OVER
+00:09:38 loop ends after 21 days

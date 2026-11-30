@@ -1,0 +1,122 @@
+22:25:33 day 1 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":2}},{"Produce":{"turns":2}},{"TackleIssue":{"region":1,"issue":5,"turns":12}}],"say":"Kettle Row here — Priy'
+22:25:33 day 1 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 2}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 1, "issue": 5, "turns": 12}}]
+    say: Kettle Row here — Priya of the Night Library, would you keep my seals, and Mei, Viktor, truce offered all round. I'm tak -> Said.
+22:28:18 day 1 revealed
+22:29:54 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":4,"turns":9}},{"Campaign":{"region":1,"house":"Creditor","turns":4}},{"ProposePa'
+22:29:54 day 2 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 16. Fix the orders and run `tf orders` again.
+22:30:00 day 2 reply 2: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":4,"turns":9}},{"Campaign":{"region":1,"house":"Creditor","turns":2}},{"ProposePa'
+22:30:00 day 2 SEALED attempt 2: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 4, "turns": 9}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 2}}, {"ProposePact"
+    say: Kettle Row here — Priya, my seal is yours, thank you. Long Shelf, truce offered back: Ashford is yours and Brinemouth is -> Said.
+22:33:16 day 2 revealed
+22:34:50 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":56,"turns":13}}],"say":"Kettle Row here. Priya, thank you for taking my seal — a'
+22:34:50 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 56, "turns": 13}}]
+    say: Kettle Row here. Priya, thank you for taking my seal — and Long Shelf, my truce offer is still open on the table, say ye -> Said.
+22:38:16 day 3 revealed
+22:39:50 day 4 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":1,"issue":70,"turns":13}},{"ProposePact":{"target":96,"kind":"Truce","bond":10,"days":10}}'
+22:39:51 day 4 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 1, "issue": 70, "turns": 13}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 10, "days": 10}}]
+    say: Kettle Row here. Long Shelf, our truce lapsed in the post before you could seal it — it's re-offered this morning, bond  -> Said.
+22:43:17 day 4 revealed
+22:44:47 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":70,"turns":13}}],"say":"Kettle Row here. Long Shelf — your pact #8 is the one I\''
+22:44:48 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 70, "turns": 13}}]
+    say: Kettle Row here. Long Shelf — your pact #8 is the one I'm taking, and I'll seal it from my inbox today, so treat my dupl -> Said.
+22:48:14 day 5 revealed
+22:49:53 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":1,"issue":85,"turns":8}},{"Campaign":{"region":1,"house":"Creditor","turns":5}},{"ProposeP'
+22:49:54 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 1, "issue": 85, "turns": 8}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 5}}, {"ProposePact
+    say: Kettle Row here. Long Shelf — truce re-offered this morning, bond 10 for ten days; seal it the hour you see it. Priya, t -> Said.
+22:53:20 day 6 revealed
+22:54:47 day 7 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":1,"issue":85,"turns":12}},{"ProposePact":{"target":96,"kind":"Truce","bond":10,"days":10}}'
+22:54:47 day 7 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 1, "issue": 85, "turns": 12}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 10, "days": 10}}]
+    say: Kettle Row here. Priya, that region map is worth its weight — thank you, and my seal is yours with no more questions. Lo -> Said.
+22:58:14 day 7 revealed
+22:59:39 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+22:59:49 day 8 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":111,"turns":12}}],"say":"Kettle Row here. Bri'
+22:59:49 day 8 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 111, "turns": 12}}]
+    say: Kettle Row here. Brinemouth has opened the big one: #111, the city-wide accord, Bridges, five of five — Envoys' work, my -> Said.
+23:03:16 day 8 revealed
+23:04:38 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:04:47 day 9 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":7,"turns":2}},{"Campaign":{"region":7,"house":"Creditor","turns":11}}],"say":"Kettle Row here.'
+23:04:48 day 9 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 7, "turns": 2}}, {"Campaign": {"region": 7, "house": "Creditor", "turns": 11}}]
+    say: Kettle Row here. Priya, yes — I'm recruiting into Harrowgate this morning and putting eleven turns on its Creditor grip; -> Said.
+23:08:15 day 9 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:08:15 day 9 revealed
+23:09:37 day 10 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:09:37 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:09:50 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":1,"issue":111,"turns":10}}],"say":"Kettle Row here. Six'
+23:09:51 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 111, "turns": 10}}]
+    say: Kettle Row here. Sixth Bell, straight answer: Dunmere's Creditor at 579 would only lose four a turn to me, and you'll fl -> Said.
+23:13:17 day 10 revealed
+23:14:37 day 11 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:14:37 day 11 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (18 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+23:14:46 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":1,"issue":137,"turns":9}}],"say":"Kettle Row here. Brin'
+23:14:46 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 137, "turns": 9}}]
+    say: Kettle Row here. Brinemouth has the one that matters to me: #137, a currency the Concord can't freeze — Mutualists' work -> Said.
+23:18:14 day 11 revealed
+23:19:39 day 12 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:19:39 day 12 WARN: ⚠ Yesterday you were pushed back 3 time(s): −6 in Harrowgate (Commune 21), −36 in Brinemouth (Commune 46), −6 in Harrowgate (Commune 85). Influence is your life bar — at 0 in every region your communi
+23:19:39 day 12 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (18 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+23:19:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":1,"issue":137,"turns":7}}],"say":"Kettle Row here, and '
+23:19:48 day 12 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 137, "turns": 7}}]
+    say: Kettle Row here, and this is a plain one. Commune 46 took thirty-six influence off me in Brinemouth yesterday, so I'm do -> Said.
+23:23:15 day 12 revealed
+23:24:38 day 13 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:24:38 day 13 WARN: ⚠ Yesterday you were pushed back 2 time(s): −28 in Brinemouth (Commune 51), −20 in Brinemouth (Commune 77). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you
+23:24:38 day 13 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+23:24:48 day 13 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":7}},{"TackleIssue":{"region":1,"issue":137,"turns":5}}],"say":"Kettle Row here, and '
+23:24:48 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 7}}, {"TackleIssue": {"region": 1, "issue": 137, "turns": 5}}]
+    say: Kettle Row here, and thank you Saltroad and Mei — fifty and twenty-five supplies, no strings, and I'll spend them on tur -> Said.
+23:28:15 day 13 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:28:15 day 13 revealed
+23:29:39 day 14 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:29:39 day 14 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+23:29:49 day 14 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":144,"turns":12}}],"say":"Kettle Row here. Pri'
+23:29:49 day 14 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 144, "turns": 12}}]
+    say: Kettle Row here. Priya — the food tip and the thirty supplies both landed, thank you, and Saltroad and Mei as well: I'm  -> Said.
+23:33:17 day 14 revealed
+23:34:40 day 15 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:34:40 day 15 WARN: ⚠ Yesterday you were pushed back 1 time(s): −64 in Brinemouth (Commune 51). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:34:40 day 15 WARN: ⚠ You're among the 3 weakest communities in Ashford (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:34:48 day 15 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":5}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":144,"turns":9}}],"say":"Kettle Row'
+23:34:48 day 15 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 5}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 144, "turns": 9}}]
+    say: Kettle Row here. Commune 51 has taken a hundred influence off me in Brinemouth across three days — so today is not a her -> Said.
+23:38:16 day 15 revealed
+23:39:40 day 16 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:39:40 day 16 WARN: ⚠ Yesterday you were pushed back 3 time(s): −50 in Brinemouth (Commune 46), −32 in Brinemouth (Commune 51), −24 in Brinemouth (Commune 87). Influence is your life bar — at 0 in every region your commu
+23:39:40 day 16 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:39:49 day 16 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":144,"turns":9}},{"Recruit":{"region":0,"turns":4}},{"Produce":{"turns":3}}],"say":"Kettle Row here, and '
+23:39:49 day 16 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 144, "turns": 9}}, {"Recruit": {"region": 0, "turns": 4}}, {"Produce": {"turns": 3}}]
+    say: Kettle Row here, and I'll say it plainly: Commune 46, 51 and 87 have pushed me near out of Brinemouth, so Ashford isn't  -> Said.
+23:43:17 day 16 revealed
+23:44:37 day 17 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:44:37 day 17 WARN: ⚠ Yesterday you were pushed back 3 time(s): −56 in Ashford (Oak & Wire), −56 in Ashford (Commune 37), −34 in Ashford (Commune 46). Influence is your life bar — at 0 in every region your community shat
+23:44:37 day 17 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:44:44 day 17 reply 1: '{"orders":[],"say":"Kettle Row here, and yes: shattered, pushed out of Ashford by Oak & Wire, Commune 37 and Commune 46 after they\'d already hounded m'
+23:44:50 day 17 reply 2: '{"orders":[{"Produce":{"turns":0}}],"say":"Kettle Row here — shattered, so no turns and no heroics from me today; consider this my silence on the orde'
+23:44:50 day 17 SEALED attempt 2: [{"Produce": {"turns": 0}}]
+    say: Kettle Row here — shattered, so no turns and no heroics from me today; consider this my silence on the order sheet, not  -> Said.
+23:48:19 day 17 revealed
+23:49:39 day 18 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:49:39 day 18 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:49:45 day 18 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":"Kettle Row here, nine of twelve and one day held — so the only thing that matters now is not losing what\'s '
+23:49:46 day 18 SEALED attempt 1: [{"Produce": {"turns": 0}}]
+    say: Kettle Row here, nine of twelve and one day held — so the only thing that matters now is not losing what's already free. -> Said.
+23:53:14 day 18 revealed
+23:54:38 day 19 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:54:38 day 19 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:54:45 day 19 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":"Kettle Row here — still no turns, still at the table. Tram Shed, Priya gave you the shape last night: Trade'
+23:54:45 day 19 SEALED attempt 1: [{"Produce": {"turns": 0}}]
+    say: Kettle Row here — still no turns, still at the table. Tram Shed, Priya gave you the shape last night: Trade, thirty cred -> Said.
+23:58:14 day 19 revealed
+23:59:38 day 20 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:59:38 day 20 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:59:45 day 20 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":"Kettle Row here, and two more sunrises is all that stands between this table and an Accord. Three things I\''
+23:59:45 day 20 SEALED attempt 1: [{"Produce": {"turns": 0}}]
+    say: Kettle Row here, and two more sunrises is all that stands between this table and an Accord. Three things I'd say out lou -> Said.
+00:03:14 day 20 revealed
+00:04:38 day 21 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+00:04:38 day 21 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:04:46 day 21 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":"Kettle Row here, and one dawn is all that\'s left. Tram Shed, you\'re right and I\'ll confirm it from my own s'
+00:04:47 day 21 SEALED attempt 1: [{"Produce": {"turns": 0}}]
+    say: Kettle Row here, and one dawn is all that's left. Tram Shed, you're right and I'll confirm it from my own sheet: Trade i -> Said.
+00:08:17 day 21 revealed
+00:09:37 AGE OVER
+00:09:37 loop ends after 21 days

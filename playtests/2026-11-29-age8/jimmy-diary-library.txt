@@ -1,0 +1,145 @@
+22:26:05 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"ProposePact":{"target":91,"kind":"Truce","bond":10,"days":10}},{"Recruit":{"region":0,"turns":5}},{"TackleIssue":'
+22:26:05 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 10, "days": 10}}, {"Recruit": {"region": 0, "turns": 5}}, {"TackleIssue": {"
+    say: The Long Shelf here, archivists and growers in Ashford. Priya of Night Library, I've proposed a truce with bond 10 for 1 -> Said.
+22:28:21 day 1 revealed
+22:29:52 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":36,"turns":11,"knowledge":15}}],"say":"The Lo'
+22:29:52 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 36, "turns": 11, "knowledge": 15}}]
+    say: The Long Shelf here. Priya, truce noted with thanks — my seals are yours to keep. @The Sixth Bell: Ashford's cipher issu -> Said.
+22:33:18 day 2 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:33:18 day 2 revealed
+22:34:37 day 3 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:34:58 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":1,"turns":4}},{"TackleIssue":{"region":1,"issue":56,"turns":9,"knowledge":8}}],"say":"The Long'
+22:34:59 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 1, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 56, "turns": 9, "knowledge": 8}}]
+    say: The Long Shelf. Kettle Row: I accept your truce — I'll seal it in the inbox today, and Brinemouth splits cleanly: your s -> Said.
+22:38:14 day 3 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+22:38:14 day 3 revealed
+22:39:37 day 4 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:39:51 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"ProposePact":{"target":97,"kind":"Truce","bond":10,"days":10}},{"Recruit":{"region":3,"turns":3}},{"TackleIssue":'
+22:39:51 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"ProposePact": {"target": 97, "kind": "Truce", "bond": 10, "days": 10}}, {"Recruit": {"region": 3, "turns": 3}}, {"TackleIssue": {"
+    say: The Long Shelf. Kettle Row: my counter-offer is on the table again — bond 10, ten days; Brinemouth's rail plots are your -> Said.
+22:43:17 day 4 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+22:43:17 day 4 revealed
+22:44:39 day 5 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:44:51 day 5 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":8,"turns":3}},{"TackleIssue":{"region":8,"issue":91,"turns":9,"knowledge":12}}],"say":"The Lon'
+22:44:51 day 5 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 8, "turns": 3}}, {"TackleIssue": {"region": 8, "issue": 91, "turns": 9, "knowledge": 12}}]
+    say: The Long Shelf. Ironbridge: #91 is my focus and nobody has called it on the table — Saltroad, say the word and I'll keep -> Said.
+22:48:17 day 5 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:48:17 day 5 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+22:48:17 day 5 revealed
+22:49:37 day 6 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:49:47 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":93,"turns":13,"knowledge":16}}],"say":"The Long Shelf. Ashford has a focus issue'
+22:49:47 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 93, "turns": 13, "knowledge": 16}}]
+    say: The Long Shelf. Ashford has a focus issue at last — #93, community plots on the rail yard, and I'm putting the whole of  -> Said.
+22:53:13 day 6 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:53:13 day 6 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+22:53:13 day 6 revealed
+22:54:39 day 7 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:54:50 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":8,"issue":98,"turns":14,"knowledge":11}}],"say":"The Long Shelf. Ironbridge\'s night school'
+22:54:50 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 8, "issue": 98, "turns": 14, "knowledge": 11}}]
+    say: The Long Shelf. Ironbridge's night school #98 is at 80 of 380 with Commune 81's shoulder already in it — I'm putting fou -> Said.
+22:58:16 day 7 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+22:58:16 day 7 revealed
+22:59:39 day 8 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:59:39 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+22:59:47 day 8 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":110,"turns":12,"knowledge":7}}],"say":"The Lo'
+22:59:48 day 8 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 110, "turns": 12, "knowledge": 7}}]
+    say: The Long Shelf. My protection ends on day eleven, so I'm firming up Ashford — my home, where my influence actually lives -> Said.
+23:03:14 day 8 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:03:14 day 8 revealed
+23:04:37 day 9 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:04:37 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:04:48 day 9 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":3,"issue":101,"turns":14,"knowledge":7}}],"say":"The Long Shelf. Dunmere is 88 grip from f'
+23:04:48 day 9 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 3, "issue": 101, "turns": 14, "knowledge": 7}}]
+    say: The Long Shelf. Dunmere is 88 grip from freedom and #101, the neighbourhood grid, is my focus at double speed: 219 of 66 -> Said.
+23:08:15 day 9 WARN: ⚠ Overgrown Depot mentioned you at the table — open TALK (7).
+23:08:15 day 9 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:08:15 day 9 revealed
+23:09:38 day 10 WARN: ⚠ Overgrown Depot mentioned you at the table — open TALK (7).
+23:09:38 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:09:49 day 10 reply 1: '{"orders":[{"Produce":{"turns":3}},{"ProposePact":{"target":97,"kind":"Truce","bond":10,"days":10}},{"TackleIssue":{"region":3,"issue":113,"turns":12,'
+23:09:50 day 10 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"ProposePact": {"target": 97, "kind": "Truce", "bond": 10, "days": 10}}, {"TackleIssue": {"region": 3, "issue": 113, "turns": 12, "
+    say: The Long Shelf. Dunmere is 39 from freedom and #113, a paper they can't buy, is Archivists' work at double speed — a tie -> Said.
+23:13:16 day 10 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:13:16 day 10 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:13:16 day 10 revealed
+23:14:39 day 11 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:14:52 day 11 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":113,"turns":6}},{"TackleIssue":{"region":8,"issue":127,"turns":7,"knowledge":12}'
+23:14:52 day 11 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 113, "turns": 6}}, {"TackleIssue": {"region": 8, "issue": 127, "turns": 7, "knowledge": 12}}]
+    say: The Long Shelf. Priya, I'm putting six turns on Dunmere #113 beside your nine — between us it closes and Dunmere goes fr -> Said.
+23:18:19 day 11 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:18:19 day 11 revealed
+23:19:39 day 12 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:19:39 day 12 WARN: ⚠ Dunmere is barely free (average grip 338, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:19:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":146,"turns":13,"knowledge":12}}],"say":"The Long Shelf. Dunmere is free at 338 a'
+23:19:47 day 12 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 146, "turns": 13, "knowledge": 12}}]
+    say: The Long Shelf. Dunmere is free at 338 and a free region at 338 is a region on loan — so I'm opening #146, the neighbour -> Said.
+23:23:15 day 12 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:23:15 day 12 revealed
+23:24:38 day 13 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:24:47 day 13 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":146,"turns":13,"knowledge":12}}],"say":"The Long Shelf. Dunmere slipped from 338'
+23:24:47 day 13 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 146, "turns": 13, "knowledge": 12}}]
+    say: The Long Shelf. Dunmere slipped from 338 to 364 overnight — that is what creep does to a region held by hope instead of  -> Said.
+23:28:14 day 13 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:28:14 day 13 revealed
+23:29:37 day 14 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:29:37 day 14 WARN: ⚠ Dunmere is barely free (average grip 343, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:29:46 day 14 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":8,"issue":150,"turns":13,"knowledge":12}}],"say":"The Long Shelf. Seven regions free and w'
+23:29:47 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 8, "issue": 150, "turns": 13, "knowledge": 12}}]
+    say: The Long Shelf. Seven regions free and we need nine, so the shelf goes to Ironbridge: #150, the people's university, my  -> Said.
+23:33:15 day 14 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:33:15 day 14 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:33:15 day 14 revealed
+23:34:38 day 15 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:34:38 day 15 WARN: ⚠ Dunmere is barely free (average grip 331, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:34:46 day 15 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":8,"issue":150,"turns":14,"knowledge":12}}],"say":"The Long Shelf, and read this one carefu'
+23:34:47 day 15 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 8, "issue": 150, "turns": 14, "knowledge": 12}}]
+    say: The Long Shelf, and read this one carefully. #150 the people's university is 169 from standing: fourteen turns and all m -> Said.
+23:38:15 day 15 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:38:15 day 15 revealed
+23:39:38 day 16 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:39:49 day 16 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":3,"house":"Ministry","turns":6}},{"TackleIssue":{"region":0,"issue":175,"turns":7,"knowledge"'
+23:39:49 day 16 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 0, "issue": 175, "turns": 7, "knowledge": 8
+    say: The Long Shelf. Dunmere is four average grip from freedom and its Ministry is the door an Archivist-Grower opens: six ca -> Said.
+23:43:17 day 16 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:43:17 day 16 revealed
+23:44:37 day 17 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:44:37 day 17 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+23:44:37 day 17 WARN: ⚠ Ironbridge is barely free (average grip 327, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:44:48 day 17 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":175,"turns":13,"knowledge":12}}],"say":"The Long Shelf. The creep is winning bec'
+23:44:49 day 17 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 175, "turns": 13, "knowledge": 12}}]
+    say: The Long Shelf. The creep is winning because we keep opening new tier-fives: Priya is right, close what stands. I'm stay -> Said.
+23:48:17 day 17 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:48:17 day 17 revealed
+23:49:37 day 18 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:49:37 day 18 WARN: ⚠ You're among the 3 weakest communities in Ashford (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:49:37 day 18 WARN: ⚠ Ironbridge is barely free (average grip 337, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:49:50 day 18 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":8,"issue":163,"turns":8,"knowledge":12}},{"TackleIssue":{"region":0,"issue":175,"turns":5}'
+23:49:50 day 18 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 8, "issue": 163, "turns": 8, "knowledge": 12}}, {"TackleIssue": {"region": 0, "issue": 175, "turns": 5}}]
+    say: The Long Shelf. Nine free, one day held — so the only work that matters now is making the nine impossible to shove back. -> Said.
+23:53:19 day 18 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:53:19 day 18 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:53:19 day 18 revealed
+23:54:39 day 19 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:54:39 day 19 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:54:39 day 19 WARN: ⚠ Brinemouth is barely free (average grip 342, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:54:51 day 19 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":175,"turns":13,"knowledge":12}}],"say":"The Long Shelf. Ten free, two days held,'
+23:54:52 day 19 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 175, "turns": 13, "knowledge": 12}}]
+    say: The Long Shelf. Ten free, two days held, three to go — we are winning, so nothing new gets opened today by me. Brinemout -> Said.
+23:58:21 day 19 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+23:58:21 day 19 revealed
+23:59:38 day 20 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:59:38 day 20 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:59:47 day 20 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":175,"turns":9}},{"Campaign":{"region":3,"house":"Ministry","turns":4}}],"say":"T'
+23:59:47 day 20 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 175, "turns": 9}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 4}}]
+    say: The Long Shelf. Ashford #175, grain from the valley, is 97 from standing and my name is on 488 of it: nine turns close i -> Said.
+00:03:17 day 20 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+00:03:17 day 20 revealed
+00:04:37 day 21 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+00:04:37 day 21 WARN: ⚠ You're among the 3 weakest communities in Ashford (25 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+00:04:47 day 21 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":210,"turns":13,"knowledge":24}}],"say":"The Long Shelf. Four days held, one to g'
+00:04:48 day 21 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 210, "turns": 13, "knowledge": 24}}]
+    say: The Long Shelf. Four days held, one to go — today is not the day for anyone to gamble. Keep both feet in the regions wit -> Said.
+00:08:17 day 21 WARN: ⚠ You keep the seal of Night Library — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+00:08:17 day 21 revealed
+00:09:37 AGE OVER
+00:09:37 loop ends after 21 days

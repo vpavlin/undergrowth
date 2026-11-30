@@ -1,0 +1,120 @@
+22:24:40 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":3}},{"TackleIssue":{"region":11,"issue":33,"turns":10}}],"say":"Tram Shed Nine here'
+22:24:41 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 11, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 33, "turns": 10}}]
+    say: Tram Shed Nine here. I'm staying in Lowmarket: Ferry Lane door-knocking, not grabbing other regions. @Night Library — Pr -> Said.
+22:28:16 day 1 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:28:16 day 1 revealed
+22:29:38 day 2 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:29:50 day 2 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":11,"turns":4}},{"TackleIssue":{"region":11,"issue":35,"turns":4}},{"TackleIssue":{"region":11,'
+22:29:50 day 2 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 19 turns but you have 17. Fix the orders and run `tf orders` again.
+22:29:55 day 2 reply 2: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":11,"turns":4}},{"TackleIssue":{"region":11,"issue":35,"turns":4}},{"TackleIssue":{"region":11,'
+22:29:55 day 2 SEALED attempt 2: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 11, "turns": 4}}, {"TackleIssue": {"region": 11, "issue": 35, "turns": 4}}, {"TackleIssue": {"region": 11, "i
+    say: Tram Shed Nine. @The Sixth Bell truce accepted, bond 10/10 days. @Night Library Priya keeps my seals. Lowmarket is mine: -> Said.
+22:33:21 day 2 revealed
+22:34:37 day 3 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:34:45 day 3 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":11,"issue":34,"turns":12}}],"say":"Tram Shed Nine. The clerk (#34) is at 12/60 — I\'m putti'
+22:34:45 day 3 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 11, "issue": 34, "turns": 12}}]
+    say: Tram Shed Nine. The clerk (#34) is at 12/60 — I'm putting 12 turns in today and it closes. @Night Library Priya: my truc -> Said.
+22:38:21 day 3 revealed
+22:39:38 day 4 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:39:49 day 4 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":11,"issue":69,"turns":12}},{"ProposePact":{"target":99,"kind":"Truce","bond":10,"days":10}'
+22:39:49 day 4 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 11, "issue": 69, "turns": 12}}, {"ProposePact": {"target": 99, "kind": "Truce", "bond": 10, "days": 10}}]
+    say: Tram Shed Nine. Eviction notices (#69) are mine alone — 104 progress into it today, Makers work, twice as fast. @The Six -> Said.
+22:43:15 day 4 revealed
+22:44:37 day 5 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:44:46 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":11,"issue":69,"turns":14}}],"say":"Tram Shed Nine. #69 is at 96/380 — another 112 today, i'
+22:44:46 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 11, "issue": 69, "turns": 14}}]
+    say: Tram Shed Nine. #69 is at 96/380 — another 112 today, it closes inside two days. @The Sixth Bell: pact #7 is still sitti -> Said.
+22:48:12 day 5 revealed
+22:49:37 day 6 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:49:45 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":11,"issue":69,"turns":15}}],"say":"Tram Shed Nine. #69 goes to 328/380 today — one more sh'
+22:49:45 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 11, "issue": 69, "turns": 15}}]
+    say: Tram Shed Nine. #69 goes to 328/380 today — one more short push tomorrow and Lowmarket has roofs that the Ministry can't -> Said.
+22:53:21 day 6 revealed
+22:54:38 day 7 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:54:47 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":69,"turns":3}},{"TackleIssue":{"region":11,"issue":84,"turns":4}},{"Campaign":{"region":11,"house":"Min'
+22:54:47 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 69, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 84, "turns": 4}}, {"Campaign": {"region": 11, "house": "Minis
+    say: Tram Shed Nine. #69 closes today (3 turns) and #84 with it (4) — Lowmarket gets its roofs and its guard. The rest goes o -> Said.
+22:58:14 day 7 revealed
+22:59:39 day 8 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+22:59:39 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+22:59:49 day 8 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":11,"turns":6}},{"Campaign":{"region":11,"house":"Ministry","turns":6}}],"say":"Tram Shed Nine.'
+22:59:49 day 8 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 11, "turns": 6}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 6}}]
+    say: Tram Shed Nine. Score 167 and climbing — #69 and #84 landed. Lowmarket is 39 off freedom, so nobody needs to come here;  -> Said.
+23:03:16 day 8 revealed
+23:04:38 day 9 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:04:38 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:04:49 day 9 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":11,"house":"Ministry","turns":10}},{"ProposePact":{"target":91,"kind":"Truce","bond":10,"days'
+23:04:50 day 9 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 10}}, {"ProposePact": {"target": 91, "kind": "Truce", "bond": 10, "days": 
+    say: Tram Shed Nine. Lowmarket is 19 average grip from freedom — my ten turns go on the Ministry wall (544) to close it. But  -> Said.
+23:08:16 day 9 revealed
+23:09:39 day 10 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:09:39 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:09:48 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":119,"turns":3}},{"TackleIssue":{"region":11,"issue":118,"turns":12}},{"Campaign":{"region":11,"house":"'
+23:09:49 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 119, "turns": 3}}, {"TackleIssue": {"region": 11, "issue": 118, "turns": 12}}, {"Campaign": {"region": 11, "house": "Mi
+    say: Tram Shed Nine. #119 'Assemblies that decide things' closes today — 3 turns, tier three, so that's 48 off every house in -> Said.
+23:13:16 day 10 revealed
+23:14:39 day 11 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:14:39 day 11 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (20 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:14:55 day 11 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Recruit":{"region":11,"turns":4}},{"Campaign":{"region":11,"house":"Ministry","turns":4}},{"ProposePact":{"target'
+23:14:55 day 11 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Recruit": {"region": 11, "turns": 4}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 4}}, {"ProposePact": {"target": 9
+    say: Tram Shed Nine. Lowmarket is free — 281 average, and it stays that way: I'm recruiting to hold it and only nibbling the  -> Said.
+23:18:12 day 11 revealed
+23:19:38 day 12 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:19:38 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −12 in Lowmarket (Commune 60). Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.
+23:19:38 day 12 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:19:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":11,"turns":5}},{"TackleIssue":{"region":11,"issue":143,"turns":6}}],"say":"Tram Shed Nine. My '
+23:19:47 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 11, "turns": 5}}, {"TackleIssue": {"region": 11, "issue": 143, "turns": 6}}]
+    say: Tram Shed Nine. My numbers are ugly and I'll say it plainly: eighty of us eat twenty-six a day, so most of my turns go t -> Said.
+23:23:15 day 12 revealed
+23:24:38 day 13 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:24:38 day 13 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:24:47 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":11,"issue":143,"turns":7}},{"LieLow":{"turns":4}}],"say":"Tram Shed Nine. Watch has a 27% '
+23:24:47 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 11, "issue": 143, "turns": 7}}, {"LieLow": {"turns": 4}}]
+    say: Tram Shed Nine. Watch has a 27% shot at me today, so four turns go to lying low and six to food — a hundred and seven of -> Said.
+23:28:14 day 13 revealed
+23:29:37 day 14 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:29:37 day 14 WARN: ⚠ You're among the 3 weakest communities in Lowmarket (24 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:29:50 day 14 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":0,"issue":135,"turns":9}},{"Produce":{"turns":5}}],"say":"Tram Shed Nine. Time '
+23:29:50 day 14 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 135, "turns": 9}}, {"Produce": {"turns": 5}}]
+    say: Tram Shed Nine. Time to stop nursing one region: I'm opening a foothold in Ashford and putting nine turns into #135 at d -> Said.
+23:33:18 day 14 revealed
+23:34:38 day 15 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:34:38 day 15 WARN: ⚠ You're among the 3 weakest communities in Ashford (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:34:47 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":135,"turns":17}}],"say":"Tram Shed Nine. All seventeen turns go into Ashford\'s #135, the school building'
+23:34:48 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 135, "turns": 17}}]
+    say: Tram Shed Nine. All seventeen turns go into Ashford's #135, the school building — double speed, Makers and Organisers' w -> Said.
+23:38:15 day 15 revealed
+23:39:39 day 16 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:39:51 day 16 reply 1: '{"orders":[{"Produce":{"turns":7}},{"TackleIssue":{"region":11,"issue":109,"turns":10}}],"say":"Tram Shed Nine. #135 stands — thanks @The Sixth Bell, '
+23:39:52 day 16 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"TackleIssue": {"region": 11, "issue": 109, "turns": 10}}]
+    say: Tram Shed Nine. #135 stands — thanks @The Sixth Bell, clean work, and @Hearth & Hammer your seventy supplies landed and  -> Said.
+23:43:20 day 16 revealed
+23:44:40 day 17 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:44:40 day 17 WARN: ⚠ You're among the 3 weakest communities in Ashford (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:44:50 day 17 reply 1: '{"orders":[{"Gather":{"turns":2}},{"Produce":{"turns":4}},{"TackleIssue":{"region":11,"issue":109,"turns":11}}],"say":"Tram Shed Nine. Testing Priya\'s'
+23:44:50 day 17 SEALED attempt 1: [{"Gather": {"turns": 2}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 11, "issue": 109, "turns": 11}}]
+    say: Tram Shed Nine. Testing Priya's food trick in the right form — two turns gathering against my 184 credit, and I'll repor -> Said.
+23:48:19 day 17 revealed
+23:49:39 day 18 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:49:50 day 18 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":11,"issue":195,"turns":11}}],"say":"Tram Shed Nine. Report on the food trick: two turns of'
+23:49:50 day 18 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 11, "issue": 195, "turns": 11}}]
+    say: Tram Shed Nine. Report on the food trick: two turns of Gather against 184 credit paid me nothing measurable — 251 suppli -> Said.
+23:53:19 day 18 revealed
+23:54:39 day 19 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:54:39 day 19 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:54:49 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":195,"turns":17}}],"say":"Tram Shed Nine. All seventeen turns into Lowmarket\'s #195 — 450 left, 28 a tur'
+23:54:49 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 195, "turns": 17}}]
+    say: Tram Shed Nine. All seventeen turns into Lowmarket's #195 — 450 left, 28 a turn at double speed, so ten thousand members -> Said.
+23:58:18 day 19 revealed
+23:59:38 day 20 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+23:59:49 day 20 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":190,"turns":10}},{"Produce":{"turns":5}}],"say":"Tram Shed Nine. Priy'
+23:59:49 day 20 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 190, "turns": 10}}, {"Produce": {"turns": 5}}]
+    say: Tram Shed Nine. Priya, @Kettle Row — I believe you, but Trade is not on my order sheet: my client only accepts Produce,  -> Said.
+00:03:18 day 20 revealed
+00:04:39 day 21 WARN: ⚠ The Sixth Bell mentioned you at the table — open TALK (7).
+00:04:47 day 21 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":191,"turns":11}},{"Produce":{"turns":4}},{"LieLow":{"turns":2}}],"say":"Tram Shed Nine. Last night of th'
+00:04:47 day 21 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 191, "turns": 11}}, {"Produce": {"turns": 4}}, {"LieLow": {"turns": 2}}]
+    say: Tram Shed Nine. Last night of the hold: nobody contests anything, we sit still. My eleven turns go into Coldwater's #191 -> Said.
+00:08:17 day 21 revealed
+00:09:37 AGE OVER
+00:09:37 loop ends after 21 days

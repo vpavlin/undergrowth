@@ -1,0 +1,128 @@
+22:25:56 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":0,"issue":2,"turns":11}}],"say":"The Sixth Bell here — '
+22:25:56 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 2, "turns": 11}}]
+    say: The Sixth Bell here — weavers and organisers. @Night Library Priya, will you keep my seals? @Tram Shed Nine, truce gladl -> Said.
+22:28:12 day 1 revealed
+22:29:47 day 2 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":8,"turns":11}}],"say":"The Sixth Bell here. A'
+22:29:47 day 2 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 8, "turns": 11}}]
+    say: The Sixth Bell here. Ashford #2 is done — thanks Long Shelf, that was clean. I'm moving to Coldwater on #8, the park cle -> Said.
+22:33:13 day 2 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:33:13 day 2 revealed
+22:34:38 day 3 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:34:47 day 3 reply 1: '{"orders":[{"Produce":{"turns":5}},{"ProposePact":{"target":95,"kind":"Truce","bond":10,"days":10}},{"TackleIssue":{"region":3,"issue":60,"turns":13}}'
+22:34:47 day 3 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"ProposePact": {"target": 95, "kind": "Truce", "bond": 10, "days": 10}}, {"TackleIssue": {"region": 3, "issue": 60, "turns": 13}}]
+    say: The Sixth Bell. Tram Shed, truce sealed back at you, bond 10 for 10 days. Long Shelf, I'm leaving #36 to you: I'm taking -> Said.
+22:38:13 day 3 revealed
+22:39:38 day 4 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:39:51 day 4 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":3,"issue":60,"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":10}}],"say":"The '
+22:39:51 day 4 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 3, "issue": 60, "turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 10}}]
+    say: The Sixth Bell. #60 in Dunmere closes today — the list is written, the block knows who does what. Tram Shed, pact #1 acc -> Said.
+22:43:17 day 4 revealed
+22:44:39 day 5 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:44:50 day 5 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":3,"issue":88,"turns":14}}],"say":"The Sixth Bell. Dunmere is open on #88, train new organi'
+22:44:50 day 5 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 3, "issue": 88, "turns": 14}}]
+    say: The Sixth Bell. Dunmere is open on #88, train new organisers — tier three, 380 deep, my focus, so I get double progress. -> Said.
+22:48:17 day 5 revealed
+22:49:39 day 6 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:49:39 day 6 WARN: ⚠ Coldwater is barely free (average grip 342, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+22:49:47 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":88,"turns":7}},{"Campaign":{"region":3,"house":"Watch","turns":9}}],"say":"The S'
+22:49:47 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 88, "turns": 7}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 9}}]
+    say: The Sixth Bell. #88 closes today — twenty new organisers in Dunmere, the list stays honest. Then it's all Watch: Dunmere -> Said.
+22:53:13 day 6 revealed
+22:54:39 day 7 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:54:51 day 7 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":86,"turns":16}}],"say":"The Sixth Bell. Coldwater held, Dunmere closing — now I '
+22:54:51 day 7 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 86, "turns": 16}}]
+    say: The Sixth Bell. Coldwater held, Dunmere closing — now I take the issue nobody's on: Coldwater #86, the district message  -> Said.
+22:58:18 day 7 revealed
+22:59:37 day 8 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+22:59:37 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+22:59:46 day 8 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":95,"turns":15}}],"say":"The Sixth Bell. Coldwater #95 — break the debt trap — is'
+22:59:47 day 8 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 95, "turns": 15}}]
+    say: The Sixth Bell. Coldwater #95 — break the debt trap — is 64 from standing, and it's the cheapest tier-three left on my b -> Said.
+23:03:14 day 8 revealed
+23:04:39 day 9 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:04:39 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:04:53 day 9 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":10}},{"TackleIssue":{"region":0,"issue":120,"turns":5}}],"say":"The'
+23:04:53 day 9 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 10}}, {"TackleIssue": {"region": 0, "issue": 120, "turns": 5}}]
+    say: The Sixth Bell. Dunmere is 88 average grip from freedom and it is mine — ten turns on the Watch today, and Mei is in bes -> Said.
+23:08:20 day 9 WARN: ⚠ Overgrown Depot mentioned you at the table — open TALK (7).
+23:08:20 day 9 revealed
+23:09:40 day 10 WARN: ⚠ Overgrown Depot mentioned you at the table — open TALK (7).
+23:09:40 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+23:09:50 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":15}}],"say":"The Sixth Bell. Dunmere\'s Watch goes to 441 today — fi'
+23:09:50 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 15}}]
+    say: The Sixth Bell. Dunmere's Watch goes to 441 today — fifteen turns of Weaver pressure, and Mei is in beside me. @The Long -> Said.
+23:13:17 day 10 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:13:17 day 10 revealed
+23:14:39 day 11 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:14:39 day 11 WARN: ⚠ You're among the 3 weakest communities in Ashford (16 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:14:48 day 11 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":3,"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":10}},{"ProposePact":{"target":96'
+23:14:49 day 11 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 3, "turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 10}}, {"ProposePact": {"target": 96, "
+    say: The Sixth Bell. Protection's over, so I'm doing what the arithmetic says: recruiting Dunmere hard — that's my hold, 131  -> Said.
+23:18:16 day 11 revealed
+23:19:39 day 12 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:19:39 day 12 WARN: ⚠ You're among the 3 weakest communities in Ashford (18 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:19:39 day 12 WARN: ⚠ Dunmere is barely free (average grip 338, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:19:47 day 12 reply 1: '{"orders":[{"Produce":{"turns":7}},{"Campaign":{"region":3,"house":"Watch","turns":3}},{"TackleIssue":{"region":3,"issue":129,"turns":9}}],"say":"The '
+23:19:48 day 12 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 129, "turns": 9}}]
+    say: The Sixth Bell. Plain arithmetic, same as Depot's: 61 of us eat 20 a day and I have four days in the store, so seven tur -> Said.
+23:23:15 day 12 revealed
+23:24:38 day 13 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:24:38 day 13 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:24:49 day 13 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":129,"turns":12}},{"ProposePact":{"target":96,"kind":"Truce","bond":10,"days":10}'
+23:24:49 day 13 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 129, "turns": 12}}, {"ProposePact": {"target": 96, "kind": "Truce", "bond": 10, "days": 10}}]
+    say: The Sixth Bell. Food first again: 61 of us, twenty a day, four days in the store — six turns to the fields, twelve into  -> Said.
+23:28:16 day 13 revealed
+23:29:39 day 14 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:29:39 day 14 WARN: ⚠ You're among the 3 weakest communities in Ashford (19 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:29:39 day 14 WARN: ⚠ Dunmere is barely free (average grip 343, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:29:47 day 14 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":120,"turns":11}},{"Campaign":{"region":3,"house":"Watch","turns":4}}],"say":"The'
+23:29:47 day 14 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 120, "turns": 11}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 4}}]
+    say: The Sixth Bell. #120 in Ashford goes to the finish — 148 left, my focus, double speed, eleven turns and the district has -> Said.
+23:33:15 day 14 revealed
+23:34:38 day 15 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:34:38 day 15 WARN: ⚠ You're among the 3 weakest communities in Ashford (21 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:34:38 day 15 WARN: ⚠ Dunmere is barely free (average grip 331, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:34:50 day 15 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":2}},{"TackleIssue":{"region":0,"issue":135,"turns":15}},{"LieLow":{"turns":2}}],"say":"The Sixth Bell. Eight'
+23:34:50 day 15 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 135, "turns": 15}}, {"LieLow": {"turns": 2}}]
+    say: The Sixth Bell. Eight of twelve free and we need nine, so I'm opening a foothold in Eastvale — it's 59 from freedom and  -> Said.
+23:38:18 day 15 revealed
+23:39:39 day 16 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:39:39 day 16 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:39:39 day 16 WARN: ⚠ Eastvale is barely free (average grip 333, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+23:39:47 day 16 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":4,"issue":153,"turns":13}},{"Campaign":{"region":4,"house":"Watch","turns":2}}],"say":"The'
+23:39:48 day 16 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 4, "issue": 153, "turns": 13}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 2}}]
+    say: The Sixth Bell. Eastvale is the ninth region and I'm staying in it: #153, the district charter, Organisers' work at doub -> Said.
+23:43:16 day 16 revealed
+23:44:39 day 17 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:44:39 day 17 WARN: ⚠ You're among the 3 weakest communities in Ashford (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:44:48 day 17 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":2,"issue":170,"turns":12}},{"LieLow":{"turns":2}}],"say":"The Sixth Bell. No new issues, n'
+23:44:48 day 17 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 2, "issue": 170, "turns": 12}}, {"LieLow": {"turns": 2}}]
+    say: The Sixth Bell. No new issues, no new regions — I'm closing one: Coldwater #170, the undergrowth net, 274 from standing  -> Said.
+23:48:17 day 17 revealed
+23:49:37 day 18 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:49:37 day 18 WARN: ⚠ You're among the 3 weakest communities in Ashford (22 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:49:46 day 18 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":13}},{"LieLow":{"turns":2}}],"say":"The Sixth Bell. Nine free and o'
+23:49:46 day 18 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 13}}, {"LieLow": {"turns": 2}}]
+    say: The Sixth Bell. Nine free and one day held — now it's nothing but holding, and Dunmere is my bill: 419 and creeping. Thi -> Said.
+23:53:15 day 18 revealed
+23:54:39 day 19 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:54:39 day 19 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:54:47 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":171,"turns":14}},{"Produce":{"turns":5}}],"say":"The Sixth Bell. The best hold on my sheet isn\'t a campa'
+23:54:47 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 171, "turns": 14}}, {"Produce": {"turns": 5}}]
+    say: The Sixth Bell. The best hold on my sheet isn't a campaign, it's a solve: Dunmere #171, a council of councils, 124 from  -> Said.
+23:58:16 day 19 revealed
+23:59:40 day 20 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+23:59:40 day 20 WARN: ⚠ You're among the 3 weakest communities in Ashford (23 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:59:48 day 20 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":12}},{"LieLow":{"turns":2}}],"say":"The Sixth Bell. Two sunrises le'
+23:59:49 day 20 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 12}}, {"LieLow": {"turns": 2}}]
+    say: The Sixth Bell. Two sunrises left of the hold, so I spend nothing on issues: twelve turns on Dunmere's Watch — 398, the  -> Said.
+00:03:18 day 20 revealed
+00:04:39 day 21 WARN: ⚠ Tram Shed Nine mentioned you at the table — open TALK (7).
+00:04:39 day 21 WARN: ⚠ You're among the 3 weakest communities in Ashford (25 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+00:04:39 day 21 WARN: ⚠ Food runs out within 2 days — members will leave.
+00:04:49 day 21 reply 1: '{"orders":[{"Produce":{"turns":12}},{"LieLow":{"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":2}}],"say":"The Sixth Bell, and this is the'
+00:04:50 day 21 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"LieLow": {"turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 2}}]
+    say: The Sixth Bell, and this is the plainest thing I've said all age: 72 supplies, 81 of us eating 27 a day, and my members  -> Said.
+00:08:19 day 21 revealed
+00:09:40 AGE OVER
+00:09:40 loop ends after 21 days
