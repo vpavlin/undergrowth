@@ -153,6 +153,12 @@ Rectangle {
             + "\n\nPrivate talk is now public — the archive is open (TALK 7, CHRONICLE 5)."
             + (root.snap.succession && root.snap.succession.over ? "\n\nThe next age follows on its own: see the NEXT panel on Overview." : ""))
     }
+    // Everyone's influence in a region — public, so shown to all (anything readable from the log is).
+    function holdersDetails(r) {
+        var inf = r.influence.slice().sort(function (a, b) { return b.value - a.value })
+        var lines = inf.map(function (h, i) { return (i + 1 < 10 ? " " : "") + (i + 1) + ". " + h.name + (h.me ? " (you)" : "") + " — " + h.value })
+        return lines.join("\n") + "\n\nInfluence is presence: you can only work issues where you (or an ally) have it, and at 0 everywhere a community shatters. Raiders push the weakest holders first."
+    }
     function sealedCount() { return root.net ? root.net.players.filter(function (p) { return p.sealed }).length : 0 }
     function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
     // Countdowns tick locally from deadlines, so the polled state doesn't change
@@ -1299,7 +1305,15 @@ Rectangle {
                                         T { text: v ? "−" + v.me.campaign_per_turn[index].grip + "/turn" : ""; color: pal.dim; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
                                     }
                                 }
-                                T { text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + root.topInfluence(selRegion()) : ""; color: pal.dim; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap }
+                                Row {
+                                    width: parent.width; spacing: 10
+                                    T { width: parent.width - 120; text: selRegion() ? "compliance " + selRegion().compliance + "   ·   influence: " + root.topInfluence(selRegion()) : ""; color: pal.dim; font.pixelSize: 12; wrapMode: Text.WordWrap }
+                                    T {
+                                        visible: !!selRegion() && selRegion().influence.length > 0
+                                        text: "all holders ›"; color: pal.cyan; font.pixelSize: 12; font.underline: ahMa.containsMouse
+                                        MouseArea { id: ahMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("WHO HOLDS " + selRegion().name.toUpperCase(), root.holdersDetails(selRegion())) }
+                                    }
+                                }
                                 // Your presence here, and what RECRUIT would give (hints).
                                 T {
                                     visible: root.hints && !!selRegion()

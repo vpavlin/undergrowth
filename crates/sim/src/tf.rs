@@ -664,6 +664,15 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
             }
             let g = &r["grip"];
             line(format!("[{}] {} — {}", r["id"], s(&r["name"]), s(&r["blurb"])));
+            // Who holds influence here (public: anyone reading the log can work it out) — the
+            // strongest three, and the weakest, who raiders push first; [id] for Contest orders.
+            let holders: Vec<&Value> = r["influence"].as_array().map(|a| a.iter().collect()).unwrap_or_default();
+            if !holders.is_empty() {
+                let fmt = |h: &Value| format!("{} [{}] {}", s(&h["name"]), h["id"], h["value"]);
+                let top: Vec<String> = holders.iter().take(3).map(|h| fmt(h)).collect();
+                let weakest = holders.last().filter(|_| holders.len() > 3).map(|h| format!(" · weakest: {}", fmt(h))).unwrap_or_default();
+                line(format!("    held by: {} ({} communities){weakest}", top.join(", "), holders.len()));
+            }
             line(format!(
                 "    [{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
                 r["id"],
