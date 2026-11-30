@@ -3,6 +3,17 @@
 Goal (the owner, 2026-11-30): a proper release and a first age with people outside our machines,
 partially centralized if it has to be. Checked today, not yet acted on.
 
+## Blocker found 2026-11-30 afternoon: Delivery has no peers
+Testing pairing between two Basecamps on proteus: both Delivery nodes end with
+`totalConnections=0/150, notConnectedPeers=12` — they know the fleet nodes, connect to none. Basecamp
+0.4.0-rc.3 shows the same (and its RLN module crashed, signal 4). The fleet's :30303 ports accept
+TCP, so the network isn't down; the node log says `Cluster id was provided alongside a network
+conf: used=2 discarded=3` (logos.dev preset, cluster forced to 2) — likely a cluster/preset mismatch
+between loam_core's start config and today's fleet. Earlier "Delivery: connected" in our UI only
+meant "node started". Until this is fixed: no talk/seal gossip, no pairing, no drand relay (seals
+still work via the hub; timelocked reveals need the relay) — **a hub-only Wednesday is possible;
+pairing and timelock are not.** Needs whoever owns loam_core / knows the current fleet.
+
 ## Where we stand
 | Piece | Today | For public play |
 |---|---|---|
