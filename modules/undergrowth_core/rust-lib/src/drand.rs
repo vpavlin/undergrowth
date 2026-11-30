@@ -19,11 +19,16 @@ const PERIOD: u64 = 3;
 const RELAY_STEP: u64 = 3;
 
 enum Req {
+    /// Prepare a (key, timelocked key) pair for a round and put it in PREPARED.
+    Prepare(u64),
     Seal(String, u64, mpsc::Sender<Result<String, String>>),
     Open(String, mpsc::Sender<Result<Option<String>, String>>),
 }
 
 static TX: OnceLock<Mutex<mpsc::Sender<Req>>> = OnceLock::new();
+/// Ready pairs by round, and the rounds being prepared (so a poll doesn't queue duplicates).
+static PREPARED: Mutex<Vec<(u64, [u8; 32], String)>> = Mutex::new(Vec::new());
+static PREPARING: Mutex<Vec<u64>> = Mutex::new(Vec::new());
 
 /// The first relayed round published at or after `unix_secs`.
 pub fn relayed_round_at(unix_secs: u64) -> u64 {
@@ -59,6 +64,24 @@ fn run(rx: mpsc::Receiver<Req>) {
     let client = modules().drand_core;
     for req in rx {
         match req {
+            Req::Prepare(round) => {
+                let key = ug_engine::protocol::random_secret();
+                let r = client
+                    .seal(&key.iter().map(|b| format!("{b:02x}")).collect::<String>(), &round.to_string())
+                    .map_err(|e| format!("drand_core: {e:?}"))
+                    .and_then(|x| {
+                        let v = value(&serde_json::json!(x));
+                        v["ciphertext"].as_str().map(String::from).ok_or_else(|| format!("drand_core seal: {v}"))
+                    });
+                match r {
+                    Ok(tl) => {
+                        eprintln!("undergrowth: timelocked key ready for round {round}");
+                        PREPARED.lock().unwrap().push((round, key, tl));
+                    }
+                    Err(e) => eprintln!("undergrowth: preparing a timelocked key failed: {e}"),
+                }
+                PREPARING.lock().unwrap().retain(|r| *r != round);
+            }
             Req::Seal(text, round, reply) => {
                 eprintln!("undergrowth: timelock seal → drand_core round {round}");
                 let r = client
@@ -101,6 +124,27 @@ pub fn timelock() -> Option<Box<dyn Timelock>> {
 struct Drand;
 
 impl Timelock for Drand {
+    fn prepared(&self, round: u64) -> Option<([u8; 32], String)> {
+        let pair = {
+            let mut p = PREPARED.lock().unwrap();
+            p.iter().position(|(r, _, _)| *r == round).map(|i| p.remove(i))
+        };
+        self.prepare(round); // and get the next one ready for a re-seal
+        pair.map(|(_, k, tl)| (k, tl))
+    }
+
+    fn prepare(&self, round: u64) {
+        let ready = PREPARED.lock().unwrap().iter().any(|(r, _, _)| *r == round);
+        let mut busy = PREPARING.lock().unwrap();
+        if ready || busy.contains(&round) {
+            return;
+        }
+        busy.push(round);
+        if let Some(tx) = TX.get() {
+            let _ = tx.lock().unwrap().send(Req::Prepare(round));
+        }
+    }
+
     fn round_for(&self, unix_secs: u64) -> Result<u64, String> {
         Ok(relayed_round_at(unix_secs))
     }

@@ -35,6 +35,15 @@ pub trait Timelock: Send {
     fn seal(&self, text: &str, round: u64) -> Result<String, String>;
     /// Some(plaintext) once the round is out; None while it's locked or being fetched.
     fn open(&self, ciphertext: &str) -> Result<Option<String>, String>;
+    /// A fresh one-time key and its timelocked copy for `round`, if one is ready — never blocks
+    /// (sealing must not wait on another module). Each call hands out a pair once and starts
+    /// preparing the next. Default: prepare synchronously with `seal`.
+    fn prepared(&self, round: u64) -> Option<([u8; 32], String)> {
+        let key = random_secret();
+        self.seal(&hex::encode(key), round).ok().map(|tl| (key, tl))
+    }
+    /// Start preparing a pair for `round` in the background (no-op by default).
+    fn prepare(&self, _round: u64) {}
 }
 
 /// Header carrying an invite code to a gated hub (`ug-hub`).
@@ -1112,7 +1121,15 @@ impl<L: WorldLog> Net<L> {
         if day >= age.config.max_days || f.world.outcome.is_some() {
             return Err("The age is over.".into());
         }
-        let key = random_secret();
+        // rules-5 (ADR-0034): a one-time key whose timelocked copy was prepared in the background
+        // (sealing never waits on drand); otherwise a fresh key and no timelock.
+        let (key, tl) = match &self.timelock {
+            Some(t) if age.rules_level() >= 5 => match t.prepared(t.round_for(age.day_start(day + 1)).unwrap_or(0)) {
+                Some((k, tl)) => (k, Some(tl)),
+                None => (random_secret(), None),
+            },
+            _ => (random_secret(), None),
+        };
         let (cipher, digest) = seal_orders(&self.state.pending, &key);
         let keepers = if age.rules_level() >= 2 {
             let (enc, me) = (self.enc(&age), self.identity.public_key());
@@ -1122,15 +1139,6 @@ impl<L: WorldLog> Net<L> {
                 .collect()
         } else {
             Vec::new()
-        };
-        // rules-5 (ADR-0034): also timelock the key to the drand round at the start of the
-        // reveal window, so any online client can reveal after it — and nobody before.
-        let tl = match &self.timelock {
-            Some(t) if age.rules_level() >= 5 => t
-                .round_for(age.day_start(day + 1))
-                .and_then(|round| t.seal(&hex::encode(key), round))
-                .ok(),
-            _ => None,
         };
         let e = self.sign(
             &age,
@@ -1613,6 +1621,14 @@ impl<L: WorldLog> Net<L> {
             Ok(x) => x,
             Err(e) => return json!({"ok": true, "mode": "net", "net": {"source": self.state.source, "error": e}}),
         };
+        // Keep a timelocked key ready for today's seal (prepared in the background).
+        if let (Some(t), Some(Phase::Orders { day })) = (&self.timelock, age.phase(now)) {
+            if age.rules_level() >= 5 && self.me(&f).is_some() {
+                if let Ok(round) = t.round_for(age.day_start(day + 1)) {
+                    t.prepare(round);
+                }
+            }
+        }
         let wid = age.world_id();
         let me_key = self.identity.public_key();
         let me = self.me(&f);
