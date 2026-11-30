@@ -138,6 +138,21 @@ Rectangle {
         if (solved) parts.push(solved + " issue" + (solved === 1 ? "" : "s") + " solved at the table")
         return "Yesterday (day " + c[0].day + "): " + (parts.length ? parts.join(" · ") : "quiet")
     }
+    // The end of an age is a moment: show it once, even if you come back hours later.
+    property string outcomeShownFor: ""
+    onVChanged: {
+        if (!v || !v.outcome) return
+        var key = (root.net ? root.net.world_id : "practice") + ":" + JSON.stringify(v.outcome)
+        if (root.outcomeShownFor === key) return
+        root.outcomeShownFor = key
+        var won = !!v.outcome.Accord, day = won ? v.outcome.Accord.day : v.outcome.ConcordHolds.day
+        root.showDetails(won ? "✶ THE ACCORD IS RATIFIED ✶" : "THE CONCORD STILL STANDS",
+            (won ? "The undergrowth won together on day " + day + ". The Accord's authors: " + (v.authors || []).map(function (a) { return a.name }).join(", ") + "."
+                 : "The age ran out on day " + day + " with the Concord still in power.")
+            + "\n\nYour community: " + v.me.name + " · score " + v.me.score + (v.me.shattered ? " · shattered" : "") + "."
+            + "\n\nPrivate talk is now public — the archive is open (TALK 7, CHRONICLE 5)."
+            + (root.snap.succession && root.snap.succession.over ? "\n\nThe next age follows on its own: see the NEXT panel on Overview." : ""))
+    }
     function sealedCount() { return root.net ? root.net.players.filter(function (p) { return p.sealed }).length : 0 }
     function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
     // Countdowns tick locally from deadlines, so the polled state doesn't change
@@ -884,6 +899,27 @@ Rectangle {
                     ColumnLayout {
                         anchors.fill: parent
                         spacing: 14
+                        // ratification countdown: the age can end early — say when, before it does
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: ratCol.implicitHeight + 20
+                            visible: !!v && !v.outcome && v.accord.freed >= v.accord.need
+                            color: Qt.rgba(pal.magenta.r, pal.magenta.g, pal.magenta.b, 0.10)
+                            border.color: pal.magenta; border.width: 2
+                            Column {
+                                id: ratCol
+                                x: 14; y: 10; width: parent.width - 28; spacing: 4
+                                T {
+                                    text: !v ? "" : "✶ RATIFICATION · day " + Math.min(v.accord.held + 1, v.accord.hold_days) + " of " + v.accord.hold_days
+                                    color: pal.magenta; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2
+                                }
+                                T {
+                                    width: parent.width; wrapMode: Text.Wrap; color: pal.text; font.pixelSize: 13
+                                    text: !v ? "" : v.accord.freed + " of " + v.accord.total + " regions are free (" + v.accord.need + " needed). If they stay free, the Accord is ratified and THE AGE ENDS on day "
+                                          + (v.day + v.accord.hold_days - v.accord.held - 1) + ". Keep the barely-free regions free — the Concord cracks down during ratification."
+                                }
+                            }
+                        }
                         // outcome banner
                         Rectangle {
                             Layout.fillWidth: true
