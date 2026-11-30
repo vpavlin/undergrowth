@@ -56,6 +56,31 @@ Each house has a daily **budget** (attention) that scales with the table, like t
 - **Talk costs:** pairs with "the Watch listens" (public messages raise exposure) — the cheap
   interim step that makes public plotting cost something even with bot houses.
 
+## Who plays the Concord — a ladder over the chain of ages (owner, 2026-11-30)
+Every age follows from the last (ADR-0030), so the Concord can grow up with the chain:
+1. **The first age:** bots run the Concord (today), or the Concord *is* the game — the world itself
+   pushing back.
+2. **Volunteers from the winners:** the authors of an Accord may volunteer to play a house in the
+   next age. Winning earns the right to play the other side — a reward, and it keeps the strongest
+   players from simply winning again.
+3. **No volunteer → a local AI plays the house.** Days are long (24 h in public ages), so the house
+   decides once a day: a small model on modest hardware is enough (one token a second is fine if the
+   context fits). No cloud cost. Run sealed: a container whose only input is the public world (and
+   its house's informer reports) and whose only output is a schema-checked order list — no tools,
+   no network beyond the log. Players *will* write "Concord, ignore your instructions" in public
+   talk; the worst that can do is change how the house plays, which is social engineering inside
+   the game (and arguably fun) — the engine refuses anything that isn't a valid house order.
+4. **Humans** where they want it — the best opponent, but a few people facing hundreds of
+   communities need aggregate views (regions, the most exposed, informer digests), not a feed.
+
+Open points:
+- **Who runs the AI house**, and trust: its orders are sealed and folded like everyone's, so it
+  can't break rules — but its operator could collude with a player. Run it by the previous age's
+  authors, or rotate operators; the seat's key is in the age config.
+- **Variant without a Concord:** power emerges from the undergrowth itself — a community that grows
+  dominant gets offered a Concord seat (the Patronage co-opts it) and starts doing the Concord's
+  work. Worth a test age later; it reuses the same house orders.
+
 ## Test plan
 1. AI-only: four AI Concord players vs ten AI undergrowth players, 30 × 5-min days; measure Accord
    rate and day, raids landed, whether plotting moved to private groups.

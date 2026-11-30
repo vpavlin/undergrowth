@@ -39,3 +39,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0033](0033-contest-limits.md) | Limits on Contests (no pile-ons) | Deferred |
 | [0034](0034-timelocked-seals.md) | Timelocked seals through drand (rules-5) | Accepted |
 | [0035](0035-progressive-disclosure.md) | Show little by default; details on demand | Accepted |
+| [0036](0036-device-pairing.md) | One identity on several devices: pairing over Delivery | Accepted |

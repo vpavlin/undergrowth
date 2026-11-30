@@ -357,3 +357,29 @@ impl Gossip for LoamGossip {
             .unwrap_or_else(|| "off".into())
     }
 }
+
+/// Raw access to one topic, for pairing devices (crate::pair): join it, send bytes, take what
+/// arrived. Starts the transport if no world has yet.
+pub fn join_topic(topic: &str) {
+    start();
+    if let Some(sh) = shared() {
+        let _ = sh.commands.lock().unwrap().send(Command::Join(topic.to_string()));
+    }
+}
+
+pub fn send_bytes(topic: &str, bytes: Vec<u8>) {
+    if let Some(sh) = shared() {
+        let _ = sh.commands.lock().unwrap().send(Command::Send(topic.to_string(), bytes));
+    }
+}
+
+pub fn drain_bytes(topic: &str) -> Vec<Vec<u8>> {
+    shared()
+        .and_then(|sh| sh.inbox.lock().unwrap().remove(topic))
+        .unwrap_or_default()
+}
+
+/// The transport's status line ("connected", "starting", …).
+pub fn status_text() -> String {
+    shared().map(|s| s.status.lock().unwrap().clone()).unwrap_or_else(|| "off".into())
+}

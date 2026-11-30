@@ -493,9 +493,48 @@ Rectangle {
     Timer { id: confirmTimer; interval: 5000; onTriggered: root.confirmEnd = false }
     property bool confirmLeave: false
     Timer { id: leaveTimer; interval: 5000; onTriggered: root.confirmLeave = false }
+    // ⇄ DEVICES: play as the same identity on another device — pairing over Logos Delivery
+    // (docs/research/identity-across-devices.md). "" closed, "menu", "give" (show a code), "take" (type it).
+    property string pairView: ""
+    readonly property var pairing: root.snap && root.snap.pairing ? root.snap.pairing : ({ active: false })
+    readonly property bool pairBusy: root.pairing.active && root.pairing.state !== "done" && root.pairing.state !== "failed"
+    function pairCall(method, args, after) {
+        callVia(method, args, function (raw) {
+            var o = parse(raw)
+            if (!o) { say("No answer from the game core — is undergrowth_core loaded?", pal.red); return }
+            if (o.ok === false) { say(o.error || "That didn't work.", pal.red); return }
+            if (after) after(o)
+            root.refresh()
+        })
+    }
+    function pairGive() { pairCall("pair_offer", [], function () { root.pairView = "give" }) }
+    function pairTake() { pairCall("pair_accept", [pairInput.text], null) }
+    function closePairing() {
+        if (root.pairBusy) pairCall("pair_cancel", [], null)
+        root.pairView = ""
+        root.forceActiveFocus()
+    }
+    function pairStatus() {
+        var p = root.pairing
+        if (p.apply_error) return "✗ " + p.apply_error
+        if (p.applied) return "✓ Paired — this device now plays as " + p.applied + ". You can close this."
+        if (!p.active) return ""
+        if (p.state === "failed") return "✗ " + p.message
+        if (p.role === "giver") {
+            if (p.state === "done") return "✓ Paired — your other device now plays as you. You can close this."
+            if (p.state === "exchanging") return "◌ Your other device is connecting…"
+            return "◌ Waiting for your other device… (the code is good for 10 minutes · Delivery: " + p.delivery + ")"
+        }
+        if (p.state === "done") return "✓ Received — switching this device over…"
+        if (p.state === "exchanging") return "◌ Found your other device — checking the code…"
+        return "◌ Looking for your other device… (Delivery: " + p.delivery + ")"
+    }
+    Timer { interval: 2000; repeat: true; running: root.pairView !== "" && root.pairBusy; onTriggered: root.refresh() }
 
     Keys.onPressed: function (e) {
         if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
+        if (root.pairView !== "" && e.key === Qt.Key_Escape) { root.closePairing(); e.accepted = true; return }
+        if (root.pairView !== "") return
         if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus) return
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
@@ -814,6 +853,7 @@ Rectangle {
                     T { visible: root.isNet; text: root.snap.identity ? "you: " + root.snap.identity.fingerprint : ""; color: pal.amber; font.pixelSize: 11 }
                     Item { width: 1; height: 8 }
                     Btn { label: root.hints ? "HINTS: ON" : "HINTS: OFF"; c: root.hints ? pal.green : pal.dim; onHit: root.hints = !root.hints }
+                    Btn { label: "⇄ DEVICES"; c: pal.cyan; onHit: root.pairView = "menu" }
                     Btn {
                         visible: !!v
                         label: root.confirmLeave ? "REALLY LEAVE?" : (root.isNet ? "LEAVE WORLD" : "ABANDON PRACTICE")
@@ -897,6 +937,11 @@ Rectangle {
                             Btn { label: "OPEN"; c: pal.magenta; onHit: root.act("net_open", [worldAddr.text], "World opened.") }
                         }
                         T { text: root.snap.identity ? "you are key " + root.snap.identity.fingerprint + " on this machine" : ""; color: pal.amber; font.pixelSize: 12 }
+                        Row {
+                            spacing: 12
+                            T { anchors.verticalCenter: parent.verticalCenter; text: "Already playing on another device?"; color: pal.cyan; font.pixelSize: 13 }
+                            Btn { label: "⇄ PLAY AS YOU DO THERE"; c: pal.cyan; onHit: root.pairView = "take" }
+                        }
                     }
                 }
 
@@ -2115,6 +2160,74 @@ Rectangle {
             lineHeight: 0.85
             text: "  .-~~~-.\n ( o   o )\n  '-.^.-'\n    | |\n   SPORE" + (root.sporeHidden ? " (" + root.sporeItems.length + ")" : "")
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeHidden = !root.sporeHidden; root.forceActiveFocus() } }
+        }
+    }
+
+    // ⇄ DEVICES panel (modal; CLOSE or Esc).
+    Rectangle {
+        anchors.fill: parent
+        visible: root.pairView !== ""
+        color: Qt.rgba(0, 0, 0, 0.75)
+        z: 100
+        MouseArea { anchors.fill: parent }
+        Rectangle {
+            anchors.centerIn: parent
+            width: Math.min(parent.width - 80, 780); height: pCol.implicitHeight + 48
+            color: pal.panel; border.color: pal.cyan; border.width: 1; radius: 2
+            Column {
+                id: pCol
+                x: 24; y: 24; width: parent.width - 48; spacing: 14
+                Row {
+                    spacing: 20
+                    T { text: "⇄ DEVICES"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
+                    Btn { label: "CLOSE"; hint: "Esc"; c: pal.dim; onHit: root.closePairing() }
+                }
+                T {
+                    width: parent.width; wrapMode: Text.Wrap; font.pixelSize: 13
+                    text: "This device plays as " + (root.snap.identity ? root.snap.identity.fingerprint : "…") + ". A paired device plays as you too: the same community, talk and score. Pairing goes over Logos Delivery — no server, and only the device with the code can read it."
+                }
+                // Choose a side.
+                Column {
+                    visible: root.pairView === "menu"
+                    width: parent.width; spacing: 10
+                    T { text: "ON THE DEVICE YOU ALREADY PLAY ON"; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 2 }
+                    Btn { label: "PAIR A NEW DEVICE — show a code"; c: pal.green; onHit: root.pairGive() }
+                    Item { width: 1; height: 6 }
+                    T { text: "ON THE NEW DEVICE"; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 2 }
+                    Btn { label: "THIS IS THE NEW DEVICE — type the code"; c: pal.magenta; onHit: root.pairView = "take" }
+                }
+                // Show the code.
+                Column {
+                    visible: root.pairView === "give"
+                    width: parent.width; spacing: 10
+                    T { text: "TYPE THIS ON YOUR NEW DEVICE  (⇄ DEVICES → THIS IS THE NEW DEVICE)"; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 1 }
+                    T { text: root.pairing.code || "…"; color: pal.green; font.pixelSize: 34; font.bold: true; font.letterSpacing: 3 }
+                    T { width: parent.width; wrapMode: Text.Wrap; text: root.pairStatus(); color: root.pairing.state === "failed" ? pal.red : (root.pairing.state === "done" ? pal.green : pal.amber); font.pixelSize: 13 }
+                    T { width: parent.width; wrapMode: Text.Wrap; text: "Only show this code to yourself: whoever types it plays as you."; color: pal.dim; font.pixelSize: 11 }
+                    Btn { visible: root.pairing.state === "failed"; label: "NEW CODE"; c: pal.green; onHit: root.pairGive() }
+                }
+                // Type the code.
+                Column {
+                    visible: root.pairView === "take"
+                    width: parent.width; spacing: 10
+                    T { width: parent.width; wrapMode: Text.Wrap; text: "On the device you already play on: ⇄ DEVICES → PAIR A NEW DEVICE. Type the code it shows:"; font.pixelSize: 13 }
+                    Row {
+                        spacing: 10
+                        TextField {
+                            id: pairInput
+                            width: 380; placeholderText: "4821-amber-moss-kiln"
+                            cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: pairInput.activeFocus }
+                            color: pal.text; font.family: pal.mono; font.pixelSize: 18; selectByMouse: true
+                            background: Rectangle { color: pal.panel2; border.color: pairInput.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
+                            Keys.onReturnPressed: root.pairTake()
+                            Keys.onEscapePressed: root.closePairing()
+                        }
+                        Btn { anchors.verticalCenter: parent.verticalCenter; label: root.pairBusy ? "PAIRING…" : "PAIR"; c: pal.magenta; enabledBtn: !root.pairBusy; onHit: root.pairTake() }
+                    }
+                    T { width: parent.width; wrapMode: Text.Wrap; text: root.pairStatus(); color: root.pairing.apply_error || root.pairing.state === "failed" ? pal.red : (root.pairing.applied ? pal.green : pal.amber); font.pixelSize: 13 }
+                    T { width: parent.width; wrapMode: Text.Wrap; text: "This device's own key (" + (root.snap.identity ? root.snap.identity.fingerprint : "…") + ") is put aside, not deleted."; color: pal.dim; font.pixelSize: 11 }
+                }
+            }
         }
     }
 

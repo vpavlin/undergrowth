@@ -12,6 +12,7 @@ pub mod content;
 pub mod model;
 pub mod net;
 pub mod orders;
+pub mod pair;
 pub mod practice;
 pub mod protocol;
 pub mod recalc;

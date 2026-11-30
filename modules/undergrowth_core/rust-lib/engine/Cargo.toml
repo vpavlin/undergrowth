@@ -16,3 +16,4 @@ getrandom = "0.2"
 ureq = { version = "2", default-features = false, features = ["json", "tls"] }
 httpdate = "1"
 x25519-dalek = { version = "2", features = ["static_secrets"] }
+spake2 = "0.4"

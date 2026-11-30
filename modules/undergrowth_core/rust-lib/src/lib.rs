@@ -75,6 +75,17 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Go to the next age (ADR-0030): publish it if nobody has yet, then open it.
     fn net_next(&mut self) -> String;
 
+    /// Pair a new device (docs/research/identity-across-devices.md): show a code; the device
+    /// that types it gets this identity and its sessions. Returns {"ok", "code", "seconds"}.
+    fn pair_offer(&mut self) -> String;
+
+    /// On the new device: pair with the device showing `code`. Progress is `snapshot().pairing`;
+    /// when it's done this device plays as the other one's identity (its old key is kept aside).
+    fn pair_accept(&mut self, code: String) -> String;
+
+    /// Stop pairing.
+    fn pair_cancel(&mut self) -> String;
+
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
 }
 
@@ -87,6 +98,7 @@ include!(concat!(env!("CARGO_MANIFEST_DIR"), "/generated/provider_gen.rs"));
 
 mod drand;
 mod loam;
+mod pair;
 mod storage;
 
 use ug_engine::practice;
@@ -97,6 +109,8 @@ struct Core {
     dir: String,
     net: Option<Net<Box<dyn WorldLog + Send>>>,
     net_loaded: bool,
+    /// The outcome of applying a received pairing: the new fingerprint, or why it failed.
+    paired: Option<Result<String, String>>,
 }
 
 use ug_engine::net::{open_source, read_identity, Identity, Net, NetState, WorldLog};
@@ -191,6 +205,88 @@ impl Core {
             }
         }
     }
+    /// What a paired device receives: the identity secret, the open world's session and the
+    /// saved sessions of other worlds (the most recent first, kept small for one message).
+    fn pair_payload(&self) -> Vec<u8> {
+        let base = self.base();
+        let mut files: Vec<(std::time::SystemTime, String, String)> = std::fs::read_dir(base.join("worlds"))
+            .map(|rd| {
+                rd.flatten()
+                    .filter_map(|e| {
+                        let name = e.file_name().to_string_lossy().to_string();
+                        let when = e.metadata().and_then(|m| m.modified()).ok()?;
+                        let text = std::fs::read_to_string(e.path()).ok()?;
+                        safe_file_name(&name).then_some((when, name, text))
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        files.sort_by(|a, b| b.0.cmp(&a.0));
+        let mut worlds = serde_json::Map::new();
+        let mut size = 0;
+        for (_, name, text) in files {
+            size += text.len();
+            if size > 40_000 {
+                break;
+            }
+            worlds.insert(name, serde_json::json!(text));
+        }
+        serde_json::json!({
+            "v": 1,
+            "identity": self.identity_obj().secret,
+            "net": std::fs::read_to_string(base.join("net.json")).ok(),
+            "worlds": worlds,
+        })
+        .to_string()
+        .into_bytes()
+    }
+
+    /// Become the identity another device gave us. This device's own key and sessions are moved
+    /// aside (`*-before-pairing-<time>`), never deleted. Returns the new fingerprint.
+    fn apply_pairing(&mut self, bytes: &[u8]) -> Result<String, String> {
+        let v: serde_json::Value = serde_json::from_slice(bytes).map_err(|e| format!("pairing data: {e}"))?;
+        let secret = v["identity"].as_str().unwrap_or("");
+        if secret.len() != 64 || hex_decode(secret).is_none() {
+            return Err("The other device sent no usable key.".into());
+        }
+        let base = self.base();
+        let _ = std::fs::create_dir_all(&base);
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_secs())
+            .unwrap_or(0);
+        let current = self.identity_obj();
+        if current.secret != secret {
+            let aside = |name: &str| {
+                let from = base.join(name);
+                if from.exists() {
+                    let to = base.join(format!("{}-before-pairing-{stamp}", name.trim_end_matches(".json")));
+                    let _ = std::fs::rename(&from, &to);
+                }
+            };
+            aside("identity.json");
+            aside("net.json");
+            aside("worlds");
+        }
+        let id = Identity { secret: secret.to_string() };
+        ug_engine::net::write_private(&base.join("identity.json"), &serde_json::to_vec(&id).unwrap());
+        if let Some(net) = v["net"].as_str() {
+            ug_engine::net::write_private(&base.join("net.json"), net.as_bytes());
+        }
+        if let Some(worlds) = v["worlds"].as_object() {
+            let _ = std::fs::create_dir_all(base.join("worlds"));
+            for (name, text) in worlds {
+                if let (true, Some(text)) = (safe_file_name(name), text.as_str()) {
+                    ug_engine::net::write_private(&base.join("worlds").join(name), text.as_bytes());
+                }
+            }
+        }
+        // Open the world again, as the new identity.
+        self.net = None;
+        self.net_loaded = false;
+        Ok(id.fingerprint())
+    }
+
     fn snap(&mut self) -> serde_json::Value {
         self.load_net();
         if let Some(n) = self.net.as_mut() {
@@ -214,6 +310,18 @@ impl Core {
         emit_state_changed(&snap);
         snap
     }
+}
+
+/// A plain file name (no path parts) — what a paired device may write into `worlds/`.
+fn safe_file_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() < 120
+        && !name.starts_with('.')
+        && name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+}
+
+fn hex_decode(s: &str) -> Option<Vec<u8>> {
+    (0..s.len()).step_by(2).map(|i| u8::from_str_radix(s.get(i..i + 2)?, 16).ok()).collect()
 }
 
 fn err(e: impl std::fmt::Display) -> String {
@@ -334,11 +442,21 @@ impl UndergrowthCoreModule for Core {
     fn snapshot(&mut self) -> String {
         // The poll is what reads the network (every few seconds); clicks only use
         // what we already know, so they never wait for the server.
+        if let Some(p) = pair::take_received() {
+            self.paired = Some(self.apply_pairing(&p));
+        }
         self.load_net();
         if let Some(n) = self.net.as_ref() {
             let _ = n.refresh(std::time::Duration::from_secs(4));
         }
         let mut v = self.snap();
+        let mut pairing = pair::status();
+        match &self.paired {
+            Some(Ok(fp)) => pairing["applied"] = serde_json::json!(fp),
+            Some(Err(e)) => pairing["apply_error"] = serde_json::json!(e),
+            None => {}
+        }
+        v["pairing"] = pairing;
         v["identity"] = serde_json::json!({
             "public_key": self.identity_obj().public_key(),
             "fingerprint": self.identity_obj().fingerprint(),
@@ -354,6 +472,32 @@ impl UndergrowthCoreModule for Core {
         stable.to_string().hash(&mut h);
         v["hash"] = serde_json::json!(format!("{:016x}", h.finish()));
         v.to_string()
+    }
+
+    fn pair_offer(&mut self) -> String {
+        if std::env::var("UNDERGROWTH_NO_DELIVERY").is_ok() {
+            return err("Pairing goes over Logos Delivery, which is off here.");
+        }
+        self.paired = None;
+        let code = pair::offer(self.pair_payload());
+        serde_json::json!({ "ok": true, "code": code, "seconds": pair::CODE_LIFETIME.as_secs() }).to_string()
+    }
+
+    fn pair_accept(&mut self, code: String) -> String {
+        if std::env::var("UNDERGROWTH_NO_DELIVERY").is_ok() {
+            return err("Pairing goes over Logos Delivery, which is off here.");
+        }
+        self.paired = None;
+        match pair::accept(&code) {
+            Ok(()) => serde_json::json!({ "ok": true }).to_string(),
+            Err(e) => err(e),
+        }
+    }
+
+    fn pair_cancel(&mut self) -> String {
+        pair::cancel();
+        self.paired = None;
+        serde_json::json!({ "ok": true }).to_string()
     }
 
     fn identity(&mut self) -> String {
