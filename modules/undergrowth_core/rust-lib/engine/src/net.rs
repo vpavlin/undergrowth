@@ -1671,6 +1671,26 @@ impl<L: WorldLog> Net<L> {
             })
             .map(|l| l.entry.key.clone())
             .collect();
+        // In a reveal window: yesterday's seals, and whether each has been revealed yet
+        // (by its owner, a keeper, a service or the timelock — anyone may reveal).
+        let mut revealing: BTreeMap<String, bool> = BTreeMap::new();
+        if let (Some(Phase::Reveal { day }), false) = (phase, over) {
+            if let Some(target) = day.checked_sub(1) {
+                let mut commits: BTreeMap<String, (String, String)> = BTreeMap::new();
+                for l in &log {
+                    if let Body::Commit { day: d, cipher, digest, .. } = &l.entry.body {
+                        if *d == target && age.phase(l.slot) == Some(Phase::Orders { day: target }) {
+                            commits.insert(l.entry.key.clone(), (cipher.clone(), digest.clone()));
+                        }
+                    }
+                }
+                for (owner, (cipher, digest)) in commits {
+                    let opened = log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner: o }
+                        if *d == target && o.as_deref().unwrap_or(&l.entry.key) == owner && open_orders(&cipher, &digest, key).is_some()));
+                    revealing.insert(owner, opened);
+                }
+            }
+        }
         let mut chronicle: Vec<Value> = f
             .reports
             .iter()
@@ -1781,6 +1801,10 @@ impl<L: WorldLog> Net<L> {
                 json!({
                     "id": id, "name": f.world.communities[id].name, "fingerprint": fingerprint(k), "key": k,
                     "sealed": sealed.contains(k), "me": *k == me_key,
+                    // reveal window only: "revealed", "waiting" (sealed, not yet revealed), "none" (didn't seal)
+                    "reveal": if matches!(phase, Some(Phase::Reveal { day }) if day > 0) && !over {
+                        json!(match revealing.get(k) { Some(true) => "revealed", Some(false) => "waiting", None => "none" })
+                    } else { Value::Null },
                     "can_keep": f.encs.contains_key(k), "keeper": self.state.keepers.contains(k),
                 })
             })

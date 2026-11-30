@@ -428,7 +428,14 @@ pub fn main(args: Vec<String>) {
             for p in n["players"].as_array().into_iter().flatten() {
                 println!(
                     "  {} {}  {}",
-                    if p["sealed"] == true { "■" } else { "□" },
+                    // Reveal window: ▣ revealed · ■ sealed, not yet revealed · □ didn't seal.
+                    match p["reveal"].as_str() {
+                        Some("revealed") => "▣",
+                        Some("waiting") => "■",
+                        Some(_) => "□",
+                        None if p["sealed"] == true => "■",
+                        None => "□",
+                    },
                     p["name"].as_str().unwrap_or(""),
                     p["fingerprint"].as_str().unwrap_or("")
                 );

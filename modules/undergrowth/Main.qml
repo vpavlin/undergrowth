@@ -86,6 +86,8 @@ Rectangle {
         if (root.net.phase === "orders") return root.phaseLeft() + root.net.reveal_slots
         return root.phaseLeft() + root.net.day_slots  // in a reveal window: the whole next day, then its reveal
     }
+    function revealedCount() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" }).length : 0 }
+    function sealedYesterday() { return root.net ? root.net.players.filter(function (p) { return p.reveal === "revealed" || p.reveal === "waiting" }).length : 0 }
     function sealedCount() { return root.net ? root.net.players.filter(function (p) { return p.sealed }).length : 0 }
     function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
     // Countdowns tick locally from deadlines, so the polled state doesn't change
@@ -556,7 +558,7 @@ Rectangle {
                     T {
                         visible: root.isNet && !!v && !v.outcome
                         text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed") + " · " + root.sealedCount() + " of " + root.net.players.length + " sealed"
-                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()))
+                              : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()) + " · " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed")
                               : root.net.phase === "over" ? "THE AGE IS OVER" : "starts in " + root.clock(root.phaseLeft())
                         color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today ? pal.green : pal.amber) : pal.violet
                         font.pixelSize: 11; font.bold: true
@@ -936,13 +938,22 @@ Rectangle {
                                     }
                                     Item { width: 1; height: 6 }
                                     Rule { width: 520; c: pal.amber }
-                                    T { visible: root.isNet; text: "THE TABLE · sealed orders today" + (root.net ? "  ·  " + root.sealedCount() + " of " + root.net.players.length + " players" : ""); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
+                                    T { visible: root.isNet; text: (root.net && root.net.phase === "reveal" && root.net.phase_day > 1
+                                        ? "THE TABLE · yesterday's orders being revealed  ·  " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed"
+                                        : "THE TABLE · sealed orders today" + (root.net ? "  ·  " + root.sealedCount() + " of " + root.net.players.length + " players" : "")); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
                                     Flow {
                                         visible: root.isNet
                                         width: 560; spacing: 14
                                         Repeater {
                                             model: !root.net ? [] : root.net.players.length > 12 ? root.closePlayers() : root.net.players
-                                            delegate: T { required property var modelData; text: (modelData.sealed ? "■ " : "□ ") + modelData.name + (modelData.me ? " (you)" : ""); color: modelData.sealed ? pal.green : pal.dim; font.pixelSize: 12 }
+                                            delegate: T {
+                                                required property var modelData
+                                                // Reveal window: ▣ revealed · ■ sealed, waiting · □ didn't seal. Otherwise: today's seals.
+                                                property string rv: modelData.reveal || ""
+                                                text: (rv === "revealed" ? "▣ " : rv === "waiting" ? "■ " : rv === "none" ? "□ " : modelData.sealed ? "■ " : "□ ") + modelData.name + (modelData.me ? " (you)" : "")
+                                                color: rv === "revealed" ? pal.green : rv === "waiting" ? pal.amber : rv === "none" ? pal.dim : modelData.sealed ? pal.green : pal.dim
+                                                font.pixelSize: 12
+                                            }
                                         }
                                     }
                                     Item { visible: root.isNet; width: 1; height: 6 }
