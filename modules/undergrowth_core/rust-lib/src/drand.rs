@@ -55,10 +55,12 @@ fn value(v: &serde_json::Value) -> serde_json::Value {
 
 fn run(rx: mpsc::Receiver<Req>) {
     std::thread::sleep(Duration::from_millis(2000));
+    eprintln!("undergrowth: drand worker up");
     let client = modules().drand_core;
     for req in rx {
         match req {
             Req::Seal(text, round, reply) => {
+                eprintln!("undergrowth: timelock seal → drand_core round {round}");
                 let r = client
                     .seal(&text, &round.to_string())
                     .map_err(|e| format!("drand_core: {e:?}"))
@@ -66,8 +68,9 @@ fn run(rx: mpsc::Receiver<Req>) {
                         let v = value(&serde_json::json!(x));
                         v["ciphertext"].as_str().map(String::from).ok_or_else(|| format!("drand_core seal: {v}"))
                     });
-                if let Err(e) = &r {
-                    eprintln!("undergrowth: timelock seal failed: {e}");
+                match &r {
+                    Err(e) => eprintln!("undergrowth: timelock seal failed: {e}"),
+                    Ok(c) => eprintln!("undergrowth: timelock sealed ({} bytes)", c.len()),
                 }
                 let _ = reply.send(r);
             }
@@ -105,7 +108,10 @@ impl Timelock for Drand {
     fn seal(&self, text: &str, round: u64) -> Result<String, String> {
         let (tx, rx) = mpsc::channel();
         TX.get().ok_or("drand off")?.lock().unwrap().send(Req::Seal(text.into(), round, tx)).map_err(|e| e.to_string())?;
-        rx.recv_timeout(Duration::from_secs(5)).map_err(|_| "drand_core didn't answer".to_string())?
+        rx.recv_timeout(Duration::from_secs(15)).map_err(|_| {
+            eprintln!("undergrowth: timelock seal: drand_core didn't answer within 15 s");
+            "drand_core didn't answer".to_string()
+        })?
     }
 
     fn open(&self, ciphertext: &str) -> Result<Option<String>, String> {
