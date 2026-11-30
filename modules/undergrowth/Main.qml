@@ -77,6 +77,16 @@ Rectangle {
     property var net: isNet ? snap.net : null
     // Minutes while more than a minute is left, seconds only in the last minute:
     // the text then changes once a minute, so the window isn't repainted every second.
+    // Players whose seal for today is in the log (contents secret, the seal itself public).
+    // Seconds until a pending join is admitted: joins count from the next day whose order window
+    // hasn't started yet, i.e. at the end of the next reveal window after today's orders.
+    function joinLeft() {
+        if (!root.net) return 0
+        if (root.net.phase === "waiting") return root.startLeft()
+        if (root.net.phase === "orders") return root.phaseLeft() + root.net.reveal_slots
+        return root.phaseLeft() + root.net.day_slots  // in a reveal window: the whole next day, then its reveal
+    }
+    function sealedCount() { return root.net ? root.net.players.filter(function (p) { return p.sealed }).length : 0 }
     function clock(secs) { return secs > 60 ? Math.ceil(secs / 60) + "m" : secs + "s" }
     // Countdowns tick locally from deadlines, so the polled state doesn't change
     // every second (replacing it re-renders every list on screen — CPU).
@@ -545,7 +555,7 @@ Rectangle {
                     T { text: v ? (v.outcome ? "THE AGE IS OVER" : "turns " + turnsLeft() + " left of " + v.me.turns) : ""; color: v && v.outcome ? pal.magenta : pal.dim; font.pixelSize: 11 }
                     T {
                         visible: root.isNet && !!v && !v.outcome
-                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed")
+                        text: !root.net ? "" : root.net.phase === "orders" ? "ORDER WINDOW · " + root.clock(root.phaseLeft()) + " left" + (root.net.sealed_today ? " · SEALED ✓" : " · not sealed") + " · " + root.sealedCount() + " of " + root.net.players.length + " sealed"
                               : root.net.phase === "reveal" ? (root.net.phase_day <= 1 ? "ORDERS OPEN IN " + root.clock(root.phaseLeft()) : "REVEALING day " + (root.net.phase_day - 1) + " · " + root.clock(root.phaseLeft()))
                               : root.net.phase === "over" ? "THE AGE IS OVER" : "starts in " + root.clock(root.phaseLeft())
                         color: !root.net ? pal.dim : root.net.phase === "orders" ? (root.net.sealed_today ? pal.green : pal.amber) : pal.violet
@@ -722,7 +732,7 @@ Rectangle {
                         T { visible: !!root.net && !root.net.error; text: root.net && !root.net.error ? "days last " + root.clock(root.net.day_slots) + " (orders, then a " + root.clock(root.net.reveal_slots) + " reveal window) · " + root.net.players.length + "/" + root.net.max_players + " players" + (root.net.joining ? " · " + root.net.joining + " joining" : "") : ""; color: pal.dim; font.pixelSize: 12 }
                         Rule { width: 640; c: pal.cyan }
                         // joining
-                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world at the next day boundary (" + (root.net ? root.clock(root.net.phase === "waiting" ? root.startLeft() : root.phaseLeft()) : "") + " or so)."; color: pal.green; font.pixelSize: 14 }
+                        T { visible: !!root.net && root.net.status === "joining"; text: "✓ You have joined. Your community enters the world when the current day is resolved — in about " + (root.net ? root.clock(root.joinLeft()) : "") + ". Until then this screen waits."; color: pal.green; font.pixelSize: 14 }
                         // visitor: join form
                         Column {
                             spacing: 10
@@ -900,7 +910,7 @@ Rectangle {
                                     }
                                     Item { width: 1; height: 6 }
                                     Rule { width: 520; c: pal.amber }
-                                    T { visible: root.isNet; text: "THE TABLE · sealed orders today" + (root.net && root.net.players.length > 12 ? "  ·  " + root.net.players.filter(function (p) { return p.sealed }).length + " of " + root.net.players.length + " players" : ""); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
+                                    T { visible: root.isNet; text: "THE TABLE · sealed orders today" + (root.net ? "  ·  " + root.sealedCount() + " of " + root.net.players.length + " players" : ""); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
                                     Flow {
                                         visible: root.isNet
                                         width: 560; spacing: 14

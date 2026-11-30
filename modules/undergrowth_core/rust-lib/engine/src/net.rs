@@ -977,6 +977,7 @@ impl<L: WorldLog> Net<L> {
     /// Register a community (takes effect at the next day boundary).
     pub fn join(&mut self, name: &str, focus: Vec<Focus>) -> Result<(), String> {
         let (age, f, now) = self.current()?;
+        newer_rules(&age)?;
         if self.me(&f).is_some() || f.joining.contains(&self.identity.public_key()) {
             return Err("You have already joined this age.".into());
         }
@@ -1078,6 +1079,7 @@ impl<L: WorldLog> Net<L> {
     /// Seal the pending orders into the log (replaces an earlier commit today).
     pub fn commit(&mut self) -> Result<u32, String> {
         let (age, f, now) = self.current()?;
+        newer_rules(&age)?;
         self.me(&f)
             .ok_or("You are not playing yet — you enter at the next day.")?;
         let day = match age.phase(now) {
@@ -2038,6 +2040,19 @@ pub fn npc_info(i: usize) -> NpcInfo {
         name: NPCS.get(i).map(|n| n.to_string()).unwrap_or_else(|| format!("Commune {}", i + 1)),
         focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
     }
+}
+
+/// An age published for newer rules than this client folds: playing it would sign for a world
+/// this client can't even identify correctly (unknown config fields change the world id), so
+/// every entry would be silently rejected by everyone else. Refuse instead of warning.
+fn newer_rules(age: &AgeConfig) -> Result<(), String> {
+    if age.rules_level() > SUPPORTED_RULES {
+        return Err(format!(
+            "This age uses {} but your Undergrowth understands only up to rules-{SUPPORTED_RULES}. Update Undergrowth (and restart Basecamp) to play it.",
+            age.rules.clone().unwrap_or_default()
+        ));
+    }
+    Ok(())
 }
 
 /// Build an age config. `spec`:
