@@ -1573,7 +1573,7 @@ Rectangle {
                             wrapMode: Text.WordWrap
                             lineHeight: 1.25
                             text: [
-                                "KEYS   1–7 screens (7 = table talk) · ? codex · E end day (twice) · P produce · G gather · L lie low · X trade",
+                                "KEYS   1–7 screens (7 = table talk) · ? codex · S seal orders (shared worlds) / E end day, twice (practice) · P produce · G gather · L lie low · X trade",
                                 "       REGIONS: ↑↓ region · ←→ issue · T tackle · R recruit · C campaign the strongest house",
                                 "       ORDERS: ↑↓ select · + / − turns · DEL remove      DIPLOMACY: ↑↓ community",
                                 "",
@@ -1612,7 +1612,7 @@ Rectangle {
                 anchors.rightMargin: 12
                 spacing: 16
                 T { text: root.misses > 3 ? "⚠ can't reach undergrowth_core" : (root.busy ? "… working" : "●"); color: root.misses > 3 ? pal.red : (root.busy ? pal.amber : pal.green); font.pixelSize: 12 }
-                T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–7 screens · ? help · E end day · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
+                T { Layout.fillWidth: true; text: root.toast !== "" ? root.toast : "1–7 screens · ? help · " + (root.isNet ? "S seal orders" : "E end day") + " · P produce · G gather · L lie low · X trade"; color: root.toast !== "" ? root.toastColor : pal.dim; elide: Text.ElideRight; font.pixelSize: 12 }
                 Btn { visible: !!v && !v.outcome && !root.isNet; label: root.confirmEnd ? "CONFIRM END DAY" : "END DAY"; hint: "E"; c: root.confirmEnd ? pal.magenta : pal.red; onHit: root.endDay() }
                 Btn { visible: !!v && !v.outcome && root.isNet; label: root.inFlight === "seal_orders" ? "SEALING…" : root.net && root.net.sealed_today ? "RE-SEAL ORDERS" : "SEAL ORDERS"; hint: "S"; c: root.net && root.net.sealed_today ? pal.green : pal.amber; enabledBtn: !!root.net && root.net.phase === "orders" && root.inFlight !== "seal_orders"; onHit: root.sealOrders() }
                 Btn { visible: !!v && !!v.outcome; label: root.isNet ? "LEAVE WORLD" : "NEW AGE"; c: pal.green; onHit: root.act("abandon", [], "The world is cleared.") }
