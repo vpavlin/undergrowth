@@ -40,3 +40,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0034](0034-timelocked-seals.md) | Timelocked seals through drand (rules-5) | Accepted |
 | [0035](0035-progressive-disclosure.md) | Show little by default; details on demand | Accepted |
 | [0036](0036-device-pairing.md) | One identity on several devices: pairing over Delivery | Accepted |
+| [0037](0037-balance-package.md) | The balance package: crackdowns, the Watch listens, player author seats (rules-6) | Accepted |

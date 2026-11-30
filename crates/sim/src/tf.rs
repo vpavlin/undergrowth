@@ -191,6 +191,19 @@ pub fn main(args: Vec<String>) {
                     "Voting on \"{}\" closes in {}s; it starts in {}s. Tally so far: {}",
                     s(&info["next_name"]), info["seconds_to_close"], info["seconds_to_start"], info["tally"]
                 );
+                println!(
+                    "{}",
+                    if info["can_vote"] == true {
+                        "You are an Accord author: vote with `ug-sim tf vote --set days=20,regions=10,…` (keys below)."
+                    } else {
+                        "Only the Accord's authors vote; you can't. Run `tf next` again after voting closes to publish and join the next age."
+                    }
+                );
+                if info["can_vote"] == true {
+                    for m in info["menu"].as_array().into_iter().flatten() {
+                        println!("  {} ({}–{}): {}", s(&m["key"]), m["min"], m["max"], s(&m["what"]));
+                    }
+                }
                 return;
             }
             if a.get("show").is_some() {
@@ -649,8 +662,12 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
                 .collect::<Vec<_>>()
                 .join(", ")
         ));
-        for w in me["warnings"].as_array().into_iter().flatten() {
-            line(format!("⚠ {}", s(w)));
+        // The older warnings repeat what the advice above says (food, morale, raids): only
+        // without advice (older cores) print them.
+        if snap["advice"].as_array().is_none_or(|a| a.is_empty()) {
+            for w in me["warnings"].as_array().into_iter().flatten() {
+                line(format!("⚠ {}", s(w)));
+            }
         }
         let ac = &v["accord"];
         line(format!(

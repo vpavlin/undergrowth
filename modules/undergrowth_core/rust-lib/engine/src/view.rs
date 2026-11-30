@@ -373,8 +373,18 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             c.res.people
         )));
     }
-    if days_food < 3 {
-        out.push((1, "warn", format!("Food lasts about {days_food} day(s) even with today's orders. Add PRODUCE (P) or TRADE credit (X) — starving members leave.")));
+    if days_food < 4 {
+        // What the two fixes buy, so the player can pick: one PRODUCE turn, or trading credit.
+        let ledger = w.regions.get(c.home as usize).is_some_and(|r| r.has_commons(CommonsKind::Ledger));
+        let rate = cfg.trade_rate_pct + if ledger { cfg.trade_rate_pct / 2 } else { 0 };
+        let trade = if c.res.credit > 0 {
+            format!(" TRADE: your {} credit buys {} supplies (one turn).", c.res.credit, c.res.credit * rate / 100)
+        } else {
+            String::new()
+        };
+        out.push((1, "warn", format!(
+            "Food lasts about {days_food} day(s) even with today's orders ({upkeep} eaten a day). One PRODUCE turn gives {per_turn} supplies.{trade} Starving members leave."
+        )));
     }
     if c.morale < 400 && !pending.iter().any(|o| matches!(o, Order::Gather { .. })) {
         out.push((

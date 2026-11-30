@@ -313,6 +313,18 @@ Low legitimacy makes recruiting easier and slows grip recovery.
 
 The Overview and the brief show how many houses are eyeing you and your rough raid chance.
 
+**Crackdowns (rules-6).** Once a third of the regions are free, the Concord pushes back. Each day
+it announces a **crackdown for the next day** on one of the two freed regions closest to falling
+back (the Chronicle, the Overview's ⚠ lines and the map say which). When the day resolves, every
+house's grip there rises by **200** — less the grip that **campaigns in that region that day**
+cut. Campaigns count in full even when a house's grip is already 0, so holding a freed region
+with campaigns is what defends it. Bots with presence there put a third of their turns into it.
+
+**The Watch listens (rules-6).** Every **public** message you post raises your exposure by
+**10** (at most 3 messages a day count, so +30). Private messages and private groups cost
+nothing — plot there. (Messages only heard over Delivery and never reached the world log don't
+count either; every client must agree on the world.)
+
 ---
 
 ## 11. Intelligence
@@ -375,13 +387,16 @@ the table scale), shared by everyone who worked on it in proportion to their pro
 
 - A region is **freed** when its average grip (of the four houses) is **below 350**.
 - When at least **667‰ of the regions** (rounded up) are freed at the end of a day, the
-  **Accord is put to ratification**. The count must hold at the end of **5 consecutive days**.
+  **Accord is put to ratification**. The count must hold at the end of a number of consecutive
+  days set by the age — the **hold** (8 in new ages; the header shows "held N / hold").
 - While ratification runs, the Concord cracks down: each house watches **twice as many**
   communities and the raid cap doubles to 2 a day.
 - If the freed count drops below the threshold on any day, the ratification collapses and the
   count starts again.
-- **Accord ratified:** the undergrowth wins together. The **top 3 by score** become the Accord's
-  **authors** — they shape the next age and enter the hall of fame.
+- **Accord ratified:** the undergrowth wins together. Three communities become the Accord's
+  **authors** — they vote on the next age and enter the hall of fame. **(rules-6)** The two
+  best-scoring **players** take two of the seats; the third goes to the best score left (bot or
+  player). Older ages: the top 3 by score. The Overview shows who would author it today.
 - **Concord holds:** if the age reaches its last day without a ratified Accord.
 
 Regions you need, because 667‰ rounds up a little above two thirds:
@@ -457,8 +472,11 @@ Each shared world records the rules version it was published for.
 |---|---|---|
 | rules-1 | test-flight ages 1–2 | the base game; messages addressed to one player are public |
 | rules-2 | age 3 onward | keepers and broken seals; a region never has two open issues with the same need; private messages and groups |
-| rules-3 | age 3 onward; what `ug-sim tf age-new` publishes today | per-age encryption keys; private talk opens with the archive |
+| rules-3 | age 3 onward | per-age encryption keys; private talk opens with the archive |
+| rules-4 | age 6 onward | grip cuts scale with the table and the age's length |
+| rules-5 | age 9b onward | timelocked seals: anyone can reveal once the drand round passes |
+| rules-6 | from 2026-12 | crackdowns, the Watch listens, two Accord author seats for players |
 
-Today's app applies everything listed for rules-2 and rules-3 to any age marked rules-2 or
-higher. If an age was published for newer rules than your app understands, the app warns you to
+Today's app applies each rule to ages published for that version or later (the age's settings
+switch them on). If an age was published for newer rules than your app understands, the app warns you to
 update: your view of the world could differ from everyone else's.

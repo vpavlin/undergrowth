@@ -70,6 +70,14 @@ Unspent turns are banked (up to three days' worth), so a quiet day isn't wasted.
   If you keep someone's seal, be there or decline — a keeper who is online and doesn't reveal
   breaks the seal publicly.
 
+## When the Concord pushes back (new ages)
+- Once a third of the regions are free, the Concord announces a **crackdown** on one freed region
+  for the next day. **Campaign there** that day — any house, even at grip 0 — to blunt it. A
+  region nobody defends gets +200 grip on every house and is usually no longer free.
+- Tell the table who defends where: a crackdown is the moment to coordinate.
+- **The Watch listens:** each public message costs +10 exposure (max +30 a day). Say the plan
+  in a **private group**, keep public talk short.
+
 ## Raids, bribes and the shadows
 - The Concord raids the **visible**: exposure rises with recruiting, campaigns and solving issues.
   The brief shows which houses may raid you today and the odds. LIE LOW for a day or two when the

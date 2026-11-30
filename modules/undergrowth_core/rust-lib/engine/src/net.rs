@@ -1857,7 +1857,7 @@ impl<L: WorldLog> Net<L> {
                 .collect();
             if !pushes.is_empty() {
                 adv("warn", format!(
-                    "Yesterday you were pushed back {} time(s): {}. Influence is your life bar — at 0 in every region your community shatters. RECRUIT where you're strongest.",
+                    "Yesterday you were pushed back {} time(s): {}. How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the influence ÷ 8 of every ALLY present there, and each further push that day meets a stiffer defence. To hold: RECRUIT in that region, or ally (Diplomacy) with someone strong there. Influence is your life bar — at 0 in every region your community shatters.",
                     pushes.len(), pushes.join(", ")));
             }
             // A seal of mine that was never revealed (so those orders didn't count).
