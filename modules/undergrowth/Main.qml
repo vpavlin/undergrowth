@@ -1315,7 +1315,7 @@ Rectangle {
                                     // The map takes the room the panel has; the grove below is decoration and
                                     // goes when the map would get too small (many regions, small windows).
                                     readonly property real room: parent.height - mapLegend.height - spacing * 2
-                                    readonly property bool showGrove: room - groveBlock.implicitHeight - spacing >= (v && v.regions.length > 8 ? 300 : 220)
+                                    readonly property bool showGrove: room - groveBlock.implicitHeight - spacing >= 200
                                     RegionMap {
                                         width: parent.parent.width - 24
                                         height: Math.max(140, mapCol.room - (mapCol.showGrove ? groveBlock.implicitHeight + mapCol.spacing : 0))
