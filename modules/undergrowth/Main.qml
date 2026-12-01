@@ -1249,7 +1249,15 @@ Rectangle {
                                 Layout.fillHeight: true
                                 title: "STATUS"
                                 accent: pal.green
-                                Column {
+                                Flickable {
+                                    // scrolls when banners (crackdown, ratification) leave too little room
+                                    anchors.fill: parent
+                                    contentHeight: statusCol.implicitHeight
+                                    clip: true
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    Column {
+                                    id: statusCol
+                                    width: parent.width
                                     spacing: 10
                                     Row { spacing: 10; T { text: "MORALE   "; color: pal.dim } Meter { value: v ? v.me.morale : 0; c: v && v.me.morale < 300 ? pal.red : pal.green } T { text: v ? String(v.me.morale) : "" } }
                                     Row { spacing: 10; T { text: "EXPOSURE "; color: pal.dim } Meter { value: v ? v.me.exposure : 0; c: v && v.me.exposure > 600 ? pal.red : pal.amber } T { text: v ? String(v.me.exposure) : "" } }
@@ -1316,6 +1324,7 @@ Rectangle {
                                             }
                                         }
                                     }
+                                }
                                 }
                             }
                             Panel {
