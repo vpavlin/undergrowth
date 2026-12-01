@@ -1310,13 +1310,26 @@ Rectangle {
                                 title: "THE MAP"
                                 accent: pal.cyan
                                 Column {
+                                    id: mapCol
                                     spacing: 8
-                                    RegionMap { width: parent.parent.width - 24 }
-                                    T { width: parent.parent.width - 24; wrapMode: Text.Wrap; text: "stations = regions · ░▒▓ = the Concord's grip · green = free (avg grip below " + (v ? v.accord.threshold : 350) + ") · ● you · ⌂ home · click a region" + (v && v.has_map ? " · tunnels are borders: you grow only into stations next to yours (faint = out of reach)" : ""); color: pal.dim; font.pixelSize: 11 }
-                                    Item { width: 1; height: 14 }
-                                    Rule { width: 520; c: pal.green }
-                                    T { text: "THE UNDERGROWTH · " + root.growthLabel(); color: pal.green; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
-                                    T { text: root.growthArt(); color: pal.green; font.pixelSize: 14; lineHeight: 0.95 }
+                                    // The map takes the room the panel has; the grove below is decoration and
+                                    // goes when the map would get too small (many regions, small windows).
+                                    readonly property real room: parent.height - mapLegend.height - spacing * 2
+                                    readonly property bool showGrove: room - groveBlock.implicitHeight - spacing >= (v && v.regions.length > 8 ? 300 : 220)
+                                    RegionMap {
+                                        width: parent.parent.width - 24
+                                        height: Math.max(140, mapCol.room - (mapCol.showGrove ? groveBlock.implicitHeight + mapCol.spacing : 0))
+                                    }
+                                    T { id: mapLegend; width: parent.parent.width - 24; wrapMode: Text.Wrap; text: "stations = regions · ░▒▓ = the Concord's grip · green = free (avg grip below " + (v ? v.accord.threshold : 350) + ") · ● you · ⌂ home · click a region" + (v && v.has_map ? " · tunnels are borders: you grow only into stations next to yours (faint = out of reach)" : ""); color: pal.dim; font.pixelSize: 11 }
+                                    Column {
+                                        id: groveBlock
+                                        visible: mapCol.showGrove
+                                        spacing: 8
+                                        Item { width: 1; height: 6 }
+                                        Rule { width: 520; c: pal.green }
+                                        T { text: "THE UNDERGROWTH · " + root.growthLabel(); color: pal.green; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
+                                        T { text: root.growthArt(); color: pal.green; font.pixelSize: 14; lineHeight: 0.95 }
+                                    }
                                 }
                             }
                         }
