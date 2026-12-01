@@ -54,8 +54,9 @@ Unspent turns are banked (up to three days' worth), so a quiet day isn't wasted.
 
 ## Picking a region
 - **The map's links are borders** (new ages): you can only RECRUIT next to where you already are
-  (or an ally is). Plan a path: home → a neighbour → the region you want. Faint regions on the
-  map are out of reach for now.
+  (or an ally is) — and issues and campaigns need presence there too. So in the first days take
+  **home plus one bordering region**: it opens the regions beyond it. One region only is safe but
+  leaves you unable to help anywhere else. Faint regions on the map are out of reach for now.
 - A region that borders many others is a crossroads — worth holding, and worth pushing others out
   of.
 - **Home first.** Then a region next to your work where an issue matches your focus.
