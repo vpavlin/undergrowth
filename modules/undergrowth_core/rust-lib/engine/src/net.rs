@@ -893,9 +893,10 @@ impl<L: WorldLog> Net<L> {
                 return Ok(());
             }
         }
-        let age = self.log.age()?;
+        let mut age = self.log.age()?;
         let now = self.log.now_slot()?;
         let log = self.log.read()?;
+        age.settle(&log, now);
         *self.seen.lock().unwrap() = Some(Seen {
             at: std::time::Instant::now(),
             phase: age.phase(now),
@@ -904,9 +905,25 @@ impl<L: WorldLog> Net<L> {
         Ok(())
     }
 
+    /// The age as it stands: rules-8 ages may have moved their start while waiting for players,
+    /// worked out from the log we last read.
+    fn age_now(&self) -> Result<AgeConfig, String> {
+        let mut age = self.log.age()?;
+        if age.rules_level() >= 8 && age.min_players > 0 {
+            let now = self.log.now_slot()?;
+            let seen = self.seen.lock().unwrap().as_ref().map(|s| s.log.clone());
+            let log = match seen {
+                Some(l) => l,
+                None => self.log.read()?,
+            };
+            age.settle(&log, now);
+        }
+        Ok(age)
+    }
+
     /// The log as we know it: our copy, unless it is stale or a phase boundary has passed.
     fn known_log(&self) -> Result<Vec<Logged>, String> {
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let now = self.log.now_slot()?;
         if let Some(seen) = self.seen.lock().unwrap().as_ref() {
             if seen.at.elapsed() < SEEN_STALE && seen.phase == age.phase(now) {
@@ -931,7 +948,7 @@ impl<L: WorldLog> Net<L> {
     }
 
     fn current(&self) -> Result<(AgeConfig, Fold, u64), String> {
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let now = self.log.now_slot()?;
         let log = self.known_log()?;
         // Days whose reveal window is over (the fold only advances when this grows).
@@ -1028,7 +1045,7 @@ impl<L: WorldLog> Net<L> {
         if text.is_empty() {
             return Err("Say something.".into());
         }
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let text: String = text.chars().take(MAX_SAY).collect();
         let me = self.identity.public_key();
         let mut to: Vec<String> = to.into_iter().filter(|k| *k != me).collect();
@@ -1107,7 +1124,7 @@ impl<L: WorldLog> Net<L> {
             None => {
                 return Err(format!(
                     "The age starts in {}. Your orders are kept — they are sealed when day 1 opens.",
-                    clock(age.start_slot.saturating_sub(now))
+                    clock(age.start().saturating_sub(now))
                 ))
             }
             Some(Phase::Reveal { day }) => {
@@ -1210,7 +1227,7 @@ impl<L: WorldLog> Net<L> {
     /// Re-seal today's commit (e.g. after the keepers changed) if there is one
     /// and the order window is still open.
     pub fn reseal_if_sealed(&mut self) -> Result<Option<u32>, String> {
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let now = self.log.now_slot()?;
         match (age.phase(now), &self.state.sealed) {
             (Some(Phase::Orders { day }), Some((d, _))) if *d == day => self.commit().map(Some),
@@ -1235,7 +1252,7 @@ impl<L: WorldLog> Net<L> {
     /// opened, or near the end of the window if the pending orders were never
     /// sealed (or changed since). Returns the day sealed.
     pub fn auto_seal(&mut self) -> Result<Option<u32>, String> {
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let now = self.log.now_slot()?;
         let Some(Phase::Orders { day }) = age.phase(now) else {
             return Ok(None);
@@ -1272,7 +1289,7 @@ impl<L: WorldLog> Net<L> {
         if self.log.shelf.is_none() {
             return Ok(());
         }
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         // Catch-up: no hub, no copy — fetch the announced bundles we heard about.
         if self.log.hub_copy().is_none() && self.log.hub_error().is_some() {
             let wid = age.world_id();
@@ -1378,7 +1395,7 @@ impl<L: WorldLog> Net<L> {
     }
 
     pub fn tick(&mut self) -> Result<Option<u32>, String> {
-        let age = self.log.age()?;
+        let age = self.age_now()?;
         let now = self.log.now_slot()?;
         self.disclose_if_over(&age, now)?;
         let Some(Phase::Reveal { day }) = age.phase(now) else {
@@ -1650,9 +1667,9 @@ impl<L: WorldLog> Net<L> {
         };
         let next_change = match phase {
             _ if over => 0,
-            None => age.start_slot.saturating_sub(now),
+            None => age.start().saturating_sub(now),
             Some(_) => {
-                let into = (now - age.start_slot) % age.day_slots;
+                let into = (now - age.start()) % age.day_slots;
                 if into < age.reveal_slots {
                     age.reveal_slots - into
                 } else {
@@ -1982,7 +1999,10 @@ impl<L: WorldLog> Net<L> {
                 "phase": phase_name,
                 "phase_day": phase_day + 1,
                 "seconds_to_next_phase": next_change,
-                "starts_in": age.start_slot.saturating_sub(now),
+                "starts_in": age.start().saturating_sub(now),
+            // rules-8: the age waits for players (ADR-0039).
+            "min_players": age.min_players,
+            "waiting_for_players": age.waiting_for_players(now),
                 "day_slots": age.day_slots,
                 "reveal_slots": age.reveal_slots,
                 "sealed_today": phase_name == "orders" && self.state.keys.contains_key(&phase_day) && sealed.contains(&me_key),
@@ -2182,6 +2202,9 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             }
             _ => Vec::new(),
         },
+        // rules-8: wait for this many players before day 1 (ADR-0039); 0 = start on time.
+        min_players: spec["min_players"].as_u64().unwrap_or(0).min(64) as usize,
+        delay: 0,
     })
 }
 
@@ -2400,7 +2423,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 7);
+        assert_eq!(age.rules_level(), 8);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

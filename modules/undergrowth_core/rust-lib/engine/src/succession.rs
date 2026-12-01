@@ -26,7 +26,7 @@ pub struct Succession {
 }
 
 /// The amendment menu: key, allowed range (inclusive), what it changes.
-pub const AMENDMENTS: [(&str, i64, i64, &str); 8] = [
+pub const AMENDMENTS: [(&str, i64, i64, &str); 9] = [
     ("days", 5, 150, "length of the age in days"),
     ("day_secs", 60, 172_800, "length of a day in seconds"),
     ("reveal_secs", 10, 86_400, "reveal window in seconds (at most half a day)"),
@@ -35,6 +35,7 @@ pub const AMENDMENTS: [(&str, i64, i64, &str); 8] = [
     ("concord_pm", 500, 8000, "how far small tables' cuts are boosted (table scale reference, ‰; higher = easier)"),
     ("break_secs", 600, 604_800, "break between ages in seconds"),
     ("continue", 0, 1, "1 = another age follows the next one, 0 = the chain ends after it"),
+    ("min_players", 0, 64, "players the next age waits for before it starts (rules-8)"),
 ];
 
 /// Accord: next table scale reference ×0.9 (harder); Concord: ×1.15 (easier).
@@ -87,6 +88,9 @@ pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
         if stepped && name == "concord_pm" {
             continue;
         }
+        if name == "min_players" && age.rules_level() < 8 {
+            continue;
+        }
         let mut counts: BTreeMap<i64, usize> = BTreeMap::new();
         for amend in latest.values() {
             if let Some(&v) = amend.get(name) {
@@ -96,7 +100,9 @@ pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
             }
         }
         // rules-7: ending the chain needs every author; everything else a majority.
-        let needed = |n: usize| if stepped && name == "continue" { n == voters.len() } else { n * 2 > voters.len() };
+        // rules-8: a majority of the authors who voted (silent authors don't block).
+        let cast = if age.rules_level() >= 8 { latest.len() } else { voters.len() };
+        let needed = |n: usize| if stepped && name == "continue" { n == voters.len() } else { n * 2 > cast };
         if let Some((&v, _)) = counts.iter().find(|(_, &n)| needed(n)) {
             won.insert(name.to_string(), if stepped { step(age, name, v).clamp(lo, hi) } else { v });
         }
@@ -124,6 +130,10 @@ pub fn step(age: &AgeConfig, name: &str, v: i64) -> i64 {
         }
         "regions" => {
             let cur = age.regions.len() as i64;
+            range(cur - 2, cur + 2)
+        }
+        "min_players" => {
+            let cur = age.min_players as i64;
             range(cur - 2, cur + 2)
         }
         "npcs" => {
@@ -167,6 +177,9 @@ pub fn next_age(age: &AgeConfig, fold: &Fold) -> Option<AgeConfig> {
         next.config.map = map;
         next.config.links = links;
         next.regions = crate::setup::region_names(n, next.config.seed);
+    }
+    if let Some(n) = get("min_players") {
+        next.min_players = n as usize;
     }
     if let Some(n) = get("npcs") {
         next.npcs = (0..n as usize).map(|i| age.npcs.get(i).cloned().unwrap_or_else(|| npc_info(i))).collect();
@@ -283,5 +296,25 @@ mod tests {
         let mut old = a.clone();
         old.rules = Some("rules-6".into());
         assert_eq!(tally(&old, &f).get("days"), Some(&150));
+    }
+
+    #[test]
+    fn rules_8_counts_the_authors_who_voted() {
+        let mut a = age();
+        a.rules = Some("rules-8".into());
+        let mut f = fold(&a, &[], a.end_slot() + 10);
+        f.world.outcome = Some(Outcome::Accord { day: 5 });
+        f.world.accord_authors = vec![1, 2];
+        for (k, id) in [("alice", 1), ("bob", 2)] {
+            f.players.insert(k.into(), id);
+        }
+        let end = end_slot(&a, &f).unwrap();
+        let v = |pairs: &[(&str, i64)]| pairs.iter().map(|(k, v)| (k.to_string(), *v)).collect::<BTreeMap<_, _>>();
+        // Only alice votes: bob's silence doesn't block her.
+        f.votes.push((end + 1, "alice".into(), v(&[("min_players", 3), ("continue", 0)])));
+        let won = tally(&a, &f);
+        assert_eq!(won.get("min_players"), Some(&2), "0 → at most +2 per age");
+        assert_eq!(won.get("continue"), None, "ending the chain still needs every author");
+        assert_eq!(next_age(&a, &f).unwrap().min_players, 2);
     }
 }

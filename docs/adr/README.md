@@ -42,3 +42,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0036](0036-device-pairing.md) | One identity on several devices: pairing over Delivery | Accepted |
 | [0037](0037-balance-package.md) | The balance package: crackdowns, the Watch listens, player author seats (rules-6) | Accepted |
 | [0038](0038-succession-steps.md) | Succession moves each setting by a bounded step (rules-7) | Accepted |
+| [0039](0039-ages-wait-for-players.md) | Ages wait for players; votes count among those who vote (rules-8) | Accepted |

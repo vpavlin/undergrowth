@@ -100,6 +100,9 @@ Two that complement each other work best (e.g. Growers feed, Envoys bind).
 
 ## 3. Turns and the day
 
+**When an age starts (rules-8).** An age may need a minimum number of players. If fewer have joined
+at its start time, it waits and starts at the first day boundary when enough have joined.
+
 - You get **16 turns a day**, plus 2 for Weavers and 1 for Organisers.
 - Unspent turns are **banked**, up to **3× your daily allowance** (48 for most communities).
   Anything over the cap is lost.
@@ -408,7 +411,8 @@ the table scale), shared by everyone who worked on it in proportion to their pro
   **(rules-7)** Their vote moves each setting of the next age by at most one step: days ±25%,
   day length / reveal window / break ×0.5–×2, regions ±2, bots ±25%. The Concord's strength
   adjusts itself (harder after an Accord, easier after the Concord holds). Ending the chain needs
-  every author.
+  every author. **(rules-8)** A value wins with a majority of the authors who voted; the next age's
+  minimum number of players can move by ±2.
 - **Concord holds:** if the age reaches its last day without a ratified Accord.
 
 Regions you need, because 667‰ rounds up a little above two thirds:
@@ -489,6 +493,7 @@ Each shared world records the rules version it was published for.
 | rules-5 | age 9b onward | timelocked seals: anyone can reveal once the drand round passes |
 | rules-6 | from 2026-12 | crackdowns, the Watch listens, two Accord author seats for players, the map |
 | rules-7 | after age 12 | the next age's settings move by bounded steps; ending the chain needs every author |
+| rules-8 | after age 12 | an age waits for its minimum number of players; votes count among the authors who voted |
 
 Today's app applies each rule to ages published for that version or later (the age's settings
 switch them on). If an age was published for newer rules than your app understands, the app warns you to

@@ -36,13 +36,14 @@ pub struct NpcInfo {
 /// rules-6 (ADR-0037): the balance package — crackdowns, the Watch listens, player author seats.
 /// rules-7 (ADR-0038): succession moves each setting by a bounded step; ending the chain needs
 /// every author; the Concord's strength only adjusts itself.
-pub const RULES_VERSION: &str = "rules-7";
+/// rules-8 (ADR-0039): an age waits for `min_players`; votes count among the authors who voted.
+pub const RULES_VERSION: &str = "rules-8";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 7;
+pub const SUPPORTED_RULES: u32 = 8;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -72,6 +73,18 @@ pub struct AgeConfig {
     /// Omitted when absent (older ages).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub succession: Option<crate::succession::Succession>,
+    /// rules-8: the age waits for this many players — if fewer have joined when it should start,
+    /// the start moves on a day at a time until enough have (ADR-0039). 0 = starts on time.
+    #[serde(default, skip_serializing_if = "is_zero_usize")]
+    pub min_players: usize,
+    /// How far the start has moved, worked out from the log (`settle`). Not part of the age's
+    /// definition — not serialised, so it never changes the world id.
+    #[serde(skip)]
+    pub delay: u64,
+}
+
+fn is_zero_usize(n: &usize) -> bool {
+    *n == 0
 }
 
 /// A reveal service listed in an age (ADR-0031).
@@ -127,12 +140,53 @@ impl AgeConfig {
         World::new(config, self.regions.clone(), specs)
     }
 
+    /// When day 1 actually begins: the published start, moved on while the age waits for
+    /// players (rules-8).
+    pub fn start(&self) -> u64 {
+        self.start_slot + self.delay
+    }
+
+    /// rules-8: work out how far the start moves. The start stays at the published slot when
+    /// `min_players` players (valid Joins, distinct keys) joined before it; otherwise it moves on
+    /// one day at a time to the first day boundary that has them — or, while that is still in
+    /// the future (`now`), to the next boundary to come. Deterministic: every client reading the
+    /// same log agrees.
+    pub fn settle(&mut self, log: &[Logged], now: u64) {
+        self.delay = 0;
+        if self.rules_level() < 8 || self.min_players == 0 || self.day_slots == 0 {
+            return;
+        }
+        let wid = self.world_id();
+        let mut joins: Vec<(u64, &str)> = Vec::new();
+        for l in log.iter().filter(|l| !l.heard) {
+            if matches!(&l.entry.body, Body::Join { name, focus, .. } if !name.trim().is_empty() && focus.len() <= 2)
+                && !joins.iter().any(|(_, k)| *k == l.entry.key)
+                && verify(&wid, &l.entry)
+            {
+                joins.push((l.slot, &l.entry.key));
+            }
+        }
+        for k in 0..100_000u64 {
+            let boundary = self.start_slot + k * self.day_slots;
+            let joined = joins.iter().filter(|(slot, _)| *slot < boundary).count();
+            if joined >= self.min_players || boundary > now {
+                self.delay = k * self.day_slots;
+                return;
+            }
+        }
+    }
+
+    /// Players joined so far, and whether the age is still waiting for more (rules-8).
+    pub fn waiting_for_players(&self, now: u64) -> bool {
+        self.rules_level() >= 8 && self.min_players > 0 && now < self.start() && self.delay > 0
+    }
+
     /// Where a slot falls: `None` before the age starts.
     pub fn phase(&self, slot: u64) -> Option<Phase> {
-        if slot < self.start_slot || self.day_slots == 0 {
+        if slot < self.start() || self.day_slots == 0 {
             return None;
         }
-        let since = slot - self.start_slot;
+        let since = slot - self.start();
         let day = (since / self.day_slots) as u32;
         let off = since % self.day_slots;
         Some(if off < self.reveal_slots {
@@ -144,7 +198,7 @@ impl AgeConfig {
 
     /// Slot at which day `day` begins.
     pub fn day_start(&self, day: u32) -> u64 {
-        self.start_slot + day as u64 * self.day_slots
+        self.start() + day as u64 * self.day_slots
     }
 
     /// First slot at which day `day` can be folded (its reveal window is over).
@@ -654,6 +708,10 @@ struct Sealed {
 /// Fold the log up to `now_slot`. Deterministic: the same age config, log and
 /// slot give the same world on every client.
 pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
+    // rules-8: the start may have moved while the age waited for players.
+    let mut settled = age.clone();
+    settled.settle(log, now_slot);
+    let age = &settled;
     let world_id = age.world_id();
     let keepers_on = age.rules_level() >= 2;
     let mut rejected = Vec::new();
@@ -1084,6 +1142,8 @@ mod tests {
             rules: None,
             reveal_services: vec![],
             succession: None,
+            min_players: 0,
+            delay: 0,
         }
     }
 
@@ -1321,6 +1381,39 @@ mod tests {
             join(a, &K, "Keeper", 2),
             join(a, &B, "Other", 3),
         ]
+    }
+
+    #[test]
+    fn an_age_waits_for_its_players() {
+        let mut a = age(); // starts at 100, days of 20 slots
+        a.rules = Some("rules-8".into());
+        a.min_players = 2;
+        let (p, q) = ([7u8; 32], [8u8; 32]);
+        // One player before the start: not enough — the age waits.
+        let log = vec![join(&a, &p, "First", 90)];
+        let f = fold(&a, &log, 130);
+        assert_eq!(f.world.day, 0, "nothing folded while waiting");
+        let mut s1 = a.clone();
+        s1.settle(&log, 130);
+        assert_eq!(s1.start(), 140, "moved to the next boundary to come");
+        assert!(s1.waiting_for_players(130));
+        assert_eq!(s1.phase(130), None);
+        // A second player joins on day "1.5": the age starts at the next boundary (160).
+        let log = vec![join(&a, &p, "First", 90), join(&a, &q, "Second", 151)];
+        let mut s2 = a.clone();
+        s2.settle(&log, 400);
+        assert_eq!(s2.start(), 160);
+        assert!(!s2.waiting_for_players(400));
+        let f = fold(&a, &log, s2.fold_slot(0));
+        assert_eq!(f.world.day, 1, "day 1 folds a day after the settled start");
+        assert_eq!(f.players.len(), 2, "both are there from day 1");
+        // The world id never changes: entries signed before stay valid.
+        assert_eq!(s2.world_id(), a.world_id());
+        // Older rules ignore it.
+        let mut old = a.clone();
+        old.rules = Some("rules-7".into());
+        old.settle(&log, 400);
+        assert_eq!(old.start(), 100);
     }
 
     #[test]
