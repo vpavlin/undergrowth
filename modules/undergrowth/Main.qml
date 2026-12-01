@@ -388,6 +388,19 @@ Rectangle {
         { n: 6, label: "CODEX", c: pal.dim },
         { n: 7, label: "TALK", c: pal.amber }
     ]
+    // Regions list: yours first (where you have influence), then the rest; each keeps map order.
+    function regionOrder() {
+        if (!v) return []
+        var mine = [], rest = []
+        v.regions.forEach(function (r, i) { (r.my_influence > 0 ? mine : rest).push(i) })
+        return mine.concat(rest)
+    }
+    function stepRegion(d) {
+        var o = regionOrder(), at = o.indexOf(root.regionSel)
+        if (!o.length) return
+        root.regionSel = o[Math.max(0, Math.min(o.length - 1, (at < 0 ? 0 : at) + d))]
+        root.issueSel = 0
+    }
     function selRegion() { return v && v.regions.length ? v.regions[Math.min(root.regionSel, v.regions.length - 1)] : null }
     function selIssue() { var r = selRegion(); return r && r.issues.length ? r.issues[Math.min(root.issueSel, r.issues.length - 1)] : null }
     // ---- big tables: filters so 200 communities stay usable
@@ -549,8 +562,8 @@ Rectangle {
         if (k === Qt.Key_X) { addOrder({ Trade: { credit: 10 } }, "+10 credit to trade"); e.accepted = true; return }
         if (root.page === 2) {
             var r = selRegion()
-            if (up) { root.regionSel = Math.max(0, root.regionSel - 1); root.issueSel = 0 }
-            else if (down) { root.regionSel = Math.min(v.regions.length - 1, root.regionSel + 1); root.issueSel = 0 }
+            if (up) root.stepRegion(-1)
+            else if (down) root.stepRegion(1)
             else if (k === Qt.Key_Left || k === Qt.Key_H) root.issueSel = Math.max(0, root.issueSel - 1)
             else if (k === Qt.Key_Right) root.issueSel = Math.min((r ? r.issues.length : 1) - 1, root.issueSel + 1)
             else if (k === Qt.Key_T && selIssue()) addOrder({ TackleIssue: { region: r.id, issue: selIssue().id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + selIssue().id)
@@ -1348,18 +1361,37 @@ Rectangle {
                         Layout.fillHeight: true
                         title: "REGIONS · ↑↓ keys"
                         accent: pal.cyan
-                        Column {
-                            spacing: 4
-                            Repeater {
-                                model: v ? v.regions : []
-                                delegate: Rectangle {
-                                    required property var modelData
-                                    required property int index
-                                    width: 234; height: 30
-                                    color: root.regionSel === index ? Qt.rgba(0, 0.9, 1, 0.14) : "transparent"
-                                    T { x: 8; anchors.verticalCenter: parent.verticalCenter; text: (modelData.freed ? "◆ " : "◇ ") + modelData.name; color: root.regionSel === index ? pal.cyan : (modelData.freed ? pal.green : pal.text) }
-                                    T { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter; text: String(modelData.avg_grip); color: modelData.freed ? pal.green : pal.red; font.pixelSize: 12 }
-                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.regionSel = index; root.issueSel = 0; root.forceActiveFocus() } }
+                        Flickable {
+                            anchors.fill: parent
+                            contentHeight: regList.height
+                            clip: true
+                            Column {
+                                id: regList
+                                spacing: 4
+                                property var order: root.regionOrder()
+                                property int mineCount: v ? v.regions.filter(function (r) { return r.my_influence > 0 }).length : 0
+                                Repeater {
+                                    model: regList.order
+                                    delegate: Column {
+                                        required property var modelData   // index into v.regions
+                                        required property int index       // position in the list
+                                        property var r: v.regions[modelData]
+                                        spacing: 4
+                                        // section headers: yours, then the rest
+                                        T { visible: index === 0 && regList.mineCount > 0; text: "YOURS"; color: pal.cyan; font.pixelSize: 11; font.letterSpacing: 2; topPadding: 2 }
+                                        T { visible: index === regList.mineCount; text: regList.mineCount > 0 ? "OTHERS" : ""; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 2; topPadding: regList.mineCount > 0 ? 8 : 0 }
+                                        Rectangle {
+                                            width: 234; height: 30
+                                            color: root.regionSel === modelData ? Qt.rgba(0, 0.9, 1, 0.14) : "transparent"
+                                            T { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 150; elide: Text.ElideRight
+                                                text: (r.freed ? "◆ " : "◇ ") + r.name + (v && r.id === v.me.home ? " ⌂" : "")
+                                                color: root.regionSel === modelData ? pal.cyan : (r.freed ? pal.green : (r.my_influence > 0 ? pal.text : pal.dim)) }
+                                            T { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                                                text: r.my_influence > 0 ? "you " + r.my_influence : String(r.avg_grip)
+                                                color: r.my_influence > 0 ? pal.cyan : (r.freed ? pal.green : pal.red); font.pixelSize: 12 }
+                                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.regionSel = modelData; root.issueSel = 0; root.forceActiveFocus() } }
+                                        }
+                                    }
                                 }
                             }
                         }
