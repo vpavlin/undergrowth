@@ -401,6 +401,17 @@ Rectangle {
         root.regionSel = o[Math.max(0, Math.min(o.length - 1, (at < 0 ? 0 : at) + d))]
         root.issueSel = 0
     }
+    // What today's (unsealed or sealed) orders put where — shown on the Regions screen.
+    function orderTurnsOn(issueId) {
+        var t = 0
+        root.pending.forEach(function (o) { if (o.TackleIssue && o.TackleIssue.issue === issueId) t += o.TackleIssue.turns })
+        return t
+    }
+    function ordersIn(regionId) {
+        var n = 0
+        root.pending.forEach(function (o) { var k = Object.keys(o)[0]; if (o[k] && o[k].region === regionId) n++ })
+        return n
+    }
     function selRegion() { return v && v.regions.length ? v.regions[Math.min(root.regionSel, v.regions.length - 1)] : null }
     function selIssue() { var r = selRegion(); return r && r.issues.length ? r.issues[Math.min(root.issueSel, r.issues.length - 1)] : null }
     // ---- big tables: filters so 200 communities stay usable
@@ -1396,7 +1407,7 @@ Rectangle {
                                                 text: (r.freed ? "◆ " : "◇ ") + r.name + (v && r.id === v.me.home ? " ⌂" : "")
                                                 color: root.regionSel === modelData ? pal.cyan : (r.freed ? pal.green : (r.my_influence > 0 ? pal.text : pal.dim)) }
                                             T { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
-                                                text: r.my_influence > 0 ? "you " + r.my_influence : String(r.avg_grip)
+                                                text: (root.ordersIn(r.id) > 0 ? "▶" + root.ordersIn(r.id) + "  " : "") + (r.my_influence > 0 ? "you " + r.my_influence : String(r.avg_grip))
                                                 color: r.my_influence > 0 ? pal.cyan : (r.freed ? pal.green : pal.red); font.pixelSize: 12 }
                                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.regionSel = modelData; root.issueSel = 0; root.forceActiveFocus() } }
                                         }
@@ -1482,8 +1493,10 @@ Rectangle {
                                         required property var modelData
                                         required property int index
                                         width: regionCol.width; height: 92
-                                        color: root.issueSel === index ? Qt.rgba(1, 0.7, 0, 0.10) : "transparent"
-                                        border.color: root.issueSel === index ? pal.amber : pal.faint
+                                        property int ordered: root.orderTurnsOn(modelData.id)
+                                        color: root.issueSel === index ? Qt.rgba(1, 0.7, 0, 0.10) : (ordered > 0 ? Qt.rgba(0, 0.9, 1, 0.07) : "transparent")
+                                        border.color: root.issueSel === index ? pal.amber : (ordered > 0 ? pal.cyan : pal.faint)
+                                        border.width: ordered > 0 ? 2 : 1
                                         MouseArea { anchors.fill: parent; onClicked: { root.issueSel = index; root.forceActiveFocus() } }
                                         Column {
                                             x: 10; y: 6; spacing: 4
@@ -1497,7 +1510,8 @@ Rectangle {
                                                     MouseArea { id: idMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("ISSUE #" + modelData.id, root.issueDetails(modelData)) }
                                                 }
                                             }
-                                            Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 } }
+                                            Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 }
+                                                  T { visible: parent.parent.parent.ordered > 0; text: "▶ in today's orders: " + parent.parent.parent.ordered + " turn(s)"; color: pal.cyan; font.pixelSize: 12; font.bold: true } }
                                         }
                                         Column {
                                             anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
