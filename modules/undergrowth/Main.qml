@@ -983,6 +983,7 @@ Rectangle {
                             visible: !!root.net && !root.net.error
                             text: !root.net ? "" : root.net.phase === "waiting" ? "The age begins in " + root.clock(root.startLeft()) + ". Join now to be there from day 1."
                                   : root.net.phase === "over" ? "The age is over — the archive is open."
+                                  : root.net.phase === "reveal" && root.net.phase_day <= 1 ? "Day 1 of " + root.net.max_days + " · starting — orders open in " + root.clock(root.phaseLeft())
                                   : "Day " + root.net.day + " of " + root.net.max_days + " · " + (root.net.phase === "orders" ? "order window" : "reveal window") + " · " + root.clock(root.phaseLeft()) + " left"
                             color: pal.cyan; font.pixelSize: 15
                         }
