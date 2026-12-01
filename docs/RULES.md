@@ -405,6 +405,10 @@ the table scale), shared by everyone who worked on it in proportion to their pro
   **authors** — they vote on the next age and enter the hall of fame. **(rules-6)** The two
   best-scoring **players** take two of the seats; the third goes to the best score left (bot or
   player). Older ages: the top 3 by score. The Overview shows who would author it today.
+  **(rules-7)** Their vote moves each setting of the next age by at most one step: days ±25%,
+  day length / reveal window / break ×0.5–×2, regions ±2, bots ±25%. The Concord's strength
+  adjusts itself (harder after an Accord, easier after the Concord holds). Ending the chain needs
+  every author.
 - **Concord holds:** if the age reaches its last day without a ratified Accord.
 
 Regions you need, because 667‰ rounds up a little above two thirds:
@@ -483,7 +487,8 @@ Each shared world records the rules version it was published for.
 | rules-3 | age 3 onward | per-age encryption keys; private talk opens with the archive |
 | rules-4 | age 6 onward | grip cuts scale with the table and the age's length |
 | rules-5 | age 9b onward | timelocked seals: anyone can reveal once the drand round passes |
-| rules-6 | from 2026-12 | crackdowns, the Watch listens, two Accord author seats for players |
+| rules-6 | from 2026-12 | crackdowns, the Watch listens, two Accord author seats for players, the map |
+| rules-7 | after age 12 | the next age's settings move by bounded steps; ending the chain needs every author |
 
 Today's app applies each rule to ages published for that version or later (the age's settings
 switch them on). If an age was published for newer rules than your app understands, the app warns you to

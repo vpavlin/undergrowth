@@ -80,8 +80,13 @@ pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
             latest.insert(key, amend);
         }
     }
+    let stepped = age.rules_level() >= 7;
     let mut won = BTreeMap::new();
     for (name, lo, hi, _) in AMENDMENTS {
+        // rules-7: the Concord's strength only adjusts itself (like difficulty), never by vote.
+        if stepped && name == "concord_pm" {
+            continue;
+        }
         let mut counts: BTreeMap<i64, usize> = BTreeMap::new();
         for amend in latest.values() {
             if let Some(&v) = amend.get(name) {
@@ -90,11 +95,47 @@ pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
                 }
             }
         }
-        if let Some((&v, _)) = counts.iter().find(|(_, &n)| n * 2 > voters.len()) {
-            won.insert(name.to_string(), v);
+        // rules-7: ending the chain needs every author; everything else a majority.
+        let needed = |n: usize| if stepped && name == "continue" { n == voters.len() } else { n * 2 > voters.len() };
+        if let Some((&v, _)) = counts.iter().find(|(_, &n)| needed(n)) {
+            won.insert(name.to_string(), if stepped { step(age, name, v).clamp(lo, hi) } else { v });
         }
     }
     won
+}
+
+/// rules-7: how far one age can move a setting — like a difficulty adjustment, each age changes
+/// the next by a bounded step, so a few winners can't remake the world at once. A vote beyond
+/// the step is clamped to it.
+pub fn step(age: &AgeConfig, name: &str, v: i64) -> i64 {
+    let range = |lo: i64, hi: i64| v.clamp(lo, hi.max(lo));
+    match name {
+        "days" => {
+            let cur = age.config.max_days as i64;
+            range(cur - (cur / 4).max(1), cur + (cur / 4).max(1))
+        }
+        "day_secs" => {
+            let cur = age.day_slots as i64;
+            range(cur / 2, cur * 2)
+        }
+        "reveal_secs" => {
+            let cur = age.reveal_slots as i64;
+            range(cur / 2, cur * 2)
+        }
+        "regions" => {
+            let cur = age.regions.len() as i64;
+            range(cur - 2, cur + 2)
+        }
+        "npcs" => {
+            let cur = age.npcs.len() as i64;
+            range(cur - (cur / 4).max(2), cur + (cur / 4).max(2))
+        }
+        "break_secs" => {
+            let cur = age.succession.as_ref().map(|s| s.break_secs as i64).unwrap_or(v);
+            range(cur / 2, cur * 2)
+        }
+        _ => v,
+    }
 }
 
 /// The next age, or None if this age has no succession rule, isn't over, or ended the chain.
@@ -190,7 +231,8 @@ mod tests {
 
     #[test]
     fn authors_vote_by_majority_in_the_window() {
-        let a = age();
+        let mut a = age();
+        a.rules = Some("rules-6".into()); // before step limits (rules-7)
         let mut f = fold(&a, &[], a.end_slot() + 10);
         f.world.outcome = Some(Outcome::Accord { day: 5 });
         f.world.accord_authors = vec![1, 2, 3];
@@ -209,5 +251,37 @@ mod tests {
         let n = next_age(&a, &f).unwrap();
         assert_eq!(n.config.max_days, 30);
         assert!(n.config.table_density_pm < a.config.table_density_pm, "a won age tightens");
+    }
+
+    #[test]
+    fn rules_7_moves_each_setting_by_a_bounded_step() {
+        let mut a = age();
+        a.rules = Some("rules-7".into());
+        let mut f = fold(&a, &[], a.end_slot() + 10);
+        f.world.outcome = Some(Outcome::Accord { day: 5 });
+        f.world.accord_authors = vec![1, 2, 3];
+        for (k, id) in [("alice", 1), ("bob", 2), ("carol", 3)] {
+            f.players.insert(k.into(), id);
+        }
+        let end = end_slot(&a, &f).unwrap();
+        let v = |pairs: &[(&str, i64)]| pairs.iter().map(|(k, v)| (k.to_string(), *v)).collect::<BTreeMap<_, _>>();
+        // Two authors try to remake the world in one step.
+        let grab = v(&[("days", 150), ("regions", 12), ("day_secs", 172_800), ("concord_pm", 8000), ("continue", 0)]);
+        f.votes.push((end + 1, "alice".into(), grab.clone()));
+        f.votes.push((end + 2, "bob".into(), grab));
+        let won = tally(&a, &f);
+        let days = a.config.max_days as i64;
+        assert_eq!(won.get("days"), Some(&(days + (days / 4).max(1))), "days: at most +25%");
+        assert_eq!(won.get("regions"), Some(&((a.regions.len() as i64 + 2).min(12))), "regions: at most +2");
+        assert_eq!(won.get("day_secs"), Some(&(a.day_slots as i64 * 2)), "day length: at most ×2");
+        assert_eq!(won.get("concord_pm"), None, "the Concord's strength isn't voted on");
+        assert_eq!(won.get("continue"), None, "ending the chain needs every author");
+        // With the third author, the chain can end.
+        f.votes.push((end + 3, "carol".into(), v(&[("continue", 0)])));
+        assert_eq!(tally(&a, &f).get("continue"), Some(&0));
+        // Older ages keep the old rule: the vote goes through as cast.
+        let mut old = a.clone();
+        old.rules = Some("rules-6".into());
+        assert_eq!(tally(&old, &f).get("days"), Some(&150));
     }
 }

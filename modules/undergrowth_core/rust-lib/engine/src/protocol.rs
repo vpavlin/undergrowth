@@ -34,13 +34,15 @@ pub struct NpcInfo {
 /// rules-4 (ADR-0032): grip cuts scale with communities per region and the age's length.
 /// rules-5 (ADR-0034): commits may carry a drand-timelocked copy of the key (`tl`).
 /// rules-6 (ADR-0037): the balance package — crackdowns, the Watch listens, player author seats.
-pub const RULES_VERSION: &str = "rules-6";
+/// rules-7 (ADR-0038): succession moves each setting by a bounded step; ending the chain needs
+/// every author; the Concord's strength only adjusts itself.
+pub const RULES_VERSION: &str = "rules-7";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 6;
+pub const SUPPORTED_RULES: u32 = 7;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
