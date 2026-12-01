@@ -677,6 +677,16 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
         ));
         line(String::new());
         line("REGIONS (grip Creditor/Watch/Patronage/Ministry)".into());
+        if short && v["has_map"] == true {
+            let reach: Vec<String> = v["regions"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .filter(|r| r["can_recruit"] == true && r["present"] != true)
+                .map(|r| format!("[{}] {}", r["id"], s(&r["name"])))
+                .collect();
+            line(format!("  within reach (you can RECRUIT there next): {}", if reach.is_empty() { "—".into() } else { reach.join(", ") }));
+        }
         for r in v["regions"].as_array().into_iter().flatten() {
             if short && r["present"] != true {
                 continue;
@@ -691,6 +701,22 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
                 let top: Vec<String> = holders.iter().take(3).map(|h| fmt(h)).collect();
                 let weakest = holders.last().filter(|_| holders.len() > 3).map(|h| format!(" · weakest: {}", fmt(h))).unwrap_or_default();
                 line(format!("    held by: {} ({} communities){weakest}", top.join(", "), holders.len()));
+            }
+            // rules-6 map: the regions this one borders, and whether you can grow here.
+            if v["has_map"] == true {
+                let names: Vec<String> = r["borders"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|b| b.as_u64())
+                    .filter_map(|b| v["regions"].as_array().and_then(|rs| rs.get(b as usize)))
+                    .map(|o| format!("[{}] {}", o["id"], s(&o["name"])))
+                    .collect();
+                line(format!(
+                    "    borders: {} · RECRUIT here: {}",
+                    names.join(", "),
+                    if r["can_recruit"] == true { "yes" } else { "no (not next to you)" }
+                ));
             }
             line(format!(
                 "    [{}] {} · grip {}/{}/{}/{} avg {} {} · compliance {} · you {} · commons {}",
