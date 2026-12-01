@@ -1,6 +1,6 @@
 # ADR-0034: Timelocked seals through drand (rules-5)
 
-- **Status:** Accepted (implemented 2026-11-28; Basecamp only — the CLI doesn't attach timelocks yet)
+- **Status:** Accepted (implemented; Basecamp only — the CLI doesn't attach timelocks; seals no longer block on drand since 0.8.0; needs a working Delivery for rounds)
 - **Date:** 2026-11-28
 - **Refines:** ADR-0025 (keepers), ADR-0031 (reveal services)
 

@@ -1,6 +1,6 @@
 # ADR-0007: Hidden orders via commit–reveal
 
-- **Status:** Proposed
+- **Status:** Accepted (implemented: sealed orders, test flight 2026-11-26)
 - **Date:** 2026-11-26
 
 ## Context

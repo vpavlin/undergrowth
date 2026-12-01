@@ -1,6 +1,6 @@
 # ADR-0022: The world log is a Bedrock channel; every client folds it
 
-- **Status:** Proposed
+- **Status:** Superseded by ADR-0029 (a LEZ program instead of a Bedrock channel); its protocol — signed entries, slot windows, client fold — is what the test flight runs
 - **Date:** 2026-11-26
 - **Refines:** ADR-0018 (replaces "a LEZ program per world" with a Bedrock channel)
 

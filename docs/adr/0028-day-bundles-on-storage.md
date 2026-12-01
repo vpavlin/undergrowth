@@ -1,6 +1,6 @@
 # ADR-0028: Day bundles on Logos Storage
 
-- **Status:** Accepted (implemented; live-tested upload + announce; catch-up pending a reachable fleet)
+- **Status:** Accepted (implemented; off by default since 2026-11-28 — UNDERGROWTH_STORAGE=1 turns it on)
 - **Date:** 2026-11-27
 - **Refines:** ADR-0018 §6 (storage for catch-up and the archive), ADR-0026 (bearers)
 

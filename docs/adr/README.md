@@ -10,10 +10,10 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0004](0004-daily-recalculation.md) | Turn economy with periodic recalculation | Accepted |
 | [0005](0005-deterministic-engine.md) | Deterministic, replayable game engine | Accepted |
 | [0006](0006-daily-onchain-snapshot.md) | Daily on-chain snapshot for provable archival | Accepted |
-| [0007](0007-hidden-orders-commit-reveal.md) | Hidden orders via commit–reveal | Proposed |
+| [0007](0007-hidden-orders-commit-reveal.md) | Hidden orders via commit–reveal | Accepted |
 | [0008](0008-human-overlords.md) | Volunteer human overlords on a deterministic base | Accepted |
 | [0009](0009-winners-become-concord.md) | Winners may become the next Concord (opt-in) | Accepted |
-| [0010](0010-shatter-not-erase.md) | Communities can be shattered, not erased | Proposed |
+| [0010](0010-shatter-not-erase.md) | Communities can be shattered, not erased | Accepted |
 | [0011](0011-originality.md) | Original world and vocabulary | Accepted |
 | [0012](0012-ai-usage-and-cost.md) | AI optional, never in core rules, paid explicitly | Accepted |
 | [0013](0013-engine-first-milestone.md) | Engine first: simulator with bot players | Accepted |
@@ -21,11 +21,11 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0015](0015-pacts-with-bonds.md) | Pacts with bonds | Accepted |
 | [0016](0016-intelligence-and-the-open-archive.md) | Fog of war, spies, informers, open archive | Accepted |
 | [0017](0017-off-chain-play-on-chain-commitments.md) | Off-chain play, daily on-chain commitments | Superseded by 0018 |
-| [0018](0018-no-central-points.md) | No central points: chain clock, client folding, commit–reveal on LEZ | Proposed |
+| [0018](0018-no-central-points.md) | No central points: chain clock, client folding, commit–reveal on LEZ | Accepted in part |
 | [0019](0019-basecamp-only.md) | Basecamp desktop only | Accepted |
 | [0020](0020-covert-acts-without-a-referee.md) | Covert acts without a referee | Proposed |
 | [0021](0021-terminal-ui.md) | Terminal-style UI in plain QtQuick | Accepted |
-| [0022](0022-world-log-on-a-bedrock-channel.md) | The world log is a Bedrock channel | Proposed — revised by 0023 |
+| [0022](0022-world-log-on-a-bedrock-channel.md) | The world log is a Bedrock channel | Superseded by ADR-0029 |
 | [0023](0023-one-world-per-age-open-registration.md) | One world per age, open registration, test flights on a file server | Accepted |
 | [0024](0024-issues-as-content.md) | Issues are content; catalogs per age | Accepted |
 | [0025](0025-keepers.md) | Keepers and the broken seal | Accepted |

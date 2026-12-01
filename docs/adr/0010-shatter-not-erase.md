@@ -1,6 +1,6 @@
 # ADR-0010: Communities can be shattered, not erased
 
-- **Status:** Proposed
+- **Status:** Accepted (implemented: shattering and the diaspora)
 - **Date:** 2026-11-26
 
 ## Context

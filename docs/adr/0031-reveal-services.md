@@ -1,6 +1,6 @@
 # ADR-0031: Reveal services — a trusted keeper for players who can't stay online
 
-- **Status:** Accepted (implemented; not yet released)
+- **Status:** Accepted (implemented; released in 0.7.5)
 - **Date:** 2026-11-28
 - **Refines:** ADR-0025 (keepers)
 

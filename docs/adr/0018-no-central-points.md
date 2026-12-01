@@ -1,6 +1,6 @@
 # ADR-0018: No central points — chain-clocked days, client-side folding, commit–reveal on LEZ
 
-- **Status:** Proposed
+- **Status:** Accepted in part (every client folds the log, no recalculator; the chain clock waits for ADR-0029)
 - **Date:** 2026-11-26
 - **Supersedes:** ADR-0017 (single recalculator). Refines ADR-0006, ADR-0007.
 
