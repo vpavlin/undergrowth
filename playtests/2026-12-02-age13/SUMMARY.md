@@ -33,6 +33,16 @@ the owner (Brnox), five Claude players (`report-*.md`), five deepseek players fr
    (ADR-0030: the Concord's seats should vote then); keepers broke on an earlier rejected Join
    (fixed); CLI couldn't open timelocks (fixed).
 
+## From pi5/jimmy's five players (`jimmy-*`)
+- **The played Concord changed what everyone said out loud** — named unprompted by all five:
+  "I performed harmlessness", "it changed my mouth, not my hands".
+- **The crackdown lever was never in their reach:** 59 crackdown warnings in 4 days, every one in
+  a region none of them had presence in (they played deep in 2–3 regions). An AI Concord taxes a
+  concentrated table just by naming regions nobody can defend; with ~25 bots there's nobody to ask.
+  → rules-10's "only below 450 grip" points crackdowns at regions someone is freeing, which mostly
+  fixes this; a stricter variant: only regions where at least one player is present.
+- Only refusal mode left: turn miscounts ("19 turns but you have 18").
+
 ## Proposed balance for the next AI-Concord age
 - The Concord gets **one crackdown a day** (shared by the four houses; the seats agree on which).
 - Crackdowns only on **free or nearly free** regions (avg < 450): the regime pushes back where it is
