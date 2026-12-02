@@ -291,6 +291,8 @@ impl Core {
         self.load_net();
         if let Some(n) = self.net.as_mut() {
             // Reveal yesterday's orders as soon as the reveal window opens.
+            // Orders are for one day: a new day clears unsealed/old ones (repeatable in one click).
+            let _ = n.expire_pending();
             let revealed = n.tick();
             let sealed = n.auto_seal();
             // Day bundles on Logos Storage: background, never blocks (ADR-0028).

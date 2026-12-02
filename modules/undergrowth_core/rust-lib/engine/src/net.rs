@@ -536,6 +536,12 @@ pub struct NetState {
     /// Invite code for a gated hub (sent with writes; the hub binds it to our key once).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub invite: Option<String>,
+    /// The day the pending orders were made for: orders don't carry over to a later day.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending_day: Option<u32>,
+    /// Orders cleared at a new day (day, orders) — one click repeats them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub last_orders: Option<(u32, Vec<Order>)>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -1189,6 +1195,7 @@ impl<L: WorldLog> Net<L> {
                 return Err(format!("You play {} — seal one HousePlan for it: [{{\"HousePlan\":{{\"house\":\"{:?}\",\"watch\":[ids],\"crackdown\":region or null}}}}]", house.name(), house));
             }
             self.state.pending = orders.into_iter().take(1).collect();
+            self.state.pending_day = Some(self.order_day()?);
             return Ok(());
         }
         let me = self
@@ -1218,7 +1225,48 @@ impl<L: WorldLog> Net<L> {
             return Err(format!("These orders cost {total} turns but you have {turns}."));
         }
         self.state.pending = orders;
+        self.state.pending_day = Some(self.order_day()?);
         Ok(())
+    }
+
+    /// The day orders set now are for: today in the order window, the coming day in a reveal
+    /// window (its order window is next), day 1 before the age starts.
+    fn order_day(&self) -> Result<u32, String> {
+        let age = self.age_now()?;
+        let now = self.log.now_slot()?;
+        Ok(match age.phase(now) {
+            Some(Phase::Orders { day }) | Some(Phase::Reveal { day }) => day,
+            None => 0,
+        })
+    }
+
+    /// Orders are for one day. When a later day has begun, unsealed or old orders are moved to
+    /// `last_orders` (one click repeats them) instead of being sealed for a day they weren't
+    /// made for. Returns the day whose orders were cleared.
+    pub fn expire_pending(&mut self) -> Result<Option<u32>, String> {
+        if self.state.pending.is_empty() {
+            return Ok(None);
+        }
+        let now_day = self.order_day()?;
+        let made_for = match self.state.pending_day {
+            Some(d) => d,
+            // Older sessions: orders sealed for a day, or (unknown) — assume today.
+            None => match &self.state.sealed {
+                Some((d, o)) if *o == self.state.pending => *d,
+                _ => {
+                    self.state.pending_day = Some(now_day);
+                    return Ok(None);
+                }
+            },
+        };
+        if made_for >= now_day {
+            return Ok(None);
+        }
+        let orders = std::mem::take(&mut self.state.pending);
+        self.state.last_orders = Some((made_for, orders));
+        self.state.pending_day = None;
+        self.state.seal_when_open = false;
+        Ok(Some(made_for))
     }
 
     /// Seal the pending orders into the log (replaces an earlier commit today).
@@ -2094,6 +2142,7 @@ impl<L: WorldLog> Net<L> {
                 _ => None,
             },
             "pending": self.state.pending,
+            "last_orders": self.state.last_orders.as_ref().map(|(d, o)| serde_json::json!({"day": d + 1, "orders": o})),
             "pending_turns": pending_turns,
             "check": check,
             "chronicle": chronicle,
@@ -2529,6 +2578,27 @@ mod tests {
         assert_eq!(forgetful.auto_seal().unwrap(), Some(0));
         assert_eq!(forgetful.auto_seal().unwrap(), None, "sealed once");
         assert_eq!(early.snapshot()["net"]["sealed_current"], true);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn orders_do_not_carry_over_to_a_later_day() {
+        let dir = std::env::temp_dir().join(format!("ug-net-expire-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let clock = Arc::new(AtomicU64::new(900));
+        let age = age_from_spec(&json!({"days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}), 900).unwrap();
+        DirLog::new(&dir).publish_age(&age).unwrap();
+        let mut n = Net::open(TestLog { dir: dir.clone(), clock: clock.clone() }, Identity::new(), "x").unwrap();
+        n.join("Away", vec![Focus::Growers]).unwrap();
+        clock.store(1030, Ordering::SeqCst); // day 1, order window
+        n.set_orders(vec![Order::Produce { turns: 2 }]).unwrap();
+        assert_eq!(n.expire_pending().unwrap(), None, "today's orders stay");
+        // The player goes away; day 2's order window opens.
+        clock.store(1150, Ordering::SeqCst);
+        assert_eq!(n.expire_pending().unwrap(), Some(0), "day 1's orders are cleared");
+        assert!(n.state.pending.is_empty());
+        assert_eq!(n.auto_seal().unwrap(), None, "nothing stale is sealed for day 2");
+        assert_eq!(n.snapshot()["last_orders"]["day"], 1);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

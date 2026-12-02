@@ -1563,6 +1563,17 @@ Rectangle {
                             }
                             Item { width: 1; height: 6 }
                             T { visible: root.pending.length === 0; text: "No orders yet. Unspent turns are banked.\nAdd orders in REGIONS [2] and DIPLOMACY [4], or use the quick orders on the right."; color: pal.dim; lineHeight: 1.3 }
+                            // Orders are for one day: yesterday's were cleared at the new day — repeat in one click.
+                            Row {
+                                visible: root.pending.length === 0 && !!snap.last_orders && snap.last_orders.orders.length > 0
+                                spacing: 12
+                                T { anchors.verticalCenter: parent.verticalCenter; text: snap.last_orders ? "Day " + snap.last_orders.day + "'s orders were cleared when the new day began." : ""; color: pal.cyan; font.pixelSize: 13 }
+                                Btn {
+                                    label: snap.last_orders ? "↺ REPEAT DAY " + snap.last_orders.day + "'S ORDERS (" + snap.last_orders.orders.length + ")" : ""
+                                    c: pal.cyan
+                                    onHit: root.act("set_orders", [JSON.stringify(snap.last_orders.orders)], "Day " + snap.last_orders.day + "'s orders are back — check them, then seal (S).")
+                                }
+                            }
                             Repeater {
                                 model: root.pending
                                 delegate: Rectangle {
