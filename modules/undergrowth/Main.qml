@@ -1108,10 +1108,12 @@ Rectangle {
                             Column {
                                 id: cdCol
                                 x: 14; y: 10; width: parent.width - 28; spacing: 4
-                                T { text: !v || !v.crackdown ? "" : "⚡ CRACKDOWN TODAY · " + v.crackdown.name.toUpperCase(); color: pal.red; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
+                                T { text: !v || !v.crackdown ? "" : "⚡ CRACKDOWN TODAY · " + v.crackdown.name.toUpperCase() + (v.crackdown.house ? " · " + v.crackdown.house.toUpperCase() : ""); color: pal.red; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
                                 T {
                                     width: parent.width; wrapMode: Text.Wrap; color: pal.text; font.pixelSize: 13
-                                    text: !v || !v.crackdown ? "" : "When today resolves, every house's grip in " + v.crackdown.name + " rises by " + v.crackdown.grip + " — less what campaigns there cut today. Campaign there (any house, even at grip 0) to defend it, and tell the table who's covering it."
+                                    text: !v || !v.crackdown ? "" : v.crackdown.house
+                                        ? "When today resolves, " + v.crackdown.house + "'s grip in " + v.crackdown.name + " rises by " + v.crackdown.grip + " — less what campaigns AGAINST " + v.crackdown.house.toUpperCase() + " there cut today. Campaign against it there (even at grip 0), and tell the table who's covering it."
+                                        : "When today resolves, every house's grip in " + v.crackdown.name + " rises by " + v.crackdown.grip + " — less what campaigns there cut today. Campaign there (any house, even at grip 0) to defend it, and tell the table who's covering it."
                                 }
                             }
                         }
