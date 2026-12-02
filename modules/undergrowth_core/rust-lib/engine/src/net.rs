@@ -542,10 +542,15 @@ pub struct NetState {
     /// Orders cleared at a new day (day, orders) — one click repeats them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_orders: Option<(u32, Vec<Order>)>,
+    /// When the pending orders last changed (slot): a minute of no changes seals them.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pending_at: Option<u64>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
 pub const AUTO_SEAL_SECS: u64 = 45;
+/// Pending orders unchanged this long are sealed automatically.
+pub const SETTLE_SECS: u64 = 60;
 
 /// What a fold was computed from: (log length, last entry's signature, foldable days).
 type FoldKey = (usize, String, u32);
@@ -1226,6 +1231,7 @@ impl<L: WorldLog> Net<L> {
         }
         self.state.pending = orders;
         self.state.pending_day = Some(self.order_day()?);
+        self.state.pending_at = self.log.now_slot().ok();
         Ok(())
     }
 
@@ -1421,7 +1427,10 @@ impl<L: WorldLog> Net<L> {
             None => true,
         };
         let has_orders = !self.state.pending.is_empty();
-        if (self.state.seal_when_open || (left <= AUTO_SEAL_SECS && has_orders)) && unsealed {
+        // Orders left unchanged for a minute are sealed (re-sealed after further changes), so
+        // an open app never forgets; and in any case 45 s before the window closes.
+        let settled = self.state.pending_at.is_some_and(|t| now >= t + SETTLE_SECS);
+        if (self.state.seal_when_open || (has_orders && (left <= AUTO_SEAL_SECS || settled))) && unsealed {
             return self.commit().map(Some);
         }
         Ok(None)
@@ -2565,18 +2574,22 @@ mod tests {
         early.join("Early", vec![Focus::Growers]).unwrap();
         forgetful.join("Forgetful", vec![Focus::Growers]).unwrap();
         early.set_orders(vec![Order::Produce { turns: 2 }]).unwrap();
-        forgetful.set_orders(vec![Order::Produce { turns: 3 }]).unwrap();
         // Before the start: seal is queued, with a clear reason, not an error.
         assert_eq!(early.request_seal().unwrap(), None);
         assert!(early.commit().unwrap_err().contains("starts in"));
-        // The order window opens: the queued seal goes out; the forgetful one waits.
+        // The order window opens: the queued seal goes out.
         clock.store(1030, Ordering::SeqCst);
         assert_eq!(early.auto_seal().unwrap(), Some(0));
-        assert_eq!(forgetful.auto_seal().unwrap(), None);
-        // 45s before the end: forgetful's pending orders are sealed for them.
-        clock.store(1120 - AUTO_SEAL_SECS, Ordering::SeqCst);
+        // Forgetful adds orders mid-window and walks away: a minute later they're sealed.
+        forgetful.set_orders(vec![Order::Produce { turns: 3 }]).unwrap();
+        assert_eq!(forgetful.auto_seal().unwrap(), None, "not yet: still editing");
+        clock.store(1030 + SETTLE_SECS, Ordering::SeqCst);
         assert_eq!(forgetful.auto_seal().unwrap(), Some(0));
         assert_eq!(forgetful.auto_seal().unwrap(), None, "sealed once");
+        // A late change 50 s before the end: sealed in the last 45 s, settled or not.
+        forgetful.set_orders(vec![Order::Produce { turns: 2 }]).unwrap();
+        clock.store(1120 - AUTO_SEAL_SECS, Ordering::SeqCst);
+        assert_eq!(forgetful.auto_seal().unwrap(), Some(0));
         assert_eq!(early.snapshot()["net"]["sealed_current"], true);
         let _ = std::fs::remove_dir_all(&dir);
     }
