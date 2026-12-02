@@ -1081,8 +1081,116 @@ impl<L: WorldLog> Net<L> {
         self.post(&e)
     }
 
+    /// rules-9: the house this client plays, if its key holds a Concord seat.
+    pub fn my_seat(&self, age: &AgeConfig) -> Option<House> {
+        let me = self.identity.public_key();
+        (age.rules_level() >= 9).then(|| age.concord_seats.iter().find(|s| s.key == me).map(|s| s.house)).flatten()
+    }
+
+    /// rules-9: the brief for a Concord seat — what its house sees: the whole public world,
+    /// everyone's exposure and presence, announced crackdowns, yesterday and public talk.
+    pub fn house_brief(&mut self) -> Result<String, String> {
+        let _ = self.tick();
+        let (age, f, now) = self.current()?;
+        let house = self.my_seat(&age).ok_or("Your key holds no Concord seat in this age.")?;
+        let w = &f.world;
+        let h = house.idx();
+        let mut out = String::new();
+        let mut line = |t: String| {
+            out.push_str(&t);
+            out.push('\n');
+        };
+        let phase = match age.phase(now) {
+            None => format!("the age starts in {}", clock(age.start().saturating_sub(now))),
+            Some(Phase::Orders { day }) => format!("day {} — ORDER window ({} left)", day + 1, clock(age.day_start(day + 1).saturating_sub(now))),
+            Some(Phase::Reveal { day }) => format!("day {} — reveal window (plans for day {} open soon)", day.max(1), day + 1),
+        };
+        line(format!("=== {} · you play {} ({:?}) · {phase} ===", age.name, house.name().to_uppercase(), house));
+        if let Some(o) = &w.outcome {
+            line(format!("THE AGE IS OVER: {o:?}"));
+        }
+        let strength: i64 = w.communities.values().filter(|c| !c.shattered).map(|c| c.res.people + c.res.trust).sum();
+        let mut watch = 1 + strength / w.config.attention_per_strength.max(1);
+        let mut cap = w.config.raids_per_community;
+        if w.accord_streak > 0 {
+            watch *= 2;
+            cap *= 2;
+        }
+        let freed = w.regions.iter().filter(|r| r.avg_grip() < w.config.accord_grip_threshold).count();
+        let need = (w.config.accord_region_share * w.regions.len() as i64 + 999) / 1000;
+        line(format!(
+            "YOU WIN if the Accord is NOT ratified by day {}. Accord: {freed}/{} regions free (need {need}, avg grip < {}), held {}/{} days. Legitimacy {}.",
+            w.config.max_days, w.regions.len(), w.config.accord_grip_threshold, w.accord_streak, w.config.accord_defence_days, w.concord.legitimacy
+        ));
+        line(format!(
+            "TODAY YOU CAN: watch up to {watch} communities (raids land only on watched ones; each raid's chance = their exposure/10 %; a community is raided at most {cap}× a day) and announce ONE crackdown for tomorrow (+{} to your grip in a region; campaigns against you there tomorrow blunt it). Your raid: {}.",
+            w.config.house_crackdown_grip,
+            match house { House::Creditor => "freezes credit and supplies", House::Watch => "arrests members (+80 their exposure)", House::Patronage => "buys off a leader (trust, morale)", House::Ministry => "confiscates knowledge and supplies" }
+        ));
+        line(String::new());
+        line("REGIONS (your grip · all four Creditor/Watch/Patronage/Ministry · avg) — borders — strongest holders".into());
+        for r in &w.regions {
+            let holders: Vec<String> = {
+                let mut v: Vec<(i64, CommunityId)> = r.influence.iter().map(|(&c, &i)| (i, c)).collect();
+                v.sort_by(|a, b| b.cmp(a));
+                v.iter().take(4).map(|(i, c)| format!("{} [{}] {}", w.communities.get(c).map(|x| x.name.as_str()).unwrap_or("?"), c, i)).collect()
+            };
+            let borders: Vec<String> = w.borders(r.id).iter().map(|b| format!("[{}]", b)).collect();
+            line(format!(
+                "[{}] {} — you {} · {}/{}/{}/{} avg {} {} · borders {} · {} communities: {}",
+                r.id, r.name, r.grip[h], r.grip[0], r.grip[1], r.grip[2], r.grip[3], r.avg_grip(),
+                if r.avg_grip() < w.config.accord_grip_threshold { "FREE" } else { "held" },
+                borders.join(","), r.influence.len(), holders.join(", ")
+            ));
+        }
+        let mut cds: Vec<String> = w.house_crackdowns.iter().map(|c| format!("{} → {} on day {}", c.house.name(), w.regions[c.region as usize].name, c.day + 1)).collect();
+        if cds.is_empty() {
+            cds.push("none".into());
+        }
+        line(format!("ANNOUNCED CRACKDOWNS: {}", cds.join("; ")));
+        line(String::new());
+        line("COMMUNITIES by exposure ([id] name · P = player · exposure · people/trust · regions: influence) — protected ones can't be raided".into());
+        let mut cs: Vec<&Community> = w.communities.values().filter(|c| !c.shattered).collect();
+        cs.sort_by(|a, b| b.exposure.cmp(&a.exposure).then(a.id.cmp(&b.id)));
+        let players: Vec<CommunityId> = f.players.values().copied().collect();
+        for c in cs.iter().take(60) {
+            let pres: Vec<String> = w.regions.iter().filter(|r| r.influence_of(c.id) > 0).map(|r| format!("{} {}", r.name, r.influence_of(c.id))).collect();
+            line(format!(
+                "[{}] {}{} · exp {} · {}/{} · {}{}",
+                c.id, c.name, if players.contains(&c.id) { " P" } else { "" }, c.exposure, c.res.people, c.res.trust,
+                pres.join(", "), if c.is_protected(w.day) { " · PROTECTED" } else { "" }
+            ));
+        }
+        line(String::new());
+        if let Some(rep) = f.reports.last() {
+            line(format!("YESTERDAY (day {}):", rep.day + 1));
+            for e in rep.events.iter().filter(|e| !e.contains("campaigned against") || e.contains(house.name())).take(40) {
+                line(format!("  • {e}"));
+            }
+        }
+        line("PUBLIC TALK (newest first):".into());
+        for m in f.said.iter().rev().filter(|m| m.to.is_none() && m.cipher.is_none()).take(15) {
+            let who = m.from.and_then(|id| w.communities.get(&id)).map(|c| c.name.clone()).unwrap_or_else(|| "?".into());
+            line(format!("  {who}: {}", m.text));
+        }
+        line(String::new());
+        line(format!(
+            "SEAL your plan (order window): echo '[{{\"HousePlan\":{{\"house\":\"{:?}\",\"watch\":[ids…],\"crackdown\":REGION_ID or null}}}}]' | ug-sim tf orders --world … --id … --orders -",
+            house
+        ));
+        Ok(out)
+    }
+
     pub fn set_orders(&mut self, orders: Vec<Order>) -> Result<(), String> {
-        let (_, f, _) = self.current()?;
+        let (age, f, _) = self.current()?;
+        // rules-9: a Concord seat sets one plan for its house.
+        if let Some(house) = self.my_seat(&age) {
+            if orders.iter().any(|o| !matches!(o, Order::HousePlan { house: h, .. } if *h == house)) {
+                return Err(format!("You play {} — seal one HousePlan for it: [{{\"HousePlan\":{{\"house\":\"{:?}\",\"watch\":[ids],\"crackdown\":region or null}}}}]", house.name(), house));
+            }
+            self.state.pending = orders.into_iter().take(1).collect();
+            return Ok(());
+        }
         let me = self
             .me(&f)
             .ok_or("You are not playing yet — join first (you enter at the next day).")?;
@@ -1117,8 +1225,10 @@ impl<L: WorldLog> Net<L> {
     pub fn commit(&mut self) -> Result<u32, String> {
         let (age, f, now) = self.current()?;
         newer_rules(&age)?;
-        self.me(&f)
-            .ok_or("You are not playing yet — you enter at the next day.")?;
+        if self.my_seat(&age).is_none() {
+            self.me(&f)
+                .ok_or("You are not playing yet — you enter at the next day.")?;
+        }
         let day = match age.phase(now) {
             Some(Phase::Orders { day }) => day,
             None => {
@@ -2150,6 +2260,11 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         .unwrap_or(day_secs / 5)
         .clamp(10, day_secs / 2);
     let balance = spec["balance"].as_bool().unwrap_or(true);
+    // rules-9 (ADR-0040): "concord_seats": [{"house": "Watch", "key": "<hex>"}, …].
+    let concord_seats: Vec<crate::protocol::ConcordSeat> = match spec.get("concord_seats") {
+        Some(v) if !v.is_null() => serde_json::from_value(v.clone()).map_err(|e| format!("concord_seats: {e}"))?,
+        _ => Vec::new(),
+    };
     Ok(AgeConfig {
         name: spec["name"].as_str().unwrap_or("An age").to_string(),
         config: Config {
@@ -2171,6 +2286,9 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             talk_exposure: if balance { 10 } else { 0 },
             talk_exposure_cap: if balance { 3 } else { 0 },
             player_author_seats: if balance { 2 } else { 0 },
+            // rules-9: with seats, the houses choose their crackdowns (+400 to that house's grip).
+            house_seats: concord_seats.len() as i64,
+            house_crackdown_grip: if concord_seats.is_empty() { 0 } else { 400 },
             ..Config::default()
         },
         regions: if with_map {
@@ -2205,6 +2323,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         // rules-8: wait for this many players before day 1 (ADR-0039); 0 = start on time.
         min_players: spec["min_players"].as_u64().unwrap_or(0).min(64) as usize,
         delay: 0,
+        concord_seats,
     })
 }
 
@@ -2423,7 +2542,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 8);
+        assert_eq!(age.rules_level(), crate::protocol::SUPPORTED_RULES);
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

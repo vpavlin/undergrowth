@@ -125,6 +125,12 @@ pub struct Config {
     /// Where each region sits on the map (x, y in 0..1000), to draw it. Empty with no borders.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub map: Vec<[i64; 2]>,
+    /// rules-9: Concord houses played by seats (ADR-0040). When > 0, crackdowns are the houses'
+    /// choices (no automatic ones), each raising that house's grip by `house_crackdown_grip`.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub house_seats: i64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub house_crackdown_grip: i64,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -186,6 +192,8 @@ impl Default for Config {
             player_author_seats: 0,
             links: Vec::new(),
             map: Vec::new(),
+            house_seats: 0,
+            house_crackdown_grip: 0,
         }
     }
 }

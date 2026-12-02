@@ -133,6 +133,8 @@ impl World {
             sealed: Vec::new(),
             players: Vec::new(),
             crackdown: None,
+            house_crackdowns: Vec::new(),
+            house_plans: Default::default(),
             prev_root: String::new(),
         }
     }

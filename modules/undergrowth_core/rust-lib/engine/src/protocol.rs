@@ -37,13 +37,14 @@ pub struct NpcInfo {
 /// rules-7 (ADR-0038): succession moves each setting by a bounded step; ending the chain needs
 /// every author; the Concord's strength only adjusts itself.
 /// rules-8 (ADR-0039): an age waits for `min_players`; votes count among the authors who voted.
-pub const RULES_VERSION: &str = "rules-8";
+/// rules-9 (ADR-0040): Concord seats — AI or human players run the houses with sealed plans.
+pub const RULES_VERSION: &str = "rules-9";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 8;
+pub const SUPPORTED_RULES: u32 = 9;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -81,6 +82,17 @@ pub struct AgeConfig {
     /// definition — not serialised, so it never changes the world id.
     #[serde(skip)]
     pub delay: u64,
+    /// rules-9 (ADR-0040): Concord seats — the key that plays each house. A house without a seat
+    /// (or whose seat doesn't reveal a plan) keeps the bot rules.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub concord_seats: Vec<ConcordSeat>,
+}
+
+/// rules-9: who plays a Concord house.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ConcordSeat {
+    pub house: crate::model::House,
+    pub key: String,
 }
 
 fn is_zero_usize(n: &usize) -> bool {
@@ -925,6 +937,22 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 None => silent.push(id),
             }
         }
+        // rules-9: the Concord seats' revealed plans for their houses.
+        world.house_plans.clear();
+        if age.rules_level() >= 9 {
+            for seat in &age.concord_seats {
+                let Some(sealed) = commits.get(&(day, seat.key.clone())) else { continue };
+                let Some(candidates) = reveals.get(&(day, seat.key.clone())) else { continue };
+                let Some(o) = candidates.iter().find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k)) else { continue };
+                for order in o {
+                    if let Order::HousePlan { house, watch, crackdown } = order {
+                        if house == seat.house {
+                            world.house_plans.insert(house, crate::model::HousePlan { watch: watch.into_iter().take(64).collect(), crackdown });
+                        }
+                    }
+                }
+            }
+        }
         let player_ids: Vec<CommunityId> = players.values().copied().collect();
         // rules-6: the world knows its players (reserved Accord author seats).
         if world.config.player_author_seats > 0 {
@@ -959,6 +987,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             }
         }
         let mut rep = recalculate(&mut world, &orders);
+        world.house_plans.clear();
         rep.events.extend(seal_events);
         for id in silent {
             rep.events.push(format!(
@@ -1144,6 +1173,7 @@ mod tests {
             succession: None,
             min_players: 0,
             delay: 0,
+            concord_seats: vec![],
         }
     }
 

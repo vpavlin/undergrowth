@@ -143,3 +143,31 @@ fn recruiting_follows_the_borders() {
     w.config.links.clear();
     assert!(w.can_recruit(0, 2), "no map: anywhere");
 }
+
+#[test]
+fn a_seated_house_cracks_down_where_its_plan_says() {
+    let seated = Config { crackdown_grip: 0, house_seats: 4, house_crackdown_grip: 400, ..cfg() };
+    let run = |defend: bool| {
+        let mut w = world(2, seated.clone());
+        w.regions[1].grip = [300; 4];
+        w.house_plans.insert(House::Watch, HousePlan { watch: vec![0], crackdown: Some(1) });
+        let rep = day(&mut w, vec![]);
+        assert!(rep.events.iter().any(|e| e.contains("The Watch gathers against South")), "{:?}", rep.events);
+        w.house_plans.clear(); // the fold clears plans after each day
+        let before = w.regions[1].grip[House::Watch.idx()];
+        let orders = if defend {
+            vec![(0, vec![Order::Campaign { region: 1, house: House::Watch, turns: 8 }]), (1, vec![Order::Campaign { region: 1, house: House::Watch, turns: 8 }])]
+        } else {
+            vec![]
+        };
+        w.regions[1].influence.insert(0, 50);
+        w.regions[1].influence.insert(1, 50);
+        let rep = day(&mut w, orders);
+        assert!(rep.events.iter().any(|e| e.contains("cracked down in South") || e.contains("held South")), "{:?}", rep.events);
+        w.regions[1].grip[House::Watch.idx()] - before
+    };
+    let undefended = run(false);
+    let defended = run(true);
+    assert!(undefended >= 390, "the Watch's own grip +400 (less a little drift): {undefended}");
+    assert!(defended < undefended, "campaigns against the Watch there blunt it: {defended} vs {undefended}");
+}

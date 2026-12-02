@@ -7,10 +7,11 @@
 //!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
+//!   ug-sim tf house   --world URL --id FILE              (a Concord seat's brief; seal with `orders`)
 //!   ug-sim tf status  --world URL
 //!   ug-sim tf vote    --world URL --id FILE --set days=30,regions=6   (Accord authors, after the age)
 //!   ug-sim tf next    --world URL [--id FILE] [--show]   (the next age's address; publishes it if needed)
-//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS --hold-days N --no-balance --no-map --min-players N]
+//!   ug-sim tf age-new --world URL --name NAME [--catalog issues.json --days N --day-secs S --reveal-secs S --start-in S --npcs N --regions N --seed N --max-players N --no-table-scale --succession BREAK_SECS --hold-days N --no-balance --no-map --min-players N --concord SEATS.json]
 
 use crate::die;
 use serde_json::{json, Value};
@@ -119,6 +120,15 @@ pub fn main(args: Vec<String>) {
                 std::thread::sleep(Duration::from_secs(a.num("every").unwrap_or(10)));
             }
         }
+        "house" => {
+            // rules-9: the brief for a Concord seat (reveals yesterday's plan when due).
+            let mut net = session(&a);
+            match net.house_brief() {
+                Ok(t) => print!("{t}"),
+                Err(e) => die(&e),
+            }
+            save(&a, &net);
+        }
         "key" => {
             let id = read_identity(&PathBuf::from(a.need("id")));
             println!("public key  {}\nfingerprint {}", id.public_key(), id.fingerprint());
@@ -137,6 +147,8 @@ pub fn main(args: Vec<String>) {
                 "balance": a.get("no-balance").is_none(),
                 "map": a.get("no-map").is_none(),
                 "min_players": a.num("min-players"),
+                // rules-9: Concord seats from a JSON file [{"house":"Watch","key":"<hex>"}, …]
+                "concord_seats": a.get("concord").map(|f| serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("concord: {e}")))),
                 "hold_days": a.num("hold-days"),
                 "succession": a.num("succession").map(|b| json!({"break_secs": b, "name": a.get("name").unwrap_or("Test flight")})),
                 "start_at": now + a.num("start-in").unwrap_or(0),

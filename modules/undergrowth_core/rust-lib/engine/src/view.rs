@@ -279,9 +279,14 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
             "player_seats": cfg.player_author_seats,
         },
         // rules-6: the announced crackdown, and what public talk costs.
-        "crackdown": w.crackdown.as_ref().map(|cd| json!({
+        "crackdown": w.house_crackdowns.iter().find(|c| c.day == w.day).map(|c| json!({
+            "region": c.region, "name": w.regions[c.region as usize].name, "today": true, "grip": cfg.house_crackdown_grip, "house": c.house.name(),
+        })).or_else(|| w.crackdown.as_ref().map(|cd| json!({
             "region": cd.region, "name": w.regions[cd.region as usize].name, "today": cd.day == w.day, "grip": cfg.crackdown_grip,
-        })),
+        }))),
+        "crackdowns": w.house_crackdowns.iter().map(|c| json!({
+            "region": c.region, "name": w.regions[c.region as usize].name, "today": c.day == w.day, "house": c.house.name(), "grip": cfg.house_crackdown_grip,
+        })).collect::<Vec<_>>(),
         "talk_exposure": cfg.talk_exposure,
         "has_map": !cfg.links.is_empty(),
         "talk_exposure_cap": if cfg.talk_exposure_cap > 0 { cfg.talk_exposure_cap } else { 3 },
@@ -452,7 +457,15 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
 
     // rules-6: a crackdown is coming to a freed region today — everyone sees it; those present
     // can blunt it with campaigns there.
+    let mut today: Vec<(RegionId, String, i64)> = Vec::new();
     if let Some(cd) = w.crackdown.as_ref().filter(|cd| cd.day == w.day) {
+        today.push((cd.region, "the Concord".into(), cfg.crackdown_grip));
+    }
+    for c in w.house_crackdowns.iter().filter(|c| c.day == w.day) {
+        today.push((c.region, c.house.name().to_string(), cfg.house_crackdown_grip));
+    }
+    for (region, who, size) in today {
+        let cd = Crackdown { region, day: w.day };
         let r = &w.regions[cd.region as usize];
         let here = r.influence_of(me) > 0;
         let planned: i64 = pending
@@ -464,20 +477,21 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             .sum();
         out.push((1, "warn", if !here {
             format!(
-                "CRACKDOWN TODAY in {}: the Concord adds +{} grip to every house there unless campaigns in {} blunt it. You have no presence there — ask those who do.",
-                r.name, cfg.crackdown_grip, r.name
+                "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns in {} blunt it. You have no presence there — ask those who do.",
+                r.name, r.name
             )
         } else if planned > 0 {
             format!(
-                "CRACKDOWN TODAY in {}: your {planned} campaign turn(s) there help blunt it (+{} grip to every house otherwise).",
-                r.name, cfg.crackdown_grip
+                "CRACKDOWN TODAY in {}: your {planned} campaign turn(s) there help blunt {who}'s +{size}.",
+                r.name
             )
         } else {
             format!(
-                "CRACKDOWN TODAY in {}: the Concord adds +{} grip to every house there unless campaigns there blunt it. You're present — CAMPAIGN there (any house) to defend it.",
-                r.name, cfg.crackdown_grip
+                "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns there blunt it. You're present — CAMPAIGN there ({}) to defend it.",
+                r.name, if who == "the Concord" { "any house".to_string() } else { format!("against {who}") }
             )
         }));
+        let _ = cd;
     }
 
     // Issues: focus beats spreading.

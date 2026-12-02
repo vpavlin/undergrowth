@@ -7,6 +7,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Order {
+    /// rules-9 (ADR-0040): a Concord seat's daily plan for its house — which communities it
+    /// watches (raids come only from these) and where it cracks down tomorrow. Only a seat may
+    /// issue it; communities can't.
+    HousePlan { house: House, watch: Vec<CommunityId>, crackdown: Option<RegionId> },
     /// Gather supplies, credit and knowledge.
     Produce { turns: i64 },
     /// Grow membership and influence in a region. Raises Exposure.
@@ -88,6 +92,7 @@ impl Order {
     pub fn turn_cost(&self) -> i64 {
         match *self {
             Order::BuildCommons { .. } => BUILD_TURNS,
+            Order::HousePlan { .. } => 0,
             Order::Trade { .. }
             | Order::Aid { .. }
             | Order::ProposePact { .. }

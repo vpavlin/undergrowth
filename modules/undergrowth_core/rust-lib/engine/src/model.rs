@@ -175,6 +175,21 @@ pub struct Region {
     pub respite_until: [u32; 4],
 }
 
+/// rules-9: a house's crackdown announced for `day`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct HouseCrackdown {
+    pub house: House,
+    pub region: RegionId,
+    pub day: u32,
+}
+
+/// rules-9: what a seat decided for its house today.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct HousePlan {
+    pub watch: Vec<CommunityId>,
+    pub crackdown: Option<RegionId>,
+}
+
 /// A crackdown announced for `day` against one freed region (rules-6).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Crackdown {
@@ -374,6 +389,13 @@ pub struct World {
     /// rules-6: the crackdown the Concord has announced. Omitted when none.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub crackdown: Option<Crackdown>,
+    /// rules-9: crackdowns the houses announced (one per house per day at most).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub house_crackdowns: Vec<HouseCrackdown>,
+    /// rules-9: today's house plans, set by the fold from the seats' revealed orders just before
+    /// the day resolves. Transient: never part of the state.
+    #[serde(skip)]
+    pub house_plans: BTreeMap<House, HousePlan>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

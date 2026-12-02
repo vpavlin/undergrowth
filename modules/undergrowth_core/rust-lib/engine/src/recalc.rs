@@ -769,8 +769,8 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
 
 /// Returns the grip each region's campaigns cut today, before clamping (rules-6: it blunts a
 /// crackdown there, so holding a freed region with campaigns counts even at grip 0).
-fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<RegionId, i64> {
-    let mut defence: BTreeMap<RegionId, i64> = BTreeMap::new();
+fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<(RegionId, usize), i64> {
+    let mut defence: BTreeMap<(RegionId, usize), i64> = BTreeMap::new();
     for (cid, o) in each(orders) {
         let Order::Campaign { region, house, turns } = *o else {
             continue;
@@ -797,7 +797,7 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<R
         let g = &mut r.grip[house.idx()];
         let before = *g;
         let cut = power * w.config.campaign_grip_pct / 100 * scale / 1000;
-        *defence.entry(region).or_insert(0) += cut;
+        *defence.entry((region, house.idx())).or_insert(0) += cut;
         *g -= cut;
         clamp_permille(g);
         let removed = before - *g;
@@ -1084,7 +1084,7 @@ fn concord(
     rng: &mut Rng,
     ev: &mut Vec<String>,
     private: &mut Vec<(CommunityId, String)>,
-    defence: &BTreeMap<RegionId, i64>,
+    defence: &BTreeMap<(RegionId, usize), i64>,
 ) {
     let day = w.day;
     let strength: i64 = w
@@ -1103,6 +1103,18 @@ fn concord(
 
     for house in House::ALL {
         let h = house.idx();
+        // rules-9: a seat chose whom this house watches today (raids come only from these).
+        if let Some(plan) = w.house_plans.get(&house) {
+            let picked: Vec<CommunityId> = plan
+                .watch
+                .iter()
+                .copied()
+                .filter(|id| w.communities.get(id).is_some_and(|c| !c.shattered && !c.is_protected(day)))
+                .take(per_house as usize)
+                .collect();
+            raid_watched(w, rng, ev, private, house, &picked, raid_cap, &mut raided);
+            continue;
+        }
         let mut scored: Vec<(i64, CommunityId)> = w
             .communities
             .values()
@@ -1115,7 +1127,41 @@ fn concord(
             .collect();
         scored.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
 
-        for &(_, cid) in scored.iter().take(per_house as usize) {
+        let picked: Vec<CommunityId> = scored.iter().take(per_house as usize).map(|&(_, c)| c).collect();
+        raid_watched(w, rng, ev, private, house, &picked, raid_cap, &mut raided);
+    }
+
+    crackdowns(w, rng, ev, defence);
+
+    // Recovery: legitimacy slowly returns; grip and compliance creep back.
+    w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
+    clamp_permille(&mut w.concord.legitimacy);
+    // Table scaling: a shorter age recovers proportionally faster, so its total drift is the same.
+    let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
+    let day = w.day;
+    for r in w.regions.iter_mut() {
+        for (h, g) in r.grip.iter_mut().enumerate() {
+            if day >= r.respite_until[h] {
+                *g = (*g + drift).min(1000);
+            }
+        }
+        r.compliance = (r.compliance + 2).min(1000);
+    }
+}
+
+/// Raids by one house on the communities it watches today (bots' choice or a seat's plan).
+#[allow(clippy::too_many_arguments)]
+fn raid_watched(
+    w: &mut World,
+    rng: &mut Rng,
+    ev: &mut Vec<String>,
+    private: &mut Vec<(CommunityId, String)>,
+    house: House,
+    watched: &[CommunityId],
+    raid_cap: i64,
+    raided: &mut BTreeMap<CommunityId, i64>,
+) {
+    for &cid in watched {
             if raided.get(&cid).copied().unwrap_or(0) >= raid_cap {
                 continue;
             }
@@ -1178,24 +1224,6 @@ fn concord(
             w.concord.legitimacy -= w.config.raid_legitimacy_cost;
             ev.push(format!("{} raided {}: {}.", capitalise(house.name()), cname, what));
             private.push((cid, format!("You were raided by {}: {what}. Morale -30.", house.name())));
-        }
-    }
-
-    crackdowns(w, rng, ev, defence);
-
-    // Recovery: legitimacy slowly returns; grip and compliance creep back.
-    w.concord.legitimacy = (w.concord.legitimacy + w.config.legitimacy_recovery).min(1000);
-    clamp_permille(&mut w.concord.legitimacy);
-    // Table scaling: a shorter age recovers proportionally faster, so its total drift is the same.
-    let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
-    let day = w.day;
-    for r in w.regions.iter_mut() {
-        for (h, g) in r.grip.iter_mut().enumerate() {
-            if day >= r.respite_until[h] {
-                *g = (*g + drift).min(1000);
-            }
-        }
-        r.compliance = (r.compliance + 2).min(1000);
     }
 }
 
@@ -1203,7 +1231,11 @@ fn concord(
 /// region rises by `crackdown_grip`, less what campaigns there cut today), then the next one is
 /// announced — against one of the two freed regions closest to falling back — so the table has a
 /// day to decide whether to defend it.
-fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTreeMap<RegionId, i64>) {
+fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTreeMap<(RegionId, usize), i64>) {
+    if w.config.house_seats > 0 {
+        house_crackdowns(w, ev, defence);
+        return;
+    }
     let size = w.config.crackdown_grip;
     if size <= 0 {
         return;
@@ -1211,7 +1243,7 @@ fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTre
     let day = w.day;
     if let Some(cd) = w.crackdown.take() {
         if cd.day == day {
-            let blunted = defence.get(&cd.region).copied().unwrap_or(0).min(size);
+            let blunted = defence.iter().filter(|((r, _), _)| *r == cd.region).map(|(_, v)| *v).sum::<i64>().min(size);
             let hit = size - blunted;
             let r = &mut w.regions[cd.region as usize];
             if hit > 0 {
@@ -1260,6 +1292,46 @@ fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTre
         r.name, r.name
     ));
     w.crackdown = Some(Crackdown { region: pick, day: day + 1 });
+}
+
+/// rules-9: the houses' own crackdowns. Today's land (that house's grip in the region rises by
+/// `house_crackdown_grip`, less what campaigns against that house there cut today); then each
+/// house's plan may announce one for tomorrow — public, so the table has a day to answer.
+fn house_crackdowns(w: &mut World, ev: &mut Vec<String>, defence: &BTreeMap<(RegionId, usize), i64>) {
+    let size = w.config.house_crackdown_grip.max(1);
+    let day = w.day;
+    let (today, later): (Vec<HouseCrackdown>, Vec<HouseCrackdown>) =
+        std::mem::take(&mut w.house_crackdowns).into_iter().partition(|c| c.day == day);
+    w.house_crackdowns = later.into_iter().filter(|c| c.day > day).collect();
+    for c in today {
+        let h = c.house.idx();
+        let blunted = defence.get(&(c.region, h)).copied().unwrap_or(0).min(size);
+        let hit = size - blunted;
+        let Some(r) = w.regions.get_mut(c.region as usize) else { continue };
+        r.grip[h] = (r.grip[h] + hit).min(1000);
+        r.compliance = (r.compliance + hit / 4).min(1000);
+        ev.push(if hit == 0 {
+            format!("The undergrowth held {} against {}'s crackdown: campaigns against it there blunted all of it.", r.name, c.house.name())
+        } else {
+            format!("{} cracked down in {}: its grip +{hit} (campaigns against it there blunted {blunted} of {size}).", capitalise(c.house.name()), r.name)
+        });
+    }
+    if w.outcome.is_some() {
+        return;
+    }
+    let plans: Vec<(House, RegionId)> = w.house_plans.iter().filter_map(|(h, p)| p.crackdown.map(|r| (*h, r))).collect();
+    for (house, region) in plans {
+        if (region as usize) >= w.regions.len() || w.house_crackdowns.iter().any(|c| c.house == house) {
+            continue;
+        }
+        let name = w.regions[region as usize].name.clone();
+        ev.push(format!(
+            "{} gathers against {name}: tomorrow it cracks down there (+{size} to its grip) — campaigns against {} in {name} tomorrow blunt it.",
+            capitalise(house.name()),
+            house.name()
+        ));
+        w.house_crackdowns.push(HouseCrackdown { house, region, day: day + 1 });
+    }
 }
 
 fn capitalise(s: &str) -> String {
