@@ -1305,7 +1305,10 @@ fn house_crackdowns(w: &mut World, ev: &mut Vec<String>, defence: &BTreeMap<(Reg
     w.house_crackdowns = later.into_iter().filter(|c| c.day > day).collect();
     for c in today {
         let h = c.house.idx();
-        let blunted = defence.get(&(c.region, h)).copied().unwrap_or(0).min(size);
+        // rules-10: a weakened Concord meets stiffer resistance — campaigns count ×(2 − legit/1000).
+        let raw = defence.get(&(c.region, h)).copied().unwrap_or(0);
+        let raw = if w.config.crackdown_legitimacy > 0 { raw * (2000 - w.concord.legitimacy.clamp(0, 1000)) / 1000 } else { raw };
+        let blunted = raw.min(size);
         let hit = size - blunted;
         let Some(r) = w.regions.get_mut(c.region as usize) else { continue };
         r.grip[h] = (r.grip[h] + hit).min(1000);
@@ -1319,10 +1322,33 @@ fn house_crackdowns(w: &mut World, ev: &mut Vec<String>, defence: &BTreeMap<(Reg
     if w.outcome.is_some() {
         return;
     }
-    let plans: Vec<(House, RegionId)> = w.house_plans.iter().filter_map(|(h, p)| p.crackdown.map(|r| (*h, r))).collect();
+    let mut plans: Vec<(House, RegionId)> = w.house_plans.iter().filter_map(|(h, p)| p.crackdown.map(|r| (*h, r))).collect();
+    // rules-10: only where the regime is losing ground (free or nearly free regions).
+    if w.config.crackdown_below > 0 {
+        let below = w.config.crackdown_below;
+        plans.retain(|(_, r)| w.regions.get(*r as usize).is_some_and(|reg| reg.avg_grip() < below));
+    }
+    // rules-10: the Concord's crackdowns are shared — the most-proposed regions first (ties: the
+    // first proposing house in house order), up to the daily number.
+    if w.config.concord_crackdowns_per_day > 0 {
+        let mut votes: BTreeMap<RegionId, (usize, House)> = BTreeMap::new();
+        for (h, r) in &plans {
+            let e = votes.entry(*r).or_insert((0, *h));
+            e.0 += 1;
+            if *h < e.1 {
+                e.1 = *h;
+            }
+        }
+        let mut ranked: Vec<(usize, RegionId, House)> = votes.into_iter().map(|(r, (n, h))| (n, r, h)).collect();
+        ranked.sort_by(|a, b| b.0.cmp(&a.0).then(a.2.cmp(&b.2)).then(a.1.cmp(&b.1)));
+        plans = ranked.into_iter().take(w.config.concord_crackdowns_per_day as usize).map(|(_, r, h)| (h, r)).collect();
+    }
     for (house, region) in plans {
         if (region as usize) >= w.regions.len() || w.house_crackdowns.iter().any(|c| c.house == house) {
             continue;
+        }
+        if w.config.crackdown_legitimacy > 0 {
+            w.concord.legitimacy = (w.concord.legitimacy - w.config.crackdown_legitimacy).max(0);
         }
         let name = w.regions[region as usize].name.clone();
         ev.push(format!(

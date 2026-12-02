@@ -7,6 +7,7 @@
 //!   ug-sim tf orders  --world URL --id FILE --orders FILE|-   (set and seal today's orders)
 //!   ug-sim tf say     --world URL --id FILE [--to NAME] --text "..."
 //!   ug-sim tf wait    --world URL --id FILE [--timeout S]     (until the phase changes; reveals when due)
+//!   ug-sim tf talk    --world URL --id FILE [--n 40] [--find WORD]   (the table's talk, newest first)
 //!   ug-sim tf house   --world URL --id FILE              (a Concord seat's brief; seal with `orders`)
 //!   ug-sim tf status  --world URL
 //!   ug-sim tf vote    --world URL --id FILE --set days=30,regions=6   (Accord authors, after the age)
@@ -124,6 +125,36 @@ pub fn main(args: Vec<String>) {
                 }
                 std::thread::sleep(Duration::from_secs(a.num("every").unwrap_or(10)));
             }
+        }
+        "talk" => {
+            // Read the table's talk: --n messages (default 40), --find WORD to search.
+            let mut net = session(&a);
+            let _ = net.tick();
+            let snap = net.snapshot();
+            let n = a.num("n").unwrap_or(40) as usize;
+            let find = a.get("find").map(|f| f.to_lowercase());
+            let mut shown = 0;
+            for m in snap["said"].as_array().into_iter().flatten() {
+                let text = s(&m["text"]);
+                if find.as_ref().is_some_and(|f| !text.to_lowercase().contains(f) && !s(&m["from"]).to_lowercase().contains(f)) {
+                    continue;
+                }
+                println!(
+                    "{}{}{}: {}",
+                    if m["private"] == true { "🔒 " } else if m["mention"] == true { "@ " } else { "" },
+                    s(&m["from"]),
+                    if m["to"].is_null() { String::new() } else { format!(" → {}", s(&m["to"])) },
+                    text
+                );
+                shown += 1;
+                if shown >= n {
+                    break;
+                }
+            }
+            if shown == 0 {
+                println!("(no talk{})", if find.is_some() { " matching that" } else { "" });
+            }
+            save(&a, &net);
         }
         "house" => {
             // rules-9: the brief for a Concord seat (reveals yesterday's plan when due).

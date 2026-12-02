@@ -57,7 +57,11 @@ pub fn votes_close(age: &AgeConfig, fold: &Fold) -> Option<u64> {
 
 /// Player keys allowed to vote: the Accord's authors that are players. None if the Concord held
 /// (until human Concord players exist, ADR-0008).
-pub fn voters(fold: &Fold) -> Vec<String> {
+pub fn voters(age: &AgeConfig, fold: &Fold) -> Vec<String> {
+    // rules-10: when the Concord holds, its seats vote on the next age (ADR-0030, ADR-0041).
+    if age.rules_level() >= 10 && matches!(fold.world.outcome, Some(Outcome::ConcordHolds { .. })) {
+        return age.concord_seats.iter().map(|s| s.key.clone()).collect();
+    }
     if !matches!(fold.world.outcome, Some(Outcome::Accord { .. })) {
         return Vec::new();
     }
@@ -74,7 +78,7 @@ pub fn tally(age: &AgeConfig, fold: &Fold) -> BTreeMap<String, i64> {
     let (Some(from), Some(until)) = (end_slot(age, fold), votes_close(age, fold)) else {
         return BTreeMap::new();
     };
-    let voters = voters(fold);
+    let voters = voters(age, fold);
     let mut latest: BTreeMap<&str, &BTreeMap<String, i64>> = BTreeMap::new();
     for (slot, key, amend) in &fold.votes {
         if *slot >= from && *slot < until && voters.contains(key) {

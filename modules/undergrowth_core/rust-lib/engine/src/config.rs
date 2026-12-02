@@ -131,6 +131,18 @@ pub struct Config {
     pub house_seats: i64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub house_crackdown_grip: i64,
+    /// rules-10: the Concord's crackdowns per day in total (shared by the houses). 0 = one per
+    /// house (age 13).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub concord_crackdowns_per_day: i64,
+    /// rules-10: crackdowns only where the region's average grip is below this (free or nearly
+    /// free). 0 = anywhere.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub crackdown_below: i64,
+    /// rules-10: legitimacy each crackdown costs the Concord; low legitimacy makes blunting
+    /// stronger (campaigns count ×(2 − legitimacy/1000)). 0 = free (age 13).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub crackdown_legitimacy: i64,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -194,6 +206,9 @@ impl Default for Config {
             map: Vec::new(),
             house_seats: 0,
             house_crackdown_grip: 0,
+            concord_crackdowns_per_day: 0,
+            crackdown_below: 0,
+            crackdown_legitimacy: 0,
         }
     }
 }

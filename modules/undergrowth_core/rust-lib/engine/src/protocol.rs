@@ -38,13 +38,15 @@ pub struct NpcInfo {
 /// every author; the Concord's strength only adjusts itself.
 /// rules-8 (ADR-0039): an age waits for `min_players`; votes count among the authors who voted.
 /// rules-9 (ADR-0040): Concord seats — AI or human players run the houses with sealed plans.
-pub const RULES_VERSION: &str = "rules-9";
+/// rules-10 (ADR-0041): one shared crackdown a day, only on (nearly) free regions, costing
+/// legitimacy; the Concord's seats vote after a Concord win.
+pub const RULES_VERSION: &str = "rules-10";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 9;
+pub const SUPPORTED_RULES: u32 = 10;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

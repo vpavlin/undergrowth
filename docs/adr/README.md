@@ -44,3 +44,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0038](0038-succession-steps.md) | Succession moves each setting by a bounded step (rules-7) | Accepted |
 | [0039](0039-ages-wait-for-players.md) | Ages wait for players; votes count among those who vote (rules-8) | Accepted |
 | [0040](0040-concord-seats.md) | Concord seats: the houses can be played (rules-9) | Accepted |
+| [0041](0041-crackdown-budget.md) | The Concord's crackdown budget; the Concord votes when it wins (rules-10) | Accepted |

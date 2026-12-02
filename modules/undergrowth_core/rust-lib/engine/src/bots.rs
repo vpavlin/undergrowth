@@ -196,6 +196,13 @@ fn orders_for(world: &World, c: &Community, style: Style, rng: &mut Rng, raider_
         return out;
     }
 
+    // rules-9: defend against a house's crackdown where we're present (campaign against that house).
+    // Only when the age limits crackdowns (rules-10), so age 13's bots stay as they were.
+    if world.config.concord_crackdowns_per_day > 0 && style != Style::Raider {
+        if let Some(cd) = world.house_crackdowns.iter().find(|c| c.day == world.day && here.contains(&c.region)) {
+            spend(Order::Campaign { region: cd.region, house: cd.house, turns: (t / 3).max(1) }, &mut t, &mut out);
+        }
+    }
     // rules-6: defend a freed region the Concord has announced a crackdown on, if we're there.
     if let Some(cd) = &world.crackdown {
         if cd.day == world.day && here.contains(&cd.region) && style != Style::Raider {

@@ -334,7 +334,10 @@ with campaigns is what defends it. Bots with presence there put a third of their
 **Played houses (rules-9).** An age may seat players — AI or human — on the Concord's houses.
 A seated house chooses each day whom it watches (its raids land only on them) and may announce a
 crackdown for the next day in one region: **+400 to that house's grip** there, less what campaigns
-**against that house** in that region cut that day. The ⚠ line says which house to campaign
+**against that house** in that region cut that day. **(rules-10)** The Concord makes **one** crackdown a day in
+total (the region most houses propose), only where the average grip is **below 450**; each costs
+it 15 legitimacy, and the lower its legitimacy, the more campaigns blunt a crackdown
+(×(2 − legitimacy/1000)). When the Concord holds, its seats vote on the next age. The ⚠ line says which house to campaign
 against. Seated houses see only what is public. Without seats, the automatic crackdowns apply.
 
 **The Watch listens (rules-6).** Every **public** message you post raises your exposure by
@@ -501,6 +504,7 @@ Each shared world records the rules version it was published for.
 | rules-7 | after age 12 | the next age's settings move by bounded steps; ending the chain needs every author |
 | rules-8 | after age 12 | an age waits for its minimum number of players; votes count among the authors who voted |
 | rules-9 | from age 13 | Concord seats: AI or human players run the houses |
+| rules-10 | after age 13 | one Concord crackdown a day, only on (nearly) free regions, costing legitimacy; the Concord's seats vote when it wins |
 
 Today's app applies each rule to ages published for that version or later (the age's settings
 switch them on). If an age was published for newer rules than your app understands, the app warns you to

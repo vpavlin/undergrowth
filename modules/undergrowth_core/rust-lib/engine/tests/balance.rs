@@ -171,3 +171,29 @@ fn a_seated_house_cracks_down_where_its_plan_says() {
     assert!(undefended >= 390, "the Watch's own grip +400 (less a little drift): {undefended}");
     assert!(defended < undefended, "campaigns against the Watch there blunt it: {defended} vs {undefended}");
 }
+
+#[test]
+fn rules_10_one_shared_crackdown_only_where_the_concord_is_losing() {
+    let cfg = Config {
+        crackdown_grip: 0,
+        house_seats: 4,
+        house_crackdown_grip: 400,
+        concord_crackdowns_per_day: 1,
+        crackdown_below: 450,
+        crackdown_legitimacy: 15,
+        ..cfg()
+    };
+    let mut w = world(2, cfg);
+    w.regions[0].grip = [300; 4]; // nearly free: a target
+    w.regions[1].grip = [800; 4]; // firmly held: not a target
+    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: Some(0) });
+    w.house_plans.insert(House::Ministry, HousePlan { watch: vec![], crackdown: Some(0) });
+    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: Some(1) });
+    let legit = w.concord.legitimacy;
+    let rep = day(&mut w, vec![]);
+    let announced: Vec<&String> = rep.events.iter().filter(|e| e.contains("gathers against")).collect();
+    assert_eq!(announced.len(), 1, "one crackdown a day in total: {announced:?}");
+    assert!(announced[0].contains("North"), "the most-proposed region, and the held one is refused: {announced:?}");
+    assert!(announced[0].starts_with("The Watch"), "the first proposing house in house order");
+    assert!(w.concord.legitimacy <= legit - 15 + 6, "a crackdown costs legitimacy (+6 daily recovery)");
+}

@@ -1134,8 +1134,16 @@ impl<L: WorldLog> Net<L> {
             w.config.max_days, w.regions.len(), w.config.accord_grip_threshold, w.accord_streak, w.config.accord_defence_days, w.concord.legitimacy
         ));
         line(format!(
-            "TODAY YOU CAN: watch up to {watch} communities (raids land only on watched ones; each raid's chance = their exposure/10 %; a community is raided at most {cap}× a day) and announce ONE crackdown for tomorrow (+{} to your grip in a region; campaigns against you there tomorrow blunt it). Your raid: {}.",
+            "TODAY YOU CAN: watch up to {watch} communities (raids land only on watched ones; each raid's chance = their exposure/10 %; a community is raided at most {cap}× a day) and propose a crackdown for tomorrow (+{} to your grip in a region; campaigns against you there tomorrow blunt it){}. Your raid: {}.",
             w.config.house_crackdown_grip,
+            if w.config.concord_crackdowns_per_day > 0 {
+                format!(
+                    " — the Concord makes {} crackdown(s) a day IN TOTAL: the region most houses propose wins; only regions with average grip below {}; each costs {} legitimacy, and the lower your legitimacy the more campaigns blunt it",
+                    w.config.concord_crackdowns_per_day, w.config.crackdown_below, w.config.crackdown_legitimacy
+                )
+            } else {
+                String::new()
+            },
             match house { House::Creditor => "freezes credit and supplies", House::Watch => "arrests members (+80 their exposure)", House::Patronage => "buys off a leader (trust, morale)", House::Ministry => "confiscates knowledge and supplies" }
         ));
         line(String::new());
@@ -1206,17 +1214,16 @@ impl<L: WorldLog> Net<L> {
         let me = self
             .me(&f)
             .ok_or("You are not playing yet — join first (you enter at the next day).")?;
-        // An issue id that is open in a *different* region than the order names is a mistake
-        // (the engine would redirect the turns to an issue in the named region): refuse it here.
-        for o in &orders {
-            if let Order::TackleIssue { region, issue, .. } = *o {
-                let named_has = f.world.regions.get(region as usize).is_some_and(|r| r.issues.iter().any(|i| i.id == issue));
-                if let Some(other) = f.world.regions.iter().find(|r| r.issues.iter().any(|i| i.id == issue)) {
-                    if !named_has {
-                        return Err(format!(
-                            "Issue #{issue} is in {} (region {}), not in region {region}. Fix the region in your TackleIssue order.",
-                            other.name, other.id
-                        ));
+        // An issue id that is open in a *different* region than the order names: the id is
+        // unambiguous, so point the order at the issue's region (it still needs presence there —
+        // otherwise only that order is void). One typo must not void the whole day's seal.
+        let mut orders = orders;
+        for o in orders.iter_mut() {
+            if let Order::TackleIssue { region, issue, .. } = o {
+                let named_has = f.world.regions.get(*region as usize).is_some_and(|r| r.issues.iter().any(|i| i.id == *issue));
+                if !named_has {
+                    if let Some(other) = f.world.regions.iter().find(|r| r.issues.iter().any(|i| i.id == *issue)) {
+                        *region = other.id;
                     }
                 }
             }
@@ -1720,7 +1727,7 @@ impl<L: WorldLog> Net<L> {
             return json!({"rule": rule, "over": false});
         };
         let close = end + rule.break_secs / 2;
-        let voters = crate::succession::voters(&f);
+        let voters = crate::succession::voters(&age, &f);
         let me = self.identity.public_key();
         let next = crate::succession::next_age(&age, &f);
         json!({
@@ -1750,7 +1757,7 @@ impl<L: WorldLog> Net<L> {
         if now >= end + rule.break_secs / 2 {
             return Err("Voting has closed.".into());
         }
-        if !crate::succession::voters(&f).contains(&self.identity.public_key()) {
+        if !crate::succession::voters(&age, &f).contains(&self.identity.public_key()) {
             return Err("Only the Accord's authors vote on the next age.".into());
         }
         for (k, v) in &amend {
@@ -2349,6 +2356,11 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             // rules-9: with seats, the houses choose their crackdowns (+400 to that house's grip).
             house_seats: concord_seats.len() as i64,
             house_crackdown_grip: if concord_seats.is_empty() { 0 } else { 400 },
+            // rules-10 (age 13's lesson): one shared crackdown a day, only on free or nearly free
+            // regions, each costing legitimacy.
+            concord_crackdowns_per_day: if concord_seats.is_empty() { 0 } else { 1 },
+            crackdown_below: if concord_seats.is_empty() { 0 } else { 450 },
+            crackdown_legitimacy: if concord_seats.is_empty() { 0 } else { 15 },
             ..Config::default()
         },
         regions: if with_map {
