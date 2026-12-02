@@ -27,6 +27,7 @@
 //!   --json            run: print final world state as JSON
 
 use ug_engine::bots;
+mod drand_http;
 mod step;
 mod tf;
 

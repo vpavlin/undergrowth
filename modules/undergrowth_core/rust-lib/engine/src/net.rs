@@ -1634,7 +1634,9 @@ impl<L: WorldLog> Net<L> {
                 continue;
             }
             let enc = log.iter().find_map(|l| match &l.entry.body {
-                Body::Join { enc: Some(enc), .. } if l.entry.key == owner => Some(enc.clone()),
+                // Only a validly signed Join: an earlier, rejected one (e.g. signed by an older
+                // client for another world id) carries the wrong key.
+                Body::Join { enc: Some(enc), .. } if l.entry.key == owner && verify(&wid, &l.entry) => Some(enc.clone()),
                 _ => None,
             });
             let key = enc

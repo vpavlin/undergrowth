@@ -70,6 +70,11 @@ fn session(a: &Args) -> Net<Box<dyn WorldLog + Send>> {
     }
     let invite = a.get("invite").map(String::from).or_else(|| net.state.invite.clone());
     net.set_invite(invite);
+    // Timelocked seals over drand's public HTTP API (UNDERGROWTH_NO_DRAND=1 turns it off): seal
+    // with a timelock, and reveal anyone's timelocked seal once its round has passed.
+    if std::env::var("UNDERGROWTH_NO_DRAND").map_or(true, |v| v != "1") {
+        net.timelock = Some(Box::new(crate::drand_http::HttpDrand));
+    }
     net
 }
 
