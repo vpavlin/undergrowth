@@ -1,0 +1,18 @@
+[Unit]
+Description=Undergrowth world-log server (ug-hub)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ughub
+Group=ughub
+ExecStart=/usr/local/bin/ug-hub serve --root /var/lib/ughub/ages --listen 127.0.0.1:8090 --state /var/lib/ughub/invites.json
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/ughub
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

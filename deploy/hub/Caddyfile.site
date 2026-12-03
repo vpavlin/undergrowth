@@ -1,0 +1,5 @@
+# Appended to /etc/caddy/Caddyfile by install.sh (DOMAIN replaced). TLS certificates are automatic.
+DOMAIN {
+	encode gzip
+	reverse_proxy 127.0.0.1:8090
+}
