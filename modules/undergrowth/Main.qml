@@ -1286,7 +1286,7 @@ Rectangle {
                                     Rule { width: 520; c: pal.amber }
                                     T { visible: root.isNet; text: (root.net && root.net.phase === "reveal" && root.net.phase_day > 1
                                         ? "THE TABLE · yesterday's orders being revealed  ·  " + root.revealedCount() + " of " + root.sealedYesterday() + " revealed"
-                                        : "THE TABLE · sealed orders today" + (root.net ? "  ·  " + root.sealedCount() + " of " + root.net.players.length + " players" + (v && v.communities ? "  ·  + " + Math.max(0, v.communities.length + 1 - root.net.players.length) + " bots play on their own" : "") : "")); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
+                                        : "THE TABLE · sealed orders today" + (root.net ? "  ·  " + root.sealedCount() + " of " + root.net.players.length + " players" + (v && v.communities ? "  ·  +" + Math.max(0, v.communities.length - root.net.players.length) + " bots" : "") : "")); color: pal.cyan; font.bold: true; font.letterSpacing: 2; font.pixelSize: 13 }
                                     Flow {
                                         visible: root.isNet
                                         width: 560; spacing: 14
