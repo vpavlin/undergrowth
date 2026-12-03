@@ -17,7 +17,7 @@ sudo ./install.sh world.undergrowth.example      # builds, creates the `ughub` u
 
 ## Run an age
 ```sh
-# invites (each code works once and binds to the key that uses it)
+# invites (each code works once and binds to the key that uses it; safe while the server runs)
 sudo -u ughub ug-hub invites new 20 --state /var/lib/ughub/invites.json --note "first public test"
 # publish an age (on the server: written straight into the served folder)
 sudo -u ughub ug-sim tf age-new --world /var/lib/ughub/ages/age-1 --name "Undergrowth · Public 1" \
@@ -25,6 +25,12 @@ sudo -u ughub ug-sim tf age-new --world /var/lib/ughub/ages/age-1 --name "Underg
   --succession 86400 --min-players 3 --start-in 86400 [--concord seats.json]
 ```
 Players open `https://world.undergrowth.example/age-1` in Undergrowth and join with an invite code.
+
+## Behind an existing proxy
+If ports 80/443 already belong to another Caddy (e.g. in a container), skip install.sh's Caddy
+steps: run ug-hub with `--listen` on an address that proxy can reach, and add the site block from
+`Caddyfile.site` (with that address) to its Caddyfile. Keep the body buffering and limits: the hub
+itself has no read timeouts.
 
 ## Operate
 - Logs: `journalctl -u ughub -f`. Backup: `/var/lib/ughub` (the log is the game).

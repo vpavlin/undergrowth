@@ -1,5 +1,14 @@
 # Appended to /etc/caddy/Caddyfile by install.sh (DOMAIN replaced). TLS certificates are automatic.
+# The hub reads request bodies without a timeout: Caddy buffers them (whole, small) and cuts
+# slow clients, so the hub's workers only ever see complete requests.
 DOMAIN {
 	encode gzip
-	reverse_proxy 127.0.0.1:8090
+	request_body {
+		max_size 64KB
+	}
+	reverse_proxy 127.0.0.1:8090 {
+		request_buffers 64KB
+	}
 }
+# And in the global options block at the top of the Caddyfile (one per Caddy):
+#   { servers { timeouts { read_body 10s } } }

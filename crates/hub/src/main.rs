@@ -36,7 +36,7 @@ const INVITE_HEADER: &str = "X-Undergrowth-Invite";
 /// Writes per key per minute.
 const RATE_PER_MIN: usize = 30;
 
-#[derive(Debug, Default, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct State {
     /// code → invite
     pub invites: BTreeMap<String, Invite>,
@@ -61,6 +61,31 @@ impl State {
         let tmp = path.with_extension("tmp");
         std::fs::write(&tmp, serde_json::to_vec_pretty(self).unwrap())?;
         std::fs::rename(tmp, path)
+    }
+    /// Take in what another copy of the invites knows (the file on disk, written by
+    /// `invites new` while the server runs): new codes, and bindings this copy lacks.
+    /// A binding this copy already has is kept.
+    pub fn merge_from(&mut self, other: State) {
+        for (code, inv) in other.invites {
+            match self.invites.get_mut(&code) {
+                None => {
+                    self.invites.insert(code, inv);
+                }
+                Some(mine) if mine.key.is_none() && inv.key.is_some() => *mine = inv,
+                Some(_) => {}
+            }
+        }
+    }
+    /// Read-modify-write the invites file under an exclusive lock (`<file>.lock`), so the
+    /// server and `ug-hub invites new` never overwrite each other's changes.
+    pub fn locked<T>(path: &Path, f: impl FnOnce(&mut State) -> T) -> std::io::Result<T> {
+        let lock = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path.with_extension("lock"))?;
+        lock.lock()?;
+        let mut st = State::load(path);
+        let out = f(&mut st);
+        let saved = st.save(path);
+        let _ = lock.unlock();
+        saved.map(|()| out)
     }
     pub fn is_invited(&self, key: &str) -> bool {
         self.invites.values().any(|i| i.key.as_deref() == Some(key))
@@ -306,12 +331,21 @@ impl Hub {
             return Response::from_string("bad path").with_status_code(400);
         };
         let mut state = self.state.lock().unwrap();
-        let key = match check_write(&mut state, &age_dir, name, body, invite, self.open, unix_now()) {
-            Ok(k) => k,
-            Err(r) => {
+        // The invites file may have new codes (`ug-hub invites new` while serving): check and
+        // bind against the merged state, and write it back under the file lock.
+        let checked = State::locked(&self.state_path, |disk| {
+            state.merge_from(std::mem::take(disk));
+            let r = check_write(&mut state, &age_dir, name, body, invite, self.open, unix_now());
+            *disk = state.clone();
+            r
+        });
+        let key = match checked {
+            Ok(Ok(k)) => k,
+            Ok(Err(r)) => {
                 let code = if r == Refusal::Exists { 409 } else { 403 };
                 return Response::from_string(r.message()).with_status_code(code);
             }
+            Err(e) => return Response::from_string(format!("cannot store invites: {e}")).with_status_code(500),
         };
         {
             let mut recent = self.recent.lock().unwrap();
@@ -322,7 +356,6 @@ impl Hub {
             }
             v.push(Instant::now());
         }
-        let _ = state.save(&self.state_path);
         let dir = age_dir.join("entries");
         let _ = std::fs::create_dir_all(&dir);
         match std::fs::write(dir.join(name), body) {
@@ -359,7 +392,10 @@ fn main() {
             let server = Server::http(listen).unwrap_or_else(|e| die(&format!("cannot listen on {listen}: {e}")));
             eprintln!("ug-hub on {listen} ({})", if open { "open writes" } else { "invited writes only" });
             let server = std::sync::Arc::new(server);
-            let workers: Vec<_> = (0..8)
+            // Run behind a proxy that buffers request bodies (see deploy/hub/Caddyfile.site): a
+            // worker reads a body without a timeout, so slow uploads straight to the hub would
+            // hold workers.
+            let workers: Vec<_> = (0..32)
                 .map(|_| {
                     let (server, hub) = (server.clone(), hub.clone());
                     std::thread::spawn(move || {
@@ -375,11 +411,12 @@ fn main() {
         }
         (Some("invites"), Some("new")) => {
             let n: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(1);
-            let mut st = State::load(&state_path);
-            for c in st.new_codes(n, arg(&args, "--note").unwrap_or("")) {
+            // Under the file lock: safe while the server runs (it merges the file on every write).
+            let codes = State::locked(&state_path, |st| st.new_codes(n, arg(&args, "--note").unwrap_or("")))
+                .unwrap_or_else(|e| die(&e.to_string()));
+            for c in codes {
                 println!("{c}");
             }
-            st.save(&state_path).unwrap_or_else(|e| die(&e.to_string()));
         }
         (Some("invites"), Some("list")) => {
             let st = State::load(&state_path);
@@ -461,4 +498,34 @@ mod tests {
         assert!(safe_path(&dir, "/../etc/passwd").is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }
+
+    #[test]
+    fn invites_created_while_serving_are_kept() {
+        let dir = std::env::temp_dir().join(format!("ug-hub-inv-{}", rand_suffix()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("invites.json");
+        // The server starts with one code and keeps its own copy in memory.
+        let first = State::locked(&path, |st| st.new_codes(1, "a")).unwrap().remove(0);
+        let mut server = State::load(&path);
+        // `invites new` while it runs.
+        let second = State::locked(&path, |st| st.new_codes(1, "b")).unwrap().remove(0);
+        // The server binds the first code (as in write()).
+        State::locked(&path, |disk| {
+            server.merge_from(std::mem::take(disk));
+            assert!(server.redeem(&first, "k1", 1));
+            *disk = server.clone();
+        })
+        .unwrap();
+        let st = State::load(&path);
+        assert_eq!(st.invites[&first].key.as_deref(), Some("k1"));
+        assert!(st.invites.contains_key(&second), "a code made while serving must survive");
+        assert!(server.redeem(&second, "k2", 2), "and the server must accept it");
+        // A binding on disk is not lost to a stale copy.
+        let mut stale = State::default();
+        stale.invites.insert(first.clone(), Invite::default());
+        stale.merge_from(State::load(&path));
+        assert_eq!(stale.invites[&first].key.as_deref(), Some("k1"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
 }
