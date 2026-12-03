@@ -1998,6 +1998,7 @@ impl<L: WorldLog> Net<L> {
                 "text": text, "mine": mine, "private": s.cipher.is_some(), "archived": archived,
                 "mention": mention, "unread": fresh, "conv": conv, "people": people,
                 "day": if s.slot >= age.start() && age.day_slots > 0 { (s.slot - age.start()) / age.day_slots + 1 } else { 0 },
+                "at": s.slot,
                 "group_keys": s.group.iter().chain([&s.from_key]).filter(|k| **k != me_key).collect::<Vec<_>>(),
             }));
         }

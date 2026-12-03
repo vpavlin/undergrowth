@@ -1993,7 +1993,7 @@ Rectangle {
                                                 color: modelData.mine ? pal.cyan : modelData.private ? pal.violet : pal.amber
                                                 MouseArea { anchors.fill: parent; enabled: !modelData.mine; cursorShape: Qt.PointingHandCursor; onClicked: root.mention(modelData.from) } }
                                             T { font.pixelSize: 11; color: pal.dim
-                                                text: (modelData.day ? "day " + modelData.day : "") + (root.talkQuery !== "" ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
+                                                text: (modelData.day ? "day " + modelData.day : "") + (modelData.at ? (modelData.day ? " · " : "") + Qt.formatDateTime(new Date(modelData.at * 1000), "ddd hh:mm") : "") + (root.talkQuery !== "" ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
                                         }
                                         T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 13; text: modelData.text }
                                     }
