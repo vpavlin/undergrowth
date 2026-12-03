@@ -30,7 +30,8 @@ New ages have a **map**: each region borders 1–4 others (the links on the Over
 fresh for every age from its seed, with region names drawn from a larger pool. Borders decide
 where you can **grow**: you can RECRUIT only at home, where you or an ally are present, or in a
 region bordering one of those. Pushing a community out of a region (Contest) can cut it off from
-the regions beyond. Everything else (issues, campaigns, contests) already needs presence there.
+the regions beyond. Issues and commons also need your presence in the region; **campaigns and
+contests don't** — you can campaign against a house, or push a community, anywhere.
 
 ## 2. Your community
 
@@ -216,7 +217,8 @@ Shared infrastructure in a region. Three kinds:
 
 ## 7. Campaigns, grip and respite
 
-A campaign is direct action against one house in one region.
+A campaign is direct action against one house in one region. **You don't need presence there**:
+anyone can campaign anywhere (this is how a whole table defends a region against a crackdown).
 
 - **Power** = turns × 4 × (1 + people/200), people capped at 300. **Doubled** (×8 instead of ×4)
   if one of your focuses counters that house:

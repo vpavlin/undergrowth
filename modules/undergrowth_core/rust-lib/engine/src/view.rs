@@ -455,45 +455,55 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
         )));
     }
 
-    // rules-6: a crackdown is coming to a freed region today — everyone sees it; those present
-    // can blunt it with campaigns there.
-    let mut today: Vec<(RegionId, String, i64)> = Vec::new();
+    // rules-6: a crackdown is coming to a freed region today — everyone sees it, and anyone can
+    // blunt it: campaigns need no presence. Say the exact order and what one turn of yours does.
+    let mut today: Vec<(RegionId, Option<House>, i64)> = Vec::new();
     if let Some(cd) = w.crackdown.as_ref().filter(|cd| cd.day == w.day) {
-        today.push((cd.region, "the Concord".into(), cfg.crackdown_grip));
+        today.push((cd.region, None, cfg.crackdown_grip));
     }
     for c in w.house_crackdowns.iter().filter(|c| c.day == w.day) {
-        today.push((c.region, c.house.name().to_string(), cfg.house_crackdown_grip));
+        today.push((c.region, Some(c.house), cfg.house_crackdown_grip));
     }
-    for (region, who, size) in today {
-        let cd = Crackdown { region, day: w.day };
-        let r = &w.regions[cd.region as usize];
-        let here = r.influence_of(me) > 0;
+    for (region, house, size) in today {
+        let r = &w.regions[region as usize];
+        let who = house.map(|h| h.name().to_string()).unwrap_or_else(|| "the Concord".into());
+        // One campaign turn of mine against `h`: the grip it cuts (recalc::campaigns), and for a
+        // house crackdown the rules-10 multiplier ×(2 − legitimacy/1000).
+        let per_turn = |h: House| -> i64 {
+            let base = if c.focus.iter().any(|&f| h.countered_by(f)) { 8 } else { 4 };
+            let power = base * (100 + c.res.people.min(300) / 2) / 100;
+            let cut = power * cfg.campaign_grip_pct / 100 * w.cut_scale_pm() / 1000;
+            if house.is_some() && cfg.crackdown_legitimacy > 0 {
+                cut * (2000 - w.concord.legitimacy.clamp(0, 1000)) / 1000
+            } else {
+                cut
+            }
+        };
+        let best = house.unwrap_or_else(|| {
+            *House::ALL.iter().max_by_key(|&&h| (per_turn(h), std::cmp::Reverse(h.idx()))).unwrap()
+        });
+        let each = per_turn(best).max(1);
         let planned: i64 = pending
             .iter()
             .filter_map(|o| match *o {
-                Order::Campaign { region, turns, .. } if region == cd.region => Some(turns),
+                Order::Campaign { region: rr, house: hh, turns } if rr == region && house.map_or(true, |h| h == hh) => Some(turns),
                 _ => None,
             })
             .sum();
+        let against = house.map(|h| format!("against {}", h.name())).unwrap_or_else(|| "against any house".into());
         // Priority 0 and never cut by `limit` (below): everyone must see every crackdown (age 15:
         // players missed them when food/raid/first-orders lines filled the four slots).
-        out.push((0, "crackdown", if !here {
+        out.push((0, "crackdown", if planned > 0 {
             format!(
-                "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns in {} blunt it. You have no presence there — ask those who do.",
-                r.name, r.name
-            )
-        } else if planned > 0 {
-            format!(
-                "CRACKDOWN TODAY in {}: your {planned} campaign turn(s) there help blunt {who}'s +{size}.",
-                r.name
+                "CRACKDOWN TODAY in {}: your {planned} campaign turn(s) {against} there blunt about {} of {who}'s +{size}. Every player's campaigns there add up.",
+                r.name, (planned * each).min(size)
             )
         } else {
             format!(
-                "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns there blunt it. You're present — CAMPAIGN there ({}) to defend it.",
-                r.name, if who == "the Concord" { "any house".to_string() } else { format!("against {who}") }
+                "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in {} [{}] {against}: each of your turns blunts about {each} ({} turns would blunt it all).",
+                r.name, r.name, region, (size + each - 1) / each
             )
         }));
-        let _ = cd;
     }
 
     // Issues: focus beats spreading.
