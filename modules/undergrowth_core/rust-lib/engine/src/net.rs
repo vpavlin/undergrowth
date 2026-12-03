@@ -2220,18 +2220,39 @@ impl<L: WorldLog> Net<L> {
 /// Does `text` mention a community called `name` (lower case)? `@word` where the
 /// word (3+ letters) is part of the name: "@lantern" mentions "The Lantern Co-op".
 pub fn mentions(text: &str, name: &str) -> bool {
-    let words: Vec<&str> = name
+    let name_l = name.to_lowercase();
+    let text_l = text.to_lowercase();
+    let words: Vec<&str> = name_l
         .split(|c: char| !c.is_alphanumeric())
         .filter(|w| w.len() >= 3 && *w != "the")
         .collect();
-    text.split('@').skip(1).any(|rest| {
-        let tag: String = rest
-            .chars()
-            .take_while(|c| c.is_alphanumeric())
-            .collect::<String>()
-            .to_lowercase();
-        tag.len() >= 3 && (words.contains(&tag.as_str()) || name.replace(' ', "").starts_with(&tag))
-    })
+    // "@Word" for a word of the name (or the start of the name without spaces)…
+    let tagged = text_l.split('@').skip(1).any(|rest| {
+        let tag: String = rest.chars().take_while(|c| c.is_alphanumeric()).collect();
+        tag.len() >= 3 && (words.contains(&tag.as_str()) || name_l.replace(' ', "").starts_with(&tag))
+    });
+    // …or the whole name written out ("Brnox, can you…", "ask Ink & Ledger"), as words.
+    let named = name_l.len() >= 4
+        && text_l.match_indices(&name_l).any(|(i, _)| {
+            let before = text_l[..i].chars().next_back();
+            let after = text_l[i + name_l.len()..].chars().next();
+            !before.is_some_and(|c| c.is_alphanumeric()) && !after.is_some_and(|c| c.is_alphanumeric())
+        });
+    tagged || named
+}
+
+#[cfg(test)]
+mod mention_tests {
+    use super::mentions;
+    #[test]
+    fn mentions_ignore_case_and_count_the_written_out_name() {
+        assert!(mentions("hey @Brnox, join us", "Brnox"));
+        assert!(mentions("Brnox: can you help in Upwell?", "Brnox"));
+        assert!(mentions("ask Ink & Ledger first", "Ink & Ledger"));
+        assert!(mentions("@ink pledged", "Ink & Ledger"));
+        assert!(!mentions("Brnoxes are not us", "Brnox"));
+        assert!(!mentions("nothing here", "Brnox"));
+    }
 }
 
 /// A key in `encs` that isn't a player's can only be a reveal service's (the fold adds them).
@@ -2847,7 +2868,8 @@ mod tests {
         assert!(group["text"].as_str().unwrap().contains("Coldwater"));
         b.mark_read().unwrap();
         assert_eq!(b.snapshot()["net"]["unread"], 0);
-        assert_eq!(c.snapshot()["net"]["unread_mentions"], 0);
+        // "Gamma take the mill": writing the name out counts as a mention too.
+        assert_eq!(c.snapshot()["net"]["unread_mentions"], 1);
         // D is not in the group: sees only the public message.
         assert!(!d.snapshot()["said"].to_string().contains("Coldwater"));
 
