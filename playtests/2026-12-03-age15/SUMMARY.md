@@ -35,4 +35,9 @@ was decided ~2 days before the end — close, but not on a knife edge.
 ## Next
 - Keep hold 6. Concord design: hidden crackdowns (announce the house, not the region? or a decoy)
   and a blunting cap — discuss before building (ADR).
-- Jimmy's five reports: http://files.pi5.office.mesh/notes/undergrowth/age15/
+- Jimmy's five deepseek players (`jimmy-report-*.md`; diaries at
+  http://files.pi5.office.mesh/notes/undergrowth/age15/): long dull middles (days ~12–21: "tackle,
+  produce, lie low"); want the crackdown as a ready-to-copy order (Campaign, region, house) and the
+  exchange rate (how much N turns blunt); whether a campaign with no presence counts ("effective or
+  void"); "N turns to finish" on issues and a line when an issue dies or is solved by others;
+  per-order arithmetic when orders exceed turns; the crackdown rule (one a day, < 450) in `--rules`.
