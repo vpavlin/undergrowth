@@ -75,6 +75,9 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Go to the next age (ADR-0030): publish it if nobody has yet, then open it.
     fn net_next(&mut self) -> String;
 
+    /// Name a conversation for yourself: `spec` = {"conv", "name"} (empty name forgets it). Local only.
+    fn net_name_conv(&mut self, spec: String) -> String;
+
     /// Pair a new device (docs/research/identity-across-devices.md): show a code; the device
     /// that types it gets this identity and its sessions. Returns {"ok", "code", "seconds"}.
     fn pair_offer(&mut self) -> String;
@@ -483,6 +486,17 @@ impl UndergrowthCoreModule for Core {
         stable.to_string().hash(&mut h);
         v["hash"] = serde_json::json!(format!("{:016x}", h.finish()));
         v.to_string()
+    }
+
+    fn net_name_conv(&mut self, spec: String) -> String {
+        self.load_net();
+        let Some(n) = self.net.as_mut() else {
+            return err("Open a world first.");
+        };
+        let v: serde_json::Value = serde_json::from_str(&spec).unwrap_or_default();
+        n.name_conv(v["conv"].as_str().unwrap_or(""), v["name"].as_str().unwrap_or(""));
+        self.save_net();
+        self.publish()
     }
 
     fn pair_offer(&mut self) -> String {

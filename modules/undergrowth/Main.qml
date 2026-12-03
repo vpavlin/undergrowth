@@ -559,7 +559,7 @@ Rectangle {
         if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
         if (root.pairView !== "" && e.key === Qt.Key_Escape) { root.closePairing(); e.accepted = true; return }
         if (root.pairView !== "") return
-        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus || talkFind.activeFocus) return
+        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus || talkFind.activeFocus || groupNameField.activeFocus || renameField.activeFocus) return
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
         if (k === Qt.Key_Question || k === Qt.Key_F1) { root.page = 6; e.accepted = true; return }
@@ -1889,7 +1889,7 @@ Rectangle {
                                 visible: !!snap.net && snap.net.private_talk
                                 label: root.composing ? "CANCEL NEW CONVERSATION" : "+ NEW PRIVATE CONVERSATION"
                                 c: pal.violet
-                                onHit: { root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = "" }
+                                onHit: { root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = ""; groupNameField.text = "" }
                             }
                             ListView {
                                 Layout.fillWidth: true
@@ -1909,7 +1909,7 @@ Rectangle {
                                             text: root.convLabel(modelData)
                                             color: modelData.conv === "mentions" ? pal.magenta : modelData.conv === "table" ? pal.amber : pal.violet }
                                         T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 11; color: pal.dim
-                                            text: modelData.last ? modelData.last.from + ": " + modelData.last.text : "" }
+                                            text: modelData.last ? modelData.last.from + ": " + root.bodyOf(modelData.last.text) : "" }
                                     }
                                     Rectangle {
                                         visible: modelData.unread > 0
@@ -1933,7 +1933,8 @@ Rectangle {
                         title: root.talkQuery !== "" ? "SEARCH · " + root.shownTalk().length + " message(s) matching “" + root.talkQuery + "”"
                                : root.composing && root.talkGroup.length === 0 ? "NEW PRIVATE CONVERSATION · pick who's in it"
                                : root.convSel === "mentions" ? "@ MENTIONS OF YOU · from every conversation (click one to open it)"
-                               : root.currentConv() === "table" ? "# TABLE · public" : "🔒 " + root.groupNames(root.talkGroup)
+                               : root.currentConv() === "table" ? "# TABLE · public"
+                               : "🔒 " + (root.localTitle(root.currentConv()) || root.sharedTitle(root.currentConv()) || "private") + "  ·  " + root.groupNames(root.talkGroup)
                         accent: root.currentConv() === "table" && !root.composing ? pal.amber : pal.violet
                         ColumnLayout {
                             anchors.fill: parent
@@ -1944,6 +1945,41 @@ Rectangle {
                                 text: root.currentConv() === "table" && !root.composing
                                       ? "Everyone at the table reads this" + (v && v.talk_exposure > 0 ? " — and so does the Watch: +" + v.talk_exposure + " exposure per message (up to " + v.talk_exposure_cap + " a day). Plot in private." : ".") + " Write @Name to call someone."
                                       : "🔒 Only the people in this conversation read it during the age. Everything opens with the archive when the age ends."
+                            }
+                            // naming: a new group's shared name, or your own name for this one
+                            RowLayout {
+                                Layout.fillWidth: true
+                                visible: root.composing
+                                spacing: 10
+                                T { text: "group name"; color: pal.dim; font.pixelSize: 12 }
+                                TextField {
+                                    id: groupNameField
+                                    Layout.preferredWidth: 300; height: 26
+                                    placeholderText: "optional — members see it, e.g. Upwell circle"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: groupNameField.activeFocus ? pal.violet : pal.faint; border.width: 1 }
+                                    Keys.onEscapePressed: root.forceActiveFocus()
+                                }
+                            }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                visible: !root.composing && root.talkQuery === "" && root.currentConv() !== "table" && root.convSel !== "mentions"
+                                spacing: 10
+                                Btn { visible: !root.renaming; label: "✎ RENAME FOR ME"; c: pal.violet; onHit: { root.renaming = true; renameField.text = root.localTitle(root.currentConv()) || root.sharedTitle(root.currentConv()); renameField.forceActiveFocus() } }
+                                Btn { visible: !root.renaming; label: "✎ RENAME FOR EVERYONE"; c: pal.dim
+                                      onHit: { talkInput.text = "[#" + (root.sharedTitle(root.currentConv()) || "new name") + "] renamed the group"; talkInput.forceActiveFocus() } }
+                                TextField {
+                                    id: renameField
+                                    visible: root.renaming
+                                    Layout.preferredWidth: 300; height: 26
+                                    placeholderText: "your name for this group (only you see it)"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: pal.violet; border.width: 1 }
+                                    Keys.onReturnPressed: root.renameConv(text)
+                                    Keys.onEscapePressed: { root.renaming = false; root.forceActiveFocus() }
+                                }
+                                Btn { visible: root.renaming; label: "SAVE"; c: pal.violet; onHit: root.renameConv(renameField.text) }
+                                Btn { visible: root.renaming; label: "CANCEL"; c: pal.dim; onHit: root.renaming = false }
                             }
                             // choosing who's in a new conversation
                             Flow {
@@ -2003,7 +2039,10 @@ Rectangle {
                                                 text: (modelData.day ? "day " + modelData.day : "") + (modelData.at ? (modelData.day ? " · " : "") + Qt.formatDateTime(new Date(modelData.at * 1000), "ddd hh:mm") : "") + ((root.talkQuery !== "" || root.convSel === "mentions") ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
                                         }
                                         Text { width: parent.width; wrapMode: Text.WordWrap; font.family: pal.mono; font.pixelSize: 13; color: pal.text
-                                               textFormat: Text.StyledText; text: root.richText(modelData.text) }
+                                               textFormat: Text.StyledText
+                                               text: root.titleOf(modelData.text) && root.bodyOf(modelData.text) === "renamed the group"
+                                                     ? "<i>named the group “" + root.richText(root.titleOf(modelData.text)) + "”</i>"
+                                                     : (root.titleOf(modelData.text) ? "<i>[" + root.richText(root.titleOf(modelData.text)) + "]</i> " : "") + root.richText(root.bodyOf(modelData.text)) }
                                     }
                                 }
                             }
@@ -2141,7 +2180,6 @@ Rectangle {
         var g = root.talkGroup.slice(); var i = g.indexOf(k)
         if (i >= 0) g.splice(i, 1); else g.push(k)
         root.talkGroup = g; root.convSel = ""
-        if (g.length) root.composing = false
     }
     // with a big table: the chosen recipients plus up to 8 matches for what you typed
     function recipientChoices(q) {
@@ -2178,11 +2216,28 @@ Rectangle {
             return mine ? "<b><font color='#ff2bd6'>@" + w + "</font></b>" : "<font color='#a259ff'>@" + w + "</font>"
         })
     }
+    // A group's shared name travels inside its messages: a message starting "[#Name]" names it.
+    function titleOf(text) { var m = /^\[#([^\]]{1,40})\]/.exec(String(text || "")); return m ? m[1] : "" }
+    function bodyOf(text) { return String(text || "").replace(/^\[#[^\]]{1,40}\]\s*/, "") }
+    function sharedTitle(conv) {
+        var said = snap.said || []
+        for (var i = 0; i < said.length; i++) if (said[i].conv === conv) { var t = titleOf(said[i].text); if (t) return t }
+        return ""
+    }
+    function localTitle(conv) { return snap.conv_names && snap.conv_names[conv] ? snap.conv_names[conv] : "" }
+    function membersLabel(p) { p = p || []; return p.length <= 2 ? p.join(", ") : "(" + (p.length + 1) + ") " + p.slice(0, 2).join(", ") + " +" + (p.length - 2) }
     function convLabel(c) {
         if (c.conv === "mentions") return "@ MENTIONS OF YOU" + (c.count ? " (" + c.count + ")" : "")
         if (c.conv === "table") return "# TABLE"
-        var p = c.people || []
-        return "🔒 " + (p.length <= 2 ? p.join(", ") : "(" + (p.length + 1) + ") " + p.slice(0, 2).join(", ") + " +" + (p.length - 2))
+        var mine = localTitle(c.conv), shared = sharedTitle(c.conv)
+        if (mine) return "🔒 " + mine + (shared && shared !== mine ? "  ·  " + shared : "")
+        if (shared) return "🔒 " + shared
+        return "🔒 " + membersLabel(c.people)
+    }
+    property bool renaming: false
+    function renameConv(name) {
+        root.renaming = false
+        callVia("net_name_conv", [JSON.stringify({ conv: root.currentConv(), name: name })], function () { root.refresh() })
     }
     // The conversation id for a set of people (as the core computes it: sorted 8-hex prefixes, me included).
     function convIdFor(keys) {
@@ -2222,6 +2277,8 @@ Rectangle {
     function sayIt() {
         var t = talkInput.text.trim(); if (!t) return
         var g = root.talkGroup
+        if (root.composing && g.length && groupNameField.text.trim() !== "") t = "[#" + groupNameField.text.trim().substring(0, 40) + "] " + t
+        root.composing = false
         act("net_say", [JSON.stringify({ to: g.length ? g : null, text: t })], g.length ? "Sent privately to " + groupNames(g) + "." : "Said.")
         talkInput.text = ""
     }

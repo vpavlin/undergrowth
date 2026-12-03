@@ -72,6 +72,9 @@ Things to know:
 - Names in `--to` and `--set` are community names, matched case-insensitively. Private messages
   and keepers need an age from age 3 on (rules-2+).
 - `tf brief` shows the newest 15 talk messages; 🔒 marks private ones, `@` mentions of you.
+- `tf talk [--find WORD]` reads more talk. Name a new private group by starting its first message
+  with `[#Name]` (e.g. `[#Upwell circle] …`); reuse a group with the same people instead of
+  creating near-copies — humans read these as a chat list.
 
 ### Order format
 

@@ -545,6 +545,9 @@ pub struct NetState {
     /// When the pending orders last changed (slot): a minute of no changes seals them.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pending_at: Option<u64>,
+    /// My own names for conversations (conversation id → name); local, never shared.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub conv_names: BTreeMap<String, String>,
 }
 
 /// Seconds before the order window closes when pending orders are sealed automatically.
@@ -1444,6 +1447,16 @@ impl<L: WorldLog> Net<L> {
     }
 
     /// Reveal yesterday's commit when its reveal window is open. Returns the day revealed.
+    /// Name a conversation for myself (empty name: forget it). Local only.
+    pub fn name_conv(&mut self, conv: &str, name: &str) {
+        let name: String = name.trim().chars().take(40).collect();
+        if name.is_empty() {
+            self.state.conv_names.remove(conv);
+        } else {
+            self.state.conv_names.insert(conv.to_string(), name);
+        }
+    }
+
     /// Mark all talk so far as read.
     pub fn mark_read(&mut self) -> Result<(), String> {
         let (_, f, _) = self.current()?;
@@ -2162,6 +2175,7 @@ impl<L: WorldLog> Net<L> {
                 _ => None,
             },
             "pending": self.state.pending,
+            "conv_names": self.state.conv_names,
             "last_orders": self.state.last_orders.as_ref().map(|(d, o)| serde_json::json!({"day": d + 1, "orders": o})),
             "pending_turns": pending_turns,
             "check": check,

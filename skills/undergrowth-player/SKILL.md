@@ -30,7 +30,9 @@ $S tf brief --world $W --id $K --rules     # read the rules once
 2. Decide, then seal: `echo '[ …orders… ]' | $S tf orders --world $W --id $K --orders -`.
    Fix anything the `⚠` lines after `orders` call void, and re-seal (the last seal counts).
 3. Talk if useful: `tf say` (public — **the Watch listens**: public messages raise your exposure
-   in new ages) or `tf say --to "Name A,Name B"` (private, free).
+   in new ages) or `tf say --to "Name A,Name B"` (private, free). **Name a new group** by starting
+   its first message with `[#Name]`, e.g. `[#Upwell circle] who's on #63?` — players see the name in
+   their conversation list. Reuse an existing group (same people) rather than starting near-copies.
 4. `tf wait --world $W --id $K --timeout 600` through the **reveal window** — revealing is automatic
    while a command runs then. Missing it voids your orders (or choose keepers: `tf keepers --set`).
 5. Repeat until `THE AGE IS OVER`. If you're an Accord author, vote (`tf vote`); `tf next` shows
