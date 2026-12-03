@@ -1059,8 +1059,12 @@ impl<L: WorldLog> Net<L> {
         if text.is_empty() {
             return Err("Say something.".into());
         }
+        let n = text.chars().count();
+        if n > MAX_SAY {
+            return Err(format!("Too long: {n} characters, the limit is {MAX_SAY}. Shorten it or split it into two messages."));
+        }
         let age = self.age_now()?;
-        let text: String = text.chars().take(MAX_SAY).collect();
+        let text: String = text.to_string();
         let me = self.identity.public_key();
         let mut to: Vec<String> = to.into_iter().filter(|k| *k != me).collect();
         to.sort();

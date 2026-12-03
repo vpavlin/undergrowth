@@ -2058,9 +2058,11 @@ Rectangle {
                                     placeholderText: root.talkGroup.length ? "message the group…" : "say something to the table… (@Name to call someone)"
                                     color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                     background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? (root.talkGroup.length ? pal.violet : pal.amber) : pal.faint; border.width: 1 }
+                                    maximumLength: 500
                                     Keys.onReturnPressed: root.sayIt()
                                     Keys.onEscapePressed: root.forceActiveFocus()
                                 }
+                                T { visible: talkInput.length > 400; text: talkInput.length + "/500"; color: talkInput.length >= 500 ? pal.red : pal.dim; font.pixelSize: 11 }
                                 Btn { label: root.inFlight === "net_say" ? "SENDING…" : root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; enabledBtn: root.inFlight !== "net_say"; onHit: root.sayIt() }
                             }
                         }
