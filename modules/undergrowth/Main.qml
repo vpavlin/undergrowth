@@ -1907,7 +1907,7 @@ Rectangle {
                                         x: 8; y: 6; width: parent.width - 56; spacing: 3
                                         T { width: parent.width; elide: Text.ElideRight; font.bold: true; font.pixelSize: 13
                                             text: root.convLabel(modelData)
-                                            color: modelData.conv === "table" ? pal.amber : pal.violet }
+                                            color: modelData.conv === "mentions" ? pal.magenta : modelData.conv === "table" ? pal.amber : pal.violet }
                                         T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 11; color: pal.dim
                                             text: modelData.last ? modelData.last.from + ": " + modelData.last.text : "" }
                                     }
@@ -1932,6 +1932,7 @@ Rectangle {
                         Layout.fillHeight: true
                         title: root.talkQuery !== "" ? "SEARCH · " + root.shownTalk().length + " message(s) matching “" + root.talkQuery + "”"
                                : root.composing && root.talkGroup.length === 0 ? "NEW PRIVATE CONVERSATION · pick who's in it"
+                               : root.convSel === "mentions" ? "@ MENTIONS OF YOU · from every conversation (click one to open it)"
                                : root.currentConv() === "table" ? "# TABLE · public" : "🔒 " + root.groupNames(root.talkGroup)
                         accent: root.currentConv() === "table" && !root.composing ? pal.amber : pal.violet
                         ColumnLayout {
@@ -1982,6 +1983,12 @@ Rectangle {
                                     width: ListView.view.width
                                     height: msgCol.implicitHeight + 12
                                     color: modelData.mention ? Qt.rgba(1, 0.17, 0.84, 0.10) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.06) : "transparent"
+                                    MouseArea {
+                                        anchors.fill: parent; z: -1
+                                        enabled: root.convSel === "mentions" || root.talkQuery !== ""
+                                        cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+                                        onClicked: root.openConv({ conv: modelData.conv, keys: modelData.conv === "table" ? [] : (modelData.group_keys || []) })
+                                    }
                                     border.color: modelData.mention ? pal.magenta : "transparent"
                                     Column {
                                         id: msgCol
@@ -1993,16 +2000,17 @@ Rectangle {
                                                 color: modelData.mine ? pal.cyan : modelData.private ? pal.violet : pal.amber
                                                 MouseArea { anchors.fill: parent; enabled: !modelData.mine; cursorShape: Qt.PointingHandCursor; onClicked: root.mention(modelData.from) } }
                                             T { font.pixelSize: 11; color: pal.dim
-                                                text: (modelData.day ? "day " + modelData.day : "") + (modelData.at ? (modelData.day ? " · " : "") + Qt.formatDateTime(new Date(modelData.at * 1000), "ddd hh:mm") : "") + (root.talkQuery !== "" ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
+                                                text: (modelData.day ? "day " + modelData.day : "") + (modelData.at ? (modelData.day ? " · " : "") + Qt.formatDateTime(new Date(modelData.at * 1000), "ddd hh:mm") : "") + ((root.talkQuery !== "" || root.convSel === "mentions") ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
                                         }
-                                        T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 13; text: modelData.text }
+                                        Text { width: parent.width; wrapMode: Text.WordWrap; font.family: pal.mono; font.pixelSize: 13; color: pal.text
+                                               textFormat: Text.StyledText; text: root.richText(modelData.text) }
                                     }
                                 }
                             }
                             T { visible: root.threadMessages().length === 0; text: root.composing ? "Pick the players above, then write the first message." : "Silence here."; color: pal.dim }
                             RowLayout {
                                 Layout.fillWidth: true
-                                visible: root.talkQuery === "" && !(root.composing && root.talkGroup.length === 0)
+                                visible: root.talkQuery === "" && root.convSel !== "mentions" && !(root.composing && root.talkGroup.length === 0)
                                 spacing: 10
                                 TextField {
                                     id: talkInput
@@ -2156,9 +2164,22 @@ Rectangle {
             }
             if (m.unread && !m.mine) { c.unread++; if (m.mention) c.mention = true }
         }
-        return [by["table"] || { conv: "table", people: [], keys: [], last: null, unread: 0, mention: false }].concat(out)
+        var mentions = said.filter(function (m) { return m.mention && !m.mine })
+        var mc = { conv: "mentions", people: [], keys: [], last: mentions.length ? mentions[0] : null,
+                   unread: mentions.filter(function (m) { return m.unread }).length, mention: true, count: mentions.length }
+        return [mc, by["table"] || { conv: "table", people: [], keys: [], last: null, unread: 0, mention: false }].concat(out)
+    }
+    // Message text with @mentions highlighted: you in bold pink, others in violet.
+    function richText(t, private_) {
+        var esc = String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        var me = v && v.me ? v.me.name.toLowerCase() : ""
+        return esc.replace(/@([A-Za-z0-9&'\-]{3,})/g, function (all, w) {
+            var mine = me.split(/[^a-z0-9]+/).indexOf(w.toLowerCase()) >= 0
+            return mine ? "<b><font color='#ff2bd6'>@" + w + "</font></b>" : "<font color='#a259ff'>@" + w + "</font>"
+        })
     }
     function convLabel(c) {
+        if (c.conv === "mentions") return "@ MENTIONS OF YOU" + (c.count ? " (" + c.count + ")" : "")
         if (c.conv === "table") return "# TABLE"
         var p = c.people || []
         return "🔒 " + (p.length <= 2 ? p.join(", ") : "(" + (p.length + 1) + ") " + p.slice(0, 2).join(", ") + " +" + (p.length - 2))
@@ -2170,11 +2191,13 @@ Rectangle {
         return ks.map(function (k) { return k.substring(0, 8) }).join("+")
     }
     function currentConv() { return root.convSel !== "" ? root.convSel : (root.talkGroup.length ? root.convIdFor(root.talkGroup) : "table") }
-    function openConv(c) { root.composing = false; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; Qt.callLater(function () { talkInput.forceActiveFocus() }) }
+    function openConv(c) { root.composing = false; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; if (c.conv !== "mentions") Qt.callLater(function () { talkInput.forceActiveFocus() }) }
     // The open conversation, oldest first (or search results across all of them).
     function threadMessages() {
         var said = snap.said || []
-        var list = root.talkQuery.trim() !== "" ? root.shownTalk() : said.filter(function (m) { return m.conv === root.currentConv() })
+        var list = root.talkQuery.trim() !== "" ? root.shownTalk()
+                 : root.convSel === "mentions" ? said.filter(function (m) { return m.mention && !m.mine })
+                 : said.filter(function (m) { return m.conv === root.currentConv() })
         return list.slice().reverse()
     }
     property string talkQuery: ""
