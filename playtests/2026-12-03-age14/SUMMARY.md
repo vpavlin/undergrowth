@@ -32,3 +32,13 @@ held 4 of the 8 days needed. Top scores: Hollow Mill 2263, Ink & Ledger 1908, Th
    shared a Patronage bribe offer with the circle and was named as trusted by several players.
 5. Asks: an Accord hold timer with an early "need 9 by day N" warning; show what blunting a
    crackdown needs; show per-house grip in the crackdown line; warn when an ally is near shattering.
+
+## From pi5/jimmy's five players (`jimmy-*`)
+- Crackdown cadence: 23 events, one a day from day 8 to day 30.
+- **Reachability: 17 of 23 crackdowns landed where at least one of his players stood** (age 13:
+  0 of 59). His players *reported* the opposite ("nearly every warning named a region I couldn't
+  reach") — the crackdown you can't answer is the one you remember. Don't read report language as a
+  metric; count from the log.
+- Legitimacy 1000 → 231 is more than 23 crackdowns × 15: campaigns also erode it (power ÷ 40 each)
+  and raids cost 4 — by design, and the main reason late blunting got so strong.
+- `tf talk` exists and is understood but not yet a habit (one player daily, one never).
