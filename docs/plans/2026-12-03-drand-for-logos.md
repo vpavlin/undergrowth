@@ -23,6 +23,7 @@ Undergrowth is its first real user (timelocked seals, ADR-0034).
 | no always-on relay we know of | with no relay up, no app on Logos gets rounds; timelocks only open via HTTP | **one relay on the VPS** (decided); scribe as a second if needed; a one-page "run a relay" (exists in README) + a status check |
 | RLN on: a relay spends ~67 of ~100 messages per 10 min of its node's budget | a relay node can't do much else | run relays on dedicated nodes/memberships; document it (already noted in README) |
 | README examples target Basecamp 0.3.x / logosctl | 0.4 users may stumble | update for Basecamp 0.4 and delivery 0.4.0 |
+| relay sources: drand's HTTP API (4 endpoints with fallback) | rounds come by polling; depends on drand's web endpoints | later, only with several relays or flaky HTTP: also take rounds from drand's libp2p gossipsub (a second libp2p host in the module; check drand still runs it for quicknet). Trust is unchanged either way — every round is BLS-verified |
 | a Logos-native beacon | today's trust: the League of Entropy threshold | later: a threshold beacon run by Logos operators (out of scope now) |
 
 ## Who it's for (the pitch)
@@ -52,3 +53,7 @@ shuffles, committee selection, embargoed releases ("a message to the future").
 >
 > Install `drand` from <repo>; call `drand_core.seal(text, round)` / `open(ciphertext)`; run a
 > relay with one switch. Docs: github.com/vpavlin/drand-relay
+
+## Status (2026-12-03 evening)
+- master = v0.3.1 public; **0.3.2** (own seals apart from other modules', `sealMine`) signed on lan03, waiting for the public code.
+- Releasing: see drand-relay `RELEASING.md` (bump, repin view, push tag `v<core version>`, CI builds 3 platforms → hand to jimmy-crib/publisher).
