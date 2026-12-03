@@ -19,8 +19,8 @@ Undergrowth is its first real user (timelocked seals, ADR-0034).
 | Gap | Effect | Fix |
 |---|---|---|
 | `port/0.4` (drand_core 0.3.0) not merged, no tag; `master` is 0.2.1 (Delivery 0.3) | the version that works with today's Delivery isn't the default | merge, tag v0.3.0, release (CI does all platforms) |
-| only on our LAN catalog (and soon apps.vpavlin.xyz) | other Logos developers can't find or install it | submit `drand_core` + `drand` to the **official** Logos catalog (logos-modules-release) |
-| no always-on relay we know of | with no relay up, no app on Logos gets rounds; timelocks only open via HTTP | **2–3 relays, different operators** (e.g. vpavlin's VPS, jimmy-crib, pi5); a one-page "run a relay" (exists in README) + a status check |
+| only on our LAN catalog (and soon apps.vpavlin.xyz) | other Logos developers can't find it | publish on apps.vpavlin.xyz (decided: no official catalog for now) |
+| no always-on relay we know of | with no relay up, no app on Logos gets rounds; timelocks only open via HTTP | **one relay on the VPS** (decided); scribe as a second if needed; a one-page "run a relay" (exists in README) + a status check |
 | RLN on: a relay spends ~67 of ~100 messages per 10 min of its node's budget | a relay node can't do much else | run relays on dedicated nodes/memberships; document it (already noted in README) |
 | README examples target Basecamp 0.3.x / logosctl | 0.4 users may stumble | update for Basecamp 0.4 and delivery 0.4.0 |
 | a Logos-native beacon | today's trust: the League of Entropy threshold | later: a threshold beacon run by Logos operators (out of scope now) |
@@ -30,11 +30,11 @@ Apps on Logos that need **fairness without a referee**: commit–reveal games (U
 orders reveal themselves), sealed-bid auctions, votes hidden until the deadline, fair draws and
 shuffles, committee selection, embargoed releases ("a message to the future").
 
-## Decisions for vpavlin
-1. Merge + tag v0.3.0 now (jimmy-crib/vpavlin)?
-2. Submit to the official Logos catalog — who talks to the Logos team?
-3. Which relays, run by whom? (proposal: VPS + jimmy-crib + one more)
-4. Announce where — Logos dev forum/Discord, X? Draft below.
+## Decisions (vpavlin, 2026-12-03)
+1. **Merge `port/0.4`** (now drand_core 0.3.1) into master once its testing is confirmed; tag it; signed release via the publisher.
+2. **No official catalog for now** — it stays on apps.vpavlin.xyz.
+3. **One relay, on the VPS** — we are still a central provider either way. If a second is needed: scribe (it runs little).
+4. **Announce on X**; vpavlin posts to Discord too. Draft below.
 
 ## Announcement draft
 > **drand on Logos: public randomness and timelock encryption for Basecamp apps**
