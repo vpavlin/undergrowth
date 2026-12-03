@@ -559,7 +559,7 @@ Rectangle {
         if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
         if (root.pairView !== "" && e.key === Qt.Key_Escape) { root.closePairing(); e.accepted = true; return }
         if (root.pairView !== "") return
-        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus) return
+        if (newWorldName.activeFocus || worldAddr.activeFocus || joinName.activeFocus || talkInput.activeFocus || talkSearch.activeFocus || talkFind.activeFocus) return
         var k = e.key
         if (k >= Qt.Key_1 && k <= Qt.Key_7) { root.page = k - Qt.Key_0; e.accepted = true; return }
         if (k === Qt.Key_Question || k === Qt.Key_F1) { root.page = 6; e.accepted = true; return }
@@ -1861,156 +1861,160 @@ Rectangle {
                     }
                 }
 
-                // ---------- Talk
-                Panel {
+                // ---------- Talk: a conversation list (left) and the open conversation (right)
+                RowLayout {
                     anchors.fill: parent
                     anchors.margins: 20
+                    spacing: 14
                     visible: !!v && root.page === 7
-                    title: !root.isNet ? "TALK · only in shared worlds" : root.talkGroup.length ? "🔒 PRIVATE · only you and " + root.groupNames(root.talkGroup) + " can read it" : "TABLE TALK · public · everyone at the table reads it"
-                    accent: root.talkGroup.length ? pal.violet : pal.amber
-                    ColumnLayout {
-                        anchors.fill: parent
-                        spacing: 8
-                        T {
-                            Layout.fillWidth: true
-                            visible: root.isNet
-                            wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 12
-                            text: "Coordinate here: which region to free next, who pledges to a commons, pact offers, warnings. Write @Name to call someone — they get a notice. Some players are AIs playing like people; the bot communities never talk."
-                                  + (snap.net && snap.net.private_talk ? "\n🔒 Private messages and groups are readable only by their members during the age — and open with the archive when it ends, like everything else. For anything that must never be public, use another channel." : "")
-                        }
-                        T {
-                            Layout.fillWidth: true
-                            visible: root.isNet && !!snap.net
-                            font.pixelSize: 12
-                            color: snap.net && snap.net.hub_error ? pal.amber : pal.dim
-                            text: !snap.net ? "" : "delivery: " + (snap.net.delivery || "off") + (snap.net.delivery ? " (" + (snap.net.heard || 0) + " heard)" : "") + "   ·   world log: " + (snap.net.hub_error ? "unreachable — talk still flows over Delivery; seals are relayed by peers" : "ok")
-                        }
-                        // conversations: everything, the table, each private thread
-                        Flow {
-                            Layout.fillWidth: true
-                            visible: root.isNet && root.conversations().length > 0
+                    Panel {
+                        Layout.preferredWidth: 330
+                        Layout.fillHeight: true
+                        title: root.isNet ? "TALK" : "TALK · only in shared worlds"
+                        accent: pal.amber
+                        ColumnLayout {
+                            anchors.fill: parent
                             spacing: 8
-                            T { text: "show ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
-                            Btn { label: "ALL"; c: root.convSel === "" ? pal.amber : pal.dim; onHit: { root.convSel = ""; root.talkGroup = [] } }
-                            Repeater {
-                                model: root.conversations()
-                                delegate: Btn {
-                                    required property var modelData
-                                    label: modelData.conv === "table" ? "TABLE" : "🔒 " + modelData.people.join(" + ").toUpperCase()
-                                    c: root.convSel === modelData.conv ? (modelData.conv === "table" ? pal.amber : pal.violet) : pal.dim
-                                    onHit: { root.convSel = modelData.conv; root.talkGroup = modelData.keys; talkInput.forceActiveFocus() }
-                                }
-                            }
-                        }
-                        // search: filter every message you can read by a word — a region, a name, an issue
-                        Flow {
-                            Layout.fillWidth: true
                             visible: root.isNet
-                            spacing: 8
-                            T { text: "search ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
                             TextField {
                                 id: talkSearch
-                                width: 220; height: 26
-                                placeholderText: "a region, a name, a word…"
+                                Layout.fillWidth: true; height: 28
+                                placeholderText: "search all talk — a region, a name…"
                                 font.family: pal.mono; font.pixelSize: 12; color: pal.text; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: talkSearch.activeFocus ? pal.amber : pal.faint; border.width: 1 }
                                 onTextChanged: root.talkQuery = text
                                 Keys.onEscapePressed: { text = ""; root.forceActiveFocus() }
                             }
-                            Repeater {
-                                // one click: you, your home, the regions you're in
-                                model: root.searchChips()
-                                delegate: Btn {
-                                    required property string modelData
-                                    label: modelData; c: root.talkQuery.toLowerCase() === modelData.toLowerCase() ? pal.amber : pal.dim
-                                    onHit: talkSearch.text = (root.talkQuery.toLowerCase() === modelData.toLowerCase() ? "" : modelData)
-                                }
+                            Btn {
+                                visible: !!snap.net && snap.net.private_talk
+                                label: root.composing ? "CANCEL NEW CONVERSATION" : "+ NEW PRIVATE CONVERSATION"
+                                c: pal.violet
+                                onHit: { root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = "" }
                             }
-                            T { visible: root.talkQuery !== ""; text: root.shownTalk().length + " message" + (root.shownTalk().length === 1 ? "" : "s"); color: pal.amber; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
-                        }
-                        // recipients: pick one or several players for a private message / group
-                        Flow {
-                            Layout.fillWidth: true
-                            visible: root.isNet && !!snap.net && snap.net.private_talk
-                            spacing: 8
-                            T { text: "to ›"; color: pal.dim; font.pixelSize: 12; height: 26; verticalAlignment: Text.AlignVCenter }
-                            Btn { label: "EVERYONE"; c: root.talkGroup.length ? pal.dim : pal.amber; onHit: { root.talkGroup = []; root.convSel = "" } }
-                            TextField {
-                                id: talkFind
-                                visible: !!snap.net && snap.net.players.length > 10
-                                width: 180; height: 26
-                                placeholderText: "add a player…"
-                                color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
-                                cursorDelegate: Rectangle { width: 2; color: pal.violet; visible: talkFind.activeFocus }
-                                background: Rectangle { color: pal.panel2; border.color: talkFind.activeFocus ? pal.violet : pal.faint; border.width: 1 }
-                                Keys.onEscapePressed: { text = ""; root.forceActiveFocus() }
-                            }
-                            Repeater {
-                                model: root.recipientChoices(talkFind.text)
-                                delegate: Btn {
-                                    required property var modelData
-                                    label: (root.talkGroup.indexOf(modelData.key) >= 0 ? "✓ " : "+ ") + modelData.name.toUpperCase()
-                                    c: root.talkGroup.indexOf(modelData.key) >= 0 ? pal.violet : pal.dim
-                                    onHit: { root.toggleRecipient(modelData.key); talkInput.forceActiveFocus() }
-                                }
-                            }
-                        }
-                        RowLayout {
-                            Layout.fillWidth: true
-                            visible: root.isNet
-                            spacing: 10
-                            TextField {
-                                id: talkInput
-                                cursorDelegate: Rectangle { width: 2; color: root.talkGroup.length ? pal.violet : pal.amber; visible: talkInput.activeFocus }
+                            ListView {
                                 Layout.fillWidth: true
-                                placeholderText: root.talkGroup.length ? "privately to " + root.groupNames(root.talkGroup) + "…" : ("say something to the table… (@Name to call someone)" + (v && v.talk_exposure > 0 ? " · the Watch listens: +" + v.talk_exposure + " exposure each, up to " + v.talk_exposure_cap + " a day" : ""))
-                                color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
-                                background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? (root.talkGroup.length ? pal.violet : pal.amber) : pal.faint; border.width: 1 }
-                                Keys.onReturnPressed: root.sayIt()
-                                Keys.onEscapePressed: root.forceActiveFocus()
+                                Layout.fillHeight: true
+                                clip: true
+                                spacing: 4
+                                model: root.conversations()
+                                delegate: Rectangle {
+                                    required property var modelData
+                                    property bool sel: !root.composing && root.talkQuery === "" && root.currentConv() === modelData.conv
+                                    width: ListView.view.width; height: 50
+                                    color: sel ? (modelData.conv === "table" ? Qt.rgba(1, 0.7, 0, 0.12) : Qt.rgba(0.6, 0.3, 1, 0.16)) : "transparent"
+                                    border.color: sel ? (modelData.conv === "table" ? pal.amber : pal.violet) : pal.faint
+                                    Column {
+                                        x: 8; y: 6; width: parent.width - 56; spacing: 3
+                                        T { width: parent.width; elide: Text.ElideRight; font.bold: true; font.pixelSize: 13
+                                            text: root.convLabel(modelData)
+                                            color: modelData.conv === "table" ? pal.amber : pal.violet }
+                                        T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 11; color: pal.dim
+                                            text: modelData.last ? modelData.last.from + ": " + modelData.last.text : "" }
+                                    }
+                                    Rectangle {
+                                        visible: modelData.unread > 0
+                                        anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
+                                        width: 30; height: 20; radius: 10; color: modelData.mention ? pal.magenta : pal.amber
+                                        T { anchors.centerIn: parent; text: String(modelData.unread); color: pal.bg; font.bold: true; font.pixelSize: 11 }
+                                    }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.openConv(modelData) }
+                                }
                             }
-                            Btn { label: root.inFlight === "net_say" ? "SENDING…" : root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; enabledBtn: root.inFlight !== "net_say"; onHit: root.sayIt() }
+                            T {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap; font.pixelSize: 10
+                                color: snap.net && snap.net.hub_error ? pal.amber : pal.dim
+                                text: !snap.net ? "" : "delivery: " + (snap.net.delivery || "off") + " · world log: " + (snap.net.hub_error ? "unreachable (talk still flows over Delivery)" : "ok")
+                            }
                         }
-                        Flickable {
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            contentHeight: talkCol.height
-                            clip: true
-                            Column {
-                                id: talkCol
-                                width: parent.width
-                                spacing: 6
-                                T { visible: root.shownTalk().length === 0; text: "Silence here."; color: pal.dim }
+                    }
+                    Panel {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        title: root.talkQuery !== "" ? "SEARCH · " + root.shownTalk().length + " message(s) matching “" + root.talkQuery + "”"
+                               : root.composing && root.talkGroup.length === 0 ? "NEW PRIVATE CONVERSATION · pick who's in it"
+                               : root.currentConv() === "table" ? "# TABLE · public" : "🔒 " + root.groupNames(root.talkGroup)
+                        accent: root.currentConv() === "table" && !root.composing ? pal.amber : pal.violet
+                        ColumnLayout {
+                            anchors.fill: parent
+                            spacing: 8
+                            visible: root.isNet
+                            T {
+                                Layout.fillWidth: true; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
+                                text: root.currentConv() === "table" && !root.composing
+                                      ? "Everyone at the table reads this" + (v && v.talk_exposure > 0 ? " — and so does the Watch: +" + v.talk_exposure + " exposure per message (up to " + v.talk_exposure_cap + " a day). Plot in private." : ".") + " Write @Name to call someone."
+                                      : "🔒 Only the people in this conversation read it during the age. Everything opens with the archive when the age ends."
+                            }
+                            // choosing who's in a new conversation
+                            Flow {
+                                Layout.fillWidth: true
+                                visible: root.composing
+                                spacing: 8
+                                TextField {
+                                    id: talkFind
+                                    visible: !!snap.net && snap.net.players.length > 10
+                                    width: 200; height: 26
+                                    placeholderText: "find a player…"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 12; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: talkFind.activeFocus ? pal.violet : pal.faint; border.width: 1 }
+                                    Keys.onEscapePressed: { text = ""; root.forceActiveFocus() }
+                                }
                                 Repeater {
-                                    model: root.shownTalk()
-                                    delegate: Rectangle {
+                                    model: root.recipientChoices(talkFind.text)
+                                    delegate: Btn {
                                         required property var modelData
-                                        width: talkCol.width
-                                        height: msgText.implicitHeight + 14
-                                        color: modelData.mention ? Qt.rgba(1, 0.17, 0.84, 0.10) : modelData.private ? Qt.rgba(0.6, 0.3, 1, 0.10) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.07) : pal.panel2
-                                        border.color: modelData.mention ? pal.magenta : modelData.private ? Qt.rgba(0.6, 0.3, 1, 0.5) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.35) : pal.faint
-                                        T {
-                                            id: who
-                                            x: 10; y: 7; width: 250
-                                            elide: Text.ElideRight
-                                            font.bold: true; font.pixelSize: 13
-                                            color: modelData.mention ? pal.magenta : modelData.private ? pal.violet : modelData.mine ? pal.cyan : pal.amber
-                                            text: (modelData.archived ? "📜 " : modelData.private ? "🔒 " : modelData.mention ? "@ " : "") + modelData.from + (modelData.to ? " → " + modelData.to : "")
-                                            MouseArea {
-                                                anchors.fill: parent
-                                                enabled: !modelData.mine
-                                                cursorShape: Qt.PointingHandCursor
-                                                onClicked: root.mention(modelData.from)
-                                            }
-                                        }
-                                        T {
-                                            id: msgText
-                                            x: 270; y: 7; width: parent.width - 280
-                                            wrapMode: Text.WordWrap; font.pixelSize: 13
-                                            text: modelData.text
-                                        }
+                                        label: (root.talkGroup.indexOf(modelData.key) >= 0 ? "✓ " : "+ ") + modelData.name
+                                        c: root.talkGroup.indexOf(modelData.key) >= 0 ? pal.violet : pal.dim
+                                        onHit: root.toggleRecipient(modelData.key)
                                     }
                                 }
+                            }
+                            ListView {
+                                id: msgList
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                clip: true
+                                spacing: 8
+                                model: root.threadMessages()
+                                onCountChanged: Qt.callLater(function () { msgList.positionViewAtEnd() })
+                                Component.onCompleted: positionViewAtEnd()
+                                delegate: Rectangle {
+                                    required property var modelData
+                                    width: ListView.view.width
+                                    height: msgCol.implicitHeight + 12
+                                    color: modelData.mention ? Qt.rgba(1, 0.17, 0.84, 0.10) : modelData.mine ? Qt.rgba(0, 0.9, 1, 0.06) : "transparent"
+                                    border.color: modelData.mention ? pal.magenta : "transparent"
+                                    Column {
+                                        id: msgCol
+                                        x: 8; y: 6; width: parent.width - 16; spacing: 2
+                                        Row {
+                                            spacing: 10
+                                            T { font.bold: true; font.pixelSize: 12
+                                                text: (modelData.archived ? "📜 " : "") + (modelData.mine ? "you" : modelData.from)
+                                                color: modelData.mine ? pal.cyan : modelData.private ? pal.violet : pal.amber
+                                                MouseArea { anchors.fill: parent; enabled: !modelData.mine; cursorShape: Qt.PointingHandCursor; onClicked: root.mention(modelData.from) } }
+                                            T { font.pixelSize: 11; color: pal.dim
+                                                text: (modelData.day ? "day " + modelData.day : "") + (root.talkQuery !== "" ? "  ·  " + (modelData.conv === "table" ? "# table" : "🔒 " + (modelData.people || []).join(", ")) : "") }
+                                        }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 13; text: modelData.text }
+                                    }
+                                }
+                            }
+                            T { visible: root.threadMessages().length === 0; text: root.composing ? "Pick the players above, then write the first message." : "Silence here."; color: pal.dim }
+                            RowLayout {
+                                Layout.fillWidth: true
+                                visible: root.talkQuery === "" && !(root.composing && root.talkGroup.length === 0)
+                                spacing: 10
+                                TextField {
+                                    id: talkInput
+                                    cursorDelegate: Rectangle { width: 2; color: root.talkGroup.length ? pal.violet : pal.amber; visible: talkInput.activeFocus }
+                                    Layout.fillWidth: true
+                                    placeholderText: root.talkGroup.length ? "message the group…" : "say something to the table… (@Name to call someone)"
+                                    color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
+                                    background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? (root.talkGroup.length ? pal.violet : pal.amber) : pal.faint; border.width: 1 }
+                                    Keys.onReturnPressed: root.sayIt()
+                                    Keys.onEscapePressed: root.forceActiveFocus()
+                                }
+                                Btn { label: root.inFlight === "net_say" ? "SENDING…" : root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; enabledBtn: root.inFlight !== "net_say"; onHit: root.sayIt() }
                             }
                         }
                     }
@@ -2122,13 +2126,14 @@ Rectangle {
     }
     // ---- talk: groups and conversations
     property var talkGroup: []
-    property string convSel: ""
+    property string convSel: "table"
     function nameOfKey(k) { var ps = snap.net ? snap.net.players : []; for (var i = 0; i < ps.length; i++) if (ps[i].key === k) return ps[i].name; return "?" }
     function groupNames(keys) { return keys.map(nameOfKey).join(", ") }
     function toggleRecipient(k) {
         var g = root.talkGroup.slice(); var i = g.indexOf(k)
         if (i >= 0) g.splice(i, 1); else g.push(k)
         root.talkGroup = g; root.convSel = ""
+        if (g.length) root.composing = false
     }
     // with a big table: the chosen recipients plus up to 8 matches for what you typed
     function recipientChoices(q) {
@@ -2139,20 +2144,43 @@ Rectangle {
         var hits = q.length < 2 ? [] : ps.filter(function (p) { return root.talkGroup.indexOf(p.key) < 0 && p.name.toLowerCase().indexOf(q) >= 0 }).slice(0, 8)
         return chosen.concat(hits)
     }
+    property bool composing: false
+    // Conversations, the latest activity first; the table always at the top.
     function conversations() {
-        var seen = {}, out = [], said = snap.said || []
+        var by = {}, out = [], said = snap.said || []
         for (var i = 0; i < said.length; i++) {
-            var m = said[i]
-            if (seen[m.conv]) continue
-            seen[m.conv] = true
-            out.push({ conv: m.conv, people: m.people || [], keys: m.conv === "table" ? [] : (m.group_keys || []) })
+            var m = said[i], c = by[m.conv]
+            if (!c) {
+                c = by[m.conv] = { conv: m.conv, people: m.people || [], keys: m.conv === "table" ? [] : (m.group_keys || []), last: m, unread: 0, mention: false }
+                if (m.conv !== "table") out.push(c)
+            }
+            if (m.unread && !m.mine) { c.unread++; if (m.mention) c.mention = true }
         }
-        return out.slice(0, 10)
+        return [by["table"] || { conv: "table", people: [], keys: [], last: null, unread: 0, mention: false }].concat(out)
+    }
+    function convLabel(c) {
+        if (c.conv === "table") return "# TABLE"
+        var p = c.people || []
+        return "🔒 " + (p.length <= 2 ? p.join(", ") : "(" + (p.length + 1) + ") " + p.slice(0, 2).join(", ") + " +" + (p.length - 2))
+    }
+    // The conversation id for a set of people (as the core computes it: sorted 8-hex prefixes, me included).
+    function convIdFor(keys) {
+        var me = snap.identity ? snap.identity.public_key : ""
+        var ks = keys.concat([me]).filter(function (k, i, a) { return a.indexOf(k) === i }).sort()
+        return ks.map(function (k) { return k.substring(0, 8) }).join("+")
+    }
+    function currentConv() { return root.convSel !== "" ? root.convSel : (root.talkGroup.length ? root.convIdFor(root.talkGroup) : "table") }
+    function openConv(c) { root.composing = false; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; Qt.callLater(function () { talkInput.forceActiveFocus() }) }
+    // The open conversation, oldest first (or search results across all of them).
+    function threadMessages() {
+        var said = snap.said || []
+        var list = root.talkQuery.trim() !== "" ? root.shownTalk() : said.filter(function (m) { return m.conv === root.currentConv() })
+        return list.slice().reverse()
     }
     property string talkQuery: ""
     function shownTalk() {
         var said = snap.said || [], q = root.talkQuery.trim().toLowerCase()
-        var list = root.convSel ? said.filter(function (m) { return m.conv === root.convSel }) : said
+        var list = said
         return q === "" ? list : list.filter(function (m) { return JSON.stringify(m).toLowerCase().indexOf(q) >= 0 })
     }
     // Search shortcuts: your name, your home, the regions you're present in.

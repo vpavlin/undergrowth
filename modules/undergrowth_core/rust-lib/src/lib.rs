@@ -139,7 +139,12 @@ impl Core {
                 std::fs::read_to_string(self.base().join("age-cache.json"))
                     .ok()
                     .and_then(|s| serde_json::from_str(&s).ok());
-            let cached = cached.filter(|_| st.source == self.cached_source());
+            // A cache written by an older client can lack newer fields (e.g. rules-9's Concord
+            // seats): its world id would differ and every signature would look invalid. Use it
+            // only if this client's rules level wrote it.
+            let fresh = std::fs::read_to_string(self.base().join("age-cache.rules")).ok().and_then(|s| s.trim().parse::<u32>().ok())
+                == Some(ug_engine::protocol::SUPPORTED_RULES);
+            let cached = cached.filter(|_| st.source == self.cached_source() && fresh);
             if let Ok(mut n) = Net::open_cached(open_source(&st.source), self.identity_obj(), &st.source, cached) {
                 n.state = st;
                 let invite = n.state.invite.clone();
@@ -164,6 +169,7 @@ impl Core {
                 let _ = std::fs::remove_file(self.base().join("log-cache.json"));
             }
             let _ = std::fs::write(self.base().join("age-cache.source"), &n.state.source);
+            let _ = std::fs::write(self.base().join("age-cache.rules"), ug_engine::protocol::SUPPORTED_RULES.to_string());
             n.log.set_cache_file(self.base().join("log-cache.json"));
             if std::env::var("UNDERGROWTH_NO_DELIVERY").is_err() {
                 n.log.gossip = Some(Box::new(loam::LoamGossip::new(
