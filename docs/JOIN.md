@@ -11,7 +11,7 @@ https://github.com/logos-co/logos-basecamp/releases and start it.
 ## 2. Add the Undergrowth repository and install
 Basecamp → **Package Manager** → **Manage Repositories** → add:
 
-    REPO_URL
+    https://apps.vpavlin.xyz/logos-repo.json
 
 Then search **Undergrowth** and **Install**. Basecamp also installs what it needs (Logos Delivery
 and its modules from the official repository, Loam, drand). Open **Undergrowth** in the side bar.
