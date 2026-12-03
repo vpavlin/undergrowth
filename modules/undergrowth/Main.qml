@@ -796,7 +796,7 @@ Rectangle {
         border.color: Qt.rgba(accent.r, accent.g, accent.b, 0.45)
         border.width: 1
         radius: 2
-        T { id: ttl; x: 12; y: 8; text: title; color: accent; font.bold: true; font.pixelSize: 13; font.letterSpacing: 2; visible: title !== "" }
+        T { id: ttl; x: 12; y: 8; width: parent.width - 24; elide: Text.ElideRight; text: title; color: accent; font.bold: true; font.pixelSize: 13; font.letterSpacing: 2; visible: title !== "" }
         Item { id: inner; anchors.fill: parent; anchors.margins: 12; anchors.topMargin: title !== "" ? 32 : 12 }
     }
 
