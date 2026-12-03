@@ -547,10 +547,11 @@ Rectangle {
         if (p.role === "giver") {
             if (p.state === "done") return "✓ Paired — your other device now plays as you. You can close this."
             if (p.state === "exchanging") return "◌ Your other device is connecting…"
-            return "◌ Waiting for your other device… (the code is good for 10 minutes · Delivery: " + p.delivery + ")"
+            return "◌ Waiting for your other device… (this code works " + Math.ceil((p.left || 0) / 60) + " more min · Delivery: " + p.delivery + ")"
         }
         if (p.state === "done") return "✓ Received — switching this device over…"
         if (p.state === "exchanging") return "◌ Found your other device — checking the code…"
+        if ((p.elapsed || 0) > 90) return "◌ No answer yet. Is the other device open on DEVICES, and is its code fresh? A code works for 10 minutes after it's shown; make a new one there and type it here again. (Delivery: " + p.delivery + ")"
         return "◌ Looking for your other device… (Delivery: " + p.delivery + ")"
     }
     Timer { interval: 2000; repeat: true; running: root.pairView !== "" && root.pairBusy; onTriggered: root.refresh() }

@@ -12,7 +12,7 @@ use crate::loam;
 /// How long a code stays good.
 pub const CODE_LIFETIME: Duration = Duration::from_secs(600);
 /// How often each side reads the topic and repeats itself (light on a rate-limited relay).
-const TICK: Duration = Duration::from_millis(3000);
+const TICK: Duration = Duration::from_millis(5000);
 /// After it's done, the taker keeps repeating its thanks a while, in case the first got lost.
 const LINGER: Duration = Duration::from_secs(20);
 
@@ -87,6 +87,8 @@ pub fn status() -> serde_json::Value {
         "state": state.name(),
         "message": match &state { State::Failed(m) => m.clone(), _ => String::new() },
         "code": s.code,
+        "elapsed": s.started.elapsed().as_secs(),
+        "left": CODE_LIFETIME.saturating_sub(s.started.elapsed()).as_secs(),
         "delivery": loam::status_text(),
     })
 }

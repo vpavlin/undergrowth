@@ -475,7 +475,9 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
                 _ => None,
             })
             .sum();
-        out.push((1, "warn", if !here {
+        // Priority 0 and never cut by `limit` (below): everyone must see every crackdown (age 15:
+        // players missed them when food/raid/first-orders lines filled the four slots).
+        out.push((0, "crackdown", if !here {
             format!(
                 "CRACKDOWN TODAY in {}: {who} adds +{size} grip there unless campaigns in {} blunt it. You have no presence there — ask those who do.",
                 r.name, r.name
@@ -634,9 +636,16 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
         }
     }
     out.sort_by_key(|(p, _, _)| *p);
+    let crackdowns = out.iter().filter(|(_, l, _)| *l == "crackdown").count();
+    let mut others = 0;
     out.into_iter()
-        .take(limit)
-        .map(|(_, level, text)| json!({"level": level, "text": text}))
+        .filter(|(_, l, _)| {
+            *l == "crackdown" || {
+                others += 1;
+                others + crackdowns <= limit.max(crackdowns + 1)
+            }
+        })
+        .map(|(_, level, text)| json!({"level": if level == "crackdown" { "warn" } else { level }, "text": text}))
         .collect()
 }
 
