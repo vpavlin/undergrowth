@@ -178,6 +178,8 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                 "to_free": (r.avg_grip() - cfg.accord_grip_threshold + 1).max(0),
                 "compliance": r.compliance,
                 "my_influence": r.influence_of(me),
+                // An ally present here lets me work its issues too (World::present).
+                "ally_here": w.allies(me).into_iter().filter(|&a| r.influence_of(a) > 0).filter_map(|a| w.communities.get(&a).map(|c| c.name.clone())).collect::<Vec<_>>(),
                 // rules-6: the map — borders, position, and whether we can grow here.
                 "borders": w.borders(r.id),
                 "pos": cfg.map.get(r.id as usize),
@@ -614,13 +616,17 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             out.push((6, "tip", format!("{left} turns unspent — they're banked for later.")));
         }
     }
+    // Offers to me: never cut (Public 1: day-1 offers lapsed unseen). Gone once the accept is queued.
     for p in w.pacts.iter().filter(|p| p.b == me && p.status == PactStatus::Proposed) {
+        if pending.iter().any(|o| matches!(*o, Order::AcceptPact { pact } if pact == p.id)) {
+            continue;
+        }
         out.push((
-            2,
-            "tip",
+            0,
+            "offer",
             format!(
-                "{} offers you a {:?} — accept it from the Overview inbox or Diplomacy (4) today, or it lapses.",
-                w.communities[&p.a].name, p.kind
+                "{} offers you a {}-day {:?} (pact #{}, bond {}). Accept it TODAY (Diplomacy [4], or the order AcceptPact #{}) or it lapses tonight.",
+                w.communities[&p.a].name, p.days, p.kind, p.id, p.bond, p.id
             ),
         ));
     }
@@ -646,16 +652,17 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
         }
     }
     out.sort_by_key(|(p, _, _)| *p);
-    let crackdowns = out.iter().filter(|(_, l, _)| *l == "crackdown").count();
+    let keep = |l: &str| l == "crackdown" || l == "offer";
+    let crackdowns = out.iter().filter(|(_, l, _)| keep(l)).count();
     let mut others = 0;
     out.into_iter()
         .filter(|(_, l, _)| {
-            *l == "crackdown" || {
+            keep(l) || {
                 others += 1;
                 others + crackdowns <= limit.max(crackdowns + 1)
             }
         })
-        .map(|(_, level, text)| json!({"level": if level == "crackdown" { "warn" } else { level }, "text": text}))
+        .map(|(_, level, text)| json!({"level": match level { "crackdown" => "warn", "offer" => "tip", l => l }, "text": text}))
         .collect()
 }
 
