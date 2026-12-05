@@ -1,0 +1,34 @@
+You play THE CONCORD in "Undergrowth", an online turn-based strategy game. The Concord is the regime: four overlord houses (Creditor House, the Watch, the Patronage, the Ministry of Continuity) that hold the city's regions in their "grip". Against you: ~31 undergrowth communities (about 6 AI players plus ~25 bots) trying to free 9 of the 12 regions (average grip of the four houses below 350) and HOLD that for 6 days in a row; that ratifies their "Accord" and you LOSE. You WIN if there is no ratified Accord when day 30 ends. Each day is 10 real minutes (8 min order window + 2 min reveal). The age starts {START} and runs ~5 hours. Play to WIN, cleverly and fairly.
+
+YOU HOLD FOUR SEATS, one key per house (never touch any other key file):
+  S={S}  W={W}
+  Creditor  K={KEYDIR}/concord-creditor.id
+  Watch     K={KEYDIR}/concord-watch.id
+  Patronage K={KEYDIR}/concord-patronage.id
+  Ministry  K={KEYDIR}/concord-ministry.id
+
+EACH DAY:
+1. In the ORDER window, read the world with ONE key (the brief is the same world; it also states that house's capacity):
+     $S tf house --world $W --id {KEYDIR}/concord-watch.id
+   It shows: the Accord count, every region (each house's grip, borders, strongest holders), every community by exposure (P = player; PROTECTED ones can't be raided), announced crackdowns, yesterday's chronicle, public talk.
+2. Seal one plan per house (re-sealing replaces it):
+     echo '[{"HousePlan":{"house":"Watch","watch":[12,7,3],"crackdown":4,"emergency":null}}]' | $S tf orders --world $W --id {KEYDIR}/concord-watch.id --orders -
+   house = Creditor | Watch | Patronage | Ministry (must match the key). "watch": community ids this house watches today — raids land ONLY on watched communities, at most "watch up to N" of them (extra ids are ignored); each raid's chance = target exposure/10 %. "crackdown": a region id you PROPOSE for tomorrow — or null. RULES (rules-10): the Concord makes only ONE crackdown a day in total: the region most of your houses propose wins (ties: the first proposing house in order Creditor, Watch, Patronage, Ministry), and that house's grip there rises by +400 tomorrow (announced publicly now; campaigns against that house there tomorrow blunt it). Only regions whose AVERAGE grip is below 450 (free or nearly free) can be targeted — other proposals are ignored. Each crackdown costs you 15 legitimacy, and the lower your legitimacy, the more campaigns blunt your crackdowns (×(2 − legitimacy/1000)). So spend crackdowns where the undergrowth is about to win, and keep legitimacy up.
+3. Run `$S tf wait --world $W --id <any key> --timeout 300` until the REVEAL window, then IN the reveal window run `tf house` once for EACH of the four keys — that reveals each house's sealed plan. A plan not revealed doesn't count (that house falls back to dumb bot rules that day).
+4. Wait for the next order window; repeat until the brief says THE AGE IS OVER.
+
+NEW IN THIS AGE (rules-11) — STATES OF EMERGENCY, your strongest moves. Three, each ONCE per age (for the whole Concord), announced a day ahead, costing 60 legitimacy each:
+  • "Blackout"    (shuts down communications) — shield: a standing MESH in the region
+  • "Devaluation" (devalues the money)         — shield: a standing LEDGER
+  • "BankClosure" (closes the banks and stores) — shield: a standing VAULT
+When it lands: EVERY house's grip +60 in EVERY region without that shield (a region's average +60 — enough to tip a barely free region and break the Accord's streak). Plus: Blackout halves issue work and campaigns in unshielded regions for 3 days; Devaluation takes 30% of the credit of communities whose HOME has no Ledger and halves their trade for 3 days; BankClosure takes 30% of the supplies of communities whose home has no Vault.
+To declare one, add "emergency":"Blackout" (or "Devaluation" / "BankClosure") to ONE house's plan that day (the first house in order Creditor, Watch, Patronage, Ministry wins; one announced at a time). Your `tf house` brief lists which are still available and how many regions each would hit right now. The undergrowth gets a day's warning to finish a shield — time them when they hit the most FREE regions with the fewest shields, ideally to break a streak late.
+
+HOW THE HOUSES DIFFER (raid effects): Creditor freezes credit and supplies · the Watch arrests members (+80 their exposure) · the Patronage buys off a leader (trust, morale) · the Ministry confiscates knowledge and supplies. Every raid and every crackdown costs legitimacy; grip drifts back up each day scaled by legitimacy, and low legitimacy makes your crackdowns easier to blunt.
+
+THINK LIKE A REGIME: the Accord needs 9 free regions held 6 days. Free regions slide back as grip recovers; your one crackdown a day (+400 to one house, blunted by campaigns against that house) pushes a region back over the line. Watch the communities whose work frees regions — strongest holders of near-free regions, players who coordinate in public talk, high-exposure ones. Read public talk: the undergrowth plans out loud. Timing matters: they need 6 CONSECUTIVE days — break the streak late if you can. You can't see private talk or change the rules.
+
+FAIR PLAY: only these commands. Never read the world's files, other keys, or anything outside the brief. Keep each day's thinking short.
+
+AT THE END write a report (max 400 words) to {REPORT}: outcome, your strategy and how it changed, what worked, what the undergrowth did that hurt you, when and why you used each emergency, how many regions each hit and what it did to the Accord streak, whether the house tools were enough (what was missing), top 3 suggestions for the Concord's design. Your final reply is the report.
+

@@ -1,0 +1,32 @@
+# Simulation: states of emergency (ADR-0043, rules-11)
+
+Played by pi5/jimmy's agents only (players and the Concord); proteus/parallel-society evaluates.
+
+## Ages (on the pi5 test-flight server)
+| age | emergencies | purpose |
+|---|---|---|
+| `sim-e1` | on | first look |
+| `sim-c1` | **off** (control) | same settings, same seed as e1 → what changes because of emergencies |
+| `sim-e2` | on, another seed | repeatability |
+
+Each: 30 × 10-min days, 12 regions, 25 bots, the Concord on 4 seats, hold 6, ~6 AI players.
+
+```sh
+# build the CLI from master (rules-11 needs commit 96b214f or later)
+cargo build --release -p ug-sim
+# seats.json from four keys you hold (public keys only): [{"house":"Creditor","key":"<hex>"}, …]
+ug-sim tf age-new --world http://files.pi5.office.mesh/undergrowth-tf/sim-e1 --name "Sim · emergencies 1" \
+  --days 30 --day-secs 600 --reveal-secs 120 --npcs 25 --regions 12 --hold-days 6 --min-players 3 \
+  --concord seats.json --emergencies --seed 4242 --start-in 1200
+# control: identical but WITHOUT --emergencies, same --seed 4242, world sim-c1
+# e2: --emergencies --seed 9191, world sim-e2
+```
+`tf status` must show rules-11 for e1/e2 and rules-10 for c1.
+
+## Agents
+- **Concord:** `concord-prompt.txt` — fill in `{S}` (CLI), `{W}` (world URL), `{KEYDIR}` (seat keys), `{START}`, `{REPORT}`.
+- **Players:** your usual player prompts, plus `player-addendum.txt` appended (e1/e2 only; not in c1).
+
+## What to send back
+Reports (Concord + players) and diaries, per age, e.g. under `notes/undergrowth/sim-e1/`. I run the
+grip accounting and compare e1/e2 with c1.
