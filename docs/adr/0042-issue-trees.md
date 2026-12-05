@@ -38,11 +38,23 @@ the game is public. The commons (Mesh, Vault, Ledger) have small perks and no ro
    - **personal**, for the top contributors (Envoys-style split): +1 supplies per PRODUCE turn,
      better trade, stronger alliances (shared presence, cheaper bonds). The ✓ solver of a
      high-profile tier gets the best of these.
-5. **The view:** a **dependency map** per region, drawn like the transit map: solved, open, locked
+5. **Holding what you built** (owner, 2026-12-05):
+   - **Maintain the neighbourhood:** a solved infrastructure issue keeps its perk while someone
+     maintains it (a turn or two every few days, like MAINTAIN for commons); unmaintained, it
+     decays and the perk lapses. No repeating issues.
+   - **The Concord can dismantle:** a house may target a solved issue in a region. On success it
+     reopens with part of its progress, its perk is gone, and what depends on it pauses until it's
+     rebuilt. Recent maintenance protects it (a Mesh or Wardens help). It costs legitimacy and is
+     limited (per house every few days; never a capstone in a freed region).
+6. **A common pool, drawn per age:** the common layer is **slots** ("tier-1 money: the rent pot |
+   a food bank | the savings jar"); each age draws one option per slot from its seed, public
+   from day 1. Regional issues depend on slots, so any draw keeps the tree valid. The pool is what
+   the between-ages vote grows.
+7. **The view:** a **dependency map** per region, drawn like the transit map: solved, open, locked
    (with what it waits for), who's working on what. Plus a city view of the keystones.
-6. **Rules level:** rules-11. Older ages keep the random refill. A missing `issues.json` means
+8. **Rules level:** rules-11. Older ages keep the random refill. A missing `issues.json` means
    today's behaviour.
-7. **Later:** `age.json` and `issues.json` live on **Logos Storage**; the LEZ age program
+9. **Later:** `age.json` and `issues.json` live on **Logos Storage**; the LEZ age program
    (ADR-0029) anchors their hashes as the age's config. Changing them between ages is a vote.
 
 ## Sketch of `issues.json`
