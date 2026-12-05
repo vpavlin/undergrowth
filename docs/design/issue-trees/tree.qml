@@ -18,7 +18,17 @@ Window {
         var reqOk = (n.requires || []).every(function (r) {
             return r.indexOf("@") > 0 ? false : D.STATE.solved[r] !== undefined })
         var gateOk = (n.needs_commons || []).every(function (g) { return D.STATE.commons[g] === "built" })
-        return reqOk && gateOk ? "open" : "locked"
+        return reqOk && gateOk && tierGate(n).length === 0 ? "open" : "locked"
+    }
+    // Common slots of the gated tiers not yet solved in this region (rules.tier_gates).
+    function tierGate(n) {
+        if (n.layer === "common") return []
+        var need = D.GATES[String(n.tier)] || [], miss = []
+        for (var i = 0; i < D.NODES.length; i++) {
+            var c = D.NODES[i]
+            if (c.layer === "common" && need.indexOf(c.tier) >= 0 && D.STATE.solved[c.key] === undefined) miss.push(c.title)
+        }
+        return miss
     }
     function needsText(n) {
         var parts = []
@@ -31,6 +41,8 @@ Window {
         }
         var gs = n.needs_commons || []
         for (var j = 0; j < gs.length; j++) if (D.STATE.commons[gs[j]] !== "built") parts.push("⌂ " + gs[j])
+        var g = tierGate(n)
+        if (g.length) parts.push("all common T" + (D.GATES[String(n.tier)] || []).join("+T") + " (left: " + g.join(", ") + ")")
         return "needs " + parts.join(" + ")
     }
     function nodeOf(key) { for (var i = 0; i < D.NODES.length; i++) if (D.NODES[i].key === key) return D.NODES[i]; return null }
@@ -57,7 +69,7 @@ Window {
     Rectangle {
         anchors.fill: parent; color: pal.panel; border.color: pal.faint
         Text { x: 20; y: 14; text: "BRINEMOUTH  ·  the port  ·  ISSUE TREE"; color: pal.cyan; font.family: mono; font.pixelSize: 16; font.bold: true; font.letterSpacing: 2 }
-        Text { x: 20; y: 38; text: "who needs what · solve the left to open the right · tiers 1 → 5"; color: pal.dim; font.family: mono; font.pixelSize: 12 }
+        Text { x: 20; y: 38; text: "who needs what · solve the left to open the right · T3 waits for all common T1 · T4+ waits for all common T1 and T2"; color: pal.dim; font.family: mono; font.pixelSize: 12 }
         Row {
             x: 860; y: 16; spacing: 18
             Repeater {

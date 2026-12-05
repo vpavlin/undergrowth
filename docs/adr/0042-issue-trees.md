@@ -28,7 +28,11 @@ the game is public. The commons (Mesh, Vault, Ledger) have small perks and no ro
    Region names change every age (drawn from a pool), so regional sets belong to **region types**
    (the port, the mill town, the Ministry quarter, the market, …, ~8 types); each age's map gives
    every region a type ("Brinemouth (the port)").
-3. **Dependencies** (all must hold before progress counts):
+3. **Tier gates** (owner, 2026-12-05): tier 3 opens only when every common tier-1 slot in the
+   region is solved; tier 4 and up only when every common tier-1 and tier-2 slot is (rules
+   `tier_gates`, tunable). The common layer is the foundation, and no slot is a dead end. Each
+   region type has **one keystone**, which also needs a bordering region of another type.
+3b. **Dependencies** (all must hold before progress counts):
    - `requires`: issues solved (in this region; `@neighbour` = in any bordering region);
    - `needs_commons`: a Mesh / Vault / Ledger built (and standing) in the region.
 4. **Rewards** — grip cuts as today, plus **infrastructure perks** when an infrastructure issue

@@ -30,6 +30,14 @@ for ks in t.get("keystones", []):
         if base not in all_keys: errs.append(f"keystone {ks['key']} requires unknown {r}")
         elif not far and base not in slots and (home, base) not in regional:
             errs.append(f"keystone {ks['key']} (in {home}) requires {base}, which {home} doesn't have")
+gates = t.get("rules", {}).get("tier_gates", {})
+for tier_s, need in gates.items():
+    for nt in need:
+        if not any(s["tier"] == nt for s in t["common"]): errs.append(f"tier gate {tier_s} needs common tier {nt}, but there's none")
+        if nt >= int(tier_s): errs.append(f"tier gate {tier_s} waits for tier {nt} (not lower)")
+for ty in t["types"]:
+    n = sum(1 for k in t.get("keystones", []) if k.get("in") == ty)
+    if n != 1: errs.append(f"type {ty} has {n} keystones (want 1)")
 # cycles (per type, slots included)
 for ty, d in t["types"].items():
     graph = {s: s_["requires"] if "requires" in s_ else [] for s, s_ in slots.items()}

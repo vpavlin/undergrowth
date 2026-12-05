@@ -1,7 +1,16 @@
 {
   "version": 2,
-  "about": "Undergrowth issue tree, v0.2 draft (ADR-0042). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; keystones need two bordering regions. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
+  "about": "Undergrowth issue tree, v0.2 draft (ADR-0042). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
   "rules": {
+    "tier_gates": {
+      "3": [
+        1
+      ],
+      "4": [
+        1,
+        2
+      ]
+    },
     "maintain_every_days": 4,
     "maintain_turns": 1,
     "dismantle": {
@@ -12,7 +21,8 @@
       "never": [
         "capstone_in_freed_region"
       ]
-    }
+    },
+    "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires)."
   },
   "common": [
     {
@@ -476,6 +486,7 @@
   "keystones": [
     {
       "key": "pact_between",
+      "in": "port",
       "tier": 5,
       "need": "Envoys",
       "title": "A pact between the neighbourhoods",
@@ -488,25 +499,44 @@
           "alliance_presence": true
         }
       },
-      "story": "Two districts, one written pact, witnessed on both sides of the bridge.",
-      "in": "port"
+      "story": "Two districts, one written pact, witnessed on both sides of the bridge."
+    },
+    {
+      "key": "open_ledgers",
+      "in": "ministry_quarter",
+      "tier": 5,
+      "need": "Archivists",
+      "title": "The city's books, opened",
+      "requires": [
+        "public_ledger",
+        "workshop@neighbour"
+      ],
+      "perk": {
+        "region": {
+          "campaign": {
+            "house": "Patronage",
+            "pct": 25
+          }
+        }
+      },
+      "story": "What the mill made and what the Ministry claimed, side by side, for anyone to read."
     },
     {
       "key": "undergrowth_routes",
+      "in": "mill_town",
       "tier": 5,
       "need": "Wardens",
       "title": "The undergrowth routes",
       "requires": [
-        "back_alley_courier",
-        "workshop@neighbour"
+        "workshop",
+        "back_alley_courier@neighbour"
       ],
       "perk": {
         "region": {
           "raid_pct": -20
         }
       },
-      "story": "A way through the city that doesn't exist on any map the Watch has.",
-      "in": "port"
+      "story": "A way through the city that doesn't exist on any map the Watch has."
     }
   ]
 }

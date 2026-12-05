@@ -14,7 +14,7 @@ for s in t["common"]:
 for i in t["types"]["port"]["issues"]:
     nodes.append(dict(i, layer="port"))
 for k in t["keystones"]:
-    nodes.append(dict(k, layer="key"))
+    if k.get("in") == "port": nodes.append(dict(k, layer="key"))
 rows_c = max(sum(1 for n in nodes if n["layer"] == "common" and n["tier"] == tr) for tr in range(1, 6))
 for tr in range(1, 6):
     for r, n in enumerate([n for n in nodes if n["layer"] == "common" and n["tier"] == tr]): n["x"], n["y"] = 20 + (tr - 1) * 262, 40 + r * 108
@@ -23,11 +23,11 @@ for r, n in enumerate([n for n in nodes if n["layer"] == "key"]): n["x"], n["y"]
 state = {
     "solved": {"money": "Copper Kettle 70% · Seedline 30%", "food": "Seedline", "network": "Night Shift Union",
                "welcome": "Thistle Ring", "making": "Copper Kettle", "night_meals": "Night Shift 60% · Hana 40%"},
-    "progress": {"safety": [84, 120, "Thistle Ring, Commune 9"], "dock_union": [96, 240, "Night Shift Union"]},
+    "progress": {"safety": [84, 120, "Thistle Ring, Commune 9"], "back_alley_courier": [40, 180, "Thistle Ring"]},
     "maintained": {"money": 1, "food": 3, "network": 0, "welcome": 5, "making": 2, "night_meals": 1},
     "commons": {"Mesh": "built", "Ledger": "7/10 pledged", "Vault": "—"},
     "neighbours": {"night_school@neighbour": "Greyport: open", "workshop@neighbour": "Lowmarket: locked"},
 }
 open("treedata.js", "w").write(".pragma library\nvar NODES = " + json.dumps(nodes, ensure_ascii=False) + ";\nvar STATE = "
-                               + json.dumps(state, ensure_ascii=False) + ";\nvar COMMON_ROWS = " + str(rows_c) + ";\nvar SEED = " + json.dumps(seed) + ";\n")
+                               + json.dumps(state, ensure_ascii=False) + ";\nvar COMMON_ROWS = " + str(rows_c) + ";\nvar GATES = " + json.dumps(t["rules"].get("tier_gates", {})) + ";\nvar SEED = " + json.dumps(seed) + ";\n")
 print(len(nodes), "nodes,", rows_c, "common rows")
