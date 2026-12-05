@@ -23,9 +23,13 @@ for (ty, k), i in regional.items():
         if rt > i["tier"]: errs.append(f"{ty}/{k} (T{i['tier']}) requires higher-tier {r} (T{rt})")
 all_keys = {k for (_, k) in regional} | set(slots)
 for ks in t.get("keystones", []):
+    home = ks.get("in")
+    if home not in t["types"]: errs.append(f"keystone {ks['key']}: 'in' must name a region type, got {home!r}")
     for r in ks.get("requires", []):
-        base = r.split("@")[0]
+        base, far = r.split("@")[0], "@" in r
         if base not in all_keys: errs.append(f"keystone {ks['key']} requires unknown {r}")
+        elif not far and base not in slots and (home, base) not in regional:
+            errs.append(f"keystone {ks['key']} (in {home}) requires {base}, which {home} doesn't have")
 # cycles (per type, slots included)
 for ty, d in t["types"].items():
     graph = {s: s_["requires"] if "requires" in s_ else [] for s, s_ in slots.items()}

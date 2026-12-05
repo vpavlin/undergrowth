@@ -42,7 +42,7 @@ Window {
                 var v = o[k]
                 var s = k === "raid_pct" ? "raids " + v + "%" : k === "recruit_pct" ? "recruiting +" + v + "%"
                       : k === "trade_pct" ? "trade +" + v + "%" : k === "grip_recovery_pct" ? "grip recovers " + v + "%"
-                      : k === "campaign_pct" ? "campaigns +" + v + "%" : k === "campaign_vs" ? "vs " + v
+                      : k === "campaign" ? "campaigns vs " + v.house + " +" + v.pct + "%"
                       : k === "produce_credit" ? "+" + v + " credit/produce" : k === "produce_supplies" ? "+" + v + " supplies/produce"
                       : k === "produce_knowledge" ? "+" + v + " knowledge/produce" : k === "alliance_presence" ? "allies share presence"
                       : k === "build_cost_pct" ? "commons " + v + "% cheaper" : k === "upkeep_pct" ? "upkeep " + v + "%" : k
