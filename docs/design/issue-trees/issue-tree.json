@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "about": "Undergrowth issue tree, v0.2 draft (ADR-0042). The common layer is the same in every region; each region type adds its own layer on top; keystones need two bordering regions. Titles reuse content/issues.json. requires: keys solved in this region (key@neighbour = in any bordering region). needs_commons: built and standing in this region. perk.region applies to everyone in the region; perk.top to the top contributors of that solve (by share).",
+  "common": [
+    {"key": "rent_pot", "tier": 1, "need": "Mutualists", "title": "The rent pot",
+     "story": "Someone always comes up short at month's end. A shared pot, no interest."},
+    {"key": "seed_swap", "tier": 1, "need": "Growers", "title": "Seed swap on the corner",
+     "story": "A table, a tin of seeds, a sign. The first thing that's ours."},
+    {"key": "phone_tree", "tier": 1, "need": "Weavers", "title": "A phone tree for emergencies",
+     "story": "When the Watch comes, ten calls reach a hundred people in five minutes."},
+    {"key": "repair_cafe", "tier": 2, "need": "Makers", "title": "Saturday repair café",
+     "requires": ["seed_swap"],
+     "story": "Bring what's broken. Leave with it fixed and a neighbour's name."},
+    {"key": "know_your_rights", "tier": 2, "need": "Wardens", "title": "Know your rights",
+     "requires": ["phone_tree"],
+     "perk": {"region": {"raid_pct": -10}},
+     "story": "Raids work because people don't know what the Watch may and may not do."},
+    {"key": "lending_circle", "tier": 3, "need": "Mutualists", "title": "The lending circle",
+     "requires": ["rent_pot", "repair_cafe"], "needs_commons": ["Ledger"],
+     "perk": {"top": {"trade_pct": 20}},
+     "story": "Small loans, written down in the open, repaid to each other."}
+  ],
+  "types": {
+    "port": {
+      "label": "the port",
+      "blurb": "Warehouses, night shifts and the Creditor House's counting rooms.",
+      "issues": [
+        {"key": "night_meals", "tier": 3, "need": "Mutualists", "title": "Meals for the night shift",
+         "requires": ["rent_pot"],
+         "story": "Workers coming off the late shift eat nothing warm. Cook once, feed twenty."},
+        {"key": "back_alley_courier", "tier": 3, "need": "Wardens", "title": "The back-alley courier",
+         "requires": ["know_your_rights"], "needs_commons": ["Mesh"],
+         "perk": {"region": {"raid_pct": -15}},
+         "story": "Parcels move between the warehouses without passing a checkpoint."},
+        {"key": "break_debt_trap", "tier": 4, "need": "Mutualists", "title": "Break the debt trap",
+         "requires": ["lending_circle", "night_meals"],
+         "perk": {"region": {"campaign_vs": "Creditor", "campaign_pct": 25}},
+         "story": "Half the docks owe the Creditor House. Buy the debts back, together."},
+        {"key": "dock_union", "tier": 4, "need": "Organisers", "title": "The dock union",
+         "requires": ["night_meals", "phone_tree"],
+         "perk": {"region": {"recruit_pct": 25}},
+         "story": "Every crew on every shift, one table, one voice."},
+        {"key": "mutual_fund", "tier": 5, "need": "Mutualists", "title": "The mutual fund",
+         "requires": ["break_debt_trap", "dock_union"], "needs_commons": ["Vault"],
+         "capstone": true,
+         "perk": {"region": {"grip_recovery_pct": -30}, "top": {"produce_credit": 1}},
+         "story": "The port's money, held by the port. The counting rooms go quiet."}
+      ]
+    },
+    "ministry_quarter": {
+      "label": "the Ministry quarter",
+      "blurb": "Grey towers of the Ministry quarter, where every door needs a stamp.",
+      "issues": [
+        {"key": "clerk_who_listens", "tier": 3, "need": "Envoys", "title": "A clerk who listens",
+         "requires": ["phone_tree"],
+         "story": "One stamp, one signature, one friend behind the counter."},
+        {"key": "write_down_raids", "tier": 3, "need": "Archivists", "title": "Write down the raids",
+         "requires": ["know_your_rights"],
+         "story": "Dates, names, badge numbers. A raid on paper is a raid on trial."},
+        {"key": "public_ledger", "tier": 4, "need": "Archivists", "title": "The public ledger of bribes",
+         "requires": ["write_down_raids", "lending_circle"], "needs_commons": ["Ledger"],
+         "perk": {"region": {"campaign_vs": "Patronage", "campaign_pct": 25}},
+         "story": "Who paid whom, posted on the square every Friday."},
+        {"key": "night_school", "tier": 4, "need": "Archivists", "title": "The night school",
+         "requires": ["clerk_who_listens", "repair_cafe"],
+         "perk": {"top": {"produce_knowledge": 1}},
+         "story": "Reading, accounts, law and repair, taught after work by whoever knows it."},
+        {"key": "open_files", "tier": 5, "need": "Archivists", "title": "Open the Ministry's files",
+         "requires": ["public_ledger", "night_school"], "needs_commons": ["Vault"],
+         "capstone": true,
+         "perk": {"region": {"campaign_vs": "Ministry", "campaign_pct": 50, "raid_pct": -15}},
+         "story": "The stamps, the permits, the lists. All of it, out in the light."}
+      ]
+    },
+    "mill_town": {
+      "label": "the mill town",
+      "blurb": "Old mill town on the river; tight-knit streets, long memories.",
+      "issues": [
+        {"key": "community_plots", "tier": 3, "need": "Growers", "title": "Community plots on the rail yard",
+         "requires": ["seed_swap"],
+         "perk": {"top": {"produce_supplies": 1}},
+         "story": "The rail yard has been empty for years. The soil is fine."},
+        {"key": "tool_library", "tier": 3, "need": "Makers", "title": "The tool library",
+         "requires": ["repair_cafe"],
+         "story": "Nobody needs to own a drill. Lend one, keep a ledger, teach how to use it."},
+        {"key": "workshop", "tier": 4, "need": "Makers", "title": "A workshop in the old mill",
+         "requires": ["tool_library", "lending_circle"], "needs_commons": ["Mesh"],
+         "perk": {"region": {"build_cost_pct": -25}},
+         "story": "Benches, a lathe, a kiln. The mill makes things again."},
+        {"key": "food_coop", "tier": 4, "need": "Growers", "title": "The food co-op",
+         "requires": ["community_plots", "rent_pot"],
+         "perk": {"region": {"upkeep_pct": -15}},
+         "story": "Bought together, priced fair, open to anyone who works a shift."},
+        {"key": "makers_hall", "tier": 5, "need": "Makers", "title": "The Makers' Hall",
+         "requires": ["workshop", "food_coop"], "needs_commons": ["Vault"],
+         "capstone": true,
+         "perk": {"region": {"recruit_pct": 25, "grip_recovery_pct": -30}, "top": {"produce_supplies": 1}},
+         "story": "Everything the town needs, made in the town. The Concord sells nothing here."}
+      ]
+    }
+  },
+  "keystones": [
+    {"key": "pact_between", "tier": 5, "need": "Envoys", "title": "A pact between the neighbourhoods",
+     "requires": ["dock_union", "night_school@neighbour"],
+     "perk": {"region": {"alliance_presence": true}},
+     "story": "Two districts, one written pact, witnessed on both sides of the bridge."},
+    {"key": "undergrowth_routes", "tier": 5, "need": "Wardens", "title": "The undergrowth routes",
+     "requires": ["back_alley_courier", "workshop@neighbour"],
+     "perk": {"region": {"raid_pct": -20}},
+     "story": "A way through the city that doesn't exist on any map the Watch has."}
+  ]
+}
