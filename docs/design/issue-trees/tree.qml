@@ -6,7 +6,7 @@ import "treedata.js" as D
 
 Window {
     id: win
-    width: 1600; height: 820; visible: true; color: "#000000"
+    width: 1600; height: 940; visible: true; color: "#000000"
     readonly property var pal: ({ bg: "#000000", panel: "#06080a", panel2: "#0b0f12", text: "#e8ffe8", dim: "#6f8a78",
                                 faint: "#24302a", green: "#39ff14", cyan: "#00e5ff", amber: "#ffb300", violet: "#a259ff", magenta: "#ff2bd6", red: "#ff3355" })
     readonly property string mono: "DejaVu Sans Mono"
@@ -75,10 +75,10 @@ Window {
             id: board
             x: 20; y: 64; width: parent.width - 40; height: parent.height - 110
             // bands: the common layer (same everywhere) and the port's own layer
-            Rectangle { x: 0; y: 28; width: 3 * 262 - 10; height: 3 * 108 + 6; color: "#081008"; border.color: pal.faint }
-            Text { x: 8; y: 6; text: "COMMON  ·  the same in every region"; color: pal.green; font.family: mono; font.pixelSize: 12; font.letterSpacing: 1 }
-            Rectangle { x: 2 * 262 - 6; y: 28 + 3 * 108 + 10; width: 4 * 262; height: 2 * 108 + 6; color: "#06101a"; border.color: pal.faint }
-            Text { x: 2 * 262 + 2; y: 28 + 5 * 108 + 22; text: "THE PORT  ·  this region's own layer   ·   KEYSTONES need a neighbour too"; color: pal.cyan; font.family: mono; font.pixelSize: 12; font.letterSpacing: 1 }
+            Rectangle { x: 0; y: 28; width: 3 * 262 - 10; height: D.COMMON_ROWS * 108 + 6; color: "#081008"; border.color: pal.faint }
+            Text { x: 8; y: 6; text: "COMMON  ·  the same in every region  ·  drawn for this age (seed " + D.SEED + ")"; color: pal.green; font.family: mono; font.pixelSize: 12; font.letterSpacing: 1 }
+            Rectangle { x: 2 * 262 - 6; y: 28 + D.COMMON_ROWS * 108 + 10; width: 4 * 262; height: 2 * 108 + 6; color: "#06101a"; border.color: pal.faint }
+            Text { x: 2 * 262 + 2; y: 28 + (D.COMMON_ROWS + 2) * 108 + 22; text: "THE PORT  ·  this region's own layer   ·   KEYSTONES need a neighbour too"; color: pal.cyan; font.family: mono; font.pixelSize: 12; font.letterSpacing: 1 }
 
             Canvas {
                 anchors.fill: parent
@@ -126,14 +126,15 @@ Window {
                             color: card.st === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 12; font.bold: true
                         }
                         Text {
-                            text: "T" + modelData.tier + " · " + modelData.need.toUpperCase() + (modelData.capstone ? " · CAPSTONE" : "") + (modelData.layer === "key" ? " · KEYSTONE" : "")
+                            text: "T" + modelData.tier + " · " + modelData.need.toUpperCase() + (modelData.capstone ? " · CAPSTONE" : "") + (modelData.layer === "key" ? " · KEYSTONE" : "") + (modelData.slotinfo ? "  ·  slot " + modelData.slotinfo : "")
                             color: modelData.capstone || modelData.layer === "key" ? pal.magenta : pal.dim; font.family: mono; font.pixelSize: 10
                         }
                         Text {
                             width: parent.width; elide: Text.ElideRight
                             visible: card.st === "solved"
-                            text: "by " + (D.STATE.solved[modelData.key] || "")
-                            color: pal.green; font.family: mono; font.pixelSize: 10
+                            readonly property var m: D.STATE.maintained[modelData.key]
+                            text: "by " + (D.STATE.solved[modelData.key] || "") + (m === undefined ? "" : m >= 4 ? "  ⚠ needs upkeep" : "  · kept " + m + "d ago")
+                            color: m !== undefined && m >= 4 ? pal.amber : pal.green; font.family: mono; font.pixelSize: 10
                         }
                         Row {
                             visible: card.st === "open"; spacing: 6
@@ -179,7 +180,7 @@ Window {
         }
         Text {
             x: 20; y: parent.height - 34
-            text: "✓ solved   ▬ open (progress · who's on it)   🔒 locked (what it waits for)   ⌂ commons gate   ★ perk (you: = top contributors)   ⇄ needs a neighbouring region   green line = prerequisite done"
+            text: "✓ solved (⚠ = not maintained for 4 days: the perk lapses, the Concord can dismantle it)   ▬ open (progress · who's on it)   🔒 locked (what it waits for)   ⌂ commons gate   ★ perk (you: = top contributors)   ⇄ needs a neighbouring region   green line = prerequisite done"
             color: pal.dim; font.family: mono; font.pixelSize: 11
         }
     }
