@@ -25,6 +25,8 @@ ug-sim tf age-new --world http://files.pi5.office.mesh/undergrowth-tf/sim-e1 --n
 
 ## Agents
 - **Concord:** `concord-prompt.txt` — fill in `{S}` (CLI), `{W}` (world URL), `{KEYDIR}` (seat keys), `{START}`, `{REPORT}`.
+  **In the control age, remove the "NEW IN THIS AGE (rules-11)" section** (and the emergency field in the example), or its
+  Concord believes it has a weapon the rules don't give it (seen in the first run: c1 sealed a no-op Devaluation on day 20).
 - **Players:** your usual player prompts, plus `player-addendum.txt` appended (e1/e2 only; not in c1).
 
 ## What to send back
