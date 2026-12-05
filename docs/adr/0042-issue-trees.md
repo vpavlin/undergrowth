@@ -18,10 +18,16 @@ the game is public. The commons (Mesh, Vault, Ledger) have small perks and no ro
    next to the age config. Its hash is part of the world id (like `age.json`). It is public from
    day 1, and every client shows it. Between ages, the Accord's authors can **propose and vote on
    changes** to it, just like the settings (ADR-0030).
-2. **Shape:**
-   - **One regional tree, the same in every region** (a template of ~6–8 issues, tiers 1–5). Some
-     regions add **special issues** that fit their character (the port, the Ministry quarter).
-   - A few **cross-regional keystones** that need work in two bordering regions.
+2. **Shape** (owner, 2026-12-05): **10–14 issues per region**, matching play (116–156 issues are
+   solved per age, ~10–13 per region):
+   - a **common layer** of 5–7 issues (tiers 1–3), **the same in every region**: the shared basics
+     everyone learns once;
+   - a **regional layer** of 5–7 issues (tiers 3–5) that **depends on the common one** and carries
+     the region's character, ending in a **capstone** with the region's main perk;
+   - a few **cross-regional keystones** that need work in two bordering regions.
+   Region names change every age (drawn from a pool), so regional sets belong to **region types**
+   (the port, the mill town, the Ministry quarter, the market, …, ~8 types); each age's map gives
+   every region a type ("Brinemouth (the port)").
 3. **Dependencies** (all must hold before progress counts):
    - `requires`: issues solved (in this region; `@neighbour` = in any bordering region);
    - `needs_commons`: a Mesh / Vault / Ledger built (and standing) in the region.
@@ -44,7 +50,7 @@ the game is public. The commons (Mesh, Vault, Ledger) have small perks and no ro
 ```json
 {
   "version": 1,
-  "template": [
+  "common": [
     {"key": "rent_pot", "tier": 1, "need": "Mutualists", "title": "The rent pot"},
     {"key": "seed_swap", "tier": 1, "need": "Growers", "title": "Seed swap"},
     {"key": "lending_circle", "tier": 2, "need": "Mutualists", "requires": ["rent_pot", "seed_swap"]},
@@ -56,7 +62,8 @@ the game is public. The commons (Mesh, Vault, Ledger) have small perks and no ro
      "requires": ["tool_library", "night_school"], "needs_commons": ["Vault"],
      "perk": {"region": {"raid_pct": -25}, "top": {"produce_supplies": 1}}}
   ],
-  "special": {"Brinemouth": [{"key": "dock_union", "tier": 4, "need": "Organisers", "requires": ["lending_circle"]}]},
+  "types": {"port": [{"key": "dock_union", "tier": 4, "need": "Organisers", "requires": ["lending_circle"],
+                       "perk": {"region": {"trade_pct": 25}}}]},
   "keystones": [{"key": "transit_strike", "tier": 5, "need": "Organisers",
                  "requires": ["peoples_university", "peoples_university@neighbour"]}]
 }
