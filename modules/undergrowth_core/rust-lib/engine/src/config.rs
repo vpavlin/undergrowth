@@ -143,6 +143,20 @@ pub struct Config {
     /// stronger (campaigns count ×(2 − legitimacy/1000)). 0 = free (age 13).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub crackdown_legitimacy: i64,
+    /// rules-11 (ADR-0043): the Concord's states of emergency. When one lands, every house's grip
+    /// rises by this much in each region without the matching commons. 0 = no emergencies.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub emergency_grip: i64,
+    /// rules-11: days a blackout or devaluation lasts (work or trade halved without the commons).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub emergency_days: i64,
+    /// rules-11: what declaring an emergency costs the Concord in legitimacy.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub emergency_legitimacy: i64,
+    /// rules-11: % of credit (devaluation) or supplies (bank closure) a community loses when its
+    /// home region lacks the matching commons.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub emergency_loss_pct: i64,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -209,6 +223,10 @@ impl Default for Config {
             concord_crackdowns_per_day: 0,
             crackdown_below: 0,
             crackdown_legitimacy: 0,
+            emergency_grip: 0,
+            emergency_days: 0,
+            emergency_legitimacy: 0,
+            emergency_loss_pct: 0,
         }
     }
 }

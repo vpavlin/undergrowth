@@ -211,3 +211,40 @@ fn warnings_for_protection_ending_shatter_risk_and_shattered() {
     w.communities.get_mut(&0).unwrap().shattered = true;
     assert!(text(&w).contains("SHATTERED"), "{}", text(&w));
 }
+
+/// rules-11 (ADR-0043): an emergency is announced the day a house proposes it, lands the next
+/// day on every region without the matching commons (grip +emergency_grip on every house; a
+/// devaluation takes credit from communities whose home lacks a Ledger), costs legitimacy, and
+/// can be used once per age.
+#[test]
+fn emergencies_hit_regions_without_the_commons_once_per_age() {
+    let config = Config { seed: 3, max_days: 60, house_seats: 4, house_crackdown_grip: 400, emergency_grip: 60, emergency_days: 3, emergency_legitimacy: 60, emergency_loss_pct: 30, ..Config::default() };
+    let mut w = World::new(config, vec!["North".into(), "South".into()], vec![
+        CommunitySpec { name: "A".into(), focus: vec![Focus::Envoys], home: 0 },
+        CommunitySpec { name: "B".into(), focus: vec![Focus::Weavers], home: 1 },
+    ]);
+    // North has a standing Ledger; South has none.
+    w.regions[0].commons.push(Commons { kind: CommonsKind::Ledger, pledges: Default::default(), built: true, health: 1000 });
+    let credit_a = w.communities[&0].res.credit;
+    let credit_b = w.communities[&1].res.credit;
+    let legit = w.concord.legitimacy;
+    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation) });
+    day(&mut w, vec![]);
+    assert_eq!(w.emergencies.len(), 1, "announced");
+    assert_eq!(w.emergencies[0].day, w.day, "lands tomorrow (= the new today)");
+    assert!(w.concord.legitimacy <= legit - 45, "costs legitimacy (60, less a day's recovery): {legit} → {}", w.concord.legitimacy);
+    let before: Vec<[i64; 4]> = w.regions.iter().map(|r| r.grip).collect();
+    // Proposing the same kind again does nothing.
+    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation) });
+    let rep = day(&mut w, vec![]);
+    assert!(rep.events.iter().any(|e| e.contains("STATE OF EMERGENCY")), "{:?}", rep.events);
+    assert_eq!(w.emergencies.len(), 1, "each kind once per age");
+    // South (no Ledger) took +60 on every house on top of daily drift; North didn't.
+    for h in 0..4 {
+        assert!(w.regions[1].grip[h] >= before[1][h] + 50, "South house {h}: {} → {}", before[1][h], w.regions[1].grip[h]);
+        assert!(w.regions[0].grip[h] < before[0][h] + 30, "North house {h}: {} → {}", before[0][h], w.regions[0].grip[h]);
+    }
+    // B (home South) lost credit; A (home North, Ledger) kept its credit apart from income.
+    assert!(w.communities[&1].res.credit < credit_b, "B {} → {}", credit_b, w.communities[&1].res.credit);
+    assert!(w.communities[&0].res.credit >= credit_a, "A {} → {}", credit_a, w.communities[&0].res.credit);
+}

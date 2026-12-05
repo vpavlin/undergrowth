@@ -186,6 +186,8 @@ pub fn main(args: Vec<String>) {
                 // rules-9: Concord seats from a JSON file [{"house":"Watch","key":"<hex>"}, …]
                 "concord_seats": a.get("concord").map(|f| serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("concord: {e}")))),
                 "hold_days": a.num("hold-days"),
+                // rules-11 (ADR-0043): the Concord's states of emergency (needs --concord).
+                "emergencies": a.get("emergencies").is_some(),
                 "succession": a.num("succession").map(|b| json!({"break_secs": b, "name": a.get("name").unwrap_or("Test flight")})),
                 "start_at": now + a.num("start-in").unwrap_or(0),
                 "reveal_services": a.get("reveal-service").map(|f| {

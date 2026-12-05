@@ -10,7 +10,14 @@ pub enum Order {
     /// rules-9 (ADR-0040): a Concord seat's daily plan for its house — which communities it
     /// watches (raids come only from these) and where it cracks down tomorrow. Only a seat may
     /// issue it; communities can't.
-    HousePlan { house: House, watch: Vec<CommunityId>, crackdown: Option<RegionId> },
+    HousePlan {
+        house: House,
+        watch: Vec<CommunityId>,
+        crackdown: Option<RegionId>,
+        /// rules-11: propose a state of emergency for tomorrow (each kind once per age). Omitted when none.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        emergency: Option<Emergency>,
+    },
     /// Gather supplies, credit and knowledge.
     Produce { turns: i64 },
     /// Grow membership and influence in a region. Raises Exposure.

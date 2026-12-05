@@ -135,6 +135,7 @@ impl World {
             crackdown: None,
             house_crackdowns: Vec::new(),
             house_plans: Default::default(),
+            emergencies: Vec::new(),
             prev_root: String::new(),
         }
     }

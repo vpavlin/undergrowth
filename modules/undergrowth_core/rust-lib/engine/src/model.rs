@@ -188,6 +188,49 @@ pub struct HouseCrackdown {
 pub struct HousePlan {
     pub watch: Vec<CommunityId>,
     pub crackdown: Option<RegionId>,
+    /// rules-11: a state of emergency this house proposes (each kind once per age).
+    pub emergency: Option<Emergency>,
+}
+
+/// rules-11: the Concord's three states of emergency, once each per age (ADR-0043). Each hits the
+/// regions without the matching commons: a Mesh keeps the lines open, a Ledger keeps the books, a
+/// Vault keeps the stores.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+pub enum Emergency {
+    /// Communications shut down: work in regions without a Mesh is halved for a few days.
+    Blackout,
+    /// The money is devalued: credit loses value for communities whose home has no Ledger; trade
+    /// is halved in regions without one.
+    Devaluation,
+    /// The banks and stores are closed: supplies are seized from communities whose home has no Vault.
+    BankClosure,
+}
+
+impl Emergency {
+    pub const ALL: [Emergency; 3] = [Emergency::Blackout, Emergency::Devaluation, Emergency::BankClosure];
+    /// The commons that shields a region from it.
+    pub fn shield(self) -> CommonsKind {
+        match self {
+            Emergency::Blackout => CommonsKind::Mesh,
+            Emergency::Devaluation => CommonsKind::Ledger,
+            Emergency::BankClosure => CommonsKind::Vault,
+        }
+    }
+    pub fn name(self) -> &'static str {
+        match self {
+            Emergency::Blackout => "the blackout",
+            Emergency::Devaluation => "the devaluation",
+            Emergency::BankClosure => "the bank closure",
+        }
+    }
+}
+
+/// rules-11: a state of emergency, announced the day before it lands on `day`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct EmergencyRec {
+    pub kind: Emergency,
+    pub house: House,
+    pub day: u32,
 }
 
 /// A crackdown announced for `day` against one freed region (rules-6).
@@ -396,6 +439,9 @@ pub struct World {
     /// the day resolves. Transient: never part of the state.
     #[serde(skip)]
     pub house_plans: BTreeMap<House, HousePlan>,
+    /// rules-11: states of emergency announced or used this age (each kind once). Omitted when none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub emergencies: Vec<EmergencyRec>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

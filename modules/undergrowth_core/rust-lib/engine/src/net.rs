@@ -1174,6 +1174,23 @@ impl<L: WorldLog> Net<L> {
             cds.push("none".into());
         }
         line(format!("ANNOUNCED CRACKDOWNS: {}", cds.join("; ")));
+        if w.config.emergency_grip > 0 {
+            let left: Vec<String> = Emergency::ALL
+                .iter()
+                .filter(|k| !w.emergencies.iter().any(|e| e.kind == **k))
+                .map(|k| {
+                    let open = w.regions.iter().filter(|r| !r.has_commons(k.shield())).count();
+                    format!("{:?} (hits {open} region(s) without a {:?})", k, k.shield())
+                })
+                .collect();
+            let used: Vec<String> = w.emergencies.iter().map(|e| format!("{:?} by {} on day {}", e.kind, e.house.name(), e.day + 1)).collect();
+            line(format!(
+                "STATES OF EMERGENCY (each ONCE per age, announced a day ahead, cost {} legitimacy): tomorrow every house's grip +{} in each region without the matching commons; Blackout also halves issue work and campaigns there for {} days; Devaluation takes {}% credit from communities whose home has no Ledger and halves their trade for {} days; BankClosure takes {}% supplies from those whose home has no Vault. Still available: {}. Used: {}. To declare one, add \"emergency\":\"Blackout\" (or Devaluation / BankClosure) to your HousePlan.",
+                w.config.emergency_legitimacy, w.config.emergency_grip, w.config.emergency_days, w.config.emergency_loss_pct, w.config.emergency_days, w.config.emergency_loss_pct,
+                if left.is_empty() { "none".into() } else { left.join("; ") },
+                if used.is_empty() { "none".into() } else { used.join("; ") }
+            ));
+        }
         line(String::new());
         line("COMMUNITIES by exposure ([id] name · P = player · exposure · people/trust · regions: influence) — protected ones can't be raided".into());
         let mut cs: Vec<&Community> = w.communities.values().filter(|c| !c.shattered).collect();
@@ -1201,8 +1218,9 @@ impl<L: WorldLog> Net<L> {
         }
         line(String::new());
         line(format!(
-            "SEAL your plan (order window): echo '[{{\"HousePlan\":{{\"house\":\"{:?}\",\"watch\":[ids…],\"crackdown\":REGION_ID or null}}}}]' | ug-sim tf orders --world … --id … --orders -",
-            house
+            "SEAL your plan (order window): echo '[{{\"HousePlan\":{{\"house\":\"{:?}\",\"watch\":[ids…],\"crackdown\":REGION_ID or null{}}}}}]' | ug-sim tf orders --world … --id … --orders -",
+            house,
+            if w.config.emergency_grip > 0 { ",\"emergency\":null or \"Blackout\"|\"Devaluation\"|\"BankClosure\"" } else { "" }
         ));
         Ok(out)
     }
@@ -2373,6 +2391,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         Some(v) if !v.is_null() => serde_json::from_value(v.clone()).map_err(|e| format!("concord_seats: {e}"))?,
         _ => Vec::new(),
     };
+    let emergencies = !concord_seats.is_empty() && spec["emergencies"].as_bool().unwrap_or(false);
     Ok(AgeConfig {
         name: spec["name"].as_str().unwrap_or("An age").to_string(),
         config: Config {
@@ -2402,6 +2421,11 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             concord_crackdowns_per_day: if concord_seats.is_empty() { 0 } else { 1 },
             crackdown_below: if concord_seats.is_empty() { 0 } else { 450 },
             crackdown_legitimacy: if concord_seats.is_empty() { 0 } else { 15 },
+            // rules-11 (ADR-0043): "emergencies": true (with seats) — blackout, devaluation, bank closure.
+            emergency_grip: if emergencies { 60 } else { 0 },
+            emergency_days: if emergencies { 3 } else { 0 },
+            emergency_legitimacy: if emergencies { 60 } else { 0 },
+            emergency_loss_pct: if emergencies { 30 } else { 0 },
             ..Config::default()
         },
         regions: if with_map {
@@ -2419,7 +2443,8 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             Some(c) if !c.is_null() => Some(serde_json::from_value(c.clone()).map_err(|e| format!("catalog: {e}"))?),
             _ => None,
         },
-        rules: Some(RULES_VERSION.to_string()),
+        // An age is rules-11 only when it uses rules-11 features, so rules-10 clients can still play the rest.
+        rules: Some(if emergencies { RULES_VERSION.to_string() } else { "rules-10".to_string() }),
         // "reveal_services": [{"name", "key", "enc"}] — see ADR-0031.
         // "succession": {"name", "break_secs"} — the next age follows automatically (ADR-0030).
         succession: spec.get("succession").filter(|v| !v.is_null()).map(|v| crate::succession::Succession {
@@ -2680,7 +2705,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), crate::protocol::SUPPORTED_RULES);
+        assert_eq!(age.rules_level(), 10, "plain ages stay rules-10; rules-11 only with emergencies");
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

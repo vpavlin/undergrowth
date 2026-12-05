@@ -510,15 +510,17 @@ fn produce(w: &mut World, orders: &Orders) {
 fn trade(w: &mut World, orders: &Orders, private: &mut Vec<(CommunityId, String)>) {
     for (cid, o) in each(orders) {
         let Order::Trade { credit } = *o else { continue };
-        let ledger = {
-            let home = w.communities[&cid].home as usize;
-            w.regions[home].has_commons(CommonsKind::Ledger)
-        };
+        let home = w.communities[&cid].home as usize;
+        let ledger = w.regions[home].has_commons(CommonsKind::Ledger);
+        let devalued = hit_by(w, Emergency::Devaluation, home);
         let c = w.communities.get_mut(&cid).unwrap();
         let spent = credit.min(c.res.credit);
         let mut rate = w.config.trade_rate_pct;
         if ledger {
             rate += rate / 2;
+        }
+        if devalued {
+            rate /= 2;
         }
         let got = spent * rate / 100;
         c.res.credit -= spent;
@@ -614,6 +616,18 @@ fn recruit(w: &mut World, orders: &Orders) {
     }
 }
 
+/// rules-11: is a state of emergency of this kind in force today (it lands on its day and lasts
+/// `emergency_days`)?
+pub fn emergency_active(w: &World, kind: Emergency) -> bool {
+    let days = w.config.emergency_days.max(1) as u32;
+    w.config.emergency_grip > 0 && w.emergencies.iter().any(|e| e.kind == kind && w.day >= e.day && w.day < e.day + days)
+}
+
+/// rules-11: does this region suffer the emergency (in force and no standing shield there)?
+fn hit_by(w: &World, kind: Emergency, region: usize) -> bool {
+    emergency_active(w, kind) && !w.regions[region].has_commons(kind.shield())
+}
+
 /// Returns (region index, tier) of each completed issue, for replacement.
 fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i64)> {
     for (cid, o) in each(orders) {
@@ -627,6 +641,7 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
             continue;
         };
         let kp = w.config.knowledge_progress;
+        let blackout = hit_by(w, Emergency::Blackout, region as usize);
         let c = w.communities.get_mut(&cid).unwrap();
         let r = &mut w.regions[region as usize];
         let Some(i) = r.issues.iter_mut().find(|i| i.id == issue) else {
@@ -639,6 +654,9 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
         let k = knowledge.clamp(0, c.res.knowledge);
         c.res.knowledge -= k;
         p += k * kp;
+        if blackout {
+            p /= 2;
+        }
         i.progress += p;
         *i.contributions.entry(cid).or_insert(0) += p;
     }
@@ -775,10 +793,14 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<(
         let Order::Campaign { region, house, turns } = *o else {
             continue;
         };
+        let blackout = hit_by(w, Emergency::Blackout, region as usize);
         let c = w.communities.get_mut(&cid).unwrap();
         let matched = c.focus.iter().any(|&f| house.countered_by(f));
         let base = if matched { 8 } else { 4 };
-        let power = turns * base * (100 + c.res.people.min(300) / 2) / 100;
+        let mut power = turns * base * (100 + c.res.people.min(300) / 2) / 100;
+        if blackout {
+            power /= 2;
+        }
         let ce = w.config.campaign_exposure;
         c.exposure += if c.has(Focus::Wardens) {
             turns * ce / 2
@@ -1297,7 +1319,74 @@ fn crackdowns(w: &mut World, rng: &mut Rng, ev: &mut Vec<String>, defence: &BTre
 /// rules-9: the houses' own crackdowns. Today's land (that house's grip in the region rises by
 /// `house_crackdown_grip`, less what campaigns against that house there cut today); then each
 /// house's plan may announce one for tomorrow — public, so the table has a day to answer.
+/// rules-11 (ADR-0043): a state of emergency announced yesterday lands today: every house's grip
+/// rises in each region without the matching commons; a devaluation or bank closure takes credit
+/// or supplies from communities whose home lacks it (a blackout halves work there instead, in
+/// `issues` and `campaigns`, while it lasts). Then at most one new emergency is announced for
+/// tomorrow — the first house in house order proposing a kind not yet used — at a legitimacy cost.
+fn emergencies(w: &mut World, ev: &mut Vec<String>) {
+    let g = w.config.emergency_grip;
+    if g <= 0 {
+        return;
+    }
+    let day = w.day;
+    if let Some(e) = w.emergencies.iter().find(|e| e.day == day).cloned() {
+        let shield = e.kind.shield();
+        let mut hit = Vec::new();
+        for r in w.regions.iter_mut().filter(|r| !r.has_commons(shield)) {
+            for v in r.grip.iter_mut() {
+                *v = (*v + g).min(1000);
+            }
+            hit.push(r.name.clone());
+        }
+        let pct = w.config.emergency_loss_pct.clamp(0, 100);
+        let homes: Vec<(CommunityId, bool)> = w.communities.values().map(|c| (c.id, w.regions[c.home as usize].has_commons(shield))).collect();
+        for (cid, shielded) in homes {
+            if shielded || pct == 0 {
+                continue;
+            }
+            let c = w.communities.get_mut(&cid).unwrap();
+            match e.kind {
+                Emergency::Devaluation => c.res.credit -= c.res.credit * pct / 100,
+                Emergency::BankClosure => c.res.supplies -= c.res.supplies * pct / 100,
+                Emergency::Blackout => {}
+            }
+        }
+        let what = match e.kind {
+            Emergency::Blackout => format!("work there is halved for {} days", w.config.emergency_days.max(1)),
+            Emergency::Devaluation => format!("communities whose home has no Ledger lose {pct}% of their credit, and trade there is halved for {} days", w.config.emergency_days.max(1)),
+            Emergency::BankClosure => format!("communities whose home has no Vault lose {pct}% of their supplies"),
+        };
+        ev.push(format!(
+            "STATE OF EMERGENCY: {} by {}. Every house's grip +{g} in {} region(s) without a {:?} ({}); {what}.",
+            e.kind.name(),
+            e.house.name(),
+            hit.len(),
+            shield,
+            if hit.is_empty() { "none".to_string() } else { hit.join(", ") }
+        ));
+    }
+    if w.emergencies.iter().any(|e| e.day > day) {
+        return; // one announced already
+    }
+    let proposal = w
+        .house_plans
+        .iter()
+        .find_map(|(h, p)| p.emergency.filter(|k| !w.emergencies.iter().any(|e| e.kind == *k)).map(|k| (*h, k)));
+    if let Some((house, kind)) = proposal {
+        w.concord.legitimacy = (w.concord.legitimacy - w.config.emergency_legitimacy).max(0);
+        w.emergencies.push(EmergencyRec { kind, house, day: day + 1 });
+        ev.push(format!(
+            "{} declares {} for tomorrow: every region without a standing {:?} will be hit. Build or finish one there today if you can.",
+            capitalise(house.name()),
+            kind.name(),
+            kind.shield()
+        ));
+    }
+}
+
 fn house_crackdowns(w: &mut World, ev: &mut Vec<String>, defence: &BTreeMap<(RegionId, usize), i64>) {
+    emergencies(w, ev);
     let size = w.config.house_crackdown_grip.max(1);
     let day = w.day;
     let (today, later): (Vec<HouseCrackdown>, Vec<HouseCrackdown>) =

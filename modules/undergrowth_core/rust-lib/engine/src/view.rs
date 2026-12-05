@@ -616,6 +616,36 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             out.push((6, "tip", format!("{left} turns unspent — they're banked for later.")));
         }
     }
+    // rules-11: states of emergency — announced for tomorrow, or in force today. Never cut.
+    if cfg.emergency_grip > 0 {
+        let days = cfg.emergency_days.max(1) as u32;
+        for e in &w.emergencies {
+            let shield = e.kind.shield();
+            let mine: Vec<&str> = w.regions.iter().filter(|r| r.influence_of(me) > 0 && !r.has_commons(shield)).map(|r| r.name.as_str()).collect();
+            let home_ok = w.regions[c.home as usize].has_commons(shield);
+            if e.day == w.day + 1 {
+                out.push((0, "crackdown", format!(
+                    "STATE OF EMERGENCY TOMORROW: {} declares {}. Every region without a standing {:?} gets +{} grip on every house{}. Yours without one: {}. Finish a {:?} today where you can.",
+                    capitalise_first(e.house.name()), e.kind.name(), shield, cfg.emergency_grip,
+                    match e.kind {
+                        Emergency::Blackout => format!(", and issue work and campaigns there are halved for {days} days"),
+                        Emergency::Devaluation => format!("; {}", if home_ok { "your home has a Ledger: your credit is safe".to_string() } else { format!("your home has no Ledger: you lose {}% of your credit (spend it today)", cfg.emergency_loss_pct) }),
+                        Emergency::BankClosure => format!("; {}", if home_ok { "your home has a Vault: your supplies are safe".to_string() } else { format!("your home has no Vault: you lose {}% of your supplies (eat or give them today)", cfg.emergency_loss_pct) }),
+                    },
+                    if mine.is_empty() { "none".to_string() } else { mine.join(", ") }, shield
+                )));
+            } else if e.kind != Emergency::BankClosure && w.day >= e.day && w.day < e.day + days {
+                out.push((0, "crackdown", format!(
+                    "{} IN FORCE (until day {}): {}",
+                    e.kind.name().to_uppercase(), e.day + days,
+                    match e.kind {
+                        Emergency::Blackout => format!("issue work and campaigns are halved in regions without a Mesh{}", if mine.is_empty() { String::new() } else { format!(" — yours: {}", mine.join(", ")) }),
+                        _ => format!("trade is halved for communities whose home has no Ledger{}", if home_ok { " (yours has one)" } else { " — yours too" }),
+                    }
+                )));
+            }
+        }
+    }
     // Offers to me: never cut (Public 1: day-1 offers lapsed unseen). Gone once the accept is queued.
     for p in w.pacts.iter().filter(|p| p.b == me && p.status == PactStatus::Proposed) {
         if pending.iter().any(|o| matches!(*o, Order::AcceptPact { pact } if pact == p.id)) {
@@ -713,5 +743,13 @@ mod tests {
         assert!(advise(&w, 0, &[], 10)[0..2]
             .iter()
             .any(|a| a["level"] == "warn" || a["text"].as_str().unwrap().contains("No orders")));
+    }
+}
+
+fn capitalise_first(s: &str) -> String {
+    let mut c = s.chars();
+    match c.next() {
+        Some(f) => f.to_uppercase().collect::<String>() + c.as_str(),
+        None => String::new(),
     }
 }
