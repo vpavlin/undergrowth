@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undergrowth — how the issues fit together (draft for review)</title>
+<meta name="description" content="A draft of the Undergrowth issue tree: the local problems communities solve, what comes first, what each unlocks. Review it and propose new issues.">
+<style>
+:root { --bg:#000; --panel:#06080a; --panel2:#0b0f12; --text:#e8ffe8; --dim:#6f8a78; --faint:#24302a;
+        --green:#39ff14; --cyan:#00e5ff; --amber:#ffb300; --violet:#a259ff; --magenta:#ff2bd6; --red:#ff3355;
+        --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.5 var(--mono); }
+header { padding:14px 20px; border-bottom:1px solid var(--faint); display:flex; flex-wrap:wrap; gap:18px; align-items:center; }
+h1 { font-size:16px; margin:0; color:var(--green); letter-spacing:.18em; }
+.sub { color:var(--dim); font-size:12px; }
+.ctl { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+button, select, input { font:13px var(--mono); background:var(--panel2); color:var(--text); border:1px solid var(--faint); padding:5px 10px; cursor:pointer; }
+button.on { border-color:var(--cyan); color:var(--cyan); }
+input { width:9em; cursor:text; }
+main { display:grid; grid-template-columns: minmax(0,1fr) 400px; min-height: calc(100vh - 64px); }
+#board { overflow:auto; padding:10px; }
+#detail { border-left:1px solid var(--faint); background:var(--panel); padding:18px 20px; overflow:auto; max-height: calc(100vh - 64px); position:sticky; top:0; }
+@media (max-width: 1000px) { main { grid-template-columns: 1fr; } #detail { border-left:0; border-top:1px solid var(--faint); max-height:none; position:static; } }
+svg text { font-family: var(--mono); }
+.node { cursor:pointer; }
+.node rect.card { fill:var(--panel2); stroke:var(--faint); }
+.node.common rect.card { fill:#0a140a; }
+.node.capstone rect.card, .node.key rect.card { stroke-width:2; }
+.node:hover rect.card { stroke:var(--cyan); }
+.node.sel rect.card { stroke:var(--amber); stroke-width:2.5; }
+.node.up rect.card { stroke:var(--green); }
+.node.down rect.card { stroke:var(--magenta); }
+.edge { fill:none; stroke:#2f4a3a; stroke-width:1.6; }
+.edge.hi-up { stroke:var(--green); stroke-width:2.4; }
+.edge.hi-down { stroke:var(--magenta); stroke-width:2.4; }
+.edge.far { stroke:var(--magenta); stroke-dasharray:4 4; }
+.band { fill:#081008; stroke:var(--faint); }
+.band.reg { fill:#06101a; }
+.lbl { fill:var(--dim); font-size:11px; letter-spacing:.08em; }
+#detail h2 { margin:0 0 4px; font-size:17px; color:var(--text); }
+#detail .meta { color:var(--dim); font-size:12px; margin-bottom:12px; }
+#detail .story { color:#c3ccd2; font-style:italic; margin:10px 0 14px; }
+#detail h3 { font-size:12px; letter-spacing:.12em; color:var(--cyan); margin:16px 0 6px; text-transform:uppercase; }
+#detail ul { margin:0; padding-left:1.2em; }
+#detail li { margin-bottom:4px; }
+.chip { display:inline-block; border:1px solid var(--faint); padding:0 6px; margin:0 4px 4px 0; font-size:12px; cursor:pointer; }
+.chip.g { color:var(--green); } .chip.m { color:var(--magenta); } .chip.v { color:var(--violet); } .chip.a { color:var(--amber); }
+.num { color:var(--amber); }
+.hint { color:var(--dim); font-size:12px; }
+.legend { color:var(--dim); font-size:12px; padding:8px 20px 16px; }
+.legend span { margin-right:16px; }
+.intro { padding: 14px 20px; border-bottom: 1px solid var(--faint); background: var(--panel); }
+.intro p { margin: 4px 0 8px; max-width: 70rem; color: #c3ccd2; }
+.intro details { margin-top: 6px; } .intro summary { cursor: pointer; color: var(--cyan); }
+.intro pre { background: var(--panel2); border: 1px solid var(--faint); padding: 10px; color: var(--amber); overflow: auto; max-width: 60rem; }
+.intro a { color: var(--cyan); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>░▒▓ ISSUE TREE ▓▒░</h1><div class="sub">draft for review · click any issue</div></div>
+  <div class="ctl" id="types"></div>
+  <div class="ctl"><span class="sub">age seed</span><input id="seed" value="public-2" title="Each age draws one option per common slot from its seed"><button id="reroll">↻ another age</button></div>
+</header>
+<section class="intro">
+  <p><b style="color:var(--green)">Undergrowth</b> is a slow multiplayer strategy game about building a parallel society: a city is held by four houses (the Concord), and players lead small communities that solve local problems, build shared infrastructure and organise until enough of the city is free. <a href="../">What is Undergrowth?</a></p>
+  <p>This page is a <b>draft</b> of how the game's <b>issues</b> (the local problems communities solve) will fit together: what has to come first, what each one unlocks, and what it changes for the people around it. Every region shares a <span style="color:var(--green)">common layer</span>; each kind of district adds <span style="color:var(--cyan)">its own</span>. Click any issue to read it.</p>
+  <p><b>We'd love your review and your ideas.</b> Do the dependencies match how organising really grows? What's missing? What would you add for a port, a Ministry quarter, a mill town, or a kind of district we haven't thought of?</p>
+  <details><summary>How to propose an issue ›</summary>
+    <p>Send it to whoever shared this page with you, or open an issue at <a href="https://github.com/vpavlin/undergrowth/issues">github.com/vpavlin/undergrowth/issues</a>. A few lines are enough:</p>
+<pre>Title:        The neighbourhood food bank
+What it is:   one or two sentences, the story players will read
+District:     common (every region) | the port | the Ministry quarter | the mill town | a new one: ...
+Comes after:  which issues must be done first (and why)
+Opens:        what it makes possible next
+Changes:      what gets easier or stronger once it exists (for the district, or for those who built it)
+Who's best at it: Weavers, Archivists, Growers, Makers, Mutualists, Organisers, Wardens or Envoys</pre>
+  </details>
+</section>
+<main>
+  <div id="board"><svg id="svg"></svg>
+    <div class="legend">
+      <span style="color:var(--green)">■ common layer (the same in every region; one option drawn per slot)</span>
+      <span style="color:var(--cyan)">■ this region type's own layer</span>
+      <span style="color:var(--magenta)">◆ capstone / keystone</span>
+      <span>⌂ commons gate</span><span>★ perk</span><span>⇄ needs a neighbouring region</span>
+      <span>selected: <span style="color:var(--green)">green</span> = what it needs, <span style="color:var(--magenta)">pink</span> = what it opens</span>
+    </div>
+  </div>
+  <aside id="detail"><p class="hint">Click an issue to see what it is, what it needs, what it opens and what it gives.</p>
+    <h3>Rules of the tree</h3><div id="rules"></div></aside>
+</main>
+<script>
+const T = {
+  "version": 2,
+  "about": "Undergrowth issue tree, v0.2 draft (ADR-0042). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
+  "rules": {
+    "tier_gates": {
+      "3": [
+        1
+      ],
+      "4": [
+        1,
+        2
+      ]
+    },
+    "maintain_every_days": 4,
+    "maintain_turns": 1,
+    "dismantle": {
+      "cooldown_days_per_house": 3,
+      "progress_kept_pct": 50,
+      "legitimacy_cost": 20,
+      "protected_if_maintained_within_days": 2,
+      "never": [
+        "capstone_in_freed_region"
+      ]
+    },
+    "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires)."
+  },
+  "common": [
+    {
+      "slot": "money",
+      "tier": 1,
+      "options": [
+        {
+          "key": "rent_pot",
+          "need": "Mutualists",
+          "title": "The rent pot",
+          "story": "Someone always comes up short at month's end. A shared pot, no interest."
+        },
+        {
+          "key": "savings_jar",
+          "need": "Mutualists",
+          "title": "The savings jar",
+          "story": "Coins in a jar on the landing; a notebook says whose."
+        },
+        {
+          "key": "payday_table",
+          "need": "Envoys",
+          "title": "Payday at one table",
+          "story": "On payday the street eats together and settles what it owes."
+        }
+      ]
+    },
+    {
+      "slot": "food",
+      "tier": 1,
+      "options": [
+        {
+          "key": "seed_swap",
+          "need": "Growers",
+          "title": "Seed swap on the corner",
+          "story": "A table, a tin of seeds, a sign. The first thing that's ours."
+        },
+        {
+          "key": "rain_barrels",
+          "need": "Growers",
+          "title": "Rain barrels for the stairwells",
+          "story": "Water for the window boxes, caught on the roof."
+        },
+        {
+          "key": "street_kitchen",
+          "need": "Growers",
+          "title": "A kitchen on the street",
+          "story": "One big pot on Fridays; bring a bowl."
+        }
+      ]
+    },
+    {
+      "slot": "network",
+      "tier": 1,
+      "options": [
+        {
+          "key": "phone_tree",
+          "need": "Weavers",
+          "title": "A phone tree for emergencies",
+          "story": "When the Watch comes, ten calls reach a hundred people in five minutes."
+        },
+        {
+          "key": "quiet_messages",
+          "need": "Weavers",
+          "title": "Messages the Watch can't read",
+          "story": "Notes passed by hand, in a code the children made up."
+        },
+        {
+          "key": "door_knocking",
+          "need": "Organisers",
+          "title": "Door-knocking on Ferry Lane",
+          "story": "Every door, every evening, until everyone has been asked."
+        }
+      ]
+    },
+    {
+      "slot": "welcome",
+      "tier": 1,
+      "options": [
+        {
+          "key": "tea_next_street",
+          "need": "Envoys",
+          "title": "Tea with the next street",
+          "story": "Two blocks that haven't spoken in years, over a land dispute nobody remembers."
+        },
+        {
+          "key": "new_arrivals",
+          "need": "Organisers",
+          "title": "Welcome the new arrivals",
+          "story": "A bed, a meal, and a name to ask for."
+        },
+        {
+          "key": "walk_home",
+          "need": "Wardens",
+          "title": "Walk each other home",
+          "story": "Nobody walks alone after dark."
+        }
+      ]
+    },
+    {
+      "slot": "making",
+      "tier": 2,
+      "requires": [
+        "food"
+      ],
+      "options": [
+        {
+          "key": "repair_cafe",
+          "need": "Makers",
+          "title": "Saturday repair café",
+          "story": "Bring what's broken. Leave with it fixed and a neighbour's name."
+        },
+        {
+          "key": "leaking_roofs",
+          "need": "Makers",
+          "title": "Patch the leaking roofs",
+          "story": "Tar, ladders and a list of who's dripping."
+        },
+        {
+          "key": "well_pump",
+          "need": "Growers",
+          "title": "Fix the pump on Well Street",
+          "story": "The old pump still works if someone knows how."
+        }
+      ]
+    },
+    {
+      "slot": "safety",
+      "tier": 2,
+      "requires": [
+        "network"
+      ],
+      "perk": {
+        "region": {
+          "raid_pct": -10
+        }
+      },
+      "options": [
+        {
+          "key": "know_your_rights",
+          "need": "Wardens",
+          "title": "Know your rights",
+          "story": "Raids work because people don't know what the Watch may and may not do."
+        },
+        {
+          "key": "map_checkpoints",
+          "need": "Wardens",
+          "title": "Map the checkpoints",
+          "story": "Where they stand, when they change, which alleys they forget."
+        },
+        {
+          "key": "hidden_storerooms",
+          "need": "Wardens",
+          "title": "Hidden storerooms",
+          "story": "Behind the boiler, under the stairs: what they can't find, they can't take."
+        }
+      ]
+    },
+    {
+      "slot": "finance",
+      "tier": 3,
+      "requires": [
+        "money",
+        "making"
+      ],
+      "needs_commons": [
+        "Ledger"
+      ],
+      "perk": {
+        "top": {
+          "trade_pct": 20
+        }
+      },
+      "options": [
+        {
+          "key": "lending_circle",
+          "need": "Mutualists",
+          "title": "The lending circle",
+          "story": "Small loans, written down in the open, repaid to each other."
+        },
+        {
+          "key": "sick_fund",
+          "need": "Mutualists",
+          "title": "The sick fund",
+          "story": "A week off without losing the room."
+        }
+      ]
+    }
+  ],
+  "types": {
+    "port": {
+      "label": "the port",
+      "blurb": "Warehouses, night shifts and the Creditor House's counting rooms.",
+      "issues": [
+        {
+          "key": "night_meals",
+          "tier": 3,
+          "need": "Mutualists",
+          "title": "Meals for the night shift",
+          "requires": [
+            "money"
+          ],
+          "story": "Workers coming off the late shift eat nothing warm. Cook once, feed twenty."
+        },
+        {
+          "key": "back_alley_courier",
+          "tier": 3,
+          "need": "Wardens",
+          "title": "The back-alley courier",
+          "requires": [
+            "safety"
+          ],
+          "needs_commons": [
+            "Mesh"
+          ],
+          "perk": {
+            "region": {
+              "raid_pct": -15
+            }
+          },
+          "story": "Parcels move between the warehouses without passing a checkpoint."
+        },
+        {
+          "key": "break_debt_trap",
+          "tier": 4,
+          "need": "Mutualists",
+          "title": "Break the debt trap",
+          "requires": [
+            "finance",
+            "night_meals"
+          ],
+          "perk": {
+            "region": {
+              "campaign": {
+                "house": "Creditor",
+                "pct": 25
+              }
+            }
+          },
+          "story": "Half the docks owe the Creditor House. Buy the debts back, together."
+        },
+        {
+          "key": "dock_union",
+          "tier": 4,
+          "need": "Organisers",
+          "title": "The dock union",
+          "requires": [
+            "night_meals",
+            "network"
+          ],
+          "perk": {
+            "region": {
+              "recruit_pct": 25
+            }
+          },
+          "story": "Every crew on every shift, one table, one voice."
+        },
+        {
+          "key": "mutual_fund",
+          "tier": 5,
+          "need": "Mutualists",
+          "title": "The mutual fund",
+          "requires": [
+            "break_debt_trap",
+            "dock_union"
+          ],
+          "needs_commons": [
+            "Vault"
+          ],
+          "capstone": true,
+          "perk": {
+            "region": {
+              "grip_recovery_pct": -30
+            },
+            "top": {
+              "produce_credit": 1
+            }
+          },
+          "story": "The port's money, held by the port. The counting rooms go quiet."
+        }
+      ]
+    },
+    "ministry_quarter": {
+      "label": "the Ministry quarter",
+      "blurb": "Grey towers of the Ministry quarter, where every door needs a stamp.",
+      "issues": [
+        {
+          "key": "clerk_who_listens",
+          "tier": 3,
+          "need": "Envoys",
+          "title": "A clerk who listens",
+          "requires": [
+            "welcome"
+          ],
+          "story": "One stamp, one signature, one friend behind the counter."
+        },
+        {
+          "key": "write_down_raids",
+          "tier": 3,
+          "need": "Archivists",
+          "title": "Write down the raids",
+          "requires": [
+            "safety"
+          ],
+          "story": "Dates, names, badge numbers. A raid on paper is a raid on trial."
+        },
+        {
+          "key": "public_ledger",
+          "tier": 4,
+          "need": "Archivists",
+          "title": "The public ledger of bribes",
+          "requires": [
+            "write_down_raids",
+            "finance"
+          ],
+          "needs_commons": [
+            "Ledger"
+          ],
+          "perk": {
+            "region": {
+              "campaign": {
+                "house": "Patronage",
+                "pct": 25
+              }
+            }
+          },
+          "story": "Who paid whom, posted on the square every Friday."
+        },
+        {
+          "key": "night_school",
+          "tier": 4,
+          "need": "Archivists",
+          "title": "The night school",
+          "requires": [
+            "clerk_who_listens",
+            "making"
+          ],
+          "perk": {
+            "top": {
+              "produce_knowledge": 1
+            }
+          },
+          "story": "Reading, accounts, law and repair, taught after work by whoever knows it."
+        },
+        {
+          "key": "open_files",
+          "tier": 5,
+          "need": "Archivists",
+          "title": "Open the Ministry's files",
+          "requires": [
+            "public_ledger",
+            "night_school"
+          ],
+          "needs_commons": [
+            "Vault"
+          ],
+          "capstone": true,
+          "perk": {
+            "region": {
+              "raid_pct": -15,
+              "campaign": {
+                "house": "Ministry",
+                "pct": 50
+              }
+            }
+          },
+          "story": "The stamps, the permits, the lists. All of it, out in the light."
+        }
+      ]
+    },
+    "mill_town": {
+      "label": "the mill town",
+      "blurb": "Old mill town on the river; tight-knit streets, long memories.",
+      "issues": [
+        {
+          "key": "community_plots",
+          "tier": 3,
+          "need": "Growers",
+          "title": "Community plots on the rail yard",
+          "requires": [
+            "food"
+          ],
+          "perk": {
+            "top": {
+              "produce_supplies": 1
+            }
+          },
+          "story": "The rail yard has been empty for years. The soil is fine."
+        },
+        {
+          "key": "tool_library",
+          "tier": 3,
+          "need": "Makers",
+          "title": "The tool library",
+          "requires": [
+            "making"
+          ],
+          "story": "Nobody needs to own a drill. Lend one, keep a ledger, teach how to use it."
+        },
+        {
+          "key": "workshop",
+          "tier": 4,
+          "need": "Makers",
+          "title": "A workshop in the old mill",
+          "requires": [
+            "tool_library",
+            "finance"
+          ],
+          "needs_commons": [
+            "Mesh"
+          ],
+          "perk": {
+            "region": {
+              "build_cost_pct": -25
+            }
+          },
+          "story": "Benches, a lathe, a kiln. The mill makes things again."
+        },
+        {
+          "key": "food_coop",
+          "tier": 4,
+          "need": "Growers",
+          "title": "The food co-op",
+          "requires": [
+            "community_plots",
+            "money"
+          ],
+          "perk": {
+            "region": {
+              "upkeep_pct": -15
+            }
+          },
+          "story": "Bought together, priced fair, open to anyone who works a shift."
+        },
+        {
+          "key": "makers_hall",
+          "tier": 5,
+          "need": "Makers",
+          "title": "The Makers' Hall",
+          "requires": [
+            "workshop",
+            "food_coop"
+          ],
+          "needs_commons": [
+            "Vault"
+          ],
+          "capstone": true,
+          "perk": {
+            "region": {
+              "recruit_pct": 25,
+              "grip_recovery_pct": -30
+            },
+            "top": {
+              "produce_supplies": 1
+            }
+          },
+          "story": "Everything the town needs, made in the town. The Concord sells nothing here."
+        }
+      ]
+    }
+  },
+  "keystones": [
+    {
+      "key": "pact_between",
+      "in": "port",
+      "tier": 5,
+      "need": "Envoys",
+      "title": "A pact between the neighbourhoods",
+      "requires": [
+        "dock_union",
+        "night_school@neighbour"
+      ],
+      "perk": {
+        "region": {
+          "alliance_presence": true
+        }
+      },
+      "story": "Two districts, one written pact, witnessed on both sides of the bridge."
+    },
+    {
+      "key": "open_ledgers",
+      "in": "ministry_quarter",
+      "tier": 5,
+      "need": "Archivists",
+      "title": "The city's books, opened",
+      "requires": [
+        "public_ledger",
+        "workshop@neighbour"
+      ],
+      "perk": {
+        "region": {
+          "campaign": {
+            "house": "Patronage",
+            "pct": 25
+          }
+        }
+      },
+      "story": "What the mill made and what the Ministry claimed, side by side, for anyone to read."
+    },
+    {
+      "key": "undergrowth_routes",
+      "in": "mill_town",
+      "tier": 5,
+      "need": "Wardens",
+      "title": "The undergrowth routes",
+      "requires": [
+        "workshop",
+        "back_alley_courier@neighbour"
+      ],
+      "perk": {
+        "region": {
+          "raid_pct": -20
+        }
+      },
+      "story": "A way through the city that doesn't exist on any map the Watch has."
+    }
+  ]
+};
+const W = 210, H = 64, CX = 250, RY = 84, TOP = 34;
+const HOUSE = { Creditor: "Creditor House", Watch: "the Watch", Patronage: "the Patronage", Ministry: "the Ministry" };
+let typeKey = Object.keys(T.types)[0], selKey = null;
+
+// FNV-1a: works on plain http too (crypto.subtle needs a secure context). The engine will draw from the world seed.
+function fnv(s) { let h = 0x811c9dc5; for (const c of new TextEncoder().encode(s)) { h ^= c; h = Math.imul(h, 0x01000193) >>> 0; } return h; }
+async function draw(seed) {   // one option per slot, like an age would
+  const out = {};
+  for (const s of T.common) out[s.slot] = s.options[fnv(seed + s.slot) % s.options.length];
+  return out;
+}
+function perkWords(p) {
+  if (!p) return [];
+  const w = [];
+  const f = (o, who) => { for (const [k, v] of Object.entries(o)) {
+    const t = k === "raid_pct" ? `raid odds <span class="num">${v}%</span>` :
+      k === "recruit_pct" ? `recruiting brings <span class="num">+${v}%</span> people` :
+      k === "trade_pct" ? `trade gives <span class="num">+${v}%</span> supplies` :
+      k === "grip_recovery_pct" ? `the houses' daily grip recovery <span class="num">${v}%</span>` :
+      k === "campaign" ? `campaigns against ${HOUSE[v.house] || v.house} <span class="num">+${v.pct}%</span>` :
+      k === "produce_credit" ? `<span class="num">+${v}</span> credit per PRODUCE turn` :
+      k === "produce_supplies" ? `<span class="num">+${v}</span> supplies per PRODUCE turn` :
+      k === "produce_knowledge" ? `<span class="num">+${v}</span> knowledge per PRODUCE turn` :
+      k === "alliance_presence" ? `allies count as present here (work each other's issues)` :
+      k === "build_cost_pct" ? `building commons costs <span class="num">${v}%</span>` :
+      k === "upkeep_pct" ? `food upkeep <span class="num">${v}%</span>` : `${k}: ${JSON.stringify(v)}`;
+    w.push((who ? who + ": " : "everyone in the region: ") + t); } };
+  if (p.region) f(p.region, ""); if (p.top) f(p.top, "the top contributors");
+  return w;
+}
+async function render() {
+  const drawn = await draw(document.getElementById("seed").value);
+  const ty = T.types[typeKey];
+  const nodes = [];
+  for (const s of T.common) { const o = drawn[s.slot];
+    nodes.push({ ...o, key: s.slot, optKey: o.key, tier: s.tier, requires: s.requires || [], needs_commons: s.needs_commons || [], perk: s.perk, layer: "common", slot: s }); }
+  for (const i of ty.issues) nodes.push({ ...i, requires: i.requires || [], needs_commons: i.needs_commons || [], layer: "reg" });
+  for (const k of T.keystones.filter(k => k.in === typeKey)) nodes.push({ ...k, requires: k.requires || [], needs_commons: k.needs_commons || [], layer: "key" });
+  const byKey = Object.fromEntries(nodes.map(n => [n.key, n]));
+  const commonRows = Math.max(...[1,2,3,4,5].map(t => nodes.filter(n => n.layer === "common" && n.tier === t).length));
+  for (let t = 1; t <= 5; t++) {
+    nodes.filter(n => n.layer === "common" && n.tier === t).forEach((n, r) => { n.x = 10 + (t - 1) * CX; n.y = TOP + r * RY; });
+    nodes.filter(n => n.layer === "reg" && n.tier === t).forEach((n, r) => { n.x = 10 + (t - 1) * CX; n.y = TOP + (commonRows + r) * RY + 24; });
+  }
+  nodes.filter(n => n.layer === "key").forEach((n, r) => { n.x = 10 + 5 * CX; n.y = TOP + (commonRows + r) * RY + 24; });
+  // who opens what (reverse edges) and the tier gates
+  const gates = T.rules.tier_gates || {};
+  for (const n of nodes) { n.opens = []; n.gate = (n.layer === "common") ? [] : (gates[String(n.tier)] || []).flatMap(t => nodes.filter(c => c.layer === "common" && c.tier === t).map(c => c.key)); }
+  for (const n of nodes) for (const r of n.requires) if (byKey[r]) byKey[r].opens.push(n.key);
+  for (const n of nodes) for (const g of n.gate) if (!n.requires.includes(g)) byKey[g].gates = (byKey[g].gates || []).concat(n.key);
+  // ancestors / descendants of the selection
+  const up = new Set(), down = new Set();
+  if (selKey && byKey[selKey]) {
+    const goUp = k => { for (const r of byKey[k].requires.concat(byKey[k].gate)) if (byKey[r] && !up.has(r)) { up.add(r); goUp(r); } };
+    const goDown = k => { for (const o of byKey[k].opens.concat(byKey[k].gates || [])) if (!down.has(o)) { down.add(o); goDown(o); } };
+    goUp(selKey); goDown(selKey);
+  }
+  const svg = document.getElementById("svg");
+  const wid = 10 + 6 * CX, hei = TOP + (commonRows + 3) * RY + 40;
+  svg.setAttribute("width", wid); svg.setAttribute("height", hei); svg.setAttribute("viewBox", `0 0 ${wid} ${hei}`);
+  let h = "";
+  h += `<rect class="band" x="2" y="${TOP - 26}" width="${3 * CX - 20}" height="${commonRows * RY + 18}"/>`;
+  h += `<text class="lbl" x="10" y="${TOP - 10}" style="fill:var(--green)">COMMON · the same in every region · drawn for this age</text>`;
+  const ry = TOP + commonRows * RY + 4;
+  h += `<rect class="band reg" x="${2 * CX - 6}" y="${ry}" width="${4 * CX + 8}" height="${2 * RY + 30}"/>`;
+  h += `<text class="lbl" x="${2 * CX + 2}" y="${ry + 15}" style="fill:var(--cyan)">${ty.label.toUpperCase()} · this region type's own layer · keystone on the right</text>`;
+  for (const n of nodes) for (const [j, r] of n.requires.entries()) {
+    const x2 = n.x, y2 = n.y + H / 2 + (j - (n.requires.length - 1) / 2) * 8;
+    if (r.includes("@")) { h += `<path class="edge far" d="M${x2 - 24},${y2 + 40} L${x2 - 24},${y2} L${x2},${y2}"/>`; continue; }
+    const p = byKey[r]; if (!p) continue;
+    const x1 = p.x + W, y1 = p.y + H / 2, mx = x1 + (x2 - x1) / 2 + (j - (n.requires.length - 1) / 2) * 6;
+    const cls = selKey && (n.key === selKey || down.has(n.key)) && (r === selKey || down.has(r)) ? " hi-down" : selKey && (up.has(r)) && (n.key === selKey || up.has(n.key)) ? " hi-up" : "";
+    h += `<path class="edge${cls}" d="M${x1},${y1} L${mx},${y1} L${mx},${y2} L${x2},${y2}"/>`;
+  }
+  for (const n of nodes) {
+    const cls = ["node", n.layer === "common" ? "common" : "", n.capstone ? "capstone" : "", n.layer === "key" ? "key" : "",
+                 n.key === selKey ? "sel" : "", up.has(n.key) ? "up" : "", down.has(n.key) ? "down" : ""].join(" ");
+    const accent = n.capstone || n.layer === "key" ? "var(--magenta)" : n.layer === "common" ? "var(--green)" : "var(--cyan)";
+    const title = n.title.length > 26 ? n.title.slice(0, 25) + "…" : n.title;
+    const gatesTxt = n.needs_commons.map(g => "⌂" + g[0]).join(" ");
+    h += `<g class="${cls}" data-k="${n.key}"><rect class="card" x="${n.x}" y="${n.y}" width="${W}" height="${H}" rx="2"/>`;
+    h += `<rect x="${n.x}" y="${n.y}" width="3" height="${H}" fill="${accent}"/>`;
+    h += `<text x="${n.x + 10}" y="${n.y + 18}" fill="var(--text)" font-size="12" font-weight="700">${title}</text>`;
+    h += `<text x="${n.x + 10}" y="${n.y + 34}" fill="var(--dim)" font-size="10">T${n.tier} · ${n.need.toUpperCase()}${n.capstone ? " · CAPSTONE" : ""}${n.layer === "key" ? " · KEYSTONE" : ""}${n.slot ? " · slot " + n.slot.slot : ""}</text>`;
+    if (n.perk) h += `<text x="${n.x + 10}" y="${n.y + 52}" fill="var(--amber)" font-size="10">★ perk</text>`;
+    if (gatesTxt) h += `<text x="${n.x + W - 8}" y="${n.y + 18}" text-anchor="end" fill="var(--violet)" font-size="11" font-weight="700">${gatesTxt}</text>`;
+    if (n.requires.some(r => r.includes("@"))) h += `<text x="${n.x + W - 8}" y="${n.y + 52}" text-anchor="end" fill="var(--magenta)" font-size="11">⇄</text>`;
+    h += `</g>`;
+  }
+  svg.innerHTML = h;
+  svg.querySelectorAll(".node").forEach(g => g.onclick = () => { selKey = g.dataset.k; render(); });
+  detail(selKey ? byKey[selKey] : null, byKey, ty);
+}
+function name(byKey, k) { const b = k.split("@")[0]; const n = byKey[b]; const far = k.includes("@");
+  const t = n ? n.title : (Object.values(T.types).flatMap(t => t.issues).find(i => i.key === b) || {}).title || b;
+  return far ? `${t} <span class="hint">in a bordering region</span>` : t; }
+function detail(n, byKey, ty) {
+  const d = document.getElementById("detail");
+  const r = T.rules;
+  const rules = `<ul>
+    <li><b>Tier gates:</b> ${Object.entries(r.tier_gates || {}).map(([t, g]) => `tier ${t}+ opens only when every common tier ${g.join(" and ")} issue in the region is solved`).join("; ")}.</li>
+    <li><b>Upkeep:</b> a solved issue with a perk needs <span class="num">${r.maintain_turns}</span> MAINTAIN turn every <span class="num">${r.maintain_every_days}</span> days, or the perk lapses.</li>
+    <li><b>Dismantle:</b> a house can undo a solved issue that wasn't maintained in the last <span class="num">${r.dismantle.protected_if_maintained_within_days}</span> days: it reopens with <span class="num">${r.dismantle.progress_kept_pct}%</span> of its progress, its perk is gone, what depends on it pauses. Costs the Concord <span class="num">${r.dismantle.legitimacy_cost}</span> legitimacy; once per house every <span class="num">${r.dismantle.cooldown_days_per_house}</span> days; never a capstone in a freed region.</li>
+  </ul>`;
+  if (!n) { d.innerHTML = `<p class="hint">Click an issue to see what it is, what it needs, what it opens and what it gives.</p><h3>${ty.label}</h3><p class="story">${ty.blurb}</p><h3>Rules of the tree</h3>${rules}`; return; }
+  const chip = (k, c) => `<span class="chip ${c}" data-k="${k.split("@")[0]}">${name(byKey, k)}</span>`;
+  let h = `<h2>${n.title}</h2><div class="meta">tier <span class="num">${n.tier}</span> · needs <b>${n.need}</b> (their turns count double) · ${n.layer === "common" ? "common layer, slot <b>" + n.slot.slot + "</b>" : n.layer === "key" ? "keystone of " + ty.label : ty.label}${n.capstone ? " · <span style='color:var(--magenta)'>capstone</span>" : ""}</div>`;
+  h += `<div class="story">${n.story || ""}</div>`;
+  h += `<h3>Needs</h3>`;
+  const req = n.requires.map(k => chip(k, k.includes("@") ? "m" : "g")).join("") ;
+  const gate = n.gate.filter(g => !n.requires.includes(g));
+  h += (req || gate.length || n.needs_commons.length) ? `<div>${req}</div>` : `<p class="hint">nothing: open from day 1</p>`;
+  if (gate.length) h += `<p class="hint">tier gate: also every common tier ${(T.rules.tier_gates[String(n.tier)] || []).join(" and ")} issue:</p><div>${gate.map(k => chip(k, "g")).join("")}</div>`;
+  if (n.needs_commons.length) h += `<p>${n.needs_commons.map(g => `<span class="chip v">⌂ a ${g} built and standing here</span>`).join("")}</p>`;
+  h += `<h3>Opens</h3>`;
+  const opens = n.opens.map(k => chip(k, "m")).join("");
+  const gated = (n.gates || []).filter(k => !n.opens.includes(k));
+  h += opens ? `<div>${opens}</div>` : (gated.length ? "" : `<p class="hint">nothing directly${n.layer === "key" || n.capstone ? " — it's a top of the tree" : ""}</p>`);
+  if (gated.length) h += `<p class="hint">and counts toward the tier gate of:</p><div>${gated.map(k => chip(k, "m")).join("")}</div>`;
+  const keyUses = T.keystones.filter(k => k.requires.some(r => r.includes("@") && r.split("@")[0] === (n.optKey || n.key)));
+  if (keyUses.length) h += `<p class="hint">a bordering region's keystone also needs it:</p><div>${keyUses.map(k => `<span class="chip m">${k.title} <span class="hint">(${T.types[k.in].label})</span></span>`).join("")}</div>`;
+  h += `<h3>Gives</h3><ul><li>cuts every house's grip in the region when solved (more for higher tiers)</li>`;
+  for (const w of perkWords(n.perk)) h += `<li>★ ${w}</li>`;
+  if (n.perk) h += `<li class="hint">the perk needs upkeep (see the rules below) and the Concord can dismantle it if you don't</li>`;
+  h += `</ul>`;
+  if (n.slot) h += `<h3>This slot's options</h3><p class="hint">each age draws one; change the seed to see another</p><ul>${n.slot.options.map(o => `<li${o.key === n.optKey ? " style='color:var(--green)'" : ""}>${o.title} <span class="hint">· ${o.need}</span>${o.key === n.optKey ? " ← this age" : ""}</li>`).join("")}</ul>`;
+  h += `<h3>Rules of the tree</h3>${rules}`;
+  d.innerHTML = h;
+  d.querySelectorAll(".chip[data-k]").forEach(c => c.onclick = () => { if (byKey[c.dataset.k]) { selKey = c.dataset.k; render(); } });
+}
+function types() {
+  const el = document.getElementById("types");
+  el.innerHTML = Object.entries(T.types).map(([k, t]) => `<button data-t="${k}" class="${k === typeKey ? "on" : ""}">${t.label}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { typeKey = b.dataset.t; selKey = null; types(); render(); });
+}
+document.getElementById("seed").onchange = render;
+document.getElementById("reroll").onclick = () => { document.getElementById("seed").value = "age-" + Math.floor(Math.random() * 1e6); render(); };
+types(); render();
+</script>
+</body>
+</html>

@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Undergrowth — issue tree (draft, ADR-0042)</title>
+<title>Undergrowth — how the issues fit together (draft for review)</title>
+<meta name="description" content="A draft of the Undergrowth issue tree: the local problems communities solve, what comes first, what each unlocks. Review it and propose new issues.">
 <style>
 :root { --bg:#000; --panel:#06080a; --panel2:#0b0f12; --text:#e8ffe8; --dim:#6f8a78; --faint:#24302a;
         --green:#39ff14; --cyan:#00e5ff; --amber:#ffb300; --violet:#a259ff; --magenta:#ff2bd6; --red:#ff3355;
@@ -49,14 +50,34 @@ svg text { font-family: var(--mono); }
 .hint { color:var(--dim); font-size:12px; }
 .legend { color:var(--dim); font-size:12px; padding:8px 20px 16px; }
 .legend span { margin-right:16px; }
+.intro { padding: 14px 20px; border-bottom: 1px solid var(--faint); background: var(--panel); }
+.intro p { margin: 4px 0 8px; max-width: 70rem; color: #c3ccd2; }
+.intro details { margin-top: 6px; } .intro summary { cursor: pointer; color: var(--cyan); }
+.intro pre { background: var(--panel2); border: 1px solid var(--faint); padding: 10px; color: var(--amber); overflow: auto; max-width: 60rem; }
+.intro a { color: var(--cyan); }
 </style>
 </head>
 <body>
 <header>
-  <div><h1>░▒▓ ISSUE TREE ▓▒░</h1><div class="sub">draft for v0.2 (ADR-0042) · click any issue</div></div>
+  <div><h1>░▒▓ ISSUE TREE ▓▒░</h1><div class="sub">draft for review · click any issue</div></div>
   <div class="ctl" id="types"></div>
   <div class="ctl"><span class="sub">age seed</span><input id="seed" value="public-2" title="Each age draws one option per common slot from its seed"><button id="reroll">↻ another age</button></div>
 </header>
+<section class="intro">
+  <p><b style="color:var(--green)">Undergrowth</b> is a slow multiplayer strategy game about building a parallel society: a city is held by four houses (the Concord), and players lead small communities that solve local problems, build shared infrastructure and organise until enough of the city is free. <a href="../">What is Undergrowth?</a></p>
+  <p>This page is a <b>draft</b> of how the game's <b>issues</b> (the local problems communities solve) will fit together: what has to come first, what each one unlocks, and what it changes for the people around it. Every region shares a <span style="color:var(--green)">common layer</span>; each kind of district adds <span style="color:var(--cyan)">its own</span>. Click any issue to read it.</p>
+  <p><b>We'd love your review and your ideas.</b> Do the dependencies match how organising really grows? What's missing? What would you add for a port, a Ministry quarter, a mill town, or a kind of district we haven't thought of?</p>
+  <details><summary>How to propose an issue ›</summary>
+    <p>Send it to whoever shared this page with you, or open an issue at <a href="https://github.com/vpavlin/undergrowth/issues">github.com/vpavlin/undergrowth/issues</a>. A few lines are enough:</p>
+<pre>Title:        The neighbourhood food bank
+What it is:   one or two sentences, the story players will read
+District:     common (every region) | the port | the Ministry quarter | the mill town | a new one: ...
+Comes after:  which issues must be done first (and why)
+Opens:        what it makes possible next
+Changes:      what gets easier or stronger once it exists (for the district, or for those who built it)
+Who's best at it: Weavers, Archivists, Growers, Makers, Mutualists, Organisers, Wardens or Envoys</pre>
+  </details>
+</section>
 <main>
   <div id="board"><svg id="svg"></svg>
     <div class="legend">
