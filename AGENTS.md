@@ -48,5 +48,7 @@ python3 scripts/embed-docs.py                                    # after editing
 ## Releases and anything public
 
 - Version both modules together (`metadata.json` ×2, `Cargo.toml`); notes in `docs/releases/`.
+- **Before every release:** `scripts/check-qml.sh` (the view must parse — 0.9.5 shipped one that
+  didn't load), and open the *final* build in Basecamp: the view loads, and the screens you changed render.
 - Publishing, public servers, DNS, chain transactions and test traffic on public networks happen
   **only with the owner's approval**. Never commit keys, invite codes or `*.id` / `*.state.json`.
