@@ -1474,12 +1474,13 @@ Rectangle {
                                     visible: root.hints && !!selRegion()
                                     text: { var r = selRegion(); if (!r) return ""
                                         var t = "YOU HERE: " + (r.my_influence || 0) + " influence"
-                                        if (r.my_influence) return t
-                                        var rec = root.pending.some(function (o) { return o.Recruit && o.Recruit.region === r.id })
-                                        if (rec) return t + " · recruiting here today — you can act here (keep RECRUIT before the other orders)"
-                                        if (r.ally_here && r.ally_here.length) return t + " · your ally " + r.ally_here.join(", ") + " is here — you can act here"
-                                        return t + " (none — recruit here, or ally with someone here, to act here)" }
-                                          + "   ·   RECRUIT +1 → about +" + ((selRegion().recruit_per_turn_x10 || 0) / 10).toFixed(1) + " people, +3 influence, +" + (v && v.me.focus.indexOf("Wardens") >= 0 ? 4 : 8) + " exposure"
+                                        if (!r.my_influence) {
+                                            var rec = root.pending.some(function (o) { return o.Recruit && o.Recruit.region === r.id })
+                                            if (rec) t += " · recruiting here today — you can act here (keep RECRUIT before the other orders)"
+                                            else if (r.ally_here && r.ally_here.length) t += " · your ally " + r.ally_here.join(", ") + " is here — you can act here"
+                                            else t += " (none — recruit here, or ally with someone here, to act here)"
+                                        }
+                                        return t + "   ·   RECRUIT +1 → about +" + ((r.recruit_per_turn_x10 || 0) / 10).toFixed(1) + " people, +3 influence, +" + (v && v.me.focus.indexOf("Wardens") >= 0 ? 4 : 8) + " exposure" }
                                     color: pal.green; font.pixelSize: 12; width: parent.width; wrapMode: Text.WordWrap
                                 }
                                 Row {
