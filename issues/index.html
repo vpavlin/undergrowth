@@ -55,6 +55,15 @@ svg text { font-family: var(--mono); }
 .intro details { margin-top: 6px; } .intro summary { cursor: pointer; color: var(--cyan); }
 .intro pre { background: var(--panel2); border: 1px solid var(--faint); padding: 10px; color: var(--amber); overflow: auto; max-width: 60rem; }
 .intro a { color: var(--cyan); }
+#all { padding: 16px 20px 40px; border-top: 1px solid var(--faint); }
+#all > h2 { font-size: 15px; color: var(--green); letter-spacing: .14em; margin: 0 0 4px; }
+#all details { border: 1px solid var(--faint); background: var(--panel); margin: 8px 0; max-width: 80rem; }
+#all details > summary { cursor: pointer; padding: 8px 12px; color: var(--cyan); }
+#all details details { margin: 6px 12px; background: var(--panel2); }
+#all details details > summary { color: var(--text); }
+#all .body { padding: 4px 14px 12px; }
+#all .body p { margin: 4px 0; }
+#all .tag { color: var(--dim); font-size: 12px; }
 </style>
 </head>
 <body>
@@ -91,6 +100,7 @@ Who's best at it: Weavers, Archivists, Growers, Makers, Mutualists, Organisers, 
   <aside id="detail"><p class="hint">Click an issue to see what it is, what it needs, what it opens and what it gives.</p>
     <h3>Rules of the tree</h3><div id="rules"></div></aside>
 </main>
+<section id="all"><h2>ALL ISSUES</h2><p class="hint">Every issue in this draft, by layer. Click to unfold.</p><div id="allList"></div></section>
 <script>
 const T = {
   "version": 2,
@@ -771,7 +781,40 @@ function types() {
 }
 document.getElementById("seed").onchange = render;
 document.getElementById("reroll").onclick = () => { document.getElementById("seed").value = "age-" + Math.floor(Math.random() * 1e6); render(); };
-types(); render();
+
+function allList() {
+  const reqName = k => { const b = k.split("@")[0]; const far = k.includes("@") ? " (in a bordering region)" : "";
+    const sl = T.common.find(s => s.slot === b); if (sl) return "the " + b + " slot" + far;
+    const i = Object.values(T.types).flatMap(t => t.issues).find(i => i.key === b); return (i ? i.title : b) + far; };
+  const gates = T.rules.tier_gates || {};
+  const item = (i, extra) => {
+    const req = (i.requires || []).map(reqName);
+    const g = gates[String(i.tier)];
+    let b = `<p class="story">${i.story || ""}</p>`;
+    b += `<p><span class="tag">tier</span> <span class="num">${i.tier}</span> · <span class="tag">best at it:</span> ${i.need}${i.capstone ? " · <span style='color:var(--magenta)'>capstone</span>" : ""}</p>`;
+    b += `<p><span class="tag">needs:</span> ${req.length ? req.join(" + ") : "nothing"}${(i.needs_commons || []).map(c => " + ⌂ a " + c).join("")}${extra === "common" || !g ? "" : ` <span class="hint">(and every common tier ${g.join(" and ")} issue)</span>`}</p>`;
+    const pw = perkWords(i.perk); if (pw.length) b += `<p><span class="tag">perk:</span> ${pw.join("; ")}</p>`;
+    return b;
+  };
+  let h = `<details open><summary>COMMON · the same in every region (${T.common.length} slots, ${T.common.reduce((a, s) => a + s.options.length, 0)} options; each age draws one per slot)</summary><div class="body">`;
+  for (const s of T.common) {
+    h += `<details><summary>T${s.tier} · slot <b>${s.slot}</b>: ${s.options.map(o => o.title).join(" | ")}</summary><div class="body">`;
+    h += item({ ...s, need: "depends on the option", story: "" }, "common");
+    for (const o of s.options) h += `<p>• <b>${o.title}</b> <span class="tag">(${o.need})</span> — <i>${o.story}</i></p>`;
+    h += `</div></details>`;
+  }
+  h += `</div></details>`;
+  for (const [tk, t] of Object.entries(T.types)) {
+    const ks = T.keystones.filter(k => k.in === tk);
+    h += `<details><summary>${t.label.toUpperCase()} · ${t.issues.length} issues + ${ks.length} keystone — ${t.blurb}</summary><div class="body">`;
+    for (const i of t.issues) h += `<details><summary>T${i.tier} · ${i.title}${i.capstone ? " ◆" : ""}</summary><div class="body">${item(i)}</div></details>`;
+    for (const k of ks) h += `<details><summary>T${k.tier} · ${k.title} ◆ keystone</summary><div class="body">${item(k)}</div></details>`;
+    h += `</div></details>`;
+  }
+  document.getElementById("allList").innerHTML = h;
+}
+
+types(); render(); allList();
 </script>
 </body>
 </html>
