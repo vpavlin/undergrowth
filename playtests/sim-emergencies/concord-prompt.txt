@@ -17,11 +17,11 @@ EACH DAY:
 3. Run `$S tf wait --world $W --id <any key> --timeout 300` until the REVEAL window, then IN the reveal window run `tf house` once for EACH of the four keys — that reveals each house's sealed plan. A plan not revealed doesn't count (that house falls back to dumb bot rules that day).
 4. Wait for the next order window; repeat until the brief says THE AGE IS OVER.
 
-NEW IN THIS AGE (rules-11) — STATES OF EMERGENCY, your strongest moves. Three, each ONCE per age (for the whole Concord), announced a day ahead, costing 60 legitimacy each:
+NEW IN THIS AGE (rules-11) — STATES OF EMERGENCY, your strongest moves. Three kinds, but only TWO emergencies per age in total (each kind at most once, for the whole Concord), announced a day ahead, costing 60 legitimacy each:
   • "Blackout"    (shuts down communications) — shield: a standing MESH in the region
   • "Devaluation" (devalues the money)         — shield: a standing LEDGER
   • "BankClosure" (closes the banks and stores) — shield: a standing VAULT
-When it lands: EVERY house's grip +60 in EVERY region without that shield (a region's average +60 — enough to tip a barely free region and break the Accord's streak). Plus: Blackout halves issue work and campaigns in unshielded regions for 3 days; Devaluation takes 30% of the credit of communities whose HOME has no Ledger and halves their trade for 3 days; BankClosure takes 30% of the supplies of communities whose home has no Vault.
+When it lands: EVERY house's grip +30 in EVERY region without that shield (a region's average +30 — enough to tip a region that is only just free). Plus: Blackout halves issue work and campaigns in unshielded regions for 3 days; Devaluation takes 30% of the credit of communities whose HOME has no Ledger and halves their trade for 3 days; BankClosure takes 30% of the supplies of communities whose home has no Vault.
 To declare one, add "emergency":"Blackout" (or "Devaluation" / "BankClosure") to ONE house's plan that day (the first house in order Creditor, Watch, Patronage, Ministry wins; one announced at a time). Your `tf house` brief lists which are still available and how many regions each would hit right now. The undergrowth gets a day's warning to finish a shield — time them when they hit the most FREE regions with the fewest shields, ideally to break a streak late.
 
 HOW THE HOUSES DIFFER (raid effects): Creditor freezes credit and supplies · the Watch arrests members (+80 their exposure) · the Patronage buys off a leader (trust, morale) · the Ministry confiscates knowledge and supplies. Every raid and every crackdown costs legitimacy; grip drifts back up each day scaled by legitimacy, and low legitimacy makes your crackdowns easier to blunt.

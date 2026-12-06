@@ -1407,6 +1407,10 @@ fn emergencies(w: &mut World, ev: &mut Vec<String>) {
     if w.emergencies.iter().any(|e| e.day > day) {
         return; // one announced already
     }
+    let max = if w.config.emergency_max > 0 { w.config.emergency_max as usize } else { Emergency::ALL.len() };
+    if w.emergencies.len() >= max {
+        return; // the age's budget is spent
+    }
     let proposal = w
         .house_plans
         .iter()

@@ -1185,7 +1185,8 @@ impl<L: WorldLog> Net<L> {
                 .collect();
             let used: Vec<String> = w.emergencies.iter().map(|e| format!("{:?} by {} on day {}", e.kind, e.house.name(), e.day + 1)).collect();
             line(format!(
-                "STATES OF EMERGENCY (each ONCE per age, announced a day ahead, cost {} legitimacy): tomorrow every house's grip +{} in each region without the matching commons; Blackout also halves issue work and campaigns there for {} days; Devaluation takes {}% credit from communities whose home has no Ledger and halves their trade for {} days; BankClosure takes {}% supplies from those whose home has no Vault. Still available: {}. Used: {}. To declare one, add \"emergency\":\"Blackout\" (or Devaluation / BankClosure) to your HousePlan.",
+                "STATES OF EMERGENCY ({} per age, each kind at most once, announced a day ahead, cost {} legitimacy): tomorrow every house's grip +{} in each region without the matching commons; Blackout also halves issue work and campaigns there for {} days; Devaluation takes {}% credit from communities whose home has no Ledger and halves their trade for {} days; BankClosure takes {}% supplies from those whose home has no Vault. Still available: {}. Used: {}. To declare one, add \"emergency\":\"Blackout\" (or Devaluation / BankClosure) to your HousePlan.",
+                if w.config.emergency_max > 0 { w.config.emergency_max.to_string() } else { "all three".into() },
                 w.config.emergency_legitimacy, w.config.emergency_grip, w.config.emergency_days, w.config.emergency_loss_pct, w.config.emergency_days, w.config.emergency_loss_pct,
                 if left.is_empty() { "none".into() } else { left.join("; ") },
                 if used.is_empty() { "none".into() } else { used.join("; ") }
@@ -2455,7 +2456,10 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             crackdown_below: if concord_seats.is_empty() { 0 } else { 450 },
             crackdown_legitimacy: if concord_seats.is_empty() { 0 } else { 15 },
             // rules-11 (ADR-0043): "emergencies": true (with seats) — blackout, devaluation, bank closure.
-            emergency_grip: if emergencies { 60 } else { 0 },
+            // Simulations 2026-12-05/06: +60 and three emergencies won 4 of 4 for the Concord;
+            // owner: two per age, and the hit halved.
+            emergency_grip: if emergencies { 30 } else { 0 },
+            emergency_max: if emergencies { 2 } else { 0 },
             emergency_days: if emergencies { 3 } else { 0 },
             emergency_legitimacy: if emergencies { 60 } else { 0 },
             emergency_loss_pct: if emergencies { 30 } else { 0 },

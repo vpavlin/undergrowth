@@ -45,3 +45,15 @@ is given and `--hold-days` isn't). Rerun the matched pair against the **current 
 
 Players: the usual prompts; `player-addendum.txt` in e1b/e2b only; say "held 5 days" there (6 in c1b).
 Gate: e1b/e2b rules-11 with `accord_defence_days` 5; c1b rules-10 with 6.
+
+## Run 3: two emergencies, +30 (owner, after run 2)
+New ages with `--emergencies` now get **2 emergencies per age and +30** (engine defaults). Rerun the
+two emergency ages against run 2's control `sim-c1b` (seed 4242, Accord on day 26):
+
+| age | seed | emergencies | hold |
+|---|---|---|---|
+| `sim-e1c` | 4242 | on (2 × +30) | 5 (default) |
+| `sim-e2c` | 9191 | on (2 × +30) | 5 |
+
+Prompts as in run 2 (`concord-prompt.txt` now says two and +30; `player-addendum.txt` too), `{HOLD}` = 5.
+Gate: rules-11, hold 5, `emergency_grip` 30, `emergency_max` 2.

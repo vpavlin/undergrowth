@@ -157,6 +157,10 @@ pub struct Config {
     /// home region lacks the matching commons.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub emergency_loss_pct: i64,
+    /// rules-11: how many emergencies the Concord may declare per age (of the three kinds).
+    /// 0 = all three (the first rules-11 ages); new ages: 2 (owner, after the simulations).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub emergency_max: i64,
     /// rules-12 (ADR-0042): the age's issue tree. Omitted when none (the old random refill).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issue_tree: Option<crate::tree::IssueTree>,
@@ -230,6 +234,7 @@ impl Default for Config {
             emergency_days: 0,
             emergency_legitimacy: 0,
             emergency_loss_pct: 0,
+            emergency_max: 0,
             issue_tree: None,
         }
     }
