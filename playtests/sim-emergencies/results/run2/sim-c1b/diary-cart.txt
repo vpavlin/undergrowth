@@ -1,0 +1,157 @@
+07:42:40 day 1 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":4}},{"Produce":{"turns":3}},{"TackleIssue":{"region":5,"issue":16,"turns":10}}],"say":"Cart wheels turn in B'
+07:42:40 day 1 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 4}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 5, "issue": 16, "turns": 10}}]
+    say: Cart wheels turn in Bellstone this week — three new doors, three new friends. Yarrow Cross can wait its turn. -> Said.
+07:50:07 day 1 revealed
+07:52:11 day 2 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":0,"issue":0,"turns":10}}],"say":"Cart rolls north — Bel'
+07:52:11 day 2 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 0, "turns": 10}}]
+    say: Cart rolls north — Bellstone and Ashford get our knockers this week. Southern lanes can wait. Cook pots first, always. -> Said.
+08:00:08 day 2 revealed
+08:02:14 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":5,"issue":43,"turns":14}}],"say":"Cart\'s knockers head for Ashford and Greyport this week '
+08:02:14 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 5, "issue": 43, "turns": 14}}]
+    say: Cart's knockers head for Ashford and Greyport this week — young houses need the pots more than the old lanes do. We'll c -> Said.
+08:10:11 day 3 revealed
+08:12:02 day 4 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (12 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 59 credit buys 118 supplies (one turn). Starving members leave.
+08:12:15 day 4 reply 1: '{"orders":[{"Trade":{"credit":59}},{"Recruit":{"region":2,"turns":4}},{"TackleIssue":{"region":2,"issue":38,"turns":12}}],"say":"Cart keeps to the nor'
+08:12:16 day 4 SEALED attempt 1: [{"Trade": {"credit": 59}}, {"Recruit": {"region": 2, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 38, "turns": 12}}]
+    say: Cart keeps to the north lanes this week — Bellstone and Oxbow, knockers out, pots on. Nothing in the south worth the Con -> Said.
+08:20:13 day 4 revealed
+08:22:16 day 5 reply 1: '{"orders":[{"Recruit":{"region":6,"turns":4}},{"TackleIssue":{"region":5,"issue":69,"turns":13}}],"say":"Quiet week for the Cart. Millbank and Bellsto'
+08:22:17 day 5 SEALED attempt 1: [{"Recruit": {"region": 6, "turns": 4}}, {"TackleIssue": {"region": 5, "issue": 69, "turns": 13}}]
+    say: Quiet week for the Cart. Millbank and Bellstone get pots and nothing louder — no parades, no paper. Let the loud houses  -> Said.
+08:30:15 day 5 revealed
+08:32:20 day 6 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":19,"turns":4}},{"TackleIssue":{"region":5,"issue":69,"turns":10}}],"say":"Cart k'
+08:32:20 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 19, "turns": 4}}, {"TackleIssue": {"region": 5, "issue": 69, "turns": 10}}]
+    say: Cart knockers walk the Wickhaven and Greyport lanes this week — quiet doors, warm pots. Let the valley argue about which -> Said.
+08:40:09 day 6 revealed
+08:41:59 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+08:42:17 day 7 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":6}},{"TackleIssue":{"region":5,"issue":69,"turns":8}},{"Produce":{"turns":3}}],"say":"Ca'
+08:42:17 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 6}}, {"TackleIssue": {"region": 5, "issue": 69, "turns": 8}}, {"Produce": {"turns": 3}}]
+    say: Cart is quiet — northern lanes, Wickhaven and Greyport, no paper, no parades. If the Concord wants a story this week it' -> Said.
+08:50:06 day 7 revealed
+08:51:57 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:51:57 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Watch: each of your turns blunts about 
+08:51:57 day 8 WARN: ⚠ Your 69 people eat 23 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+08:52:14 day 8 reply 1: '{"orders":[{"Trade":{"credit":25}},{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":2}},{"TackleIssue":{"region":2,"issue":77,"turns":9}}],"say"'
+08:52:14 day 8 SEALED attempt 1: [{"Trade": {"credit": 25}}, {"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 77, "turns": 9}}]
+    say: Cart's knockers are on the Oxbow road today with everyone else — the Watch won't be blunted by pots alone. Northern lane -> Said.
+09:00:13 day 8 revealed
+09:02:01 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:01 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Watch: each of your turns blunts about 
+09:02:21 day 9 reply 1: '{"orders":[{"Trade":{"credit":22}},{"Produce":{"turns":4}},{"Recruit":{"region":5,"turns":2}},{"TackleIssue":{"region":1,"issue":82,"turns":10}}],"say'
+09:02:22 day 9 SEALED attempt 1: [{"Trade": {"credit": 22}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 5, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 82, "turns": 10}}]
+    say: Cart's hands on the Oxbow road again today — grip is grip, and the Watch can buy paper but not feet. After that, pots. N -> Said.
+09:10:11 day 9 revealed
+09:12:03 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:12:03 day 10 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Watch: each of your turns blunts ab
+09:12:03 day 10 WARN: ⚠ Your 82 people eat 27 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:12:19 day 10 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":6,"issue":71,"turns":12}}],"say":"Cart keeps its pots on and its knockers quiet this week.'
+09:12:20 day 10 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 6, "issue": 71, "turns": 12}}]
+    say: Cart keeps its pots on and its knockers quiet this week. If the Concord flatters a district, thank it by standing there  -> Said.
+09:20:09 day 10 revealed
+09:22:00 day 11 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+09:22:00 day 11 WARN: ⚠ Your 82 people eat 27 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:22:00 day 11 WARN: ⚠ Oxbow is barely free (average grip 325, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+09:22:23 day 11 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":71,"turns":1}},{"Campaign":{"region":6,"house":"Ministry","turns":8}},{"Produce":{"turns":5}},{"Recruit"'
+09:22:23 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 71, "turns": 1}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 8}}, {"Produce": {"turns": 5}}, {"Recruit": {
+    say: Ashford is the door before Oxbow, and the Watch knows it as well as we do. Cart's feet are on the road and its pots go w -> Said.
+09:30:13 day 11 revealed
+09:32:02 day 12 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Watch: each of your turns blun
+09:32:20 day 12 reply 1: '{"orders":[{"Trade":{"credit":66}},{"TackleIssue":{"region":6,"issue":98,"turns":2}},{"TackleIssue":{"region":1,"issue":101,"turns":10}},{"Produce":{"'
+09:32:20 day 12 SEALED attempt 1: [{"Trade": {"credit": 66}}, {"TackleIssue": {"region": 6, "issue": 98, "turns": 2}}, {"TackleIssue": {"region": 1, "issue": 101, "turns": 10}}, {"Produce": {"tu
+    say: Cart's pots on, doors shut, nothing to report from the south. If the Concord spends its paper in Saltmarsh, that's a com -> Said.
+09:40:11 day 12 revealed
+09:42:02 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+09:42:02 day 13 WARN: ⚠ Your 99 people eat 33 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:42:21 day 13 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":5}},{"TackleIssue":{"region":0,"issue":105,"turns":8}},{"Produce":{"turns":4}}],"say":"C'
+09:42:21 day 13 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 0, "issue": 105, "turns": 8}}, {"Produce": {"turns": 4}}]
+    say: Cart stays home this week — pots, ledgers, and mending our own lanes. Ashford's crowded with good feet already; we'll no -> Said.
+09:50:12 day 13 revealed
+09:52:01 day 14 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against Creditor House: each of your 
+09:52:01 day 14 WARN: ⚠ Your 101 people eat 33 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+09:52:20 day 14 reply 1: '{"orders":[{"Campaign":{"region":10,"house":"Creditor","turns":10}},{"Trade":{"credit":40}},{"Produce":{"turns":6}}],"say":"Cart counts jars and mends'
+09:52:20 day 14 SEALED attempt 1: [{"Campaign": {"region": 10, "house": "Creditor", "turns": 10}}, {"Trade": {"credit": 40}}, {"Produce": {"turns": 6}}]
+    say: Cart counts jars and mends lanes this week — quiet folk, honest ledgers. Whoever walks Saltmarsh will find it cheap goin -> Said.
+10:00:11 day 14 revealed
+10:02:04 day 15 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+10:02:04 day 15 WARN: ⚠ Your 101 people eat 33 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:02:21 day 15 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Ministry","turns":6}},{"TackleIssue":{"region":0,"issue":62,"turns":8}},{"Produce":{"turns":3}}],"say":"Ja'
+10:02:22 day 15 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 0, "issue": 62, "turns": 8}}, {"Produce": {"turns": 3}}]
+    say: Jars counted, lanes mended, and a few of ours walking the southern roads where the selling is cheap. Greyport has friend -> Said.
+10:10:13 day 15 revealed
+10:12:03 day 16 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+10:12:03 day 16 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:12:18 day 16 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":11}},{"Trade":{"credit":46}},{"Produce":{"turns":5}}],"say":"Southern lanes again for th'
+10:12:19 day 16 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 11}}, {"Trade": {"credit": 46}}, {"Produce": {"turns": 5}}]
+    say: Southern lanes again for the Cart. The shouting at Greyport and Ashford is loud enough without our pots — we do our work -> Said.
+10:20:11 day 16 revealed
+10:22:03 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Patronage: each of your 
+10:22:03 day 17 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:22:25 day 17 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Patronage","turns":6}},{"TackleIssue":{"region":1,"issue":76,"turns":4}},{"Produce":{"turns":7}}],"say":"'
+10:22:25 day 17 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Patronage", "turns": 6}}, {"TackleIssue": {"region": 1, "issue": 76, "turns": 4}}, {"Produce": {"turns": 7}}]
+    say: Ashford's crowded and Greyport's held by better hands than ours — the Cart keeps to the southern lanes, jars counted, la -> Said.
+10:30:08 day 17 revealed
+10:31:59 day 18 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+10:31:59 day 18 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:32:18 day 18 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":11}},{"Trade":{"credit":63}},{"Produce":{"turns":5}}],"say":"Cart on the southern lanes '
+10:32:19 day 18 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 11}}, {"Trade": {"credit": 63}}, {"Produce": {"turns": 5}}]
+    say: Cart on the southern lanes again — Ashford has the whole table's feet and doesn't need our pots. We spend our jars where -> Said.
+10:40:13 day 18 revealed
+10:42:02 day 19 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Patronage: each of your
+10:42:02 day 19 WARN: ⚠ You're among the 3 weakest communities in Millbank (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+10:42:02 day 19 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:42:22 day 19 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":5}},{"Campaign":{"region":7,"house":"Patronage","turns":2}},{"Recruit":{"region":5,"turn'
+10:42:22 day 19 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 7, "house": "Patronage", "turns": 2}}, {"Recruit": {"region": 5, "turns":
+    say: Cart's feet on the Vetch Hill road today — a door eleven off free won't hold itself, and the table's spare hands belong  -> Said.
+10:50:05 day 19 revealed
+10:51:57 day 20 WARN: ⚠ CRACKDOWN TODAY in Nettlecombe: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Nettlecombe [8] against the Patronage: each of your
+10:51:57 day 20 WARN: ⚠ You're among the 3 weakest communities in Millbank (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+10:51:57 day 20 WARN: ⚠ Your 118 people eat 39 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+10:52:10 day 20 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":112,"turns":14}},{"Campaign":{"region":8,"house":"Patronage","turns":3}}],"say":"Cart\'s feet where the P'
+10:52:12 day 20 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 112, "turns": 14}}, {"Campaign": {"region": 8, "house": "Patronage", "turns": 3}}]
+    say: Cart's feet where the Patronage is writing today, and no grand claims after that. Six regions free and the count's climb -> Said.
+11:00:06 day 20 revealed
+11:01:58 day 21 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+11:01:58 day 21 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:01:58 day 21 WARN: ⚠ Your 118 people eat 39 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:02:14 day 21 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":112,"turns":10}},{"TackleIssue":{"region":5,"issue":107,"turns":2}},{"Campaign":{"region":11,"house":"Mi'
+11:02:16 day 21 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 112, "turns": 10}}, {"TackleIssue": {"region": 5, "issue": 107, "turns": 2}}, {"Campaign": {"region": 11, "house": "Mini
+    say: Cart stands in the doors we opened — Ashford's and the rest — and takes the Ministry's paper in Vetch Hill while we're a -> Said.
+11:10:12 day 21 revealed
+11:12:02 day 22 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+11:12:02 day 22 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:12:02 day 22 WARN: ⚠ Your 127 people eat 42 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:12:25 day 22 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Creditor","turns":3}},{"Campaign":{"region":5,"house":"Creditor","turns":8}},{"Produce":{"turns":6}}],"say'
+11:12:25 day 22 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Creditor", "turns": 3}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 8}}, {"Produce": {"turns": 6}}]
+    say: Cart's feet on the Vetch Hill road with the rest of you — two off free is worth every hand at the table, and the door co -> Said.
+11:20:10 day 22 revealed
+11:22:03 day 23 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+11:22:03 day 23 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:22:03 day 23 WARN: ⚠ Your 127 people eat 42 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:22:22 day 23 reply 1: '{"orders":[{"Campaign":{"region":5,"house":"Patronage","turns":8}},{"Campaign":{"region":4,"house":"Ministry","turns":4}},{"Trade":{"credit":72}},{"Pr'
+11:22:23 day 23 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Patronage", "turns": 8}}, {"Campaign": {"region": 4, "house": "Ministry", "turns": 4}}, {"Trade": {"credit": 72}}, {"Produ
+    say: Cart takes the Ministry's paper at Greyport while it's cheap, and keeps a hand in Yarrow — that door's held by a hand's  -> Said.
+11:30:09 day 23 revealed
+11:32:00 day 24 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Patronage: each of your
+11:32:00 day 24 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:32:00 day 24 WARN: ⚠ Your 127 people eat 42 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:32:19 day 24 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Patronage","turns":8}},{"Campaign":{"region":0,"house":"Creditor","turns":4}},{"Produce":{"turns":5}}],"sa'
+11:32:20 day 24 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Patronage", "turns": 8}}, {"Campaign": {"region": 0, "house": "Creditor", "turns": 4}}, {"Produce": {"turns": 5}}]
+    say: Cart takes the Patronage's paper at Tanners Row and keeps its feet in the doors it opened. Three mornings of standing le -> Said.
+11:40:15 day 24 revealed
+11:42:03 day 25 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+11:42:03 day 25 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:42:03 day 25 WARN: ⚠ Your 127 people eat 42 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:42:23 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":120,"turns":12}},{"Campaign":{"region":2,"house":"Creditor","turns":4}},{"Produce":{"turns":1}}],"say":"'
+11:42:24 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 120, "turns": 12}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 4}}, {"Produce": {"turns": 1}}]
+    say: Cart's feet on Ashford's grip with the rest of you — a hundred hands and the Creditor's paper is nothing. Stand in the t -> Said.
+11:50:10 day 25 revealed
+11:52:04 day 26 WARN: ⚠ Yesterday you were pushed back 1 time(s): −14 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+11:52:04 day 26 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Ministry o
+11:52:04 day 26 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+11:52:04 day 26 WARN: ⚠ Your 130 people eat 43 supplies a day — about 9 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:52:23 day 26 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":6}},{"Campaign":{"region":7,"house":"Ministry","turns":6}},{"Trade":{"credit":45}},{"Produce":{"turns":4}}],'
+11:52:24 day 26 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 6}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 6}}, {"Trade": {"credit": 45}}, {"Produce": {"turns": 4}}]
+    say: One morning left. Cart's hands on Tanners Row's paper and no new doors opened — nothing gets handed back on the last str -> Said.
+12:00:10 day 26 revealed
+12:02:01 AGE OVER
+12:02:01 loop ends after 26 days

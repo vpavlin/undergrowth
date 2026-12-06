@@ -1,0 +1,230 @@
+07:42:42 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":9,"turns":5}},{"Recruit":{"region":10,"turns":4}},{"TackleIssue":{"region":5,"issue":15,"turns'
+07:42:43 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 9, "turns": 5}}, {"Recruit": {"region": 10, "turns": 4}}, {"TackleIssue": {"region": 5, "issue": 15, "turns":
+    say: The Quiet Cart is spending this week in Stillwater's stairwells — books, tea, seed. Upwell and Quarry End can wait; noth -> Said.
+07:50:09 day 1 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+07:50:09 day 1 revealed
+07:51:59 day 2 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (11 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 33 credit buys 66 supplies (one turn). Starving members leave.
+07:52:15 day 2 reply 1: '{"orders":[{"Trade":{"credit":33}},{"TackleIssue":{"region":9,"issue":29,"turns":8}},{"Recruit":{"region":9,"turns":5}},{"Produce":{"turns":3}}],"say"'
+07:52:15 day 2 SEALED attempt 1: [{"Trade": {"credit": 33}}, {"TackleIssue": {"region": 9, "issue": 29, "turns": 8}}, {"Recruit": {"region": 9, "turns": 5}}, {"Produce": {"turns": 3}}]
+    say: The Quiet Cart will keep any seal that needs keeping — Hollow Mill, Salt Wharf, Ballast: say the word and yours is held, -> Said.
+08:00:12 day 2 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:00:12 day 2 revealed
+08:02:15 day 3 reply 1: '{"orders":[{"Recruit":{"region":9,"turns":4}},{"TackleIssue":{"region":9,"issue":28,"turns":6}},{"Recruit":{"region":10,"turns":4}},{"TackleIssue":{"r'
+08:02:15 day 3 SEALED attempt 1: [{"Recruit": {"region": 9, "turns": 4}}, {"TackleIssue": {"region": 9, "issue": 28, "turns": 6}}, {"Recruit": {"region": 10, "turns": 4}}, {"TackleIssue": {"reg
+    say: Quiet Cart takes Salt Wharf's offer: my seal on their shelf, theirs on my cart, and Ballast and Hollow Mill welcome in t -> Said.
+08:10:13 day 3 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+08:10:13 day 3 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:10:13 day 3 revealed
+08:12:46 day 4 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":10,"turns":3}},{"TackleIssue":{"region":10,"issue":30,"turns":2}},{"BuildCommons":{"region":9,'
+08:12:46 day 4 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 10, "turns": 3}}, {"TackleIssue": {"region": 10, "issue": 30, "turns": 2}}, {"BuildCommons": {"region": 9, "k
+    say: Quiet Cart, day four: the keeper ring stands — Salt Wharf, Hollow Mill, Ballast, and my seal is where I said it would be -> Said.
+08:20:13 day 4 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:20:13 day 4 revealed
+08:22:01 day 5 WARN: ⚠ Your 66 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+08:22:01 day 5 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (22 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 22 credit buys 44 supplies (one turn). Starving members leave.
+08:22:20 day 5 reply 1: '{"orders":[{"Trade":{"credit":22}},{"Produce":{"turns":4}},{"Campaign":{"region":10,"house":"Creditor","turns":8}},{"Campaign":{"region":3,"house":"Cr'
+08:22:20 day 5 SEALED attempt 1: [{"Trade": {"credit": 22}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 3, "house": "Credi
+    say: Quiet Cart, day five: Salt Wharf told a clerk's eighty credit to go to hell in public, and that is the whole age in one  -> Said.
+08:30:08 day 5 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:30:08 day 5 revealed
+08:31:59 day 6 WARN: ⚠ Your 66 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+08:32:19 day 6 reply 1: '{"orders":[{"Trade":{"credit":17}},{"Produce":{"turns":3}},{"Campaign":{"region":3,"house":"Creditor","turns":8}},{"Campaign":{"region":10,"house":"Cr'
+08:32:19 day 6 SEALED attempt 1: [{"Trade": {"credit": 17}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 10, "house": "Credi
+    say: Quiet Cart, day six: the table is nine points wide and I like it that way — nobody here needs a leader, we need a corner -> Said.
+08:40:07 day 6 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:40:07 day 6 revealed
+08:41:58 day 7 WARN: ⚠ Your 66 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+08:42:17 day 7 reply 1: '{"orders":[{"Trade":{"credit":13}},{"Produce":{"turns":3}},{"Campaign":{"region":3,"house":"Creditor","turns":7}},{"Campaign":{"region":9,"house":"Cre'
+08:42:18 day 7 SEALED attempt 1: [{"Trade": {"credit": 13}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 7}}, {"Campaign": {"region": 9, "house": "Credit
+    say: Quiet Cart, day seven: Ninepin is right — finish what is nearly done. My week goes to Quarry End's tool library and stil -> Said.
+08:50:07 day 7 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:50:07 day 7 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:50:07 day 7 revealed
+08:51:57 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:51:57 day 8 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+08:51:57 day 8 WARN: ⚠ Your 66 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+08:52:20 day 8 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":3,"house":"Creditor","turns":13}},{"Recruit":{"region":5,"turns":2}}],"say":"Quiet Cart, day '
+08:52:20 day 8 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 13}}, {"Recruit": {"region": 5, "turns": 2}}]
+    say: Quiet Cart, day eight: the Concord has named Cinder Lane, so anybody with a turn to spare puts it there this morning and -> Said.
+09:00:09 day 8 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:00:09 day 8 revealed
+09:02:00 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:00 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:02:00 day 9 WARN: ⚠ Your 69 people eat 23 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:02:21 day 9 reply 1: '{"orders":[{"Trade":{"credit":21}},{"Produce":{"turns":2}},{"TackleIssue":{"region":10,"issue":64,"turns":1}},{"TackleIssue":{"region":5,"issue":48,"t'
+09:02:21 day 9 SEALED attempt 1: [{"Trade": {"credit": 21}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 10, "issue": 64, "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 48, "tur
+    say: Quiet Cart, day nine: Ninepin says hit the patrols, Salt Wharf says hit the purse — do both, the street is thin enough f -> Said.
+09:10:10 day 9 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+09:10:10 day 9 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:10:10 day 9 revealed
+09:12:02 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:12:02 day 10 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+09:12:21 day 10 reply 1: '{"orders":[{"AcceptPact":{"pact":3}},{"Produce":{"turns":2}},{"Campaign":{"region":10,"house":"Creditor","turns":5}},{"Campaign":{"region":5,"house":"'
+09:12:21 day 10 SEALED attempt 1: [{"AcceptPact": {"pact": 3}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 5, "house": "Cre
+    say: Quiet Cart, day ten: Quarry End is the first honest column in the ledger and I am not handing it back — five of my turns -> Said.
+09:20:11 day 10 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:20:11 day 10 revealed
+09:22:03 day 11 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+09:22:03 day 11 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:22:03 day 11 WARN: ⚠ Your 69 people eat 23 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:22:28 day 11 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":5,"issue":75,"turns":15}}],"say":"Quiet Cart, day eleven: I am spending the day where the '
+09:22:29 day 11 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 5, "issue": 75, "turns": 15}}]
+    say: Quiet Cart, day eleven: I am spending the day where the levy is loudest — Driftwick's doorway, in spirit if not in boots -> Said.
+09:30:09 day 11 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:30:09 day 11 revealed
+09:32:00 day 12 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:32:00 day 12 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:32:00 day 12 WARN: ⚠ Your 69 people eat 23 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:32:17 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":5,"issue":75,"turns":13}}],"say":"Quiet Cart, day twelve: Bellstone first — one turn from '
+09:32:18 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 5, "issue": 75, "turns": 13}}]
+    say: Quiet Cart, day twelve: Bellstone first — one turn from anybody who can reach it and it is ours, do that before anything -> Said.
+09:40:09 day 12 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:40:09 day 12 revealed
+09:41:59 day 13 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+09:41:59 day 13 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:41:59 day 13 WARN: ⚠ Your 78 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:42:18 day 13 reply 1: '{"orders":[{"Trade":{"credit":18}},{"Produce":{"turns":4}},{"TackleIssue":{"region":9,"issue":71,"turns":12}}],"say":"Quiet Cart, day thirteen: Cinder'
+09:42:19 day 13 SEALED attempt 1: [{"Trade": {"credit": 18}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 9, "issue": 71, "turns": 12}}]
+    say: Quiet Cart, day thirteen: Cinder Lane has been named, so the doorway needs shoulders before it needs speeches — a few tu -> Said.
+09:50:10 day 13 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:50:10 day 13 revealed
+09:52:02 day 14 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+09:52:02 day 14 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:52:02 day 14 WARN: ⚠ Your 78 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:52:17 day 14 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":9,"issue":71,"turns":13}}],"say":"Quiet Cart, day fourteen: Wickhaven has been named and t'
+09:52:18 day 14 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 9, "issue": 71, "turns": 13}}]
+    say: Quiet Cart, day fourteen: Wickhaven has been named and the doorway wants shoulders — a few turns each against the Credit -> Said.
+10:00:10 day 14 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:00:10 day 14 revealed
+10:02:01 day 15 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:02:01 day 15 WARN: ⚠ Your 87 people eat 29 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:02:01 day 15 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (29 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 14 credit buys 28 supplies (one turn). Starving members leave.
+10:02:22 day 15 reply 1: '{"orders":[{"Trade":{"credit":14}},{"Produce":{"turns":3}},{"Campaign":{"region":5,"house":"Creditor","turns":10}},{"TackleIssue":{"region":5,"issue":'
+10:02:22 day 15 SEALED attempt 1: [{"Trade": {"credit": 14}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 10}}, {"TackleIssue": {"region": 5, "issue": 39,
+    say: Quiet Cart, day fifteen: Salt Wharf is right and nobody has said it loudly enough — fourteen days and not one emergency  -> Said.
+10:10:15 day 15 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+10:10:15 day 15 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:10:15 day 15 revealed
+10:12:05 day 16 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:12:05 day 16 WARN: ⚠ Your 87 people eat 29 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:12:05 day 16 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (29 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 14 credit buys 28 supplies (one turn). Starving members leave.
+10:12:20 day 16 reply 1: '{"orders":[{"Trade":{"credit":14}},{"Produce":{"turns":5}},{"TackleIssue":{"region":5,"issue":109,"turns":11}}],"say":"Quiet Cart, day sixteen: Ballas'
+10:12:20 day 16 SEALED attempt 1: [{"Trade": {"credit": 14}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 5, "issue": 109, "turns": 11}}]
+    say: Quiet Cart, day sixteen: Ballast, eighty credit for my name and you answered it in the open — that is the second clerk t -> Said.
+10:20:13 day 16 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:20:13 day 16 revealed
+10:22:03 day 17 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:22:03 day 17 WARN: ⚠ You're among the 3 weakest communities in Quarry End (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+10:22:03 day 17 WARN: ⚠ Your 87 people eat 29 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:22:25 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":109,"turns":3}},{"Trade":{"credit":24}},{"Produce":{"turns":4}},{"Campaign":{"region":5,"house":"Credito'
+10:22:25 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 109, "turns": 3}}, {"Trade": {"credit": 24}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 5, "house": "Creditor",
+    say: Quiet Cart, day seventeen: Stillwater is thirteen short and the Concord has written it a levy — a few turns each against -> Said.
+10:30:08 day 17 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:30:08 day 17 revealed
+10:32:00 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −64 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+10:32:00 day 18 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:32:00 day 18 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+10:32:20 day 18 reply 1: '{"orders":[{"AcceptPact":{"pact":22}},{"Produce":{"turns":2}},{"Campaign":{"region":5,"house":"Creditor","turns":8}},{"TackleIssue":{"region":5,"issue'
+10:32:20 day 18 SEALED attempt 1: [{"AcceptPact": {"pact": 22}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 8}}, {"TackleIssue": {"region": 5, "issue": 9
+    say: Quiet Cart, day eighteen: Commune 22, your truce is taken and posted — Upwell's doors are worth a bond. Stillwater is fr -> Said.
+10:40:13 day 18 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:40:13 day 18 revealed
+10:42:04 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −66 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+10:42:04 day 19 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+10:42:04 day 19 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+10:42:04 day 19 WARN: ⚠ Your 91 people eat 30 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:42:41 day 19 reply 1: '{"orders":[{"Trade":{"credit":14}},{"Produce":{"turns":4}},{"TackleIssue":{"region":5,"issue":99,"turns":12}}],"say":"Quiet Cart, day nineteen: Cinder'
+10:42:41 day 19 SEALED attempt 1: [{"Trade": {"credit": 14}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 5, "issue": 99, "turns": 12}}]
+    say: Quiet Cart, day nineteen: Cinder Lane has been named and gets shoulders — Creditor House, a few turns each, no heroics.  -> Said.
+10:50:06 day 19 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:50:06 day 19 revealed
+10:51:57 day 20 WARN: ⚠ Yesterday you were pushed back 1 time(s): −8 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the in
+10:51:57 day 20 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:51:57 day 20 WARN: ⚠ You're among the 3 weakest communities in Stillwater (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+10:51:57 day 20 WARN: ⚠ Your 91 people eat 30 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:52:12 day 20 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":99,"turns":11}},{"Campaign":{"region":11,"house":"Creditor","turns":6}}],"say":"Quiet Cart, day twenty: '
+10:52:14 day 20 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 99, "turns": 11}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 6}}]
+    say: Quiet Cart, day twenty: the school building is eleven turns from ours and I am not blinking at it now — Ministry or no M -> Said.
+11:00:09 day 20 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:00:09 day 20 revealed
+11:02:01 day 21 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:02:01 day 21 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+11:02:01 day 21 WARN: ⚠ Your 100 people eat 33 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:02:19 day 21 reply 1: '{"orders":[{"Trade":{"credit":20}},{"TackleIssue":{"region":10,"issue":121,"turns":10}},{"Campaign":{"region":11,"house":"Creditor","turns":6}}],"say"'
+11:02:19 day 21 SEALED attempt 1: [{"Trade": {"credit": 20}}, {"TackleIssue": {"region": 10, "issue": 121, "turns": 10}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 6}}]
+    say: Quiet Cart, day twenty-one: Wickhaven has been named twice in three days — Creditor House, six turns from me, and the le -> Said.
+11:10:14 day 21 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:10:14 day 21 revealed
+11:12:05 day 22 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:12:05 day 22 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+11:12:05 day 22 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:12:25 day 22 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":11,"house":"Creditor","turns":13}}],"say":"Quiet Cart, day twenty-two: Ballast is right that '
+11:12:26 day 22 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 13}}]
+    say: Quiet Cart, day twenty-two: Ballast is right that the Wickhaven levy lands on a column that is already full — but grip i -> Said.
+11:20:11 day 22 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:20:11 day 22 revealed
+11:22:01 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+11:22:01 day 23 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+11:22:01 day 23 WARN: ⚠ Your 103 people eat 34 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:22:25 day 23 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":10,"issue":130,"turns":13}}],"say":"Quiet Cart, day twenty-three: Ballast\'s arithmetic abo'
+11:22:26 day 23 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 10, "issue": 130, "turns": 13}}]
+    say: Quiet Cart, day twenty-three: Ballast's arithmetic about exposure is the best warning on this page — I am at eight hundr -> Said.
+11:30:11 day 23 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:30:11 day 23 revealed
+11:32:04 day 24 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:32:04 day 24 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger (yours has one)
+11:32:24 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":130,"turns":9}},{"Trade":{"credit":42}},{"Produce":{"turns":3}},{"Campaign":{"region":9,"house":"Credit'
+11:32:25 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 130, "turns": 9}}, {"Trade": {"credit": 42}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 9, "house": "Creditor"
+    say: Quiet Cart, day twenty-four: nine streets for five days running is the only number that ratifies, and five is where we s -> ug-sim: Too long: 527 characters, the limit is 500. Shorten 
+11:40:11 day 24 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:40:11 day 24 revealed
+11:42:05 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:42:05 day 25 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger (yours has one)
+11:42:05 day 25 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+11:42:24 day 25 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Creditor","turns":8}},{"Campaign":{"region":5,"house":"Creditor","turns":9}}],"say":"Quiet Cart, day twen'
+11:42:25 day 25 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 9}}]
+    say: Quiet Cart, day twenty-five: two blows left and both of them are aimed at tables with a bare roof — Blackout wants a mes -> Said.
+11:50:11 day 25 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:50:11 day 25 revealed
+11:52:02 day 26 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:52:02 day 26 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger (yours has one)
+11:52:20 day 26 reply 1: '{"orders":[{"AcceptPact":{"pact":35}},{"TackleIssue":{"region":10,"issue":51,"turns":9}},{"Campaign":{"region":9,"house":"Creditor","turns":7}}],"say"'
+11:52:22 day 26 SEALED attempt 1: [{"AcceptPact": {"pact": 35}}, {"TackleIssue": {"region": 10, "issue": 51, "turns": 9}}, {"Campaign": {"region": 9, "house": "Creditor", "turns": 7}}]
+    say: Quiet Cart, day twenty-six: Ballast said the hard thing and said it right — nine streets held five days is out of reach, -> Said.
+12:00:09 day 26 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:00:09 day 26 revealed
+12:02:02 day 27 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+12:02:02 day 27 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+12:02:02 day 27 WARN: ⚠ Your 112 people eat 37 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+12:02:15 day 27 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Creditor","turns":8}},{"Campaign":{"region":5,"house":"Creditor","turns":9}}],"say":"Quiet Cart, day twent'
+12:02:16 day 27 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 9}}]
+    say: Quiet Cart, day twenty-seven: three days of ink. Upwell gets eight turns of mine against the Creditor and Stillwater nin -> Said.
+12:10:13 day 27 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:10:13 day 27 revealed
+12:12:04 day 28 WARN: ⚠ You're among the 3 weakest communities in Stillwater (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+12:12:04 day 28 WARN: ⚠ Your 112 people eat 37 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+12:12:04 day 28 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:12:16 day 28 reply 1: '{"orders":[{"Campaign":{"region":5,"house":"Creditor","turns":17}}],"say":"Quiet Cart, day twenty-eight: the Concord is down to six of its own legitim'
+12:12:17 day 28 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Creditor", "turns": 17}}]
+    say: Quiet Cart, day twenty-eight: the Concord is down to six of its own legitimacy and still writing bills into a street tha -> Said.
+12:20:15 day 28 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:20:15 day 28 revealed
+12:22:03 day 29 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+12:22:03 day 29 WARN: ⚠ Your 112 people eat 37 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+12:22:03 day 29 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (37 eaten a day). One PRODUCE turn gives 5 supplies. Starving members leave.
+12:22:19 day 29 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":148,"turns":9}},{"Produce":{"turns":2}},{"Campaign":{"region":5,"house":"Creditor","turns":6}}],"say":"'
+12:22:20 day 29 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 148, "turns": 9}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 6}}]
+    say: Quiet Cart, day twenty-nine: read Ballast's row and learn from it — a table can win the ledger and end as a rumour, and  -> Said.
+12:30:08 day 29 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:30:08 day 29 revealed
+12:32:02 day 30 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Stillwater (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus t
+12:32:02 day 30 WARN: ⚠ You're among the 3 weakest communities in Stillwater (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+12:32:02 day 30 WARN: ⚠ Your 113 people eat 37 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+12:32:02 day 30 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (37 eaten a day). One PRODUCE turn gives 5 supplies. TRADE: your 26 credit buys 78 supplies (one turn). Starving members leave.
+12:32:14 day 30 reply 1: '{"orders":[{"Trade":{"credit":26}},{"Campaign":{"region":11,"house":"Creditor","turns":10}},{"Campaign":{"region":5,"house":"Creditor","turns":6}}],"s'
+12:32:15 day 30 SEALED attempt 1: [{"Trade": {"credit": 26}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 10}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 6}}]
+    say: Quiet Cart, last day: bread bought, then ten turns into Wickhaven's Creditor and six into Stillwater's, because I would  -> Said.
+12:40:14 day 30 WARN: ⚠ You keep the seal of Ninepin — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:40:14 day 30 revealed
+12:42:01 AGE OVER
+12:42:01 loop ends after 30 days

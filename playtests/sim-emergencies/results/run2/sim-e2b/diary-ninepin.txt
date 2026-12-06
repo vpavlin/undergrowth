@@ -1,0 +1,239 @@
+07:43:36 day 1 reply 1: '[25] Ballast: 18 turns sealed — 1 in Hopfield boots, 10 on the encryption issue in Brinemouth, 4 against the Watch, 3 on produce.\n\n{"orders":[{"Recrui'
+07:43:37 day 1 SEALED attempt 1: [{"Recruit": {"region": 8, "turns": 1}}, {"TackleIssue": {"region": 4, "issue": 14, "turns": 10}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 4}}, {"
+    say: Ninepin: six days of food in the store and a pot that fits twenty. We count sacks before we count speeches. Bring a sack -> Said.
+07:50:13 day 1 revealed
+07:52:30 day 2 reply 1: '{"orders":[{"BuildCommons":{"region":8,"kind":"Mesh"}},{"TackleIssue":{"region":8,"issue":26,"turns":6}},{"Produce":{"turns":6}},{"Campaign":{"region"'
+07:52:30 day 2 SEALED attempt 1: [{"BuildCommons": {"region": 8, "kind": "Mesh"}}, {"TackleIssue": {"region": 8, "issue": 26, "turns": 6}}, {"Produce": {"turns": 6}}, {"Campaign": {"region": 4,
+    say: Ninepin: thirty sacks, five days of bread, one mesh half-pledged and a second hand already on it. We are not the loudest -> Said.
+08:00:07 day 2 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:00:07 day 2 revealed
+08:02:20 day 3 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":1}},{"TackleIssue":{"region":1,"issue":5,"turns":10}},{"Produce":{"turns":7}}],"say":"Ninepin: 36 sacks and '
+08:02:20 day 3 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 1}}, {"TackleIssue": {"region": 1, "issue": 5, "turns": 10}}, {"Produce": {"turns": 7}}]
+    say: Ninepin: 36 sacks and four days of bread is not a boast, it is a warning to ourselves. We are spreading the way damp spr -> Said.
+08:10:07 day 3 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:10:07 day 3 revealed
+08:12:25 day 4 reply 1: '{"orders":[{"BuildCommons":{"region":4,"kind":"Mesh"}},{"Recruit":{"region":2,"turns":1}},{"TackleIssue":{"region":2,"issue":6,"turns":2}},{"Campaign"'
+08:12:25 day 4 SEALED attempt 1: [{"BuildCommons": {"region": 4, "kind": "Mesh"}}, {"Recruit": {"region": 2, "turns": 1}}, {"TackleIssue": {"region": 2, "issue": 6, "turns": 2}}, {"Campaign": {
+    say: Ninepin: the pot is full, the sacks counted, the second hand is on the mesh. Kettlemoor's cold pots and Brinemouth's nig -> Said.
+08:20:13 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:20:13 day 4 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:20:13 day 4 revealed
+08:22:29 day 5 reply 1: '{"orders":[{"BuildCommons":{"region":1,"kind":"Mesh"}},{"TackleIssue":{"region":4,"issue":38,"turns":9}},{"Produce":{"turns":6}}],"say":"Ninepin: 50 s'
+08:22:29 day 5 SEALED attempt 1: [{"BuildCommons": {"region": 1, "kind": "Mesh"}}, {"TackleIssue": {"region": 4, "issue": 38, "turns": 9}}, {"Produce": {"turns": 6}}]
+    say: Ninepin: 50 sacks, five days of bread, and not one of them bought with a favour. Salt Wharf, eighty credit for a name is -> Said.
+08:30:07 day 5 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:30:07 day 5 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:30:07 day 5 revealed
+08:32:23 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":53,"turns":2}},{"TackleIssue":{"region":8,"issue":49,"turns":4}},{"TackleIssue":{"region":4,"issue":38,"'
+08:32:23 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 53, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 49, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 38, "t
+    say: Ninepin: forty sacks and four days of bread, so the answer is more bread. Ballast, two turns behind your pump and a few  -> Said.
+08:40:11 day 6 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:40:11 day 6 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:40:11 day 6 revealed
+08:42:36 day 7 reply 1: '{"orders":[{"BuildCommons":{"region":8,"kind":"Vault"}},{"Recruit":{"region":11,"turns":1}},{"Campaign":{"region":3,"house":"Watch","turns":8}},{"Prod'
+08:42:36 day 7 SEALED attempt 1: [{"BuildCommons": {"region": 8, "kind": "Vault"}}, {"Recruit": {"region": 11, "turns": 1}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 8}}, {"Produce
+    say: Ninepin: sixty-one sacks, six days of bread, and a vault to keep them from being somebody else's. Ballast — first place  -> Said.
+08:50:15 day 7 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:50:15 day 7 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:50:15 day 7 revealed
+08:52:04 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:52:04 day 8 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+08:52:44 day 8 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":9}},{"Recruit":{"region":4,"turns":4}},{"Recruit":{"region":3,"turns":1}},{"Produce":{"turn'
+08:52:44 day 8 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 9}}, {"Recruit": {"region": 4, "turns": 4}}, {"Recruit": {"region": 3, "turns": 1}}, {"Produce": {"turns"
+    say: Ninepin: about the crackdown in Cinder Lane — do not fight it on its own ground. A day's work against the counting rooms -> Said.
+09:00:13 day 8 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+09:00:13 day 8 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:00:13 day 8 revealed
+09:02:02 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:02 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:02:29 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":46,"turns":3}},{"TackleIssue":{"region":3,"issue":73,"turns":5}},{"TackleIssue":{"region":4,"issue":61,"'
+09:02:29 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 46, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 73, "turns": 5}}, {"TackleIssue": {"region": 4, "issue": 61, "t
+    say: Ninepin: three streets are one hand short of finished and I would rather spend today closing them than opening anything  -> Said.
+09:10:08 day 9 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+09:10:08 day 9 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:10:08 day 9 revealed
+09:11:59 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:11:59 day 10 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+09:12:34 day 10 reply 1: '{"orders":[{"AcceptPact":{"pact":4}},{"Campaign":{"region":10,"house":"Creditor","turns":7}},{"Campaign":{"region":3,"house":"Watch","turns":6}},{"Pro'
+09:12:34 day 10 SEALED attempt 1: [{"AcceptPact": {"pact": 4}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 7}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 6}}, {"Produc
+    say: Ninepin: Quarry End is ours and the Concord has come to take it back — every turn against the Creditor there blunts the  -> Said.
+09:20:14 day 10 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:20:14 day 10 revealed
+09:22:03 day 11 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+09:22:03 day 11 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:22:33 day 11 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Watch","turns":1}},{"Campaign":{"region":3,"house":"Watch","turns":12}},{"Produce":{"turns":5}}],"say":"Ni'
+09:22:34 day 11 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Watch", "turns": 1}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 12}}, {"Produce": {"turns": 5}}]
+    say: Ninepin: Bellstone is four grip from free — one turn from anybody who can reach it and it is ours. Do that before you do -> Said.
+09:30:14 day 11 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+09:30:14 day 11 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:30:14 day 11 revealed
+09:32:03 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −66 in Brinemouth (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens)
+09:32:03 day 12 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:32:03 day 12 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+09:32:03 day 12 WARN: ⚠ Bellstone is barely free (average grip 339, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+09:32:32 day 12 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":7}},{"Produce":{"turns":7}}],"say":"Ninepin: the Tinkers'
+09:32:32 day 12 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 7}}, {"Produce": {"turns": 7}}]
+    say: Ninepin: the Tinkers' Hall took sixty-six of my doors yesterday and I am putting them back, one recruitment at a time —  -> Said.
+09:40:13 day 12 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:40:13 day 12 revealed
+09:42:02 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −24 in Kettlemoor (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+09:42:02 day 13 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+09:42:02 day 13 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:42:02 day 13 WARN: ⚠ Cinder Lane is barely free (average grip 349, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+09:42:27 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":67,"turns":13}},{"Recruit":{"region":4,"turns":2}},{"Produce":{"turns":3}}],"say":"Ninepin: Cinder Lane '
+09:42:28 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 67, "turns": 13}}, {"Recruit": {"region": 4, "turns": 2}}, {"Produce": {"turns": 3}}]
+    say: Ninepin: Cinder Lane is free on a knife's edge and the Concord has named it — a few turns each against the Creditor ther -> Said.
+09:50:09 day 13 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:50:09 day 13 revealed
+09:52:00 day 14 WARN: ⚠ Yesterday you were pushed back 1 time(s): −48 in Brinemouth (Commune 14). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus t
+09:52:00 day 14 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+09:52:00 day 14 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:52:43 day 14 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":9}},{"Produce":{"turns":9}}],"say":"Ninepin: two pushes in four days have taken more out of my doors than th'
+09:52:43 day 14 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 9}}, {"Produce": {"turns": 9}}]
+    say: Ninepin: two pushes in four days have taken more out of my doors than the Concord's clerks ever did, so today is recruit -> Said.
+10:00:15 day 14 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:00:15 day 14 revealed
+10:02:00 day 15 WARN: ⚠ Yesterday you were pushed back 2 time(s): −80 in Brinemouth (The Tinkers' Hall), −40 in Brinemouth (Commune 14). How a push is decided: each attacker turn brings 3–6 force; you hold with your influe
+10:02:00 day 15 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:02:00 day 15 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:02:33 day 15 reply 1: '{"orders":[{"AcceptPact":{"pact":13}},{"Recruit":{"region":4,"turns":12}},{"Produce":{"turns":5}}],"say":"Ninepin: the Tinkers\' Hall and Commune 14 pu'
+10:02:33 day 15 SEALED attempt 1: [{"AcceptPact": {"pact": 13}}, {"Recruit": {"region": 4, "turns": 12}}, {"Produce": {"turns": 5}}]
+    say: Ninepin: the Tinkers' Hall and Commune 14 pushed me out of the port and the marsh entirely. I will not pretend otherwise -> Said.
+10:10:05 day 15 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:10:05 day 15 revealed
+10:11:56 day 16 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:11:56 day 16 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:11:56 day 16 WARN: ⚠ Your 73 people eat 24 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:12:15 day 16 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Campaign":{"region":10,"house":"Patronage","turns":8}}],"say":"Ninepin: I recruited for a siege and got a queue '
+10:12:16 day 16 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Campaign": {"region": 10, "house": "Patronage", "turns": 8}}]
+    say: Ninepin: I recruited for a siege and got a queue at the pot — 73 mouths, 24 sacks a day, three days in the store. That i -> Said.
+10:20:09 day 16 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+10:20:09 day 16 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:20:09 day 16 revealed
+10:22:00 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Bellstone (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+10:22:00 day 17 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:22:00 day 17 WARN: ⚠ You're among the 3 weakest communities in Bellstone (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:22:00 day 17 WARN: ⚠ Your 73 people eat 24 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:22:29 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":105,"turns":13}},{"Produce":{"turns":5}}],"say":"Ninepin: seventy-three mouths are good for exactly one '
+10:22:29 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 105, "turns": 13}}, {"Produce": {"turns": 5}}]
+    say: Ninepin: seventy-three mouths are good for exactly one thing — work. My whole day goes into a message board in a street  -> Said.
+10:30:12 day 17 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+10:30:12 day 17 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:30:12 day 17 revealed
+10:32:02 day 18 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:32:02 day 18 WARN: ⚠ You're among the 3 weakest communities in Bellstone (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:32:02 day 18 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:32:26 day 18 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":11,"house":"Watch","turns":10}}],"say":"Ninepin: seventy-seven mouths, three days of bread — '
+10:32:26 day 18 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 11, "house": "Watch", "turns": 10}}]
+    say: Ninepin: seventy-seven mouths, three days of bread — I am producing and nothing else until the store is honest again. Te -> Said.
+10:40:10 day 18 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+10:40:10 day 18 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:40:10 day 18 revealed
+10:42:01 day 19 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+10:42:01 day 19 WARN: ⚠ You're among the 3 weakest communities in Bellstone (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:42:01 day 19 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:42:27 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":95,"turns":7}},{"Produce":{"turns":8}},{"Campaign":{"region":11,"house":"Watch","turns":3}}],"say":"Nin'
+10:42:27 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 95, "turns": 7}}, {"Produce": {"turns": 8}}, {"Campaign": {"region": 11, "house": "Watch", "turns": 3}}]
+    say: Ninepin: Wickhaven's Ministry files are 51 short of open and I am going to be one of the hands that finishes them — 180  -> Said.
+10:50:11 day 19 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:50:11 day 19 revealed
+10:52:04 day 20 WARN: ⚠ Yesterday you were pushed back 1 time(s): −44 in Hopfield (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+10:52:04 day 20 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:52:04 day 20 WARN: ⚠ You're among the 3 weakest communities in Bellstone (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:52:04 day 20 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:52:42 day 20 reply 1: '{"orders":[{"BuildCommons":{"region":2,"kind":"Mesh"}},{"Campaign":{"region":11,"house":"Watch","turns":7}},{"Produce":{"turns":8}}],"say":"Ninepin: S'
+10:52:43 day 20 SEALED attempt 1: [{"BuildCommons": {"region": 2, "kind": "Mesh"}}, {"Campaign": {"region": 11, "house": "Watch", "turns": 7}}, {"Produce": {"turns": 8}}]
+    say: Ninepin: Salt Wharf, Hollow Mill — Bellstone gets the second hand today. Twenty of my flour and ten credit are in the gr -> Said.
+11:00:06 day 20 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:00:06 day 20 revealed
+11:01:58 day 21 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:01:58 day 21 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+11:01:58 day 21 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:02:24 day 21 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":113,"turns":7}},{"Produce":{"turns":11}}],"say":"Ninepin: Bellstone\'s roof is up and Bellstone reads six'
+11:02:24 day 21 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 113, "turns": 7}}, {"Produce": {"turns": 11}}]
+    say: Ninepin: Bellstone's roof is up and Bellstone reads sixty-six — that is what this table can do when it stops arguing. Ci -> Said.
+11:10:09 day 21 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+11:10:09 day 21 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:10:09 day 21 revealed
+11:12:01 day 22 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:12:01 day 22 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+11:12:01 day 22 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:12:33 day 22 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Watch","turns":7}},{"Produce":{"turns":11}}],"say":"Ninepin: Wickhaven reads 357 and its Creditor is pinn'
+11:12:34 day 22 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Watch", "turns": 7}}, {"Produce": {"turns": 11}}]
+    say: Ninepin: Wickhaven reads 357 and its Creditor is pinned at a thousand, so the levy costs them nothing today — the column -> Said.
+11:20:08 day 22 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+11:20:08 day 22 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:20:08 day 22 revealed
+11:22:00 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+11:22:00 day 23 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+11:22:00 day 23 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:22:27 day 23 reply 1: '{"orders":[{"BuildCommons":{"region":4,"kind":"Vault"}},{"Produce":{"turns":12}},{"Campaign":{"region":3,"house":"Watch","turns":3}}],"say":"Ninepin: '
+11:22:27 day 23 SEALED attempt 1: [{"BuildCommons": {"region": 4, "kind": "Vault"}}, {"Produce": {"turns": 12}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 3}}]
+    say: Ninepin: Wickhaven reads 306 and it is ours — held on the column we cut, not the levy we were told to pay. Five streets  -> Said.
+11:30:14 day 23 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+11:30:14 day 23 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:30:14 day 23 revealed
+11:32:05 day 24 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:32:05 day 24 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:32:05 day 24 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+11:32:31 day 24 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":12}},{"Produce":{"turns":6}}],"say":"Ninepin: the Devaluation is in force and my home has n'
+11:32:31 day 24 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 12}}, {"Produce": {"turns": 6}}]
+    say: Ninepin: the Devaluation is in force and my home has no ledger, so my credit is the Concord's to take — noted, and the v -> Said.
+11:40:07 day 24 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:40:07 day 24 revealed
+11:41:59 day 25 WARN: ⚠ Yesterday you were pushed back 1 time(s): −18 in Bellstone (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus th
+11:41:59 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:41:59 day 25 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:41:59 day 25 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:42:18 day 25 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":14}},{"Produce":{"turns":4}}],"say":"Ninepin: the devaluation took 39 of my credit and taug'
+11:42:18 day 25 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 14}}, {"Produce": {"turns": 4}}]
+    say: Ninepin: the devaluation took 39 of my credit and taught me the lesson Salt Wharf learned for nine: poverty is a shield, -> Said.
+11:50:05 day 25 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+11:50:05 day 25 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:50:05 day 25 revealed
+11:51:57 day 26 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:51:57 day 26 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:51:57 day 26 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:52:22 day 26 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":14}},{"Produce":{"turns":4}}],"say":"Ninepin: Ballast said the hard thing first and is righ'
+11:52:23 day 26 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 14}}, {"Produce": {"turns": 4}}]
+    say: Ninepin: Ballast said the hard thing first and is right — nine streets held five days is out of reach this age, and pret -> Said.
+12:00:10 day 26 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:00:10 day 26 revealed
+12:02:03 day 27 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+12:02:03 day 27 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:02:03 day 27 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+12:02:22 day 27 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Watch","turns":15}},{"Produce":{"turns":3}}],"say":"Ninepin: three days, six days of flour, and one blow s'
+12:02:23 day 27 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Watch", "turns": 15}}, {"Produce": {"turns": 3}}]
+    say: Ninepin: three days, six days of flour, and one blow still in their pocket. My hours go into the port's patrols — the lo -> Said.
+12:10:10 day 27 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+12:10:10 day 27 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:10:10 day 27 revealed
+12:12:04 day 28 WARN: ⚠ Yesterday you were pushed back 2 time(s): −34 in Brinemouth (The Tinkers' Hall), −7 in Wickhaven (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influenc
+12:12:04 day 28 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:12:04 day 28 WARN: ⚠ Your 77 people eat 25 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+12:12:04 day 28 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:12:22 day 28 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":10}},{"Produce":{"turns":8}}],"say":"Ninepin: two doors left standing in the port and seven in Wickhaven — t'
+12:12:22 day 28 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 10}}, {"Produce": {"turns": 8}}]
+    say: Ninepin: two doors left standing in the port and seven in Wickhaven — the Tinkers' Hall has been at my street all week a -> Said.
+12:20:10 day 28 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+12:20:10 day 28 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:20:10 day 28 revealed
+12:22:04 day 29 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:22:04 day 29 WARN: ⚠ Your 98 people eat 32 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+12:22:04 day 29 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:22:24 day 29 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Watch","turns":14}},{"Produce":{"turns":4}}],"say":"Ninepin: Cinder Lane reads 311 and it is ours — six st'
+12:22:25 day 29 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Watch", "turns": 14}}, {"Produce": {"turns": 4}}]
+    say: Ninepin: Cinder Lane reads 311 and it is ours — six streets, and the four who kept feeding that Ministry column should w -> Said.
+12:30:14 day 29 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+12:30:14 day 29 revealed
+12:32:02 day 30 WARN: ⚠ Yesterday you were pushed back 1 time(s): −32 in Brinemouth (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+12:32:02 day 30 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:32:02 day 30 WARN: ⚠ Your 98 people eat 32 supplies a day — about 7 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+12:32:02 day 30 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:32:25 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":68,"turns":1}},{"Campaign":{"region":4,"house":"Watch","turns":10}},{"Produce":{"turns":7}}],"say":"Nine'
+12:32:26 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 68, "turns": 1}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 10}}, {"Produce": {"turns": 7}}]
+    say: Ninepin, last day: one turn finishes the debt trap in Cinder Lane — 376 of 380, and four turns are all that ever stood b -> Said.
+12:40:14 day 30 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+12:40:14 day 30 revealed
+12:42:01 AGE OVER
+12:42:01 loop ends after 30 days

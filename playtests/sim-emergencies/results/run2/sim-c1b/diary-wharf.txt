@@ -1,0 +1,169 @@
+07:42:40 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":4,"turns":5}},{"TackleIssue":{"region":3,"issue":9,"turns":8}}],"say":"Salt Wharf here, friend'
+07:42:40 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 4, "turns": 5}}, {"TackleIssue": {"region": 3, "issue": 9, "turns": 8}}]
+    say: Salt Wharf here, friends — Kettle Row speaking for us. We're mending nets and keeping our heads down this week, nothing  -> Said.
+07:50:07 day 1 revealed
+07:52:13 day 2 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":4,"turns":4}},{"TackleIssue":{"region":4,"issue":41,"turns":10}}],"say":"Kettle Row again, for'
+07:52:13 day 2 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 4, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 41, "turns": 10}}]
+    say: Kettle Row again, for Salt Wharf — and glad to see Ninepin and the Cart and the Sluice all moving, that's the spirit of  -> Said.
+08:00:10 day 2 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:00:10 day 2 revealed
+08:02:15 day 3 reply 1: '{"orders":[{"AcceptPact":{"pact":0}},{"AcceptPact":{"pact":1}},{"TackleIssue":{"region":4,"issue":41,"turns":8}}],"say":"Kettle Row, for Salt Wharf: b'
+08:02:15 day 3 SEALED attempt 1: [{"AcceptPact": {"pact": 0}}, {"AcceptPact": {"pact": 1}}, {"TackleIssue": {"region": 4, "issue": 41, "turns": 8}}]
+    say: Kettle Row, for Salt Wharf: both truces signed and sealed — The Ballast and Ninepin, our hands are yours, and a bad agre -> Said.
+08:10:12 day 3 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:10:12 day 3 revealed
+08:12:14 day 4 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":4,"issue":41,"turns":12}},{"Recruit":{"region":4,"turns":6}}],"say":"Kettle Row for Salt W'
+08:12:14 day 4 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 4, "issue": 41, "turns": 12}}, {"Recruit": {"region": 4, "turns": 6}}]
+    say: Kettle Row for Salt Wharf, and good day to Ballast and Ninepin — truces holding, accounts honest, that's the whole of ou -> Said.
+08:20:12 day 4 revealed
+08:22:03 day 5 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (12 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 23 credit buys 46 supplies (one turn). Starving members leave.
+08:22:18 day 5 reply 1: '{"orders":[{"Trade":{"credit":20}},{"Produce":{"turns":3}},{"TackleIssue":{"region":4,"issue":68,"turns":12}}],"say":"Kettle Row, Salt Wharf — and a g'
+08:22:19 day 5 SEALED attempt 1: [{"Trade": {"credit": 20}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 4, "issue": 68, "turns": 12}}]
+    say: Kettle Row, Salt Wharf — and a good word to Ballast and Ninepin: our truces hold, held 6 days and counted. We're for the -> Said.
+08:30:06 day 5 revealed
+08:32:13 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":14,"turns":6}},{"TackleIssue":{"region":4,"issue":68,"turns":10}}],"say":"Kettle Row, Salt Wharf — Balla'
+08:32:14 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 14, "turns": 6}}, {"TackleIssue": {"region": 4, "issue": 68, "turns": 10}}]
+    say: Kettle Row, Salt Wharf — Ballast, we hear you and we agree: Oxbow's the door, and a permit tax nobody voted for is the p -> Said.
+08:40:12 day 6 revealed
+08:42:00 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+08:42:17 day 7 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":8}},{"TackleIssue":{"region":4,"issue":68,"turns":8}}],"say":"Kettle Row for Salt Wharf '
+08:42:17 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 8}}, {"TackleIssue": {"region": 4, "issue": 68, "turns": 8}}]
+    say: Kettle Row for Salt Wharf — Ballast, Ninepin, we're with you on the Oxbow road and not quietly either. A Creditor's grip -> Said.
+08:50:06 day 7 revealed
+08:51:57 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:51:57 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Watch: each of your turns blunts about 
+08:52:11 day 8 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Watch","turns":5}},{"TackleIssue":{"region":4,"issue":68,"turns":11}}],"say":"Kettle Row, Salt Wharf — Hol'
+08:52:12 day 8 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Watch", "turns": 5}}, {"TackleIssue": {"region": 4, "issue": 68, "turns": 11}}]
+    say: Kettle Row, Salt Wharf — Hollow Mill has it right: the Watch only names Oxbow because we're winning it, and a compliment -> Said.
+09:00:11 day 8 revealed
+09:02:02 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:02 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Watch: each of your turns blunts about 
+09:02:02 day 9 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (14 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 8 credit buys 16 supplies (one turn). Starving members leave.
+09:02:19 day 9 reply 1: '{"orders":[{"Trade":{"credit":8}},{"Produce":{"turns":5}},{"Campaign":{"region":6,"house":"Watch","turns":4}},{"TackleIssue":{"region":4,"issue":95,"t'
+09:02:19 day 9 SEALED attempt 1: [{"Trade": {"credit": 8}}, {"Produce": {"turns": 5}}, {"Campaign": {"region": 6, "house": "Watch", "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 95, "tur
+    say: Kettle Row for Salt Wharf — the Watch gets no rest in Oxbow from us, and the Ballast's market will be standing and unlic -> Said.
+09:10:08 day 9 revealed
+09:12:00 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:12:00 day 10 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Watch: each of your turns blunts ab
+09:12:18 day 10 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Watch","turns":4}},{"Campaign":{"region":6,"house":"Watch","turns":4}},{"Produce":{"turns":4}},{"Recruit":'
+09:12:18 day 10 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Watch", "turns": 4}}, {"Campaign": {"region": 6, "house": "Watch", "turns": 4}}, {"Produce": {"turns": 4}}, {"Recruit": {"
+    say: Kettle Row for Salt Wharf — Ashford today, friends: the Watch buys paper where we're already winning and Ashford's no di -> Said.
+09:20:08 day 10 revealed
+09:21:59 day 11 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+09:21:59 day 11 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+09:21:59 day 11 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (15 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 11 credit buys 22 supplies (one turn). Starving members leave.
+09:22:15 day 11 reply 1: '{"orders":[{"Trade":{"credit":11}},{"Produce":{"turns":4}},{"Campaign":{"region":6,"house":"Ministry","turns":5}},{"Recruit":{"region":4,"turns":6}}],'
+09:22:15 day 11 SEALED attempt 1: [{"Trade": {"credit": 11}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 5}}, {"Recruit": {"region": 4, "turns": 6}}]
+    say: Kettle Row for Salt Wharf — the Ministry's pen is longer than the Watch's stick and Oxbow knows it, so our feet are on t -> Said.
+09:30:05 day 11 revealed
+09:31:56 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+09:31:56 day 12 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Watch: each of your turns blun
+09:31:56 day 12 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+09:32:01 day 12 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":6}},{"Campaign":{"region":10,"house":"Watch","turns":5}},{"TackleIssue":{"region":4,"issue":95,"turns":5}}],'
+09:32:02 day 12 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 6}}, {"Campaign": {"region": 10, "house": "Watch", "turns": 5}}, {"TackleIssue": {"region": 4, "issue": 95, "turns": 5}}]
+    say: Kettle Row for Salt Wharf — Saltmarsh today: the Watch only walks where the table's already leaning, so our feet go ther -> Said.
+09:40:14 day 12 revealed
+09:42:03 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+09:42:03 day 13 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+09:42:03 day 13 WARN: ⚠ Your 63 people eat 21 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:42:20 day 13 reply 1: '{"orders":[{"Trade":{"credit":5}},{"Produce":{"turns":7}},{"Campaign":{"region":2,"house":"Ministry","turns":4}},{"TackleIssue":{"region":4,"issue":67'
+09:42:21 day 13 SEALED attempt 1: [{"Trade": {"credit": 5}}, {"Produce": {"turns": 7}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 67, "
+    say: Kettle Row for Salt Wharf — Ashford again, and the Ministry's paper there gets our feet on it, since Hollow Mill and the -> Said.
+09:50:12 day 13 revealed
+09:52:00 day 14 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against Creditor House: each of your 
+09:52:00 day 14 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+09:52:00 day 14 WARN: ⚠ Your 63 people eat 21 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+09:52:17 day 14 reply 1: '{"orders":[{"Trade":{"credit":10}},{"Produce":{"turns":6}},{"Campaign":{"region":10,"house":"Creditor","turns":3}},{"Campaign":{"region":4,"house":"Pa'
+09:52:17 day 14 SEALED attempt 1: [{"Trade": {"credit": 10}}, {"Produce": {"turns": 6}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 3}}, {"Campaign": {"region": 4, "house": "Patro
+    say: Kettle Row for Salt Wharf — Saltmarsh again, Creditor's paper this time, and our feet are there. Ninepin, Ballast, Hollo -> Said.
+10:00:09 day 14 revealed
+10:02:00 day 15 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+10:02:00 day 15 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:02:00 day 15 WARN: ⚠ Your 63 people eat 21 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:02:15 day 15 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Ministry","turns":6}},{"TackleIssue":{"region":3,"issue":111,"turns":9}},{"Produce":{"turns":1}}],"say":"K'
+10:02:16 day 15 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 3, "issue": 111, "turns": 9}}, {"Produce": {"turns": 1}}]
+    say: Kettle Row for Salt Wharf — Ballast has it right: Greyport is the door we've actually opened, and the Ministry's pen doe -> Said.
+10:10:07 day 15 revealed
+10:11:59 day 16 WARN: ⚠ Yesterday you were pushed back 1 time(s): −16 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+10:11:59 day 16 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+10:11:59 day 16 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:11:59 day 16 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:12:13 day 16 reply 1: '{"orders":[{"Trade":{"credit":13}},{"Produce":{"turns":4}},{"Recruit":{"region":4,"turns":5}},{"Campaign":{"region":2,"house":"Creditor","turns":6}}],'
+10:12:14 day 16 SEALED attempt 1: [{"Trade": {"credit": 13}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 4, "turns": 5}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 6}}]
+    say: Kettle Row for Salt Wharf — Greyport stays ours: the Tinkers' Hall can push and the Ministry can write, but we've people -> Said.
+10:20:07 day 16 revealed
+10:21:58 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Patronage: each of your 
+10:21:58 day 17 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:21:58 day 17 WARN: ⚠ Your 74 people eat 24 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:22:04 day 17 reply 1: '{"orders":[{"Trade":{"credit":5}},{"Produce":{"turns":7}},{"Campaign":{"region":11,"house":"Patronage","turns":8}}],"say":"Kettle Row for Salt Wharf —'
+10:22:06 day 17 SEALED attempt 1: [{"Trade": {"credit": 5}}, {"Produce": {"turns": 7}}, {"Campaign": {"region": 11, "house": "Patronage", "turns": 8}}]
+    say: Kettle Row for Salt Wharf — Vetch Hill today, friends: a Patronage's grip gives way cheaply wherever there are feet to s -> Said.
+10:30:09 day 17 revealed
+10:32:01 day 18 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+10:32:01 day 18 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:32:01 day 18 WARN: ⚠ Your 74 people eat 24 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:32:18 day 18 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":2,"house":"Ministry","turns":4}},{"Campaign":{"region":11,"house":"Patronage","turns":5}},{"T'
+10:32:19 day 18 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 4}}, {"Campaign": {"region": 11, "house": "Patronage", "turns": 5}}, {"Tack
+    say: Kettle Row for Salt Wharf — Sluice, Hollow Mill, we hear you: Vetch Hill's Patronage is paper thin and our feet are on i -> Said.
+10:40:12 day 18 revealed
+10:42:00 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −26 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+10:42:00 day 19 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Patronage: each of your
+10:42:00 day 19 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:42:00 day 19 WARN: ⚠ Your 74 people eat 24 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:42:17 day 19 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Patronage","turns":6}},{"Recruit":{"region":4,"turns":5}},{"Produce":{"turns":5}}],"say":"Kettle Row for S'
+10:42:17 day 19 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Patronage", "turns": 6}}, {"Recruit": {"region": 4, "turns": 5}}, {"Produce": {"turns": 5}}]
+    say: Kettle Row for Salt Wharf — Tanners Row today: a Patronage's grip is the cheapest paper on the table, and our feet are o -> Said.
+10:50:11 day 19 revealed
+10:52:04 day 20 WARN: ⚠ CRACKDOWN TODAY in Nettlecombe: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Nettlecombe [8] against the Patronage: each of your
+10:52:04 day 20 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+10:52:04 day 20 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+10:52:30 day 20 reply 1: '{"orders":[{"Trade":{"credit":20}},{"Produce":{"turns":5}},{"Recruit":{"region":4,"turns":4}},{"Campaign":{"region":8,"house":"Patronage","turns":6}}]'
+10:52:31 day 20 SEALED attempt 1: [{"Trade": {"credit": 20}}, {"Produce": {"turns": 5}}, {"Recruit": {"region": 4, "turns": 4}}, {"Campaign": {"region": 8, "house": "Patronage", "turns": 6}}]
+    say: Kettle Row for Salt Wharf — Nettlecombe today: the Patronage writes where it thinks we're weakest, and a grip that gives -> Said.
+11:00:14 day 20 revealed
+11:02:05 day 21 WARN: ⚠ Yesterday you were pushed back 1 time(s): −4 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+11:02:05 day 21 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+11:02:05 day 21 WARN: ⚠ You're among the 3 weakest communities in Inkwell (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:02:05 day 21 WARN: ⚠ Your 93 people eat 31 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:02:22 day 21 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Patronage","turns":7}},{"Campaign":{"region":11,"house":"Ministry","turns":4}},{"Produce":{"turns":5}}],"s'
+11:02:23 day 21 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Patronage", "turns": 7}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 4}}, {"Produce": {"turns": 5}}]
+    say: Kettle Row for Salt Wharf — Vetch Hill's Ministry paper gets our feet, since the house only writes where we're already w -> Said.
+11:10:07 day 21 revealed
+11:11:58 day 22 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+11:11:58 day 22 WARN: ⚠ You're among the 3 weakest communities in Inkwell (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:11:58 day 22 WARN: ⚠ Your 93 people eat 31 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:12:13 day 22 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Creditor","turns":8}},{"Produce":{"turns":6}},{"LieLow":{"turns":2}}],"say":"Kettle Row for Salt Wharf — I'
+11:12:15 day 22 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Creditor", "turns": 8}}, {"Produce": {"turns": 6}}, {"LieLow": {"turns": 2}}]
+    say: Kettle Row for Salt Wharf — Inkwell today, and every hand of ours on the Creditor's grip there, because nine doors free  -> Said.
+11:20:10 day 22 revealed
+11:22:03 day 23 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+11:22:03 day 23 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:22:03 day 23 WARN: ⚠ Your 93 people eat 31 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:22:22 day 23 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Ministry","turns":8}},{"Produce":{"turns":7}},{"LieLow":{"turns":1}}],"say":"Kettle Row for Salt Wharf — G'
+11:22:23 day 23 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Ministry", "turns": 8}}, {"Produce": {"turns": 7}}, {"LieLow": {"turns": 1}}]
+    say: Kettle Row for Salt Wharf — Greyport's the paper today, and it's the door we built with our own hands, so our feet are o -> Said.
+11:30:09 day 23 revealed
+11:32:00 day 24 WARN: ⚠ Yesterday you were pushed back 1 time(s): −8 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+11:32:00 day 24 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Patronage: each of your
+11:32:00 day 24 WARN: ⚠ You're among the 3 weakest communities in Inkwell (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:32:00 day 24 WARN: ⚠ Your 93 people eat 31 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+11:32:18 day 24 reply 1: '{"orders":[{"Trade":{"credit":37}},{"Campaign":{"region":7,"house":"Patronage","turns":12}},{"Recruit":{"region":3,"turns":3}}],"say":"Kettle Row for '
+11:32:19 day 24 SEALED attempt 1: [{"Trade": {"credit": 37}}, {"Campaign": {"region": 7, "house": "Patronage", "turns": 12}}, {"Recruit": {"region": 3, "turns": 3}}]
+    say: Kettle Row for Salt Wharf — Tanners Row today, and every hand we have on the Patronage's grip there, because it gives ab -> ug-sim: Too long: 511 characters, the limit is 500. Shorten 
+11:40:14 day 24 revealed
+11:42:05 day 25 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+11:42:05 day 25 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:42:05 day 25 WARN: ⚠ Your 101 people eat 33 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:42:23 day 25 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":10}},{"Recruit":{"region":3,"turns":3}},{"LieLow":{"turns":3}}],"say":"Kettle Row for Sa'
+11:42:24 day 25 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 10}}, {"Recruit": {"region": 3, "turns": 3}}, {"LieLow": {"turns": 3}}]
+    say: Kettle Row for Salt Wharf — Ashford's the paper today, a Creditor's grip at five a hand, and every hand of ours is on it -> Said.
+11:50:10 day 25 revealed
+11:52:04 day 26 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Ministry o
+11:52:04 day 26 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+11:52:04 day 26 WARN: ⚠ Your 109 people eat 36 supplies a day — about 8 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+11:52:21 day 26 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Ministry","turns":12}},{"Produce":{"turns":4}}],"say":"Kettle Row for Salt Wharf — Tanners Row\'s Ministry '
+11:52:22 day 26 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Ministry", "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Kettle Row for Salt Wharf — Tanners Row's Ministry paper gets every hand we have today, because one morning more and thi -> Said.
+12:00:08 day 26 revealed
+12:02:00 AGE OVER
+12:02:00 loop ends after 26 days

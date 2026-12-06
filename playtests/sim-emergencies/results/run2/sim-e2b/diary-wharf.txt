@@ -1,0 +1,234 @@
+07:43:17 day 1 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Recruit":{"region":7,"turns":3}},{"TackleIssue":{"region":7,"issue":23,"turns":11}}],"say":"Salt Wharf, day one: '
+07:43:17 day 1 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Recruit": {"region": 7, "turns": 3}}, {"TackleIssue": {"region": 7, "issue": 23, "turns": 11}}]
+    say: Salt Wharf, day one: shelf open, ledger balanced, kettle on. Hollow Mill, I will keep your seal if you keep mine — say t -> Said.
+07:50:14 day 1 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+07:50:14 day 1 WARN: ⚠ You keep the seal of The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+07:50:14 day 1 revealed
+07:52:48 day 2 reply 1: '{"orders":[{"Trade":{"credit":10}},{"Campaign":{"region":3,"house":"Patronage","turns":15}}],"say":"Salt Wharf, day two: Hollow Mill, Ballast, Quiet C'
+07:52:48 day 2 SEALED attempt 1: [{"Trade": {"credit": 10}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 15}}]
+    say: Salt Wharf, day two: Hollow Mill, Ballast, Quiet Cart — I will hold all three of your seals gladly and take a keeper fro -> Said.
+08:00:05 day 2 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:00:05 day 2 revealed
+08:02:14 day 3 reply 1: '{"orders":[{"BuildCommons":{"region":3,"kind":"Mesh"}},{"Campaign":{"region":3,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day three: Ninepin'
+08:02:14 day 3 SEALED attempt 1: [{"BuildCommons": {"region": 3, "kind": "Mesh"}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day three: Ninepin, Hollow Mill, Ballast, Sluice — the table is out of the gate and the accounting rooms are -> Said.
+08:10:11 day 3 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+08:10:11 day 3 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:10:11 day 3 revealed
+08:12:02 day 4 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (7 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 2 credit buys 4 supplies (one turn). Starving members leave.
+08:12:22 day 4 reply 1: '{"orders":[{"Trade":{"credit":2}},{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Patronage","turns":11}}],"say":"Salt Wharf, day four, and a'
+08:12:22 day 4 SEALED attempt 1: [{"Trade": {"credit": 2}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 11}}]
+    say: Salt Wharf, day four, and a confession worth more than a sack: a Patronage clerk found me in the lane yesterday and offe -> Said.
+08:20:10 day 4 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+08:20:10 day 4 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:20:10 day 4 revealed
+08:22:23 day 5 reply 1: '{"orders":[{"Produce":{"turns":1}},{"TackleIssue":{"region":3,"issue":54,"turns":15,"knowledge":8}}],"say":"Salt Wharf, day five. Ninepin, you asked w'
+08:22:23 day 5 SEALED attempt 1: [{"Produce": {"turns": 1}}, {"TackleIssue": {"region": 3, "issue": 54, "turns": 15, "knowledge": 8}}]
+    say: Salt Wharf, day five. Ninepin, you asked what the books say, so here it is plainly: the Patronage is running out of frie -> Said.
+08:30:11 day 5 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+08:30:11 day 5 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:30:11 day 5 revealed
+08:32:26 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":3,"house":"Patronage","turns":14}}],"say":"Salt Wharf, day six, and the ring holds. Ninepin, '
+08:32:27 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 14}}]
+    say: Salt Wharf, day six, and the ring holds. Ninepin, Quiet Cart, Hollow Mill, Ballast, Sluice: the pack is so tight that an -> Said.
+08:40:15 day 6 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:40:15 day 6 revealed
+08:42:35 day 7 reply 1: '{"orders":[{"Produce":{"turns":1}},{"Recruit":{"region":6,"turns":1}},{"TackleIssue":{"region":6,"issue":69,"turns":14,"knowledge":8}}],"say":"Salt Wh'
+08:42:36 day 7 SEALED attempt 1: [{"Produce": {"turns": 1}}, {"Recruit": {"region": 6, "turns": 1}}, {"TackleIssue": {"region": 6, "issue": 69, "turns": 14, "knowledge": 8}}]
+    say: Salt Wharf, day seven. Sluice, I am coming to stand beside you on the rights teaching in Driftwick — half a job is no jo -> Said.
+08:50:14 day 7 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+08:50:14 day 7 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+08:50:14 day 7 revealed
+08:52:03 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:52:03 day 8 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+08:52:03 day 8 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (8 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 8 credit buys 16 supplies (one turn). Starving members leave.
+08:52:30 day 8 reply 1: '{"orders":[{"Trade":{"credit":8}},{"Campaign":{"region":3,"house":"Creditor","turns":10}},{"Campaign":{"region":7,"house":"Patronage","turns":5}}],"sa'
+08:52:30 day 8 SEALED attempt 1: [{"Trade": {"credit": 8}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 10}}, {"Campaign": {"region": 7, "house": "Patronage", "turns": 5}}]
+    say: Salt Wharf, day eight. The Concord has picked Cinder Lane for today's crackdown — Creditor men, four hundred grip of spi -> Said.
+09:00:09 day 8 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:00:09 day 8 revealed
+09:02:00 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:00 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:02:26 day 9 reply 1: '{"orders":[{"Produce":{"turns":1}},{"Campaign":{"region":2,"house":"Creditor","turns":4}},{"Campaign":{"region":7,"house":"Patronage","turns":11}}],"s'
+09:02:26 day 9 SEALED attempt 1: [{"Produce": {"turns": 1}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 4}}, {"Campaign": {"region": 7, "house": "Patronage", "turns": 11}}]
+    say: Salt Wharf, day nine. Ninepin, your arithmetic on the Watch is right for a table that fights patrols; mine are clerks an -> Said.
+09:10:06 day 9 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+09:10:06 day 9 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:10:06 day 9 revealed
+09:11:57 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:11:57 day 10 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+09:11:57 day 10 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (8 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 1 credit buys 2 supplies (one turn). Starving members leave.
+09:12:20 day 10 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":6,"house":"Patronage","turns":12}}],"say":"Salt Wharf, day ten. Ballast, your arithmetic is b'
+09:12:20 day 10 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 12}}]
+    say: Salt Wharf, day ten. Ballast, your arithmetic is better than mine: a levy of four hundred cannot be blunted by six table -> Said.
+09:20:10 day 10 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+09:20:10 day 10 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:20:10 day 10 revealed
+09:22:01 day 11 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+09:22:01 day 11 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+09:22:34 day 11 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":62,"turns":16,"knowledge":33}}],"say":"Salt Wharf, day eleven. Driftwick is free and the Concord has gon'
+09:22:34 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 62, "turns": 16, "knowledge": 33}}]
+    say: Salt Wharf, day eleven. Driftwick is free and the Concord has gone to Driftwick to buy it back — of course it has. Sluic -> Said.
+09:30:15 day 11 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+09:30:15 day 11 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:30:15 day 11 revealed
+09:32:04 day 12 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+09:32:04 day 12 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+09:32:04 day 12 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 5 credit buys 10 supplies (one turn). Starving members leave.
+09:32:28 day 12 reply 1: '{"orders":[{"Trade":{"credit":5}},{"Produce":{"turns":3}},{"Campaign":{"region":6,"house":"Patronage","turns":12}}],"say":"Salt Wharf, day twelve. Thr'
+09:32:28 day 12 SEALED attempt 1: [{"Trade": {"credit": 5}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 12}}]
+    say: Salt Wharf, day twelve. Three streets free and the table nine points wide — I would call that a good age even if we lose -> Said.
+09:40:09 day 12 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:40:09 day 12 revealed
+09:42:00 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −19 in Ironbridge (Commune 20). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus t
+09:42:00 day 13 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+09:42:00 day 13 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+09:42:00 day 13 WARN: ⚠ Cinder Lane is barely free (average grip 349, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+09:42:29 day 13 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day thirteen. Four hundred grip in Cinder Lane is more than th'
+09:42:30 day 13 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day thirteen. Four hundred grip in Cinder Lane is more than this table can blunt in a day, so keep it cheap: -> Said.
+09:50:11 day 13 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+09:50:11 day 13 revealed
+09:52:03 day 14 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+09:52:03 day 14 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+09:52:03 day 14 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 3 credit buys 6 supplies (one turn). Starving members leave.
+09:52:45 day 14 reply 1: '{"orders":[{"Trade":{"credit":3}},{"Produce":{"turns":2}},{"Campaign":{"region":6,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day fourteen. D'
+09:52:46 day 14 SEALED attempt 1: [{"Trade": {"credit": 3}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day fourteen. Driftwick is not forty short any more, it is a hundred and forty clear — that is what five tab -> Said.
+10:00:07 day 14 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:00:07 day 14 revealed
+10:01:58 day 15 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:01:58 day 15 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:02:43 day 15 reply 1: '{"orders":[{"Trade":{"credit":2}},{"Produce":{"turns":3}},{"Campaign":{"region":6,"house":"Patronage","turns":12}}],"say":"Salt Wharf, day fifteen. Oa'
+10:02:44 day 15 SEALED attempt 1: [{"Trade": {"credit": 2}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 12}}]
+    say: Salt Wharf, day fifteen. Oak & Wire, your alliance offer is the best thing I have been handed all age and I cannot take  -> Said.
+10:10:05 day 15 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+10:10:05 day 15 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:10:05 day 15 revealed
+10:11:56 day 16 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:11:56 day 16 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:12:21 day 16 reply 1: '{"orders":[{"Trade":{"credit":3}},{"Produce":{"turns":2}},{"Campaign":{"region":5,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day sixteen. St'
+10:12:21 day 16 SEALED attempt 1: [{"Trade": {"credit": 3}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 5, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day sixteen. Stillwater is forty-nine short and its Patronage column is the softest thing left in a nearly-f -> Said.
+10:20:13 day 16 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+10:20:13 day 16 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:20:13 day 16 revealed
+10:22:03 day 17 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:22:03 day 17 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:22:38 day 17 reply 1: '{"orders":[{"Campaign":{"region":5,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day seventeen. Stillwater\'s levy is written, so I will not pre'
+10:22:39 day 17 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day seventeen. Stillwater's levy is written, so I will not pretend to unwrite it — sixteen turns on its Patr -> Said.
+10:30:12 day 17 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+10:30:12 day 17 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:30:12 day 17 revealed
+10:32:01 day 18 WARN: ⚠ CRACKDOWN TODAY in Stillwater: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against Creditor House: each of your
+10:32:01 day 18 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:32:01 day 18 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 2 credit buys 4 supplies (one turn). Starving members leave.
+10:32:30 day 18 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day eighteen. Four streets free and th'
+10:32:30 day 18 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day eighteen. Four streets free and the pack still arguing about flour — exactly the table I hoped for. My t -> Said.
+10:40:13 day 18 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+10:40:13 day 18 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:40:13 day 18 revealed
+10:42:04 day 19 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+10:42:04 day 19 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:42:04 day 19 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 5 credit buys 10 supplies (one turn). Starving members leave.
+10:42:31 day 19 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day nineteen. Bellstone\'s Patronage ag'
+10:42:32 day 19 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day nineteen. Bellstone's Patronage again from me — not glamorous, and the reason a freed street stays freed -> Said.
+10:50:06 day 19 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+10:50:06 day 19 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+10:50:06 day 19 revealed
+10:51:57 day 20 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+10:51:57 day 20 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+10:51:57 day 20 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 8 credit buys 16 supplies (one turn). Starving members leave.
+10:52:32 day 20 reply 1: '{"orders":[{"Trade":{"credit":8}},{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Patronage","turns":12}}],"say":"Salt Wharf, day twenty. Hol'
+10:52:33 day 20 SEALED attempt 1: [{"Trade": {"credit": 8}}, {"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 12}}]
+    say: Salt Wharf, day twenty. Hollow Mill, your hand in Bellstone's roof is the best news on this map — a mesh there and the b -> Said.
+11:00:07 day 20 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+11:00:07 day 20 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:00:07 day 20 revealed
+11:01:59 day 21 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:01:59 day 21 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:02:26 day 21 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":2,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day twenty-one. Ninepin, Hollow Mill: '
+11:02:27 day 21 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day twenty-one. Ninepin, Hollow Mill: a second hand under Bellstone's roof from me would be a lie — my ten c -> Said.
+11:10:12 day 21 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:10:12 day 21 revealed
+11:12:02 day 22 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:12:02 day 22 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:12:43 day 22 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day twenty-two. Ballast is right about Wickhaven: the Creditor'
+11:12:44 day 22 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day twenty-two. Ballast is right about Wickhaven: the Creditor column is already at a thousand and the levy  -> Said.
+11:20:08 day 22 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+11:20:08 day 22 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:20:08 day 22 revealed
+11:22:00 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+11:22:00 day 23 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:22:28 day 23 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":9,"house":"Patronage","turns":13}}],"say":"Salt Wharf, day twenty-three. Five streets free — '
+11:22:28 day 23 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 9, "house": "Patronage", "turns": 13}}]
+    say: Salt Wharf, day twenty-three. Five streets free — Bellstone, Stillwater, Driftwick, Quarry End, and whoever went over la -> Said.
+11:30:14 day 23 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:30:14 day 23 revealed
+11:32:05 day 24 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:32:05 day 24 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:32:05 day 24 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:32:31 day 24 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":9,"house":"Patronage","turns":12}}],"say":"Salt Wharf, day twenty-four. The Devaluation is in'
+11:32:31 day 24 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 9, "house": "Patronage", "turns": 12}}]
+    say: Salt Wharf, day twenty-four. The Devaluation is in force and it has cost me almost nothing — nine credit, because I have -> Said.
+11:40:07 day 24 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:40:07 day 24 revealed
+11:41:58 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+11:41:58 day 25 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:42:18 day 25 reply 1: '{"orders":[{"Trade":{"credit":10}},{"Campaign":{"region":9,"house":"Patronage","turns":15}}],"say":"Salt Wharf, day twenty-five. Free Kitchen, I canno'
+11:42:19 day 25 SEALED attempt 1: [{"Trade": {"credit": 10}}, {"Campaign": {"region": 9, "house": "Patronage", "turns": 15}}]
+    say: Salt Wharf, day twenty-five. Free Kitchen, I cannot post your bond — ten credit is all I own and a promise I cannot cove -> Said.
+11:50:06 day 25 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+11:50:06 day 25 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+11:50:06 day 25 revealed
+11:51:58 day 26 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+11:51:58 day 26 WARN: ⚠ THE DEVALUATION IN FORCE (until day 26): trade is halved for communities whose home has no Ledger — yours too
+11:51:58 day 26 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+11:52:25 day 26 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day twenty-six. Ballast said the hard thing and I will second '
+11:52:26 day 26 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day twenty-six. Ballast said the hard thing and I will second it rather than argue: nine streets held five d -> Said.
+12:00:13 day 26 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:00:13 day 26 revealed
+12:02:04 day 27 WARN: ⚠ CRACKDOWN TODAY in Upwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Upwell [9] against Creditor House: each of your turns b
+12:02:04 day 27 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:02:04 day 27 WARN: ⚠ Exposure 581 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:02:24 day 27 reply 1: '{"orders":[{"LieLow":{"turns":2}},{"Campaign":{"region":1,"house":"Patronage","turns":14}}],"say":"Salt Wharf, day twenty-seven. Five eighty-one expos'
+12:02:25 day 27 SEALED attempt 1: [{"LieLow": {"turns": 2}}, {"Campaign": {"region": 1, "house": "Patronage", "turns": 14}}]
+    say: Salt Wharf, day twenty-seven. Five eighty-one exposure and two houses counting my doors at forty per cent: I am spending -> Said.
+12:10:12 day 27 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+12:10:12 day 27 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:10:12 day 27 revealed
+12:12:02 day 28 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:12:02 day 28 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. Starving members leave.
+12:12:02 day 28 WARN: ⚠ Exposure 543 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:12:21 day 28 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":1,"house":"Patronage","turns":14}}],"say":"Salt Wharf, day twenty-eight. Ballast, Hollow Mill'
+12:12:21 day 28 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 1, "house": "Patronage", "turns": 14}}]
+    say: Salt Wharf, day twenty-eight. Ballast, Hollow Mill, Ninepin are all three on Cinder Lane's Ministry — that street is twe -> Said.
+12:20:10 day 28 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+12:20:10 day 28 WARN: ⚠ You keep the seal of Hollow Mill, The Ballast — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:20:10 day 28 revealed
+12:22:04 day 29 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:22:04 day 29 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 2 credit buys 4 supplies (one turn). Starving members leave.
+12:22:04 day 29 WARN: ⚠ Exposure 565 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:22:25 day 29 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day twenty-nine. Six streets free and The Ballast is a name wi'
+12:22:26 day 29 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day twenty-nine. Six streets free and The Ballast is a name with no mouths behind it — the table that taught -> Said.
+12:30:14 day 29 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+12:30:14 day 29 WARN: ⚠ You keep the seal of Hollow Mill — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:30:14 day 29 revealed
+12:32:05 day 30 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+12:32:05 day 30 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 2 credit buys 4 supplies (one turn). Starving members leave.
+12:32:05 day 30 WARN: ⚠ Exposure 593 — the Concord raids the visible. LIE LOW (L) for a day or two.
+12:32:24 day 30 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Patronage","turns":16}}],"say":"Salt Wharf, day thirty, last page. Six streets free, one table shattered, '
+12:32:25 day 30 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Patronage", "turns": 16}}]
+    say: Salt Wharf, day thirty, last page. Six streets free, one table shattered, nobody sold. Quiet Cart, Sluice, Hollow Mill,  -> Said.
+12:40:14 day 30 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+12:40:14 day 30 WARN: ⚠ You keep the seal of Hollow Mill — stay online until the reveal window ends. A keeper who is here and doesn't reveal breaks the seal, publicly.
+12:40:14 day 30 revealed
+12:42:01 AGE OVER
+12:42:01 loop ends after 30 days

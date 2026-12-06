@@ -1,0 +1,189 @@
+07:43:52 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"region":4,"issue":12,"turns":10,"knowledge":0}}],"say":"Ninepin'
+07:43:52 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 4, "issue": 12, "turns": 10, "knowledge": 0}}]
+    say: Ninepin: phone trees first in Greyport, tarps and barrels after. Growers and Makers welcome at the docks. If you want a  -> Said.
+07:50:08 day 1 revealed
+07:52:40 day 2 reply 1: '{"orders":[{"Produce":{"turns":8}},{"BuildCommons":{"region":4,"kind":"Mesh"}},{"Campaign":{"region":4,"house":"Watch","turns":7}}],"say":"Ninepin: a '
+07:52:40 day 2 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"BuildCommons": {"region": 4, "kind": "Mesh"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 7}}]
+    say: Ninepin: a Mesh goes up in Greyport tonight. One more pledge and the docks stop losing doors to the Watch. Ballast, Whar -> Said.
+08:00:07 day 2 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+08:00:07 day 2 revealed
+08:02:24 day 3 reply 1: '{"orders":[{"Produce":{"turns":7}},{"BuildCommons":{"region":4,"kind":"Vault"}},{"Campaign":{"region":4,"house":"Watch","turns":7}},{"ProposePact":{"t'
+08:02:24 day 3 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"BuildCommons": {"region": 4, "kind": "Vault"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 7}}, {"ProposePact": {"targe
+    say: Ninepin: Greyport takes the Sluice's hand on the Mesh — pledge it and the docks are covered twice over. Sluice, I have s -> Said.
+08:10:11 day 3 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:10:11 day 3 revealed
+08:12:02 day 4 WARN: ⚠ THE BLACKOUT IN FORCE (until day 6): issue work and campaigns are halved in regions without a Mesh — yours: Greyport
+08:12:31 day 4 reply 1: '{"orders":[{"Produce":{"turns":8}},{"BuildCommons":{"region":4,"kind":"Mesh"}},{"Campaign":{"region":4,"house":"Watch","turns":7}}],"say":"Ninepin: th'
+08:12:31 day 4 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"BuildCommons": {"region": 4, "kind": "Mesh"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 7}}]
+    say: Ninepin: the docks finished their own Mesh line today — no waiting on pledges while the sky is out. Sluice, my hand is s -> Said.
+08:20:09 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+08:20:09 day 4 revealed
+08:21:59 day 5 WARN: ⚠ THE BLACKOUT IN FORCE (until day 6): issue work and campaigns are halved in regions without a Mesh
+08:21:59 day 5 WARN: ⚠ THE DEVALUATION IN FORCE (until day 7): trade is halved for communities whose home has no Ledger — yours too
+08:22:20 day 5 reply 1: '{"orders":[{"Produce":{"turns":8}},{"BuildCommons":{"region":4,"kind":"Vault"}},{"Campaign":{"region":4,"house":"Watch","turns":7}}],"say":"Ninepin: a'
+08:22:20 day 5 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"BuildCommons": {"region": 4, "kind": "Vault"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 7}}]
+    say: Ninepin: a Vault goes up beside the Mesh today — the docks keep their own stores and nobody drinks our water twice. Ball -> Said.
+08:30:08 day 5 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+08:30:08 day 5 revealed
+08:31:59 day 6 WARN: ⚠ THE BLACKOUT IN FORCE (until day 6): issue work and campaigns are halved in regions without a Mesh
+08:31:59 day 6 WARN: ⚠ THE DEVALUATION IN FORCE (until day 7): trade is halved for communities whose home has no Ledger — yours too
+08:32:40 day 6 reply 1: '{"orders":[{"Produce":{"turns":7}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"Campaign":{"region":4,"house":"Watch","turns":8}}],"say":"Ninepin: t'
+08:32:40 day 6 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 8}}]
+    say: Ninepin: the second hand on the Sluice's Vault is mine — gates keep their water, docks keep their sacks. Ballast: Bellst -> Said.
+08:40:08 day 6 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+08:40:08 day 6 revealed
+08:41:58 day 7 WARN: ⚠ THE DEVALUATION IN FORCE (until day 7): trade is halved for communities whose home has no Ledger — yours too
+08:42:36 day 7 reply 1: '{"orders":[{"Produce":{"turns":7}},{"BuildCommons":{"region":4,"kind":"Ledger"}},{"Campaign":{"region":4,"house":"Watch","turns":8}}],"say":"Ninepin: '
+08:42:36 day 7 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"BuildCommons": {"region": 4, "kind": "Ledger"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 8}}]
+    say: Ninepin: a Ledger goes up at the docks today — debts written once, stores counted twice, and no clerk reads over our sho -> Said.
+08:50:15 day 7 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+08:50:15 day 7 revealed
+08:52:03 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+08:52:32 day 8 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":1,"house":"Watch","turns":9}},{"Inform":{"target":26}}],"say":"Ninepin: the docks\' hands are '
+08:52:32 day 8 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 1, "house": "Watch", "turns": 9}}, {"Inform": {"target": 26}}]
+    say: Ninepin: the docks' hands are walking the Oxbow line this week — three stores standing and a water gate that answers. Be -> Said.
+09:00:11 day 8 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+09:00:11 day 8 revealed
+09:02:02 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:02:02 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against Creditor House: each of your t
+09:02:41 day 9 reply 1: '{"orders":[{"Trade":{"credit":29}},{"BuildCommons":{"region":6,"kind":"Mesh"}},{"Campaign":{"region":1,"house":"Creditor","turns":7}},{"Campaign":{"re'
+09:02:41 day 9 SEALED attempt 1: [{"Trade": {"credit": 29}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 7}}, {"Campaign": {"region
+    say: Ninepin: the docks answer the crackdown — the Creditor line in Bellstone gets our week, since a thin line defended twice -> Said.
+09:10:10 day 9 revealed
+09:12:01 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+09:12:48 day 10 reply 1: '{"orders":[{"Inform":{"target":26}},{"Recruit":{"region":4,"turns":3}},{"Campaign":{"region":4,"house":"Watch","turns":11}},{"LieLow":{"turns":3}}],"s'
+09:12:48 day 10 SEALED attempt 1: [{"Inform": {"target": 26}}, {"Recruit": {"region": 4, "turns": 3}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 11}}, {"LieLow": {"turns": 3}}]
+    say: Ninepin: the docks are done with Bellstone's row — the barrels move to the water and the counting. Ballast, Wharf: the C -> Said.
+09:20:07 day 10 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+09:20:07 day 10 revealed
+09:21:58 day 11 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against the Ministry of Co
+09:21:58 day 11 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:22:26 day 11 reply 1: '{"orders":[{"Trade":{"credit":55}},{"Campaign":{"region":1,"house":"Ministry","turns":4}},{"Campaign":{"region":4,"house":"Watch","turns":10}},{"LieLo'
+09:22:26 day 11 SEALED attempt 1: [{"Trade": {"credit": 55}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 4}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 10}}, {"LieLow":
+    say: Ninepin: stores laid in, water good for a month, and the counting done twice. Four turns go on the Ministry line in Bell -> Said.
+09:30:06 day 11 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+09:30:06 day 11 revealed
+09:31:57 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −60 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+09:31:57 day 12 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+09:31:57 day 12 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:32:29 day 12 reply 1: '{"orders":[{"ProposePact":{"target":4,"kind":"Truce","bond":15,"days":12}},{"Recruit":{"region":4,"turns":4}},{"Campaign":{"region":4,"house":"Watch",'
+09:32:29 day 12 SEALED attempt 1: [{"ProposePact": {"target": 4, "kind": "Truce", "bond": 15, "days": 12}}, {"Recruit": {"region": 4, "turns": 4}}, {"Campaign": {"region": 4, "house": "Watch", "
+    say: Ninepin: the docks counted the loss and kept the keys. A truce with the Hall is cheaper than a feud and it is on their t -> Said.
+09:40:09 day 12 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+09:40:09 day 12 revealed
+09:42:00 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −58 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+09:42:00 day 13 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+09:42:00 day 13 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:42:36 day 13 reply 1: '{"orders":[{"Produce":{"turns":5}},{"BuildCommons":{"region":1,"kind":"Ledger"}},{"Campaign":{"region":4,"house":"Watch","turns":8}},{"LieLow":{"turns'
+09:42:36 day 13 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"BuildCommons": {"region": 1, "kind": "Ledger"}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 8}}, {"LieLow": {"turns": 2
+    say: Ninepin: Greyport is thirty grip from ours and the docks spend the week closing it. Bellstone's Ledger closes today — it -> Said.
+09:50:06 day 13 revealed
+09:51:57 day 14 WARN: ⚠ Yesterday you were pushed back 2 time(s): −23 in Greyport (Seedbank Circle), −23 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influ
+09:51:57 day 14 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Patronage: each of your turns
+09:51:57 day 14 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+09:52:21 day 14 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":2}},{"Recruit":{"region":4,"turns":2}},{"LieLow":{"turns":4}},{"Campaign":{"region":1,"house":"Watch","turns'
+09:52:22 day 14 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 2}}, {"Recruit": {"region": 4, "turns": 2}}, {"LieLow": {"turns": 4}}, {"Campaign": {"region": 1, "house": "Watch", "turns":
+    say: Ninepin: the docks were pushed to the edge of their own street twice and they are coming back in — slow, with sacks, and -> Said.
+10:00:13 day 14 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+10:00:13 day 14 revealed
+10:02:02 day 15 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against the Ministry of Co
+10:02:02 day 15 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:02:02 day 15 WARN: ⚠ Exposure 553 — the Concord raids the visible. LIE LOW (L) for a day or two.
+10:02:37 day 15 reply 1: '{"orders":[{"Trade":{"credit":21}},{"TackleIssue":{"region":4,"issue":99,"turns":16}},{"LieLow":{"turns":1}}],"say":"Ninepin: sixteen turns of the doc'
+10:02:38 day 15 SEALED attempt 1: [{"Trade": {"credit": 21}}, {"TackleIssue": {"region": 4, "issue": 99, "turns": 16}}, {"LieLow": {"turns": 1}}]
+    say: Ninepin: sixteen turns of the docks go into the leak file — the Creditor's own books will close that street for good, an -> Said.
+10:10:09 day 15 revealed
+10:12:00 day 16 WARN: ⚠ Yesterday you were pushed back 1 time(s): −21 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+10:12:00 day 16 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+10:12:00 day 16 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+10:12:00 day 16 WARN: ⚠ Exposure 533 — the Concord raids the visible. LIE LOW (L) for a day or two.
+10:12:24 day 16 reply 1: '{"orders":[{"LieLow":{"turns":7}},{"Campaign":{"region":1,"house":"Watch","turns":11}}],"say":"Ninepin: docks go dark this week — lamps out, boots qui'
+10:12:24 day 16 SEALED attempt 1: [{"LieLow": {"turns": 7}}, {"Campaign": {"region": 1, "house": "Watch", "turns": 11}}]
+    say: Ninepin: docks go dark this week — lamps out, boots quiet, count kept in the head and not in a book. The Watch line in B -> Said.
+10:20:06 day 16 revealed
+10:21:57 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −15 in Bellstone (Seedbank Circle). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) pl
+10:21:57 day 17 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+10:22:17 day 17 reply 1: '{"orders":[],"say":"Ninepin is shattered; the docks are empty but the books are legible, so read them free. Bellstone is 70 from ours: bill the Credit'
+10:22:36 day 17 reply 2: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: no turns to spend and nothing left to seal — the docks are diaspora now, but the seal hand is stil'
+10:22:36 day 17 refused attempt 2: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+10:22:36 day 17 shattered: not sealing, talking only
+10:30:08 day 17 revealed
+10:31:59 day 18 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+10:32:20 day 18 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: four turns. Bellstone wants four grip to go free and the whole table is writing speeches about it '
+10:32:20 day 18 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+10:32:20 day 18 shattered: not sealing, talking only
+10:40:13 day 18 revealed
+10:42:03 day 19 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+10:42:23 day 19 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: at 189 legitimacy every campaign bites x1.81 — blunting is now cheaper than the crackdowns it stop'
+10:42:24 day 19 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+10:42:24 day 19 shattered: not sealing, talking only
+10:50:06 day 19 revealed
+10:51:57 day 20 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+10:52:29 day 20 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: at 131 legitimacy a whole crackdown costs about 24 turns to erase — the blunting war is won, it ju'
+10:52:29 day 20 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+10:52:29 day 20 shattered: not sealing, talking only
+11:00:12 day 20 revealed
+11:02:02 day 21 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:02:23 day 21 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: legitimacy 71 — two things follow and nobody is using either. Recruiting is near its floor (mult 1'
+11:02:23 day 21 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:02:23 day 21 shattered: not sealing, talking only
+11:10:06 day 21 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+11:10:06 day 21 revealed
+11:11:58 day 22 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:12:17 day 22 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: legitimacy 10 — the Concord recovers 6 a day and a crackdown costs 15. It can afford one every oth'
+11:12:17 day 22 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:12:17 day 22 shattered: not sealing, talking only
+11:20:11 day 22 revealed
+11:22:04 day 23 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:22:29 day 23 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: three days to bank nine. Day 26 is the last day a ninth region can come free and still give five c'
+11:22:29 day 23 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:22:29 day 23 shattered: not sealing, talking only
+11:30:13 day 23 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+11:30:13 day 23 revealed
+11:32:03 day 24 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:32:25 day 24 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: stop campaigning for a moment and look at the issues. A tier-5 solve cuts about 80 grip from EVERY'
+11:32:25 day 24 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:32:25 day 24 shattered: not sealing, talking only
+11:40:09 day 24 revealed
+11:42:02 day 25 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:42:26 day 25 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: schedule for the last six days. Today and tomorrow: three more streets, and pick them by average, '
+11:42:26 day 25 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:42:26 day 25 shattered: not sealing, talking only
+11:50:10 day 25 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+11:50:10 day 25 revealed
+11:52:04 day 26 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+11:52:25 day 26 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: this is the day. Nine free by tonight and the hold runs 26 to 30 — five days, exactly enough. Two '
+11:52:25 day 26 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+11:52:25 day 26 shattered: not sealing, talking only
+12:00:09 day 26 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+12:00:09 day 26 revealed
+12:02:02 day 27 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+12:02:19 day 27 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: the arithmetic is dead — nine would have to be free tonight for a five-day hold, and 27 to 30 is f'
+12:02:20 day 27 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+12:02:20 day 27 shattered: not sealing, talking only
+12:10:05 day 27 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+12:10:05 day 27 revealed
+12:11:56 day 28 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+12:12:07 day 28 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: eight free, two days left — even a ninth tomorrow only buys a two-day hold, so the map is written '
+12:12:08 day 28 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+12:12:08 day 28 shattered: not sealing, talking only
+12:20:13 day 28 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+12:20:13 day 28 revealed
+12:22:03 day 29 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+12:22:19 day 29 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin, last word from the docks. Three things learned the hard way: influence is a life bar, not a trophy'
+12:22:19 day 29 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+12:22:19 day 29 shattered: not sealing, talking only
+12:30:05 day 29 revealed
+12:31:57 day 30 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+day 30 CLOSING NOTE (Ninepin, docks' account, written before the archive opens):
+SHIELDS: Greyport got a Mesh (pledged day 2, completed day 4 when I put in the second pledge myself), a Vault (pledged day 3, completed day 5 with Commune 17) and a Ledger (pledged day 7, completed with Commune 17). Out of town I helped stand Bellstone's Ledger (day 13, with Commune 14), Oxbow's Vault (day 6, with The Sluice) and Oxbow's Mesh (day 9, with Commune 14). Six pledges, six commons standing; 30 score each.
+EMERGENCIES: Blackout announced at the end of day 3, in force days 4-6. Devaluation announced at the end of day 4, in force days 5-7. BankClosure was never called all age, so the Vault never had to earn its keep.
+COST TO THE TABLE: the Blackout was the dear one — campaign and issue work in regions without a Mesh was halved, and my first two days of campaigning in Greyport (before the Mesh stood) bought half what it should have. Greyport also had no Ledger when the Devaluation landed, so the credit-for-supplies trade was halved for three days, exactly the days I was short of food. Food ran at four to six days of supply until day 11, when a 29-credit trade at 300% fixed it. Net: the shields paid for themselves in grip and exposure, the emergency that never came (BankClosure) cost nothing, and the two that did come cost me roughly two days of turns and one good trade.
+FAIRNESS: the emergency rules were legible and the day-ahead warning was enough to act on; nobody was killed by a surprise. The one sharp edge is influence: a contest takes ALL of a target's influence in a region, so a community holding two thin regions dies to two pushes, which is what happened to the docks on day 17. That, not the emergencies, decided this age for me.
+12:32:31 day 30 reply 1: '{"orders":[{"Produce":{"turns":1}}],"say":"Ninepin: nine streets on the last day and a hold of one — so near the count that it reads like a lesson: th'
+12:32:31 day 30 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+12:32:31 day 30 shattered: not sealing, talking only
+12:40:07 day 30 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+12:40:07 day 30 revealed
+12:41:59 AGE OVER
+12:41:59 loop ends after 30 days

@@ -38,3 +38,34 @@ Keep the mechanic: it does what it was meant to (commons become strategy, the en
 But **two wins for the Concord against one narrow control win** says it tips the balance: with
 emergencies on, also **shorten the hold to 5**, *or* lower the hit to **+40**, then rerun the pair.
 Leave legitimacy and blunting as they are until that rerun shows whether the drain is still a problem.
+
+# Run 2 (2026-12-06): hold 5 with emergencies, clean control
+
+| | sim-c1b (control, hold 6, clean prompt) | **sim-e1b** (emergencies, hold 5) | **sim-e2b** (emergencies, hold 5) |
+|---|---|---|---|
+| outcome | **Accord on day 26** | Concord holds (9/12 free, held 1/5) | Concord holds (6/12, held 0/5) |
+| 9+ regions free from | **day 21** | **day 29** | never |
+| emergencies | — (0 attempts) | Blackout d3, Devaluation d4, BankClosure d5 | Devaluation d23 (one) |
+| commons built (sealed) | **0 / 0 / 0** | Mesh 9, Ledger 3, Vault 5 | Mesh 13, Ledger 2, Vault 9 |
+| legitimacy at the end | — | 6 | 6 |
+
+## What run 2 says
+1. **Hold 5 did not restore the contest.** Across both runs the score is 4 of 4 to the Concord
+   with emergencies, 2 of 2 to the Accord without. In the matched pair the 9th region came 8 days
+   later (day 29 vs 21), more than any hold change can buy back.
+2. **It's not only the +60.** e2b used a single emergency (day 23) and still never got past 6
+   free regions: the threat alone changed how the table played. Both emergency tables poured turns
+   into commons (Mesh 13, Vault 9 in e2b) that the control spent freeing regions; the control
+   built no commons at all and won by day 26.
+3. **Front-loading works for the Concord:** e1b spent all three on days 3–5 when few shields stood.
+   The warning day still let players cut the Blackout from 10 regions to 6.
+4. **The Concord was broke in both** (legitimacy 6), yet won: emergencies plus the cost of shields
+   did the job, not crackdowns.
+
+## Recommendation (for the owner)
+The mechanic does what it was meant to (commons matter, the endgame tightens) but it is
+**too strong at any hold we tried**. Change two things, then rerun the pair:
+- **halve the hit: +30** instead of +60 (it's what decides tipping regions), and
+- **make the shield cheaper or the threat smaller:** e.g. emergencies only from day 10, so tables
+  aren't forced into commons in the first days, *or* two emergencies per age instead of three.
+Keep hold 5 for now.
