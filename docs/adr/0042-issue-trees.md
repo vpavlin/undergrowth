@@ -1,6 +1,6 @@
 # ADR-0042: Issue trees: a pre-written, public catalogue of issues with dependencies and infrastructure perks (v0.2)
 
-- **Status:** Proposed
+- **Status:** Accepted, implemented as rules-12 (2026-12-06); balance untested
 - **Date:** 2026-12-05
 - **Context from:** the owner (2026-12-05); playtests ages 12–15 and Public 1 (the dull middle,
   "tackle, produce, lie low"; "show what an order moves"; commons with little purpose).

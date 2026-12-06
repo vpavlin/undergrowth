@@ -491,6 +491,29 @@ player can watch the age to its end.
 
 ---
 
+## 15b. Issue trees (rules-12)
+
+An age may carry an **issue tree** instead of random issues (the region screen's ISSUE TREE tab
+and the brief's TREE lines show it):
+
+- **A common layer** in every region: slots such as *money*, *food*, *network*, *welcome* (tier 1),
+  *making*, *safety* (tier 2) and *finance* (tier 3). Each age draws one option per slot (the rent
+  pot, the savings jar…), the same everywhere.
+- **A layer per region type** (the port, the Ministry quarter, the mill town…), tiers 3–5, ending in
+  a **capstone**, and one **keystone** that also needs an issue in a bordering region.
+- **An issue opens** when everything it requires is solved in the region (or in a bordering one,
+  for keystones), the commons it needs stand there, and its **tier gate** holds: tier 3 waits for
+  every common tier-1 issue in the region, tier 4 and up for every common tier-1 and tier-2 one.
+  If a requirement breaks (a dismantle, a collapsed commons), the issue **pauses** and keeps its
+  progress.
+- **Solved issues stay solved.** Some give **perks** — to everyone in the region (fewer raids,
+  more recruits, stronger campaigns against one house, slower grip recovery, less food upkeep) or
+  to its top contributors (more from PRODUCE, better trade).
+- **Perks need upkeep:** **KEEP** (1 turn, presence needed) at least every 4 days, or the perk
+  lapses. A house of the Concord can **dismantle** a solved issue nobody kept for 2 days: it
+  reopens at half its progress, its perk is gone, what depended on it pauses (once a day for the
+  Concord, every 3 days per house, 20 legitimacy; never a capstone in a freed region).
+
 ## 16. Rules versions
 
 Each shared world records the rules version it was published for.
@@ -506,6 +529,8 @@ Each shared world records the rules version it was published for.
 | rules-7 | after age 12 | the next age's settings move by bounded steps; ending the chain needs every author |
 | rules-8 | after age 12 | an age waits for its minimum number of players; votes count among the authors who voted |
 | rules-9 | from age 13 | Concord seats: AI or human players run the houses |
+| rules-11 | 2026-12-05 | the Concord's states of emergency (blackout, devaluation, bank closure), ages with `--emergencies` (hold 5) |
+| rules-12 | 2026-12-06 | issue trees (§15b), ages with `--issue-tree` |
 | rules-10 | after age 13 | one Concord crackdown a day, only on (nearly) free regions, costing legitimacy; the Concord's seats vote when it wins |
 
 Today's app applies each rule to ages published for that version or later (the age's settings
