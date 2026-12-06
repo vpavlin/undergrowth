@@ -1,0 +1,171 @@
+20:18:14 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Trade":{"credit":20}},{"Recruit":{"region":3,"turns":4}},{"TackleIssue":{"region":4,"issue":12,"turns":10}}],"say'
+20:18:14 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 20}}, {"Recruit": {"region": 3, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 12, "turns": 10}}]
+    say: Ninepin mends looms and counts barrels. The hill roads walk fine this season, and Greyport keeps its own counsel — those -> Said.
+20:24:50 day 1 revealed
+20:26:55 day 2 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":10,"turns":3}},{"TackleIssue":{"region":3,"issue":10,"turns":9,"knowledge":6}}],"say":"Ballast'
+20:26:56 day 2 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 10, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 10, "turns": 9, "knowledge": 6}}]
+    say: Ballast is welcome to Greyport's wharf — the Tinkers count every crate and the queues are long. Ninepin works its own ro -> Said.
+20:34:52 day 2 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:34:52 day 2 revealed
+20:37:04 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":10,"issue":32,"turns":2}},{"TackleIssue":{"region":3,"issue":48,"turns":7}},{"BuildCommons'
+20:37:04 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 10, "issue": 32, "turns": 2}}, {"TackleIssue": {"region": 3, "issue": 48, "turns": 7}}, {"BuildCommons": 
+    say: Ninepin counts barrels, not speeches. Who wants hands for tarps and tea will find ours, and whoever is counting seats at -> Said.
+20:44:51 day 3 revealed
+20:46:51 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":48,"turns":15,"knowledge":4}}],"say":"Ninepin counts days of food, not days of t'
+20:46:51 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 48, "turns": 15, "knowledge": 4}}]
+    say: Ninepin counts days of food, not days of talk. The water-side keeps its own ledger and pays no rent to speeches — we wil -> Said.
+20:54:59 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:54:59 day 4 revealed
+20:57:04 day 5 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":10}},{"TackleIssue":{"region":3,"issue":58,"turns":12}}],"say":"Ninepin agrees with the Cart\'s a'
+20:57:04 day 5 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 10}}, {"TackleIssue": {"region": 3, "issue": 58, "turns": 12}}]
+    say: Ninepin agrees with the Cart's arithmetic and not its aim: the cheapest grip is the one beside your own door, and no hou -> Said.
+21:04:52 day 5 revealed
+21:07:07 day 6 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Trade":{"credit":6}},{"TackleIssue":{"region":3,"issue":58,"turns":4}},{"TackleIssue":{"region":4,"issue":41,"tur'
+21:07:07 day 6 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Trade": {"credit": 6}}, {"TackleIssue": {"region": 3, "issue": 58, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 41, "turns
+    say: Ninepin is counting jars, days of food, and nothing else. Whoever wants a bond with us: bring a plain ledger and a locke -> Said.
+21:14:55 day 6 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+21:14:55 day 6 revealed
+21:16:46 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:17:15 day 7 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":4}},{"TackleIssue":{"region":4,"issue":41,"turns":14}}],"say":"The Cart is right about c'
+21:17:15 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 41, "turns": 14}}]
+    say: The Cart is right about crackdowns: whoever is named, that house, that town, the next day, with turns and not speeches.  -> Said.
+21:24:53 day 7 revealed
+21:26:44 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:44 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:27:04 day 8 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":2}},{"TackleIssue":{"region":10,"issue":87,"turns":16,"knowledge":20}}],"say":"Ninepin a'
+21:27:04 day 8 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 2}}, {"TackleIssue": {"region": 10, "issue": 87, "turns": 16, "knowledge": 20}}]
+    say: Ninepin answers Oxbow with a hand, as promised, and keeps the rest of its day to itself. A full jar beats a full mouth,  -> Said.
+21:34:53 day 8 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+21:34:53 day 8 revealed
+21:36:43 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:43 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:37:09 day 9 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":10}},{"Campaign":{"region":10,"house":"Watch","turns":12}},{"Campaign":{"region":6,"house":"Cred'
+21:37:09 day 9 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 19 turns but you have 18. Fix the orders and run `tf orders` again.
+21:37:15 day 9 reply 2: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":10}},{"Campaign":{"region":10,"house":"Watch","turns":12}}],"say":"Ninepin has no spare hand for'
+21:37:15 day 9 SEALED attempt 2: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 10}}, {"Campaign": {"region": 10, "house": "Watch", "turns": 12}}]
+    say: Ninepin has no spare hand for Oxbow today — Salt Wharf, Ballast, Sluice, Hollow Mill, the Cart are all in it already. Ou -> Said.
+21:44:54 day 9 revealed
+21:46:45 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:47:08 day 10 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":10,"house":"Watch","turns":15}}],"say":"Saltmarsh\'s Watch is down to a few counting men with '
+21:47:09 day 10 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 10, "house": "Watch", "turns": 15}}]
+    say: Saltmarsh's Watch is down to a few counting men with nothing left to count. Fifteen turns more and the water-side is the -> Said.
+21:54:58 day 10 revealed
+21:56:47 day 11 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+21:56:47 day 11 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+21:57:12 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":3,"issue":76,"turns":14}}],"say":"Vetch Hill gets no hands from Ninepin today — ours are a'
+21:57:13 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 3, "issue": 76, "turns": 14}}]
+    say: Vetch Hill gets no hands from Ninepin today — ours are already on a wall that is neither a door nor a newspaper. One fre -> Said.
+22:04:52 day 11 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+22:04:52 day 11 revealed
+22:06:43 day 12 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+22:06:43 day 12 WARN: ⚠ You're among the 3 weakest communities in Inkwell (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:06:58 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":3,"issue":76,"turns":14}}],"say":"The Patronage bought a name off Ninepin and got nothing '
+22:06:59 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 3, "issue": 76, "turns": 14}}]
+    say: The Patronage bought a name off Ninepin and got nothing worth writing down. Ballast, our thanks — the water-side keeps i -> Said.
+22:14:59 day 12 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+22:14:59 day 12 revealed
+22:16:48 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −24 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+22:16:48 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+22:16:48 day 13 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:17:12 day 13 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":3,"issue":76,"turns":10}},{"Recruit":{"region":4,"turns":4}}],"say":"Ninepin\'s hands are o'
+22:17:12 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 3, "issue": 76, "turns": 10}}, {"Recruit": {"region": 4, "turns": 4}}]
+    say: Ninepin's hands are on a wall that is nearly down and on our own door, which somebody pushed yesterday. Ashford's Credit -> Said.
+22:24:52 day 13 revealed
+22:26:43 day 14 WARN: ⚠ Yesterday you were pushed back 2 time(s): −64 in Greyport (The Tinkers' Hall), −60 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence t
+22:26:43 day 14 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:26:43 day 14 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:26:56 day 14 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Trade":{"credit":20}},{"Recruit":{"region":4,"turns":4}},{"Campaign":{"region":4,"house":"Watch","turns":10}}],"s'
+22:26:57 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 20}}, {"Recruit": {"region": 4, "turns": 4}}, {"Campaign": {"region": 4, "house": "Watch", "turns": 10}}]
+    say: Ninepin is counting doors and dinner this week. Tanners Row's Creditor gets nothing from us — our hands go to the Watch  -> Said.
+22:34:59 day 14 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+22:34:59 day 14 revealed
+22:36:48 day 15 WARN: ⚠ Yesterday you were pushed back 1 time(s): −70 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+22:36:48 day 15 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:36:48 day 15 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:37:16 day 15 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Trade":{"credit":8}},{"Campaign":{"region":3,"house":"Watch","turns":13}}],"say":"The Cart\'s count is right: in V'
+22:37:16 day 15 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Trade": {"credit": 8}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 13}}]
+    say: The Cart's count is right: in Vetch Hill the Creditor is the thing that hands the town back, so whoever has spare hands  -> Said.
+22:44:57 day 15 revealed
+22:46:46 day 16 WARN: ⚠ Yesterday you were pushed back 1 time(s): −11 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+22:46:46 day 16 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:46:46 day 16 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:47:06 day 16 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Trade":{"credit":5}},{"Campaign":{"region":3,"house":"Watch","turns":13}}],"say":"Tanners Row\'s Creditor gets no '
+22:47:06 day 16 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Trade": {"credit": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 13}}]
+    say: Tanners Row's Creditor gets no hands from Ninepin — ours bite the Watch where a Weaver's count is cheapest. If the table -> Said.
+22:54:58 day 16 revealed
+22:56:47 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:56:47 day 17 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:57:05 day 17 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Campaign":{"region":3,"house":"Watch","turns":13}}],"say":"Inkwell\'s Watch is down to a couple of hundred countin'
+22:57:06 day 17 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 13}}]
+    say: Inkwell's Watch is down to a couple of hundred counting men and we are still biting. When that wall is down, Ninepin goe -> Said.
+23:04:58 day 17 revealed
+23:06:47 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −60 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the 
+23:06:47 day 18 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+23:06:47 day 18 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+23:07:08 day 18 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":3,"house":"Watch","turns":15}}],"say":"Inkwell\'s Watch is down to a couple of hundred men and'
+23:07:09 day 18 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 15}}]
+    say: Inkwell's Watch is down to a couple of hundred men and Ninepin keeps biting — that is where our six-for-one is cheapest. -> Said.
+23:14:51 day 18 revealed
+23:16:42 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the 
+23:16:42 day 19 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:16:42 day 19 WARN: ⚠ You're among the 3 weakest communities in Saltmarsh (10 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+23:16:42 day 19 WARN: ⚠ Exposure 572 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:16:51 day 19 reply 1: '{"orders":[{"Produce":{"turns":3}},{"LieLow":{"turns":2}},{"Campaign":{"region":3,"house":"Watch","turns":13}}],"say":"Inkwell\'s Watch is nearly nothi'
+23:16:53 day 19 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"LieLow": {"turns": 2}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 13}}]
+    say: Inkwell's Watch is nearly nothing and Ninepin is finishing it. Yarrow Cross gets no hands from us today — we are lying l -> Said.
+23:24:56 day 19 revealed
+23:26:48 day 20 WARN: ⚠ Yesterday you were pushed back 1 time(s): −45 in Saltmarsh (Seedbank Circle). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) pl
+23:26:48 day 20 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:27:11 day 20 reply 1: '{"orders":[],"say":"Ninepin is scattered, but the counting is still good. Inkwell\'s Watch is at two men and will not count again this age; Yarrow Cros'
+23:27:41 day 20 reply 2: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+23:27:41 day 20 refused attempt 2: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+23:27:41 day 20 shattered: not sealing, talking only
+23:34:53 day 20 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+23:34:53 day 20 revealed
+23:36:44 day 21 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:37:09 day 21 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+23:37:09 day 21 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+23:37:09 day 21 shattered: not sealing, talking only
+23:44:52 day 21 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+23:44:52 day 21 revealed
+23:46:44 day 22 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:47:06 day 22 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+23:47:07 day 22 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+23:47:07 day 22 shattered: not sealing, talking only
+23:55:00 day 22 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+23:55:00 day 22 revealed
+23:56:46 day 23 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+23:57:10 day 23 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+23:57:10 day 23 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+23:57:10 day 23 shattered: not sealing, talking only
+00:04:54 day 23 revealed
+00:06:46 day 24 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:07:10 day 24 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+00:07:10 day 24 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+00:07:10 day 24 shattered: not sealing, talking only
+00:14:54 day 24 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+00:14:54 day 24 revealed
+00:16:48 day 25 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:17:11 day 25 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+00:17:11 day 25 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+00:17:11 day 25 shattered: not sealing, talking only
+00:24:55 day 25 revealed
+00:26:48 day 26 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:27:11 day 26 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+00:27:11 day 26 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+00:27:11 day 26 shattered: not sealing, talking only
+00:34:57 day 26 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+00:34:57 day 26 revealed
+00:36:48 day 27 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:37:12 day 27 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+00:37:12 day 27 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+00:37:12 day 27 shattered: not sealing, talking only
+00:44:57 day 27 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+00:44:57 day 27 revealed
+00:46:47 day 28 WARN: ⚠ Your community is SHATTERED: it has no influence left in any region, and it can't come back this age. You can still talk, advise the table and keep other players' seals.
+00:47:20 day 28 reply 1: '{"orders":[{"Produce":{"turns":0}}],"say":""}'
+00:47:20 day 28 refused attempt 1: ug-sim: NOTHING WAS SEALED — Your community is shattered — there is nothing to seal. You can still talk (TALK / tf say),
+00:47:20 day 28 shattered: not sealing, talking only
+00:54:55 day 28 revealed
+00:56:47 AGE OVER
+00:56:47 loop ends after 28 days

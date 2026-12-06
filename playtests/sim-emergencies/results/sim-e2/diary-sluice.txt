@@ -1,0 +1,194 @@
+20:18:33 day 1 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Mesh"}},{"TackleIssue":{"region":6,"issue":18,"turns":10}},{"Produce":{"turns":3}}],"say":"The Sluice p'
+20:18:33 day 1 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"TackleIssue": {"region": 6, "issue": 18, "turns": 10}}, {"Produce": {"turns": 3}}]
+    say: The Sluice pledges a Mesh in Driftwick — gates that talk to gates survive a blackout. Pledge with us and we will pledge  -> Said.
+20:24:59 day 1 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+20:24:59 day 1 revealed
+20:26:47 day 2 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (7 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 16 credit buys 32 supplies (one turn). Starving members leave.
+20:27:10 day 2 reply 1: '{"orders":[{"Trade":{"credit":12}},{"Produce":{"turns":2}},{"Campaign":{"region":6,"house":"Ministry","turns":13}}],"say":"The Sluice fills its channe'
+20:27:10 day 2 SEALED attempt 1: [{"Trade": {"credit": 12}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 13}}]
+    say: The Sluice fills its channels and says it plainly: Salt Wharf, Quiet Cart — one pledge of Mesh in Driftwick today, and t -> Said.
+20:34:57 day 2 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+20:34:57 day 2 revealed
+20:37:04 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Campaign":{"region":6,"house":"Ministry","turns":10}}],"say":"Ballast — the Sluice\'s hand is out in Driftwick and'
+20:37:05 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 10}}]
+    say: Ballast — the Sluice's hand is out in Driftwick and still one short; pledge the Mesh there and the Sluice pledges next i -> Said.
+20:44:52 day 3 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:44:52 day 3 revealed
+20:46:54 day 4 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Vault"}},{"Campaign":{"region":6,"house":"Ministry","turns":13}}],"say":"Salt Wharf — the gate stands, '
+20:46:55 day 4 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Vault"}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 13}}]
+    say: Salt Wharf — the gate stands, and the Sluice owes you a hand in Ironbridge; we will pay it. Today the Sluice lays a Vaul -> Said.
+20:54:52 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:54:52 day 4 revealed
+20:56:59 day 5 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":6,"house":"Ministry","turns":8}}],"say":"Plainly, for the whole table: a pledge only lands if'
+20:56:59 day 5 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 8}}]
+    say: Plainly, for the whole table: a pledge only lands if your feet are in the street you name — Salt Wharf learned that for  -> Said.
+21:04:57 day 5 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+21:04:57 day 5 revealed
+21:06:59 day 6 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Vault"}},{"Campaign":{"region":6,"house":"Ministry","turns":13}}],"say":"The Sluice does not wait on ot'
+21:06:59 day 6 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Vault"}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 13}}]
+    say: The Sluice does not wait on other people's purses: Driftwick's Vault is pledged twice by our own hand and stands before  -> Said.
+21:14:57 day 6 revealed
+21:17:07 day 7 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Ministry","turns":16}}],"say":"Salt Wharf: yes, and plainly — you hold the Sluice\'s seal if our window is '
+21:17:07 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Ministry", "turns": 16}}]
+    say: Salt Wharf: yes, and plainly — you hold the Sluice's seal if our window is dark, we hold Kettle Row's, and Ironbridge st -> Said.
+21:24:56 day 7 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+21:24:56 day 7 revealed
+21:26:47 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:47 day 8 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+21:27:05 day 8 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Ministry","turns":12}},{"Campaign":{"region":2,"house":"Creditor","turns":4}}],"say":"Table, openly: the c'
+21:27:05 day 8 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Ministry", "turns": 12}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 4}}]
+    say: Table, openly: the counting rooms have named Bellstone, and the Sluice puts a hand there today — four turns, small coin, -> Said.
+21:34:54 day 8 revealed
+21:36:45 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:45 day 9 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+21:36:45 day 9 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:37:13 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":40,"turns":16}}],"say":"Plainly, table: Devaluation bit the Sluice at half trade, no complaint — but our'
+21:37:13 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 40, "turns": 16}}]
+    say: Plainly, table: Devaluation bit the Sluice at half trade, no complaint — but our home stands a Mesh and a Vault, so a bl -> Said.
+21:44:52 day 9 revealed
+21:46:42 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:46:42 day 10 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+21:46:42 day 10 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:47:13 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":40,"turns":14}},{"Campaign":{"region":6,"house":"Patronage","turns":2}}],"say":"The counting rooms have '
+21:47:14 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 40, "turns": 14}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 2}}]
+    say: The counting rooms have named my street, so plainly: the Sluice puts its hand against the Patronage in Driftwick, and wh -> Said.
+21:54:53 day 10 revealed
+21:56:44 day 11 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+21:56:44 day 11 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:56:44 day 11 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+21:57:09 day 11 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":6,"turns":2}},{"Campaign":{"region":6,"house":"Ministry","turns":8}}],"say":"The Devaluation l'
+21:57:09 day 11 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 6, "turns": 2}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 8}}]
+    say: The Devaluation lifts after today, so the Sluice holds its credit until trade is at a fair rate again and spends the day -> Said.
+22:04:59 day 11 revealed
+22:06:48 day 12 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Ministry of Co
+22:06:48 day 12 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:06:48 day 12 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (11 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 28 credit buys 56 supplies (one turn). Starving members leave.
+22:07:04 day 12 reply 1: '{"orders":[{"Trade":{"credit":28}},{"Campaign":{"region":6,"house":"Ministry","turns":15}}],"say":"Driftwick is free — the first street the Sluice eve'
+22:07:04 day 12 SEALED attempt 1: [{"Trade": {"credit": 28}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 15}}]
+    say: Driftwick is free — the first street the Sluice ever asked for — and the Ministry comes for it today. My hand is the che -> Said.
+22:14:54 day 12 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+22:14:54 day 12 revealed
+22:16:45 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+22:16:45 day 13 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:17:07 day 13 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Ministry","turns":12}},{"Campaign":{"region":10,"house":"Patronage","turns":4}}],"say":"Quarry End gets fo'
+22:17:08 day 13 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Ministry", "turns": 12}}, {"Campaign": {"region": 10, "house": "Patronage", "turns": 4}}]
+    say: Quarry End gets four turns of the Sluice against the Patronage — not much, but a blunt is a blunt and the Cart has the r -> Said.
+22:24:58 day 13 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+22:24:58 day 13 revealed
+22:26:47 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+22:26:47 day 14 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:27:04 day 14 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Ministry","turns":16}}],"say":"Table, the arithmetic plainly: Driftwick\'s Patronage is already at the ceil'
+22:27:05 day 14 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Ministry", "turns": 16}}]
+    say: Table, the arithmetic plainly: Driftwick's Patronage is already at the ceiling, so the crackdown there can add nothing a -> Said.
+22:34:55 day 14 revealed
+22:36:47 day 15 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+22:36:47 day 15 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:36:47 day 15 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:37:21 day 15 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":10}},{"Campaign":{"region":0,"house":"Ministry","turns":4}},{"Maintain":{"region":6,"kin'
+22:37:22 day 15 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 10}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 4}}, {"Maintain": {"region": 6, "kind":
+    say: Plainly, and it matters: Driftwick's Creditor crackdown would push the street back over three hundred and fifty and out  -> Said.
+22:44:52 day 15 revealed
+22:46:43 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Ministry of 
+22:46:43 day 16 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:46:43 day 16 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:46:57 day 16 reply 1: '{"orders":[{"Campaign":{"region":5,"house":"Ministry","turns":12}},{"Produce":{"turns":4}}],"say":"Stillwater gets twelve turns of the Sluice against '
+22:46:59 day 16 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Ministry", "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Stillwater gets twelve turns of the Sluice against the Ministry — and it pays twice there, because that house is the one -> Said.
+22:54:51 day 16 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+22:54:51 day 16 revealed
+22:56:41 day 17 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Patronage: each of your
+22:56:41 day 17 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:56:41 day 17 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:56:55 day 17 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"Blackout lifts tomorrow, so the Sluice goes back to'
+22:56:57 day 17 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Blackout lifts tomorrow, so the Sluice goes back to the long work: the Ministry's grip is still six and seven hundred in -> Said.
+23:04:59 day 17 revealed
+23:06:49 day 18 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+23:06:49 day 18 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:07:05 day 18 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"Cinder Lane, plainly: its Creditor is the one wall '
+23:07:06 day 18 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Cinder Lane, plainly: its Creditor is the one wall holding a street at four hundred and thirty — every hand there this m -> Said.
+23:14:58 day 18 revealed
+23:16:48 day 19 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Ministry of
+23:16:48 day 19 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:17:04 day 19 reply 1: '{"orders":[{"Campaign":{"region":10,"house":"Ministry","turns":16}}],"say":"Quarry End\'s Ministry is the wall on a street within reach, and today a ha'
+23:17:05 day 19 SEALED attempt 1: [{"Campaign": {"region": 10, "house": "Ministry", "turns": 16}}]
+    say: Quarry End's Ministry is the wall on a street within reach, and today a hand there pays twice — once against the grip an -> Said.
+23:24:57 day 19 revealed
+23:26:46 day 20 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Patronage: each of your tu
+23:26:46 day 20 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:26:46 day 20 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (11 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 17 credit buys 34 supplies (one turn). Starving members leave.
+23:27:10 day 20 reply 1: '{"orders":[{"Trade":{"credit":17}},{"Campaign":{"region":7,"house":"Ministry","turns":15}}],"say":"Wickhaven\'s Patronage is the crackdown and somebody'
+23:27:10 day 20 SEALED attempt 1: [{"Trade": {"credit": 17}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 15}}]
+    say: Wickhaven's Patronage is the crackdown and somebody with feet or spare hands should be there — the Sluice will not prete -> Said.
+23:34:53 day 20 revealed
+23:36:44 day 21 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+23:36:44 day 21 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:36:59 day 21 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"Quarry End holds free on its own arithmetic today —'
+23:37:01 day 21 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Quarry End holds free on its own arithmetic today — the Patronage there is already near the ceiling, so don't spend hand -> Said.
+23:44:55 day 21 revealed
+23:46:47 day 22 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:46:47 day 22 WARN: ⚠ Exposure 518 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:47:16 day 22 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"The counting rooms can see the Sluice from the towp'
+23:47:16 day 22 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: The counting rooms can see the Sluice from the towpath and I am not going to buy a quiet day with a whole day's hands —  -> Said.
+23:54:59 day 22 revealed
+23:56:50 day 23 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+23:56:50 day 23 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:56:50 day 23 WARN: ⚠ Exposure 540 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:57:05 day 23 reply 1: '{"orders":[{"Campaign":{"region":8,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"Quarry End\'s Creditor is the crackdown and its Mesh'
+23:57:06 day 23 SEALED attempt 1: [{"Campaign": {"region": 8, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Quarry End's Creditor is the crackdown and its Mesh stands, so a hand there pays twice — mine are already spoken for and -> Said.
+00:05:00 day 23 revealed
+00:06:47 day 24 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Watch: each of your turns b
+00:06:47 day 24 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:06:47 day 24 WARN: ⚠ Exposure 562 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:07:05 day 24 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Ministry","turns":14}},{"Produce":{"turns":2}}],"say":"Cinder Lane\'s Watch is the crackdown; its street is'
+00:07:05 day 24 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Ministry", "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Cinder Lane's Watch is the crackdown; its street is near free and a blunt there still pays at a legitimacy under three h -> Said.
+00:15:00 day 24 revealed
+00:16:47 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Ministry of C
+00:16:47 day 25 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:16:47 day 25 WARN: ⚠ Exposure 584 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:17:04 day 25 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Ministry","turns":13}},{"Produce":{"turns":3}}],"say":"Wickhaven\'s Ministry is today\'s crackdown and my h'
+00:17:05 day 25 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Ministry", "turns": 13}}, {"Produce": {"turns": 3}}]
+    say: Wickhaven's Ministry is today's crackdown and my hand is matched against that house — thirteen turns there pays twice, o -> Said.
+00:24:59 day 25 revealed
+00:26:46 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Patronage: each of your
+00:26:46 day 26 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:26:46 day 26 WARN: ⚠ Exposure 603 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:27:06 day 26 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Ministry","turns":16}}],"say":"Six streets free, three short, five days — and the nearest are Hopfield at '
+00:27:07 day 26 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Ministry", "turns": 16}}]
+    say: Six streets free, three short, five days — and the nearest are Hopfield at four seventy-nine and Lanternside at four nin -> Said.
+00:34:52 day 26 revealed
+00:36:44 day 27 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+00:36:44 day 27 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:36:44 day 27 WARN: ⚠ Exposure 631 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:37:01 day 27 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Ministry","turns":16}}],"say":"Wickhaven\'s Creditor is today\'s crackdown and its street is free, so a hand'
+00:37:03 day 27 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Ministry", "turns": 16}}]
+    say: Wickhaven's Creditor is today's crackdown and its street is free, so a hand there still pays at a legitimacy under two h -> Said.
+00:44:59 day 27 revealed
+00:46:51 day 28 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Watch: each of your turns b
+00:46:51 day 28 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:46:51 day 28 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (11 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 23 credit buys 69 supplies (one turn). Starving members leave.
+00:47:20 day 28 reply 1: '{"orders":[{"Trade":{"credit":23}},{"Campaign":{"region":7,"house":"Ministry","turns":15}}],"say":"Bread bought plainly in one turn now that Driftwick'
+00:47:20 day 28 SEALED attempt 1: [{"Trade": {"credit": 23}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 15}}]
+    say: Bread bought plainly in one turn now that Driftwick's Ledger pays three a credit — a street that starves on the last day -> Said.
+00:54:55 day 28 revealed
+00:56:48 day 29 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Ministry o
+00:56:48 day 29 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:56:48 day 29 WARN: ⚠ Exposure 684 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:57:05 day 29 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Ministry","turns":16}}],"say":"Cinder Lane\'s crackdown is a Ministry one and my hand is matched against th'
+00:57:05 day 29 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Ministry", "turns": 16}}]
+    say: Cinder Lane's crackdown is a Ministry one and my hand is matched against that house, so a hand there pays both ways at t -> Said.
+01:04:51 day 29 revealed
+01:06:43 day 30 WARN: ⚠ CRACKDOWN TODAY in Brinemouth: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Brinemouth [4] against Creditor House: each of your
+01:06:43 day 30 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+01:06:43 day 30 WARN: ⚠ Exposure 712 — the Concord raids the visible. LIE LOW (L) for a day or two.
+01:07:02 day 30 reply 1: '{"orders":[{"Campaign":{"region":0,"house":"Ministry","turns":16}}],"say":"Last day, and the Sluice spends it where a hand still pays: Lanternside\'s M'
+01:07:02 day 30 SEALED attempt 1: [{"Campaign": {"region": 0, "house": "Ministry", "turns": 16}}]
+    say: Last day, and the Sluice spends it where a hand still pays: Lanternside's Ministry stands highest that nobody has finish -> Said.
+01:14:59 day 30 revealed
+01:16:48 AGE OVER
+01:16:48 loop ends after 30 days

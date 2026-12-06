@@ -1,0 +1,174 @@
+20:17:57 day 1 reply 1: '```json\n{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":4,"turns":3}},{"TackleIssue":{"region":1,"issue":5,"turns":10}}],"say":"Ballast is sho'
+20:17:57 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 4, "turns": 3}}, {"TackleIssue": {"region": 1, "issue": 5, "turns": 10}}]
+    say: Ballast is shopping east: Greyport's wharf and the Creditor's ledgers look soft to us. Bellstone's clerks are already bo -> Said.
+20:24:53 day 1 revealed
+20:27:10 day 2 reply 1: '```json\n{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":5,"turns":4}},{"TackleIssue":{"region":1,"issue":4,"turns":9}}],"say":"Ballast keeps t'
+20:27:10 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 5, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 4, "turns": 9}}]
+    say: Ballast keeps to the fields: seed, soup, arithmetic. Greyport's smoke is not our business and the docks can count who sh -> Said.
+20:34:56 day 2 revealed
+20:37:02 day 3 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":1,"issue":4,"turns":11}},{"Recruit":{"region":0,"turns":5}}],"say":"Ballast walks the Millbank road this w'
+20:37:02 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 4, "turns": 11}}, {"Recruit": {"region": 0, "turns": 5}}]
+    say: Ballast walks the Millbank road this week — seed, tarps, and a look at who's counting. The ledgers in Greyport can wait; -> Said.
+20:44:59 day 3 revealed
+20:47:03 day 4 reply 1: '```json\n{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":6,"turns":4}},{"TackleIssue":{"region":1,"issue":47,"turns":8}}],"say":"Ballast plants'
+20:47:03 day 4 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 6, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 47, "turns": 8}}]
+    say: Ballast plants, and that is the whole of our news: turnips, soup, and a kitchen that stays open. Whoever is chasing stam -> Said.
+20:54:50 day 4 revealed
+20:56:50 day 5 reply 1: '```json\n{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":43,"turns":9}},{"TackleIssue":{"region":6,"issue":51,"turns":4}}],"say":'
+20:56:50 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 43, "turns": 9}}, {"TackleIssue": {"region": 6, "issue": 51, "turns": 4}}]
+    say: The Cart's arithmetic is right and we'll say so plainly: no more turns poured into fat towns. Ballast is walking the nor -> Said.
+21:04:58 day 5 revealed
+21:07:01 day 6 reply 1: '```json\n{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":4,"issue":59,"turns":4}},{"TackleIssue":{"region":6,"issue":43,"turns":5}},{"Tackl'
+21:07:01 day 6 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 4, "issue": 59, "turns": 4}}, {"TackleIssue": {"region": 6, "issue": 43, "turns": 5}}, {"TackleIssue": {"
+    say: No more arithmetic, no more speeches — Ballast starts on the northern crossings, where the Ministry's men count badly an -> Said.
+21:14:59 day 6 revealed
+21:16:47 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:17:04 day 7 reply 1: '```json\n{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":10}},{"TackleIssue":{"region":4,"issue":41,"turns":6}}],"say":"The Cart\'s rule i'
+21:17:04 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 10}}, {"TackleIssue": {"region": 4, "issue": 41, "turns": 6}}]
+    say: The Cart's rule is right and cheap: the Concord names a town, the table answers that house in that town. Ballast answers -> Said.
+21:24:52 day 7 revealed
+21:26:43 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:43 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:26:58 day 8 reply 1: '```json\n{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":5}},{"TackleIssue":{"region":1,"issue":47,"turns":11}}],"say":"Ballast answers O'
+21:26:58 day 8 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 5}}, {"TackleIssue": {"region": 1, "issue": 47, "turns": 11}}]
+    say: Ballast answers Oxbow again — a Creditor who counts badly with half the street watching him counts worse with all of it. -> Said.
+21:34:57 day 8 revealed
+21:36:45 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:45 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:37:03 day 9 reply 1: '```json\n{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":1,"turns":4}},{"Campaign":{"region":6,"house":"Creditor","turns":3}},{"TackleIssue":{"'
+21:37:03 day 9 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 1, "turns": 4}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 3}}, {"TackleIssue": {"region": 6, 
+    say: Every one of you is counting grip and nobody is counting dinner. Fourteen mouths a day is what Ballast counts now, so ou -> Said.
+21:44:52 day 9 revealed
+21:46:43 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:47:02 day 10 reply 1: '```json\n{"orders":[{"Campaign":{"region":6,"house":"Ministry","turns":7}},{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":3}},{"TackleIssue":{"'
+21:47:02 day 10 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Ministry", "turns": 7}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 3}}, {"TackleIssue": {"region": 1, 
+    say: Ballast counts spuds and mouths this week, not grip — sixteen a day is what our kitchen owes and that bill comes first.  -> Said.
+21:54:51 day 10 revealed
+21:56:42 day 11 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+21:56:42 day 11 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+21:57:07 day 11 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":4,"issue":40,"turns":2}},{"Produce":{"turns":4}},{"Recruit":{"region":1,"turns":4}},{"Campaign":{"region":'
+21:57:07 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 40, "turns": 2}}, {"Produce": {"turns": 4}}, {"Recruit": {"region": 1, "turns": 4}}, {"Campaign": {"region": 11, "house"
+    say: Ballast is with the Cart on the wall: it is the Ministry, not the Creditor's broken door. Our spare hands go north to th -> Said.
+22:04:57 day 11 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+22:04:57 day 11 revealed
+22:06:46 day 12 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+22:06:46 day 12 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+22:07:02 day 12 reply 1: '```json\n{"orders":[{"Campaign":{"region":6,"house":"Creditor","turns":5}},{"TackleIssue":{"region":6,"issue":97,"turns":8}},{"Produce":{"turns":3}}],"'
+22:07:02 day 12 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 5}}, {"TackleIssue": {"region": 6, "issue": 97, "turns": 8}}, {"Produce": {"turns": 3}}]
+    say: Cart, you did right — nobody sells a name, and eighty credit is what a leash costs. A free town has to stay free after t -> Said.
+22:14:53 day 12 revealed
+22:16:43 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+22:16:43 day 13 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+22:16:55 day 13 reply 1: '```json\n{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":5}},{"Campaign":{"region":11,"house":"Ministry","turns":5}},{"LieLow":{"turns":3'
+22:16:56 day 13 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 5}}, {"LieLow": {"turns": 3}}, {"Produc
+    say: Ashford gets our answer today, as the rule says — the named house, the named town. The rest is quiet work: Ballast is in -> Said.
+22:24:57 day 13 revealed
+22:26:45 day 14 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:27:00 day 14 reply 1: '```json\n{"orders":[{"AcceptPact":16},{"AcceptPact":17},{"AcceptPact":18},{"Campaign":{"region":7,"house":"Creditor","turns":5}},{"Campaign":{"region":'
+22:27:00 day 14 refused attempt 1: ug-sim: orders must be a JSON array: invalid type: integer `16`, expected struct variant Order::AcceptPact at line 1 col
+22:27:09 day 14 reply 2: '```json\n{"orders":[{"AcceptPact":{"pact":16}},{"AcceptPact":{"pact":17}},{"AcceptPact":{"pact":18}},{"Campaign":{"region":7,"house":"Creditor","turns"'
+22:27:09 day 14 SEALED attempt 2: [{"AcceptPact": {"pact": 16}}, {"AcceptPact": {"pact": 17}}, {"AcceptPact": {"pact": 18}}, {"Campaign": {"region": 7, "house": "Creditor", "turns": 3}}, {"Campa
+    say: Tanners Row gets our share and a free town gets defended or it isn't free. Hearthkeepers, Oak & Wire, Commune 19: truces -> Said.
+22:35:00 day 14 revealed
+22:36:45 day 15 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:36:45 day 15 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+22:37:05 day 15 reply 1: '```json\n{"orders":[{"Campaign":{"region":7,"house":"Ministry","turns":6}},{"Campaign":{"region":11,"house":"Creditor","turns":3}},{"TackleIssue":{"reg'
+22:37:06 day 15 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Ministry", "turns": 6}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 3}}, {"TackleIssue": {"region": 5, "iss
+    say: Vetch Hill's Creditor gets our share, as the rule asks. The rest of the day we finish what other people started and neve -> Said.
+22:44:57 day 15 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+22:44:57 day 15 revealed
+22:46:45 day 16 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:46:45 day 16 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+22:46:45 day 16 WARN: ⚠ Exposure 513 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:47:02 day 16 reply 1: '```json\n{"orders":[{"LieLow":{"turns":3}},{"Campaign":{"region":7,"house":"Ministry","turns":5}},{"Campaign":{"region":7,"house":"Creditor","turns":3}'
+22:47:03 day 16 SEALED attempt 1: [{"LieLow": {"turns": 3}}, {"Campaign": {"region": 7, "house": "Ministry", "turns": 5}}, {"Campaign": {"region": 7, "house": "Creditor", "turns": 3}}, {"Produce
+    say: Five towns, and the sixth is a done job not a speech. Vetch Hill and Tanners get our share of the named house. Ballast k -> Said.
+22:54:54 day 16 revealed
+22:56:45 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:56:45 day 17 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+22:56:45 day 17 WARN: ⚠ Exposure 512 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:57:01 day 17 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":4,"issue":107,"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":4}},{"LieLow":{"turns":3}},{'
+22:57:02 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 107, "turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 4}}, {"LieLow": {"turns": 3}}, {"Produce": 
+    say: Cart is right about fear — it is aimed at our nerve, not our grip. Ballast sleeps in shifts and fills jars. Vetch Hill's -> Said.
+23:04:54 day 17 revealed
+23:06:45 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −23 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+23:06:45 day 18 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+23:06:45 day 18 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:06:45 day 18 WARN: ⚠ Exposure 510 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:07:02 day 18 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":0,"issue":106,"turns":7}},{"Campaign":{"region":11,"house":"Creditor","turns":3}},{"Produce":{"turns":3}},'
+23:07:02 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 106, "turns": 7}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 3}}, {"Produce": {"turns": 3}}, {"Recruit":
+    say: Vetch Hill's Creditor gets our share, as the rule asks — seventy-six is a table's afternoon, not a week. The rest of us  -> Said.
+23:14:55 day 18 revealed
+23:16:46 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −21 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+23:16:46 day 19 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:16:46 day 19 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:16:46 day 19 WARN: ⚠ Exposure 547 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:17:04 day 19 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":1,"issue":120,"turns":3}},{"Campaign":{"region":5,"house":"Creditor","turns":4}},{"Recruit":{"region":1,"t'
+23:17:04 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 120, "turns": 3}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 4}}, {"Recruit": {"region": 1, "turns": 3}},
+    say: Yarrow Cross is named, so Yarrow gets our hands — a town saved by nine grip is a town lost next week, as the Cart says.  -> Said.
+23:24:57 day 19 revealed
+23:26:46 day 20 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+23:26:46 day 20 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:26:46 day 20 WARN: ⚠ Exposure 550 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:27:07 day 20 reply 1: '```json\n{"orders":[{"Campaign":{"region":3,"house":"Creditor","turns":4}},{"Campaign":{"region":5,"house":"Ministry","turns":4}},{"Produce":{"turns":4'
+23:27:07 day 20 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Creditor", "turns": 4}}, {"Campaign": {"region": 5, "house": "Ministry", "turns": 4}}, {"Produce": {"turns": 4}}, {"Recrui
+    say: Inkwell is named and Inkwell gets our hands — three for one at this legitimacy is the cheapest arithmetic on the map. Sa -> Said.
+23:34:50 day 20 revealed
+23:36:41 day 21 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:36:41 day 21 WARN: ⚠ You're among the 3 weakest communities in Bellstone (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:36:41 day 21 WARN: ⚠ Exposure 564 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:36:59 day 21 reply 1: '```json\n{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":5,"house":"Creditor","turns":4}},{"Campaign":{"region":1,"house":"Ministry","turns":8'
+23:37:00 day 21 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 4}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 8}}]
+    say: Yarrow Cross is named, so Yarrow gets our hands — the Cart's street is our street. The rest is our own door: bolts, grai -> Said.
+23:44:55 day 21 revealed
+23:46:47 day 22 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:46:47 day 22 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:46:47 day 22 WARN: ⚠ Exposure 616 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:47:03 day 22 reply 1: '```json\n{"orders":[{"TackleIssue":{"region":5,"issue":95,"turns":5}},{"Campaign":{"region":5,"house":"Creditor","turns":3}},{"Campaign":{"region":1,"h'
+23:47:04 day 22 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 95, "turns": 5}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 3}}, {"Campaign": {"region": 1, "house": "Min
+    say: Yarrow Cross is named twice now, so it gets our hands twice — a town kept twice is a town kept. And we finish the grid a -> Said.
+23:54:58 day 22 revealed
+23:56:49 day 23 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:56:49 day 23 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:56:49 day 23 WARN: ⚠ Exposure 664 — the Concord raids the visible. LIE LOW (L) for a day or two.
+23:57:05 day 23 reply 1: '```json\n{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":5,"house":"Creditor","turns":4}},{"Campaign":{"region":1,"house":"Ministry","turns":9'
+23:57:05 day 23 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 4}}, {"Campaign": {"region": 1, "house": "Ministry", "turns": 9}}]
+    say: Yarrow's Creditor gets four hands from us — a town named twice gets answered twice. The rest is our own street: bolts, l -> Said.
+00:05:00 day 23 revealed
+00:06:47 day 24 WARN: ⚠ CRACKDOWN TODAY in Nettlecombe: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Nettlecombe [8] against Creditor House: each of yo
+00:06:47 day 24 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:06:47 day 24 WARN: ⚠ Exposure 722 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:07:06 day 24 reply 1: '```json\n{"orders":[{"Campaign":{"region":8,"house":"Creditor","turns":3}},{"Campaign":{"region":8,"house":"Ministry","turns":10}},{"Produce":{"turns":'
+00:07:07 day 24 SEALED attempt 1: [{"Campaign": {"region": 8, "house": "Creditor", "turns": 3}}, {"Campaign": {"region": 8, "house": "Ministry", "turns": 10}}, {"Produce": {"turns": 3}}]
+    say: Nettlecombe is the ninth, and nine is the number that matters. The named Creditor gets our share and the Ministry behind -> Said.
+00:14:52 day 24 revealed
+00:16:43 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against Creditor House: each of your t
+00:16:43 day 25 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:16:43 day 25 WARN: ⚠ Exposure 780 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:17:00 day 25 reply 1: '```json\n{"orders":[{"Campaign":{"region":9,"house":"Creditor","turns":12}},{"Produce":{"turns":3}},{"Recruit":{"region":1,"turns":1}}],"say":"Wickhave'
+00:17:01 day 25 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Creditor", "turns": 12}}, {"Produce": {"turns": 3}}, {"Recruit": {"region": 1, "turns": 1}}]
+    say: Wickhaven is the morning's name, so Wickhaven gets nearly all our hands — it is the town most likely to break and the ch -> Said.
+00:24:58 day 25 revealed
+00:26:48 day 26 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against the Patronage: each of your tur
+00:26:48 day 26 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:26:48 day 26 WARN: ⚠ Exposure 840 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:27:06 day 26 reply 1: '```json\n{"orders":[{"Campaign":{"region":9,"house":"Patronage","turns":8}},{"Campaign":{"region":9,"house":"Watch","turns":5}},{"Produce":{"turns":3}}'
+00:27:06 day 26 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Patronage", "turns": 8}}, {"Campaign": {"region": 9, "house": "Watch", "turns": 5}}, {"Produce": {"turns": 3}}]
+    say: Wickhaven is named again: the Patronage gets our hands first thing, and the Watch bar above him gets the rest — you blun -> Said.
+00:34:52 day 26 revealed
+00:36:44 day 27 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:36:44 day 27 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:36:44 day 27 WARN: ⚠ Exposure 898 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:37:00 day 27 reply 1: '```json\n{"orders":[{"Campaign":{"region":5,"house":"Patronage","turns":6}},{"Campaign":{"region":5,"house":"Watch","turns":4}},{"Produce":{"turns":3}}'
+00:37:03 day 27 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Patronage", "turns": 6}}, {"Campaign": {"region": 5, "house": "Watch", "turns": 4}}, {"Produce": {"turns": 3}}, {"Gather":
+    say: Yarrow Cross is named, and Yarrow is the one that breaks with one bad morning — the Patronage gets our hands first, the  -> Said.
+00:44:58 day 27 revealed
+00:46:50 day 28 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:46:50 day 28 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:46:50 day 28 WARN: ⚠ Exposure 938 — the Concord raids the visible. LIE LOW (L) for a day or two.
+00:47:17 day 28 reply 1: '```json\n{"orders":[{"Campaign":{"region":5,"house":"Patronage","turns":8}},{"Campaign":{"region":5,"house":"Watch","turns":4}},{"Produce":{"turns":4}}'
+00:47:17 day 28 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Patronage", "turns": 8}}, {"Campaign": {"region": 5, "house": "Watch", "turns": 4}}, {"Produce": {"turns": 4}}]
+    say: Yarrow's Patronage is named, so Yarrow gets our hands and the Watch bar above him gets the rest. One morning after this  -> Said.
+00:54:52 day 28 revealed
+00:56:44 AGE OVER
+00:56:44 loop ends after 28 days

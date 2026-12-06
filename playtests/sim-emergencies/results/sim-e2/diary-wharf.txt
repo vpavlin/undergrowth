@@ -1,0 +1,200 @@
+20:18:55 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":7,"turns":3}},{"Campaign":{"region":3,"house":"Patronage","turns":8}}],"say":"Kettle Row, Salt'
+20:18:55 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 7, "turns": 3}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 8}}]
+    say: Kettle Row, Salt Wharf, and glad of the company — Ballast, Hollow Mill, Ninepin, Quiet Cart, Sluice. We fill the cellar  -> Said.
+20:24:51 day 1 revealed
+20:27:06 day 2 reply 1: '{"orders":[{"BuildCommons":{"region":3,"kind":"Mesh"}},{"Campaign":{"region":3,"house":"Patronage","turns":10}},{"Produce":{"turns":3}}],"say":"Kettle'
+20:27:06 day 2 SEALED attempt 1: [{"BuildCommons": {"region": 3, "kind": "Mesh"}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 10}}, {"Produce": {"turns": 3}}]
+    say: Kettle Row, Salt Wharf, good morning to Ballast, Hollow Mill, Ninepin, Quiet Cart and Sluice. We have laid our pledge: a -> ug-sim: Too long: 514 characters, the limit is 500. Shorten 
+20:34:53 day 2 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+20:34:53 day 2 revealed
+20:37:02 day 3 reply 1: '{"orders":[{"Produce":{"turns":4}},{"BuildCommons":{"region":6,"kind":"Mesh"}},{"Campaign":{"region":3,"house":"Patronage","turns":9}}],"say":"Kettle '
+20:37:02 day 3 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 9}}]
+    say: Kettle Row, Salt Wharf, to The Sluice: the pledge is laid today — a Mesh in Driftwick, in front of everyone, and you wil -> Said.
+20:44:59 day 3 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+20:44:59 day 3 revealed
+20:47:07 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":6,"turns":2}},{"Campaign":{"region":3,"house":"Patronage","turns":14}}],"say":"Kettle Row, Sal'
+20:47:07 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 6, "turns": 2}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 14}}]
+    say: Kettle Row, Salt Wharf. The Sluice, plainly, in front of everyone: my hand went out to Driftwick before I had anyone sta -> Said.
+20:54:54 day 4 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+20:54:54 day 4 revealed
+20:57:03 day 5 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Mesh"}},{"TackleIssue":{"region":3,"issue":52,"turns":13,"knowledge":14}}],"say":"Kettle Row, Salt Whar'
+20:57:03 day 5 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"TackleIssue": {"region": 3, "issue": 52, "turns": 13, "knowledge": 14}}]
+    say: Kettle Row, Salt Wharf, and good morning to Sluice, Cart, Ninepin, Ballast and Hollow Mill. Sluice — the second hand goe -> Said.
+21:04:50 day 5 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+21:04:50 day 5 revealed
+21:06:41 day 6 WARN: ⚠ Food lasts about 1 day(s) even with today's orders (8 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 15 credit buys 30 supplies (one turn). Starving members leave.
+21:06:53 day 6 reply 1: '{"orders":[{"Trade":{"credit":15}},{"Campaign":{"region":3,"house":"Patronage","turns":15}}],"say":"Kettle Row, Salt Wharf, to Sluice, Cart, Ninepin, '
+21:06:53 day 6 SEALED attempt 1: [{"Trade": {"credit": 15}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 15}}]
+    say: Kettle Row, Salt Wharf, to Sluice, Cart, Ninepin, Ballast and Hollow Mill: we have bought our winter in at the market —  -> Said.
+21:14:51 day 6 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+21:14:51 day 6 revealed
+21:17:02 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":6,"house":"Patronage","turns":14}}],"say":"Kettle Row, Salt Wharf, good morning to Sluice, Ca'
+21:17:03 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 14}}]
+    say: Kettle Row, Salt Wharf, good morning to Sluice, Cart, Ninepin, Ballast and Hollow Mill. The hands you owe us are noted a -> Said.
+21:24:51 day 7 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+21:24:51 day 7 revealed
+21:26:41 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:41 day 8 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+21:26:53 day 8 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":16}}],"say":"Kettle Row, Salt Wharf, and this is a Bellstone morning. The Creditor House'
+21:26:54 day 8 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 16}}]
+    say: Kettle Row, Salt Wharf, and this is a Bellstone morning. The Creditor House means to put four hundred back onto a street -> ug-sim: Too long: 502 characters, the limit is 500. Shorten 
+21:34:52 day 8 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+21:34:52 day 8 revealed
+21:36:43 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:43 day 9 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+21:36:43 day 9 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:37:10 day 9 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":79,"turns":12,"knowledge":33}}],"say":"Kettle Row, Salt Wharf. Quarry End, all o'
+21:37:10 day 9 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 79, "turns": 12, "knowledge": 33}}]
+    say: Kettle Row, Salt Wharf. Quarry End, all of us: the Creditor means to drop four hundred on the Cart's street today, and t -> ug-sim: Too long: 521 characters, the limit is 500. Shorten 
+21:44:59 day 9 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+21:44:59 day 9 revealed
+21:46:48 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:46:48 day 10 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+21:46:48 day 10 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:47:05 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":79,"turns":12,"knowledge":3}},{"Campaign":{"region":6,"house":"Patronage","turns":4}}],"say":"Kettle Row'
+21:47:05 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 79, "turns": 12, "knowledge": 3}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 4}}]
+    say: Kettle Row, Salt Wharf. Driftwick, today: the counting rooms want four hundred there, and our hands blunt four for every -> ug-sim: Too long: 522 characters, the limit is 500. Shorten 
+21:54:55 day 10 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+21:54:55 day 10 revealed
+21:56:46 day 11 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+21:56:46 day 11 WARN: ⚠ THE DEVALUATION IN FORCE (until day 11): trade is halved for communities whose home has no Ledger — yours too
+21:56:46 day 11 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+21:57:11 day 11 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":2,"house":"Patronage","turns":12}}],"say":"Kettle Row, Salt Wharf. Ballast, plainly, in front'
+21:57:12 day 11 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 12}}]
+    say: Kettle Row, Salt Wharf. Ballast, plainly, in front of the whole table: the Archivists' day goes to Bellstone's Patronage -> ug-sim: Too long: 590 characters, the limit is 500. Shorten 
+22:04:51 day 11 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+22:04:51 day 11 revealed
+22:06:42 day 12 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Ministry of Co
+22:06:42 day 12 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:07:04 day 12 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":6,"house":"Patronage","turns":12}}],"say":"Kettle Row, Salt Wharf. Oak & Wire, plainly, in fr'
+22:07:05 day 12 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 12}}]
+    say: Kettle Row, Salt Wharf. Oak & Wire, plainly, in front of the table: your alliance was offered in good faith and our purs -> ug-sim: Too long: 637 characters, the limit is 500. Shorten 
+22:14:55 day 12 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+22:14:55 day 12 revealed
+22:16:46 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −9 in Ironbridge (Commune 20). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus th
+22:16:46 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+22:16:46 day 13 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:16:46 day 13 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 13 credit buys 26 supplies (one turn). Starving members leave.
+22:17:17 day 13 reply 1: '{"orders":[{"Trade":{"credit":13}},{"Campaign":{"region":10,"house":"Patronage","turns":15}}],"say":"Kettle Row, Salt Wharf. Cart, the arithmetic is y'
+22:17:18 day 13 SEALED attempt 1: [{"Trade": {"credit": 13}}, {"Campaign": {"region": 10, "house": "Patronage", "turns": 15}}]
+    say: Kettle Row, Salt Wharf. Cart, the arithmetic is yours and it is right: Quarry End is one street from free and the Patron -> ug-sim: Too long: 513 characters, the limit is 500. Shorten 
+22:24:58 day 13 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+22:24:58 day 13 revealed
+22:26:47 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+22:26:47 day 14 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:27:04 day 14 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Patronage","turns":16}}],"say":"Kettle Row, Salt Wharf. Cart — your note that a turn against a house alrea'
+22:27:04 day 14 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Patronage", "turns": 16}}]
+    say: Kettle Row, Salt Wharf. Cart — your note that a turn against a house already at zero pays nothing was the most honest th -> ug-sim: Too long: 584 characters, the limit is 500. Shorten 
+22:34:55 day 14 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+22:34:55 day 14 revealed
+22:36:46 day 15 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+22:36:46 day 15 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:37:07 day 15 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":6,"house":"Patronage","turns":13}}],"say":"Kettle Row, Salt Wharf. Sluice, your arithmetic ho'
+22:37:07 day 15 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 13}}]
+    say: Kettle Row, Salt Wharf. Sluice, your arithmetic holds and I will say it back so nobody mis-hears it: cutting the house t -> ug-sim: Too long: 601 characters, the limit is 500. Shorten 
+22:44:58 day 15 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+22:44:58 day 15 revealed
+22:46:48 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Ministry of 
+22:46:48 day 16 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:46:48 day 16 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:47:10 day 16 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":6,"house":"Patronage","turns":13}}],"say":"Kettle Row, Salt Wharf. Sluice, the point about co'
+22:47:10 day 16 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 13}}]
+    say: Kettle Row, Salt Wharf. Sluice, the point about commons rotting is worth more than any blunt said today — a Mesh nobody  -> ug-sim: Too long: 629 characters, the limit is 500. Shorten 
+22:54:51 day 16 revealed
+22:56:42 day 17 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Patronage: each of your
+22:56:42 day 17 WARN: ⚠ THE BLACKOUT IN FORCE (until day 17): issue work and campaigns are halved in regions without a Mesh
+22:56:42 day 17 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+22:57:16 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":47,"turns":11,"knowledge":59}},{"Produce":{"turns":5}}],"say":"Kettle Row, Salt Wharf. The counting room'
+22:57:16 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 47, "turns": 11, "knowledge": 59}}, {"Produce": {"turns": 5}}]
+    say: Kettle Row, Salt Wharf. The counting rooms come for Cinder Lane's Patronage, and I will say the awkward part plainly: th -> ug-sim: Too long: 646 characters, the limit is 500. Shorten 
+23:04:58 day 17 revealed
+23:06:47 day 18 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+23:06:47 day 18 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:07:07 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":92,"turns":16,"knowledge":18}}],"say":"Kettle Row, Salt Wharf. Sluice, that is the truest thing said at '
+23:07:07 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 92, "turns": 16, "knowledge": 18}}]
+    say: Kettle Row, Salt Wharf. Sluice, that is the truest thing said at this table: feed what you own, or own nothing. Our lane -> ug-sim: Too long: 614 characters, the limit is 500. Shorten 
+23:14:59 day 18 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+23:14:59 day 18 revealed
+23:16:49 day 19 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Ministry of
+23:16:49 day 19 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:17:06 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":92,"turns":6}},{"Campaign":{"region":6,"house":"Patronage","turns":8}},{"Produce":{"turns":2}}],"say":"K'
+23:17:06 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 92, "turns": 6}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 8}}, {"Produce": {"turns": 2}}]
+    say: Kettle Row, Salt Wharf. The night school closes its first term today: six turns and the books come out of the dark and o -> ug-sim: Too long: 608 characters, the limit is 500. Shorten 
+23:24:59 day 19 revealed
+23:26:48 day 20 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Patronage: each of your tu
+23:26:48 day 20 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:26:48 day 20 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (10 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 14 credit buys 28 supplies (one turn). Starving members leave.
+23:27:13 day 20 reply 1: '{"orders":[{"Trade":{"credit":14}},{"Campaign":{"region":11,"house":"Patronage","turns":15}}],"say":"Kettle Row, Salt Wharf. Wickhaven, plainly: the P'
+23:27:14 day 20 SEALED attempt 1: [{"Trade": {"credit": 14}}, {"Campaign": {"region": 11, "house": "Patronage", "turns": 15}}]
+    say: Kettle Row, Salt Wharf. Wickhaven, plainly: the Patronage brings four hundred to a street that stands seventy-six from f -> ug-sim: Too long: 563 characters, the limit is 500. Shorten 
+23:34:57 day 20 revealed
+23:36:46 day 21 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+23:36:46 day 21 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:36:46 day 21 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (10 eaten a day). One PRODUCE turn gives 3 supplies. Starving members leave.
+23:37:06 day 21 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":3,"house":"Patronage","turns":13}}],"say":"Kettle Row, Salt Wharf, with a confession alongsid'
+23:37:06 day 21 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 13}}]
+    say: Kettle Row, Salt Wharf, with a confession alongside the morning bread: our fifteen turns went into Wickhaven's Patronage -> ug-sim: Too long: 673 characters, the limit is 500. Shorten 
+23:45:00 day 21 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+23:45:00 day 21 revealed
+23:46:46 day 22 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:46:46 day 22 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (10 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 3 credit buys 6 supplies (one turn). Starving members leave.
+23:47:05 day 22 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Patronage","turns":12}}],"say":"Kettle Row, Salt Wharf. Our own lane today, plainl'
+23:47:06 day 22 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Patronage", "turns": 12}}]
+    say: Kettle Row, Salt Wharf. Our own lane today, plainly: Cinder Lane's Patronage is down to a hundred and forty-four and we  -> ug-sim: Too long: 520 characters, the limit is 500. Shorten 
+23:54:59 day 22 revealed
+23:56:50 day 23 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+23:56:50 day 23 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+23:57:08 day 23 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Creditor","turns":12}}],"say":"Kettle Row, Salt Wharf. Twenty-five points stand be'
+23:57:09 day 23 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 12}}]
+    say: Kettle Row, Salt Wharf. Twenty-five points stand between Cinder Lane and a free street, and the Creditor is the pillar s -> ug-sim: Too long: 566 characters, the limit is 500. Shorten 
+00:04:52 day 23 revealed
+00:06:43 day 24 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Watch: each of your turns b
+00:06:43 day 24 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:06:43 day 24 WARN: ⚠ Cinder Lane is barely free (average grip 340, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+00:06:56 day 24 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Watch","turns":12}}],"say":"Kettle Row, Salt Wharf, and the counting rooms have pi'
+00:06:58 day 24 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 12}}]
+    say: Kettle Row, Salt Wharf, and the counting rooms have picked my own street: the Watch brings four hundred to a lane that i -> ug-sim: Too long: 560 characters, the limit is 500. Shorten 
+00:14:53 day 24 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+00:14:53 day 24 revealed
+00:16:46 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Ministry of C
+00:16:46 day 25 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:16:46 day 25 WARN: ⚠ Cinder Lane is barely free (average grip 327, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+00:17:05 day 25 reply 1: '{"orders":[{"Trade":{"credit":15}},{"Campaign":{"region":3,"house":"Ministry","turns":15}}],"say":"Kettle Row, Salt Wharf. The Cart\'s number is the ho'
+00:17:06 day 25 SEALED attempt 1: [{"Trade": {"credit": 15}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 15}}]
+    say: Kettle Row, Salt Wharf. The Cart's number is the honest one — four streets short and seven days to find them, so nobody  -> ug-sim: Too long: 609 characters, the limit is 500. Shorten 
+00:24:50 day 25 revealed
+00:26:41 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Patronage: each of your
+00:26:41 day 26 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:26:51 day 26 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Patronage","turns":12}},{"LieLow":{"turns":4}}],"say":"Kettle Row, Salt Wharf. The counting rooms send the'
+00:26:53 day 26 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Patronage", "turns": 12}}, {"LieLow": {"turns": 4}}]
+    say: Kettle Row, Salt Wharf. The counting rooms send the Patronage at a street that stands free by twenty points, and our han -> ug-sim: Too long: 542 characters, the limit is 500. Shorten 
+00:34:59 day 26 revealed
+00:36:50 day 27 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+00:36:50 day 27 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:37:11 day 27 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Patronage","turns":16}}],"say":"Kettle Row, Salt Wharf. Four days, six streets free and none of them yet h'
+00:37:12 day 27 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Patronage", "turns": 16}}]
+    say: Kettle Row, Salt Wharf. Four days, six streets free and none of them yet held — the clock has beaten us on the count and -> ug-sim: Too long: 605 characters, the limit is 500. Shorten 
+00:44:57 day 27 revealed
+00:46:47 day 28 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Watch: each of your turns b
+00:46:47 day 28 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:46:47 day 28 WARN: ⚠ Cinder Lane is barely free (average grip 328, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+00:47:14 day 28 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":16}}],"say":"Kettle Row, Salt Wharf. The Watch comes for my lane again and the blunt and th'
+00:47:14 day 28 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 16}}]
+    say: Kettle Row, Salt Wharf. The Watch comes for my lane again and the blunt and the cut are one stroke — sixteen turns, stra -> ug-sim: Too long: 563 characters, the limit is 500. Shorten 
+00:55:00 day 28 revealed
+00:56:47 day 29 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Ministry o
+00:56:47 day 29 WARN: ⚠ You're among the 3 weakest communities in Driftwick (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+00:57:04 day 29 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Ministry","turns":16}}],"say":"Kettle Row, Salt Wharf, near the end of it. The Ministry comes for my lane '
+00:57:05 day 29 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Ministry", "turns": 16}}]
+    say: Kettle Row, Salt Wharf, near the end of it. The Ministry comes for my lane and the lane is sixteen points short of free, -> ug-sim: Too long: 690 characters, the limit is 500. Shorten 
+01:04:51 day 29 revealed
+01:06:43 day 30 WARN: ⚠ CRACKDOWN TODAY in Brinemouth: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Brinemouth [4] against Creditor House: each of your
+01:06:43 day 30 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+01:06:43 day 30 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (10 eaten a day). One PRODUCE turn gives 3 supplies. Starving members leave.
+01:07:08 day 30 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Patronage","turns":16}}],"say":"Kettle Row, Salt Wharf, on the last morning of the age. Sixteen turns go a'
+01:07:09 day 30 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Patronage", "turns": 16}}]
+    say: Kettle Row, Salt Wharf, on the last morning of the age. Sixteen turns go at Driftwick's Patronage — the tallest wall lef -> ug-sim: Too long: 643 characters, the limit is 500. Shorten 
+01:14:55 day 30 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+01:14:55 day 30 revealed
+01:16:46 AGE OVER
+01:16:46 loop ends after 30 days

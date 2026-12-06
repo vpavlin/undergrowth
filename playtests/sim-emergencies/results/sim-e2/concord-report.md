@@ -1,0 +1,13 @@
+Outcome: Concord victory. The Accord was never ratified — the age closed with 6 of 12 regions free, not the 9 required, and 0/6 days held. Because a six-day run must have begun by day 25, and nine free never arrived, ratification became impossible once day 25 passed with only five or six streets free.
+
+Strategy and how it changed. Days 1-5 I idled deliberately: every community was PROTECTED, so no raid could land, and every region averaged above 450, so no crackdown was legal; I banked legitimacy. From day 6, as regions fell under 450, I switched to a daily crackdown, then learned the undergrowth blunt them about 85 percent (Stillwater's +400 netted only +58). I adapted with "house-dodging" — naming the one house the table wasn't massing against in that region — which recovered +70 to +100 swings. I held all three emergencies for late streak-breaking.
+
+What worked. The 9-of-12 arithmetic. A high band (Kettlemoor, Ironbridge, Upwell, Hopfield, Brinemouth) stayed elevated, so I only had to deny the mid-tier; keeping even one mid region above 350 each day capped them at eight. Passive grip-drift, scaled to legitimacy, quietly did much of the holding.
+
+What hurt. Coordinated, publicly-planned blunting that reduced crackdowns to nothing ("blunted all of it"); rapid Meshing and Vaulting that shrank emergency reach; and their disciplined solve-and-campaign loop with early shields.
+
+Emergencies. Devaluation (day 9) hit 10 regions — +60 grip, −30 percent credit, half trade for three days. Blackout (day 15) hit only 5 regions because Meshes were already up — +60 and halved campaigns for three days, hardening Kettlemoor and Ironbridge. BankClosure (day 20) hit 8 regions — +60 and −30 percent supplies, hardening Upwell and shoving the mid-tier back. None broke a streak, because none formed; their real effect was keeping the free count below nine.
+
+Were the tools enough? Barely. The positional advantage carried it. Raids were dead all age: all 31 communities stayed PROTECTED, so watch and raid were never usable. Crackdowns scale poorly against many coordinated blunts. Emergencies lose reach fast as shields spread and are telegraphed a day ahead.
+
+Top three suggestions. (1) Let legitimacy buffer crackdown blunting far more, or cap blunts per region, so a coordinated table cannot nullify the Concord's core daily tool. (2) Let community PROTECTION lapse, or give a raid path, so the Watch's arrest toolkit is not inert all game. (3) Reduce emergency telegraph and reach decay — a public one-day warning lets the table finish the exact shield; allow shorter notice or make shields dearer.

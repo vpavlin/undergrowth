@@ -1,0 +1,182 @@
+20:19:22 day 1 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 10}},\n    {"BuildCommons": {"region": 5, "kind": "Mesh"}},\n    {"Campaign": {"'
+20:19:22 day 1 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Trade": {"credit": 10}}, {"BuildCommons": {"region": 5, "kind": "Mesh"}}, {"Campaign": {"region": 0, "house": "Creditor", "turns":
+    say: Sixth Bell, and this one rings for the Watch. We're walking a town nobody has walked this age — ladders first, speeches  -> Said.
+20:24:58 day 1 revealed
+20:27:20 day 2 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"TackleIssue": {"region": 5, "issue": 16, "turns": 10}},\n    {"Campaign": {"region": 11, "house": '
+20:27:20 day 2 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 5, "issue": 16, "turns": 10}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 3}}, {"Campaign"
+    say: Sixth Bell again: Ferry Lane answered the door, and it answered loud. This week we spend on the streets nobody has bothe -> Said.
+20:34:56 day 2 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:34:56 day 2 revealed
+20:37:08 day 3 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 10}},\n    {"Recruit": {"region": 0, "turns": 1}},\n    {"TackleIssue": {"region'
+20:37:09 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 10}}, {"Recruit": {"region": 0, "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 0, "turns": 10}}, {"Campai
+    say: Sixth Bell, third ring: the Mesh in Yarrow Cross is up and the doors stay open — that is what we build with, not speeche -> Said.
+20:44:55 day 3 revealed
+20:47:26 day 4 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"BuildCommons": {"region": 5, "kind": "Ledger"}},\n    {"Campaign": {"region": 6, "house": "Credito'
+20:47:26 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"BuildCommons": {"region": 5, "kind": "Ledger"}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 6}}, {"Campaign": {"regi
+    say: Sixth Bell, fourth ring — and a count, because counting is free. Six of you are still pouring turns into towns sitting a -> Said.
+20:54:53 day 4 revealed
+20:57:05 day 5 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 12}},\n    {"Campaign": {"region": 6, "house": "Creditor", "turns": 11}},\n    {'
+20:57:05 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 12}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 11}}, {"Campaign": {"region": 10, "house": "Cred
+    say: Sixth Bell, fifth ring: the stamp men have started eating out, and we have booked their table. Licences, seals, the litt -> Said.
+21:04:53 day 5 revealed
+21:07:28 day 6 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 10, "house": "Creditor", "turns": 6}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}},\n'
+21:07:28 day 6 SEALED attempt 1: [{"Campaign": {"region": 10, "house": "Creditor", "turns": 6}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 7, "house
+    say: Sixth Bell, sixth ring — and one rule for the whole table. The Concord names its target a town ahead of time. A crackdow -> Said.
+21:14:56 day 6 revealed
+21:16:47 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:17:15 day 7 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 6, "house": "Creditor", "turns": 8}},\n    {"Campaign": {"region": 10, "house": "Creditor", "turns": 5}},\n '
+21:17:15 day 7 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 11, "house
+    say: Sixth Bell, seventh ring: the Concord named Oxbow and named the Creditor, so that is where every spare turn goes today — -> Said.
+21:24:53 day 7 revealed
+21:26:44 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:44 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:27:13 day 8 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 6, "house": "Creditor", "turns": 8}},\n    {"Campaign": {"region": 10, "house": "Creditor", "turns": 5}},\n '
+21:27:13 day 8 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 7, "house"
+    say: Sixth Bell, eighth ring: the table answers Oxbow again and we blunt it again — but hear the real count. Oxbow's Creditor -> Said.
+21:34:51 day 8 revealed
+21:36:42 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:42 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:36:42 day 9 WARN: ⚠ Exposure 536 — the Concord raids the visible. LIE LOW (L) for a day or two.
+21:37:13 day 9 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 6, "house": "Creditor", "turns": 9}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}},\n '
+21:37:13 day 9 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Creditor", "turns": 9}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 7, "house"
+    say: Sixth Bell, ninth ring. Blunt Oxbow's Creditor again — but say the unsayable: the wall in Oxbow is the Patronage at 755  -> Said.
+21:44:52 day 9 revealed
+21:46:42 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:46:42 day 10 WARN: ⚠ Exposure 618 — the Concord raids the visible. LIE LOW (L) for a day or two.
+21:47:07 day 10 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 12}},\n    {"Campaign": {"region": 6, "house": "Creditor", "turns": 5}},\n    {"'
+21:47:07 day 10 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 12}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 11, "house": "Credi
+    say: Sixth Bell, tenth ring. Oxbow is twenty grip from free and Saltmarsh sixty — and in both, the walls left standing are th -> Said.
+21:54:57 day 10 revealed
+21:56:48 day 11 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+21:56:48 day 11 WARN: ⚠ You're among the 3 weakest communities in Millbank (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+21:56:48 day 11 WARN: ⚠ Exposure 676 — the Concord raids the visible. LIE LOW (L) for a day or two.
+21:57:12 day 11 reply 1: '{\n  "orders": [\n    {"Recruit": {"region": 5, "turns": 4}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 7}},\n    {"Campaign": {"regi'
+21:57:12 day 11 SEALED attempt 1: [{"Recruit": {"region": 5, "turns": 4}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 7}}, {"Campaign": {"region": 7, "house": "Creditor", "turns":
+    say: Sixth Bell, eleventh ring. Two towns stand free — that was the table, not the speeches. Now the raiders go hunting the s -> Said.
+22:04:52 day 11 revealed
+22:06:43 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −23 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+22:06:43 day 12 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+22:06:43 day 12 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:06:43 day 12 WARN: ⚠ Exposure 766 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:07:18 day 12 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 6}},\n    {"Recruit": {"region": 5, "turns": 2}},\n    {"ProposePact": {"target"'
+22:07:18 day 12 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 6}}, {"Recruit": {"region": 5, "turns": 2}}, {"ProposePact": {"target": 5, "kind": "Alliance", "bond": 5, "days
+    say: Sixth Bell, twelfth ring. Three towns are free, and the Concord names Oxbow again — a freed town is not free, it is held -> Said.
+22:14:58 day 12 revealed
+22:16:47 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+22:16:47 day 13 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:16:47 day 13 WARN: ⚠ Exposure 822 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:17:30 day 13 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 4}},\n    {"Trade": {"credit": 4}},\n    {"BuildCommons": {"region": 5, "kind": "Ledger"}},\n    {"Campaign": {'
+22:17:30 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Trade": {"credit": 4}}, {"BuildCommons": {"region": 5, "kind": "Ledger"}}, {"Campaign": {"region": 2, "house": "Creditor", "turns"
+    say: Sixth Bell, thirteenth ring. Ashford is named and Ashford is free — blunt it, every hand, or we hand back a town the tab -> Said.
+22:24:50 day 13 revealed
+22:26:41 day 14 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:26:41 day 14 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:26:41 day 14 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (13 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 9 credit buys 27 supplies (one turn). Starving members leave.
+22:27:00 day 14 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 13}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 7}},\n    {'
+22:27:00 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 13}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 7}}, {"Campaign": {"region": 7, "house": "Credi
+    say: Sixth Bell, fourteenth ring. Tanners is named — blunt it and we keep four. Vetch Hill needs a hundred grip and it is the -> Said.
+22:34:51 day 14 revealed
+22:36:42 day 15 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:36:42 day 15 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:36:42 day 15 WARN: ⚠ Exposure 914 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:37:10 day 15 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}},\n    {"Campaign": {"region": 0, "house": "Creditor", "turns": 5}},\n '
+22:37:10 day 15 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 0, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 1, "house"
+    say: Sixth Bell, fifteenth ring. Five towns stand free — the first time this map has said five. Vetch Hill is named: blunt it -> Said.
+22:44:51 day 15 revealed
+22:46:42 day 16 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:46:42 day 16 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:46:42 day 16 WARN: ⚠ Morale is 394 — under 250 members start leaving. GATHER (G) restores it.
+22:46:57 day 16 reply 1: '{\n  "orders": [\n    {"Gather": {"turns": 3}},\n    {"Campaign": {"region": 7, "house": "Creditor", "turns": 5}},\n    {"Campaign": {"region": 11, "house'
+22:46:59 day 16 SEALED attempt 1: [{"Gather": {"turns": 3}}, {"Campaign": {"region": 7, "house": "Creditor", "turns": 5}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 7}}, {"Campai
+    say: Sixth Bell, sixteenth ring. Tanners is named again — the Concord has one crackdown a day and it is spending it walking t -> Said.
+22:54:51 day 16 revealed
+22:56:42 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:56:42 day 17 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+22:56:42 day 17 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+22:56:58 day 17 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 5}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}},\n    {"'
+22:56:59 day 17 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+22:57:07 day 17 reply 2: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 5}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}},\n    {"'
+22:57:08 day 17 SEALED attempt 2: [{"Produce": {"turns": 2}}, {"Trade": {"credit": 5}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 0, "house": "Credit
+    say: Sixth Bell, seventeenth ring. Vetch Hill is named, and Vetch Hill is seventy-six grip from standing back up — that is on -> Said.
+23:05:00 day 17 revealed
+23:06:45 day 18 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+23:06:45 day 18 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:06:45 day 18 WARN: ⚠ Morale is 344 — under 250 members start leaving. GATHER (G) restores it.
+23:07:08 day 18 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 6}},\n    {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}},\n    {"'
+23:07:08 day 18 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Trade": {"credit": 6}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 8}}, {"Campaign": {"region": 5, "house": "Credit
+    say: Sixth Bell, eighteenth ring. Vetch Hill is named and Vetch Hill is free — blunt that Creditor properly and leave him wel -> Said.
+23:14:50 day 18 revealed
+23:16:41 day 19 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:16:41 day 19 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:16:41 day 19 WARN: ⚠ Morale is 259 — under 250 members start leaving. GATHER (G) restores it.
+23:16:53 day 19 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 5}},\n    {"BuildCommons": {"region": 5, "kind": "Ledger"}},\n    {"Campaign": {'
+23:16:54 day 19 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 5}}, {"BuildCommons": {"region": 5, "kind": "Ledger"}}, {"Campaign": {"region": 5, "house": "Creditor", "turns"
+    say: Sixth Bell, nineteenth ring. Yarrow Cross is named, so Yarrow Cross gets my ten turns — I do not ask the table for a roa -> ug-sim: Too long: 521 characters, the limit is 500. Shorten 
+23:24:58 day 19 revealed
+23:26:48 day 20 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+23:26:48 day 20 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:26:48 day 20 WARN: ⚠ Morale is 174 — under 250 members start leaving. GATHER (G) restores it.
+23:27:22 day 20 reply 1: '{\n  "orders": [\n    {"Gather": {"turns": 4}},\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 3}},\n    {"Campaign": {"region": 3, "house": "Cr'
+23:27:23 day 20 SEALED attempt 1: [{"Gather": {"turns": 4}}, {"Produce": {"turns": 3}}, {"Trade": {"credit": 3}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 9}}]
+    say: Sixth Bell, twentieth ring — and Ninepin is gone. That is what this week costs: a shattering is not a defeat in a field, -> Said.
+23:34:56 day 20 revealed
+23:36:48 day 21 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:36:48 day 21 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:36:48 day 21 WARN: ⚠ Morale is 249 — under 250 members start leaving. GATHER (G) restores it.
+23:37:08 day 21 reply 1: '{\n  "orders": [\n    {"Gather": {"turns": 3}},\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 2}},\n    {"Campaign": {"region": 5, "house": "Cr'
+23:37:09 day 21 SEALED attempt 1: [{"Gather": {"turns": 3}}, {"Produce": {"turns": 2}}, {"Trade": {"credit": 2}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 11}}]
+    say: Sixth Bell, twenty-first ring. Six towns free, nine needed: Yarrow Cross is sixty-eight out, Millbank a hundred and thir -> Said.
+23:44:52 day 21 revealed
+23:46:44 day 22 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:46:44 day 22 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:46:44 day 22 WARN: ⚠ Morale is 284 — under 250 members start leaving. GATHER (G) restores it.
+23:47:00 day 22 reply 1: '{\n  "orders": [\n    {"Gather": {"turns": 2}},\n    {"Produce": {"turns": 3}},\n    {"Trade": {"credit": 10}},\n    {"Campaign": {"region": 5, "house": "C'
+23:47:02 day 22 SEALED attempt 1: [{"Gather": {"turns": 2}}, {"Produce": {"turns": 3}}, {"Trade": {"credit": 10}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 8}}, {"Campaign": {"re
+    say: Sixth Bell, twenty-second ring. Seven free, two to go — and the Concord has named Yarrow Cross again, because it knows e -> Said.
+23:54:56 day 22 revealed
+23:56:49 day 23 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:56:49 day 23 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+23:56:49 day 23 WARN: ⚠ Morale is 279 — under 250 members start leaving. GATHER (G) restores it.
+23:57:08 day 23 reply 1: '{\n  "orders": [\n    {"Gather": {"turns": 2}},\n    {"Campaign": {"region": 8, "house": "Creditor", "turns": 15}}\n  ],\n  "say": "Sixth Bell, twenty-thir'
+23:57:08 day 23 SEALED attempt 1: [{"Gather": {"turns": 2}}, {"Campaign": {"region": 8, "house": "Creditor", "turns": 15}}]
+    say: Sixth Bell, twenty-third ring. Eight free. Nettlecombe is a hundred and fourteen from the ninth and it is the only town  -> ug-sim: Too long: 641 characters, the limit is 500. Shorten 
+00:04:52 day 23 revealed
+00:06:43 day 24 WARN: ⚠ CRACKDOWN TODAY in Nettlecombe: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Nettlecombe [8] against Creditor House: each of yo
+00:06:43 day 24 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+00:06:43 day 24 WARN: ⚠ Morale is 344 — under 250 members start leaving. GATHER (G) restores it.
+00:06:54 day 24 reply 1: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 10}},\n    {"Campaign": {"region": 8, "house": "Creditor", "turns": 15}}\n  ],\n '
+00:06:55 day 24 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+00:07:07 day 24 reply 2: '{\n  "orders": [\n    {"Produce": {"turns": 2}},\n    {"Trade": {"credit": 10}},\n    {"Campaign": {"region": 8, "house": "Creditor", "turns": 14}}\n  ],\n '
+00:07:07 day 24 SEALED attempt 2: [{"Produce": {"turns": 2}}, {"Trade": {"credit": 10}}, {"Campaign": {"region": 8, "house": "Creditor", "turns": 14}}]
+    say: Sixth Bell, twenty-fourth ring. Nine free. From this morning it is a rota, not a count: blunt the named house first thin -> Said.
+00:14:52 day 24 revealed
+00:16:44 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against Creditor House: each of your t
+00:16:44 day 25 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+00:16:44 day 25 WARN: ⚠ Morale is 259 — under 250 members start leaving. GATHER (G) restores it.
+00:17:10 day 25 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 9, "house": "Creditor", "turns": 17}}\n  ],\n  "say": "Sixth Bell, twenty-fifth ring. Nine free, two morning'
+00:17:10 day 25 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Creditor", "turns": 17}}]
+    say: Sixth Bell, twenty-fifth ring. Nine free, two mornings held. And the Concord has finally aimed properly: Wickhaven is na -> ug-sim: Too long: 527 characters, the limit is 500. Shorten 
+00:24:55 day 25 revealed
+00:26:48 day 26 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against the Patronage: each of your tur
+00:26:48 day 26 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+00:26:48 day 26 WARN: ⚠ Morale is 174 — under 250 members start leaving. GATHER (G) restores it.
+00:27:07 day 26 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 9, "house": "Patronage", "turns": 17}}\n  ],\n  "say": "Sixth Bell, twenty-sixth ring. The Concord has learn'
+00:27:08 day 26 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Patronage", "turns": 17}}]
+    say: Sixth Bell, twenty-sixth ring. The Concord has learned the trick: it named the Patronage in Wickhaven, where our campaig -> ug-sim: Too long: 571 characters, the limit is 500. Shorten 
+00:34:53 day 26 revealed
+00:36:45 day 27 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:36:45 day 27 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+00:36:45 day 27 WARN: ⚠ Morale is 89 — under 250 members start leaving. GATHER (G) restores it.
+00:37:05 day 27 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 5, "house": "Patronage", "turns": 17}}\n  ],\n  "say": "Sixth Bell, twenty-seventh ring. Four mornings held,'
+00:37:05 day 27 SEALED attempt 1: [{"Campaign": {"region": 5, "house": "Patronage", "turns": 17}}]
+    say: Sixth Bell, twenty-seventh ring. Four mornings held, two to go: today makes five, tomorrow the sixth. Yarrow Cross is na -> ug-sim: Too long: 523 characters, the limit is 500. Shorten 
+00:44:51 day 27 revealed
+00:46:42 day 28 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:46:42 day 28 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+00:46:42 day 28 WARN: ⚠ Morale is 4 — under 250 members start leaving. GATHER (G) restores it.
+00:47:12 day 28 reply 1: '{\n  "orders": [\n    {"Campaign": {"region": 4, "house": "Creditor", "turns": 9}},\n    {"Campaign": {"region": 1, "house": "Creditor", "turns": 8}}\n  ]'
+00:47:13 day 28 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Creditor", "turns": 9}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 8}}]
+    say: Sixth Bell, twenty-eighth ring — the last one that has to be held. Yarrow Cross is named again, and this time it does no -> ug-sim: Too long: 511 characters, the limit is 500. Shorten 
+00:54:59 day 28 revealed
+00:56:49 AGE OVER
+00:56:49 loop ends after 28 days

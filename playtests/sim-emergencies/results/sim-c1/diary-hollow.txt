@@ -1,0 +1,175 @@
+20:17:55 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":10,"turns":4}},{"TackleIssue":{"region":2,"issue":6,"turns":10}}],"say":"Hollow Mill is quiet:'
+20:17:55 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 10, "turns": 4}}, {"TackleIssue": {"region": 2, "issue": 6, "turns": 10}}]
+    say: Hollow Mill is quiet: shelves to mend, gardens to tend. We hear the hill roads are fine walking this time of year. -> Said.
+20:24:51 day 1 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+20:24:51 day 1 revealed
+20:26:56 day 2 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":10,"turns":6}},{"TackleIssue":{"region":10,"issue":30,"turns":5}}],"say":"Hollow Mill says: me'
+20:26:57 day 2 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 10, "turns": 6}}, {"TackleIssue": {"region": 10, "issue": 30, "turns": 5}}]
+    say: Hollow Mill says: mend what you own, walk each other home, ask no toll. The markets of Ashford want long spoons and slow -> Said.
+20:34:53 day 2 revealed
+20:37:00 day 3 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":0,"turns":5}},{"TackleIssue":{"region":0,"issue":2,"turns":6}}],"say":"Hollow Mill keeps its o'
+20:37:00 day 3 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 0, "turns": 5}}, {"TackleIssue": {"region": 0, "issue": 2, "turns": 6}}]
+    say: Hollow Mill keeps its own counsel: tea in Ashford, tools at home, and the Yarrow Cross road wants walking, not counting. -> Said.
+20:44:57 day 3 revealed
+20:47:05 day 4 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":10,"issue":63,"turns":12}}],"say":"Hollow Mill lends what it owns and keeps a plain ledger'
+20:47:05 day 4 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 10, "issue": 63, "turns": 12}}]
+    say: Hollow Mill lends what it owns and keeps a plain ledger of it. The roads north want walking twice; the southern rows wil -> Said.
+20:54:52 day 4 revealed
+20:56:56 day 5 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":10,"issue":63,"turns":1}},{"TackleIssue":{"region":2,"issue":64,"turns":12}}],"say":"Hollo'
+20:56:57 day 5 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 10, "issue": 63, "turns": 1}}, {"TackleIssue": {"region": 2, "issue": 64, "turns": 12}}]
+    say: Hollow Mill lends what it owns and keeps a plain ledger. The southern rows by the rail want clearing — that is a long jo -> Said.
+21:04:54 day 5 revealed
+21:07:00 day 6 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":64,"turns":3}},{"TackleIssue":{"region":0,"issue":54,"turns":10}}],"say":"Hollow'
+21:07:01 day 6 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 64, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 54, "turns": 10}}]
+    say: Hollow Mill keeps its ledger and its word. The rail rows south want clearing and the water-side wants tarps; we will get -> Said.
+21:14:59 day 6 revealed
+21:16:47 day 7 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:17:09 day 7 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":54,"turns":5}},{"TackleIssue":{"region":10,"issue":31,"turns":5}},{"Campaign":{"'
+21:17:09 day 7 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 0, "issue": 54, "turns": 5}}, {"TackleIssue": {"region": 10, "issue": 31, "turns": 5}}, {"Campaign": {"re
+    say: Hollow Mill answers the named town: the Creditor gets no free grip in Oxbow from us. The rest is ledgers, tools and lend -> Said.
+21:24:58 day 7 revealed
+21:26:46 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:26:46 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:27:06 day 8 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":2,"issue":7,"turns":9}},{"Campaign":{"region":6,"house":"Creditor","turns":2}},{"Recruit":'
+21:27:06 day 8 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 2, "issue": 7, "turns": 9}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 2}}, {"Recruit": {"
+    say: Hollow Mill answers Oxbow again — the Creditor counts badly with the street watching. Our hands are in our own streets t -> Said.
+21:34:54 day 8 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+21:34:54 day 8 revealed
+21:36:45 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:36:45 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+21:36:45 day 9 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (25 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 113 credit buys 226 supplies (one turn). Starving members leave.
+21:37:05 day 9 reply 1: '{"orders":[{"Trade":{"credit":100}},{"TackleIssue":{"region":2,"issue":84,"turns":15}},{"Campaign":{"region":6,"house":"Creditor","turns":1}}],"say":"'
+21:37:06 day 9 SEALED attempt 1: [{"Trade": {"credit": 100}}, {"TackleIssue": {"region": 2, "issue": 84, "turns": 15}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 1}}]
+    say: Hollow Mill buys its winter in one turn of credit — a full jar beats a full mouth — and puts a hand into the named town  -> Said.
+21:44:55 day 9 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+21:44:55 day 9 revealed
+21:46:46 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+21:47:04 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":84,"turns":6}},{"Campaign":{"region":10,"house":"Ministry","turns":11}}],"say":"Hollow Mill finishes wha'
+21:47:05 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 84, "turns": 6}}, {"Campaign": {"region": 10, "house": "Ministry", "turns": 11}}]
+    say: Hollow Mill finishes what it starts: benches built, jars full, ledger plain. And the Cart has the right of it — the wall -> Said.
+21:54:54 day 10 revealed
+21:56:45 day 11 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+21:57:09 day 11 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":15}},{"Campaign":{"region":11,"house":"Creditor","turns":2}}],"say":"Hollow Mill puts a '
+21:57:10 day 11 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 15}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 2}}]
+    say: Hollow Mill puts a hand into the named town, as ever, and keeps the rest of its day in plain sight: ledgers, larders, an -> Said.
+22:04:59 day 11 revealed
+22:06:48 day 12 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+22:06:48 day 12 WARN: ⚠ Ashford is barely free (average grip 347, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+22:07:07 day 12 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":12}},{"TackleIssue":{"region":10,"issue":53,"turns":4}},{"Campaign":{"region":11,"house"'
+22:07:07 day 12 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 12}}, {"TackleIssue": {"region": 10, "issue": 53, "turns": 4}}, {"Campaign": {"region": 11, "house": "
+    say: A free town is only free the morning after. Hollow Mill keeps its hands on the wall in Ashford, sends a share to the nam -> Said.
+22:14:57 day 12 revealed
+22:16:45 day 13 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+22:16:45 day 13 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:17:13 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":114,"turns":13}},{"Campaign":{"region":2,"house":"Creditor","turns":4}}],"say":"Hollow Mill answers the'
+22:17:13 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 114, "turns": 13}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 4}}]
+    say: Hollow Mill answers the named town and keeps the lamps coming on in the rows we call ours. Free is a morning-after busin -> Said.
+22:24:54 day 13 revealed
+22:26:44 day 14 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:26:44 day 14 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:27:03 day 14 reply 1: '{"orders":[{"Trade":{"credit":13}},{"Produce":{"turns":2}},{"TackleIssue":{"region":10,"issue":119,"turns":14}}],"say":"Hollow Mill says a word for th'
+22:27:03 day 14 SEALED attempt 1: [{"Trade": {"credit": 13}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 10, "issue": 119, "turns": 14}}]
+    say: Hollow Mill says a word for the named town and keeps its mornings in the rows it knows. Jars full, lamps lit, ledger pla -> Said.
+22:34:54 day 14 revealed
+22:36:45 day 15 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:36:45 day 15 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:36:45 day 15 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (29 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 6 credit buys 12 supplies (one turn). Starving members leave.
+22:37:03 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":119,"turns":12}},{"Produce":{"turns":5}}],"say":"Hollow Mill keeps its word to the named town through o'
+22:37:03 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 119, "turns": 12}}, {"Produce": {"turns": 5}}]
+    say: Hollow Mill keeps its word to the named town through other hands this morning, and its own hands on the long job: jars f -> Said.
+22:44:54 day 15 revealed
+22:46:46 day 16 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+22:46:46 day 16 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:46:46 day 16 WARN: ⚠ Your 94 people eat 31 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+22:47:03 day 16 reply 1: '{"orders":[{"Trade":{"credit":22}},{"Produce":{"turns":3}},{"TackleIssue":{"region":10,"issue":125,"turns":13}}],"say":"Hollow Mill fills the jars fir'
+22:47:04 day 16 SEALED attempt 1: [{"Trade": {"credit": 22}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 10, "issue": 125, "turns": 13}}]
+    say: Hollow Mill fills the jars first, then the long job: the school, the lamps, the ledger. The named towns will find our ha -> Said.
+22:54:55 day 16 revealed
+22:56:47 day 17 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+22:56:47 day 17 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+22:56:47 day 17 WARN: ⚠ Your 94 people eat 31 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+22:57:04 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":125,"turns":6}},{"TackleIssue":{"region":10,"issue":109,"turns":6}},{"Produce":{"turns":4}},{"Trade":{"'
+22:57:05 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 125, "turns": 6}}, {"TackleIssue": {"region": 10, "issue": 109, "turns": 6}}, {"Produce": {"turns": 4}}, {"Trade": {"cr
+    say: Hollow Mill finishes the school job and starts the next long one. Jars filled first, as always; we are not a community t -> Said.
+23:04:57 day 17 revealed
+23:06:45 day 18 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against Creditor House: each of you
+23:06:45 day 18 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+23:06:45 day 18 WARN: ⚠ Your 98 people eat 32 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+23:07:02 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":109,"turns":16}},{"Trade":{"credit":13}}],"say":"Long jobs, plain ledgers, full jars: Hollow Mill is fi'
+23:07:03 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 109, "turns": 16}}, {"Trade": {"credit": 13}}]
+    say: Long jobs, plain ledgers, full jars: Hollow Mill is finishing something this week, and the map can read about it when it -> Said.
+23:14:56 day 18 revealed
+23:16:48 day 19 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:16:48 day 19 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (35 eaten a day). One PRODUCE turn gives 7 supplies. Starving members leave.
+23:17:05 day 19 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":2,"issue":89,"turns":12}}],"say":"Hollow Mill fills its jars and finishes a feud that has '
+23:17:05 day 19 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 2, "issue": 89, "turns": 12}}]
+    say: Hollow Mill fills its jars and finishes a feud that has cost both streets more than any speech. The named town gets the  -> Said.
+23:24:58 day 19 revealed
+23:26:48 day 20 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+23:26:48 day 20 WARN: ⚠ You're among the 3 weakest communities in Millbank (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:26:48 day 20 WARN: ⚠ Your 108 people eat 36 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+23:27:16 day 20 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":17}},{"Campaign":{"region":5,"house":"Creditor","turns":11}}],"say":"Hollow Mill fills its jars,'
+23:27:16 day 20 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 17}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 11}}]
+    say: Hollow Mill fills its jars, then spends the rest of the day against the named house in a street that is nearly free. Gra -> Said.
+23:34:59 day 20 revealed
+23:36:49 day 21 WARN: ⚠ Yesterday you were pushed back 1 time(s): −74 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+23:36:49 day 21 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:36:49 day 21 WARN: ⚠ You're among the 3 weakest communities in Millbank (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+23:37:08 day 21 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":18}},{"Campaign":{"region":5,"house":"Creditor","turns":12}}],"say":"Hollow Mill fills jars firs'
+23:37:08 day 21 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+23:37:13 day 21 reply 2: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":18}},{"Campaign":{"region":5,"house":"Creditor","turns":11}}],"say":"Hollow Mill fills jars firs'
+23:37:14 day 21 SEALED attempt 2: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 18}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 11}}]
+    say: Hollow Mill fills jars first and keeps its hands on the named wall. Ninepin's lesson is written in our larder already: d -> Said.
+23:44:57 day 21 revealed
+23:46:46 day 22 WARN: ⚠ Yesterday you were pushed back 1 time(s): −1 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the 
+23:46:46 day 22 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:46:46 day 22 WARN: ⚠ You're among the 3 weakest communities in Ashford (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+23:46:46 day 22 WARN: ⚠ Your 108 people eat 36 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+23:47:09 day 22 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":18}},{"Campaign":{"region":5,"house":"Creditor","turns":6}},{"Campaign":{"region":5,"house":"Min'
+23:47:09 day 22 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 18}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 6}}, {"Campaign": {"region": 5, "house": "Minist
+    say: Hollow Mill stands on the named street with the rest of the table: the Creditor gets our share against the crackdown, an -> Said.
+23:54:53 day 22 revealed
+23:56:45 day 23 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against Creditor House: each of 
+23:56:45 day 23 WARN: ⚠ You're among the 3 weakest communities in Ashford (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+23:56:45 day 23 WARN: ⚠ Your 108 people eat 36 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+23:57:03 day 23 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":18}},{"Campaign":{"region":5,"house":"Creditor","turns":6}},{"Campaign":{"region":9,"house":"Min'
+23:57:04 day 23 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 18}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 6}}, {"Campaign": {"region": 9, "house": "Minist
+    say: Hollow Mill holds the named street and puts a hand on a new wall besides: the Creditor in Yarrow gets our share against  -> Said.
+00:04:58 day 23 revealed
+00:06:48 day 24 WARN: ⚠ CRACKDOWN TODAY in Nettlecombe: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Nettlecombe [8] against Creditor House: each of yo
+00:06:48 day 24 WARN: ⚠ You're among the 3 weakest communities in Ashford (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+00:06:48 day 24 WARN: ⚠ Your 108 people eat 36 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+00:07:08 day 24 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Trade":{"credit":18}},{"TackleIssue":{"region":2,"issue":127,"turns":11}},{"Campaign":{"region":8,"house":"Credit'
+00:07:09 day 24 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Trade": {"credit": 18}}, {"TackleIssue": {"region": 2, "issue": 127, "turns": 11}}, {"Campaign": {"region": 8, "house": "Creditor"
+    say: Hollow Mill puts its share on Nettlecombe's named wall and the rest into a job in Ashford that is one hand short of done -> Said.
+00:14:53 day 24 revealed
+00:16:45 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against Creditor House: each of your t
+00:16:45 day 25 WARN: ⚠ You're among the 3 weakest communities in Ashford (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+00:16:45 day 25 WARN: ⚠ Your 109 people eat 36 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+00:17:04 day 25 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":14}},{"TackleIssue":{"region":2,"issue":142,"turns":10}},{"Campaign":{"region":9,"house":"Credit'
+00:17:05 day 25 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 14}}, {"TackleIssue": {"region": 2, "issue": 142, "turns": 10}}, {"Campaign": {"region": 9, "house": "Creditor"
+    say: Hollow Mill answers the named town with a hand and gives the rest to the debts nobody should still be paying. Jars fille -> Said.
+00:25:00 day 25 revealed
+00:26:46 day 26 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against the Patronage: each of your tur
+00:26:46 day 26 WARN: ⚠ You're among the 3 weakest communities in Ashford (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+00:27:07 day 26 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Trade":{"credit":18}},{"TackleIssue":{"region":2,"issue":161,"turns":8}},{"Campaign":{"region":9,"house":"Patrona'
+00:27:08 day 26 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Trade": {"credit": 18}}, {"TackleIssue": {"region": 2, "issue": 161, "turns": 8}}, {"Campaign": {"region": 9, "house": "Patronage"
+    say: Hollow Mill puts three hands to Wickhaven's named wall and the rest to the school nobody should be selling. Jars filled  -> Said.
+00:34:52 day 26 revealed
+00:36:45 day 27 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:36:45 day 27 WARN: ⚠ You're among the 3 weakest communities in Ashford (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+00:36:45 day 27 WARN: ⚠ Your 111 people eat 37 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+00:37:05 day 27 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":2,"issue":161,"turns":14}}],"say":"Hollow Mill keeps its hands on the long job in Ashford '
+00:37:06 day 27 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 161, "turns": 14}}]
+    say: Hollow Mill keeps its hands on the long job in Ashford — a school is worth more than a sale — and fills the jars between -> Said.
+00:44:51 day 27 revealed
+00:46:43 day 28 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+00:46:43 day 28 WARN: ⚠ Your 120 people eat 40 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+00:46:43 day 28 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (40 eaten a day). One PRODUCE turn gives 7 supplies. TRADE: your 28 credit buys 56 supplies (one turn). Starving members leave.
+00:46:54 day 28 reply 1: '{"orders":[{"Trade":{"credit":28}},{"Produce":{"turns":5}},{"Campaign":{"region":5,"house":"Patronage","turns":6}},{"Campaign":{"region":5,"house":"Wa'
+00:46:56 day 28 SEALED attempt 1: [{"Trade": {"credit": 28}}, {"Produce": {"turns": 5}}, {"Campaign": {"region": 5, "house": "Patronage", "turns": 6}}, {"Campaign": {"region": 5, "house": "Watch
+    say: Hollow Mill puts eleven hands into Yarrow Cross this morning — the named Patronage and the Watch above him — and fills t -> Said.
+00:54:54 day 28 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+00:54:54 day 28 revealed
+00:56:46 AGE OVER
+00:56:46 loop ends after 28 days
