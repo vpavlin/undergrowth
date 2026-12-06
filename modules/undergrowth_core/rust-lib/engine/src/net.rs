@@ -1175,8 +1175,11 @@ impl<L: WorldLog> Net<L> {
         }
         line(format!("ANNOUNCED CRACKDOWNS: {}", cds.join("; ")));
         if w.config.emergency_grip > 0 {
+            let budget = if w.config.emergency_max > 0 { w.config.emergency_max as usize } else { Emergency::ALL.len() };
+            let spent = w.emergencies.len() >= budget;
             let left: Vec<String> = Emergency::ALL
                 .iter()
+                .filter(|_| !spent)
                 .filter(|k| !w.emergencies.iter().any(|e| e.kind == **k))
                 .map(|k| {
                     let open = w.regions.iter().filter(|r| !r.has_commons(k.shield())).count();
@@ -1188,7 +1191,7 @@ impl<L: WorldLog> Net<L> {
                 "STATES OF EMERGENCY ({} per age, each kind at most once, announced a day ahead, cost {} legitimacy): tomorrow every house's grip +{} in each region without the matching commons; Blackout also halves issue work and campaigns there for {} days; Devaluation takes {}% credit from communities whose home has no Ledger and halves their trade for {} days; BankClosure takes {}% supplies from those whose home has no Vault. Still available: {}. Used: {}. To declare one, add \"emergency\":\"Blackout\" (or Devaluation / BankClosure) to your HousePlan.",
                 if w.config.emergency_max > 0 { w.config.emergency_max.to_string() } else { "all three".into() },
                 w.config.emergency_legitimacy, w.config.emergency_grip, w.config.emergency_days, w.config.emergency_loss_pct, w.config.emergency_days, w.config.emergency_loss_pct,
-                if left.is_empty() { "none".into() } else { left.join("; ") },
+                if spent { format!("NONE — the age's budget of {budget} is spent (further proposals are ignored)") } else if left.is_empty() { "none".into() } else { left.join("; ") },
                 if used.is_empty() { "none".into() } else { used.join("; ") }
             ));
         }
