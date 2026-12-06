@@ -188,6 +188,12 @@ pub fn main(args: Vec<String>) {
                 "hold_days": a.num("hold-days"),
                 // rules-11 (ADR-0043): the Concord's states of emergency (needs --concord).
                 "emergencies": a.get("emergencies").is_some(),
+                // rules-12 (ADR-0042): issue trees — "--issue-tree" (built-in) or "--issue-tree FILE".
+                "issue_tree": match a.get("issue-tree") {
+                    None => Value::Null,
+                    Some("") | Some("true") => json!(true),
+                    Some(f) => serde_json::from_str::<Value>(&std::fs::read_to_string(f).unwrap_or_else(|_| die(&format!("cannot read {f}")))).unwrap_or_else(|e| die(&format!("issue tree: {e}"))),
+                },
                 "succession": a.num("succession").map(|b| json!({"break_secs": b, "name": a.get("name").unwrap_or("Test flight")})),
                 "start_at": now + a.num("start-in").unwrap_or(0),
                 "reveal_services": a.get("reveal-service").map(|f| {

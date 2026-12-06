@@ -56,6 +56,7 @@ pub fn new_issue(cfg: &Config, rng: &mut Rng, id: IssueId, tier: i64, open: &[Is
         required: cfg.issue_cost_base + cfg.issue_cost_tier * tier * tier,
         progress: 0,
         contributions: BTreeMap::new(),
+        key: String::new(),
     }
 }
 
@@ -88,6 +89,9 @@ impl World {
                     issues,
                     commons: Vec::new(),
                     respite_until: [0; 4],
+                    kind: config.issue_tree.as_ref().map(|t| crate::tree::region_type(t, config.seed, i)).unwrap_or_default(),
+                    solved: BTreeMap::new(),
+                    paused: BTreeMap::new(),
                 }
             })
             .collect();
@@ -116,7 +120,7 @@ impl World {
             communities.insert(id, c);
         }
 
-        World {
+        let mut w = World {
             config,
             day: 0,
             communities,
@@ -136,8 +140,17 @@ impl World {
             house_crackdowns: Vec::new(),
             house_plans: Default::default(),
             emergencies: Vec::new(),
+            dismantled: Vec::new(),
             prev_root: String::new(),
+        };
+        // rules-12: a tree replaces the random issues: open what the tree opens on day 1.
+        if w.config.issue_tree.is_some() {
+            for r in w.regions.iter_mut() {
+                r.issues.clear();
+            }
+            crate::tree::sync(&mut w);
         }
+        w
     }
 }
 

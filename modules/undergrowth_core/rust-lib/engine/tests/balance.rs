@@ -150,7 +150,7 @@ fn a_seated_house_cracks_down_where_its_plan_says() {
     let run = |defend: bool| {
         let mut w = world(2, seated.clone());
         w.regions[1].grip = [300; 4];
-        w.house_plans.insert(House::Watch, HousePlan { watch: vec![0], crackdown: Some(1), emergency: None });
+        w.house_plans.insert(House::Watch, HousePlan { watch: vec![0], crackdown: Some(1), emergency: None, dismantle: None });
         let rep = day(&mut w, vec![]);
         assert!(rep.events.iter().any(|e| e.contains("The Watch gathers against South")), "{:?}", rep.events);
         w.house_plans.clear(); // the fold clears plans after each day
@@ -186,9 +186,9 @@ fn rules_10_one_shared_crackdown_only_where_the_concord_is_losing() {
     let mut w = world(2, cfg);
     w.regions[0].grip = [300; 4]; // nearly free: a target
     w.regions[1].grip = [800; 4]; // firmly held: not a target
-    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: Some(0), emergency: None });
-    w.house_plans.insert(House::Ministry, HousePlan { watch: vec![], crackdown: Some(0), emergency: None });
-    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: Some(1), emergency: None });
+    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: Some(0), emergency: None, dismantle: None });
+    w.house_plans.insert(House::Ministry, HousePlan { watch: vec![], crackdown: Some(0), emergency: None, dismantle: None });
+    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: Some(1), emergency: None, dismantle: None });
     let legit = w.concord.legitimacy;
     let rep = day(&mut w, vec![]);
     let announced: Vec<&String> = rep.events.iter().filter(|e| e.contains("gathers against")).collect();

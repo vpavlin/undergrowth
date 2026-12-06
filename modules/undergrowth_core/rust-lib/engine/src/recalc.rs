@@ -58,6 +58,7 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     recruit(world, &accepted);
     let completed = issues(world, &accepted, &mut ev);
     commons(world, &accepted, &mut ev);
+    keep(world, &accepted);
     let defence = campaigns(world, &accepted, &mut ev);
     conflict(world, &accepted, &mut rng, &mut ev);
     intel(world, &accepted, &mut rng, &mut ev, &mut private, &mut secrets);
@@ -138,6 +139,18 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
         return reject(w, cid, o, "no turns committed");
     }
     match *o {
+        Order::Keep { region, ref key, .. } => {
+            if !region_ok(region) {
+                return reject(w, cid, o, "no such region");
+            }
+            if !w.regions[region as usize].solved.contains_key(key) {
+                return reject(w, cid, o, "nothing solved by that name to keep there");
+            }
+            if !present(region) {
+                return reject(w, cid, o, "no presence in that region");
+            }
+            None
+        }
         Order::Recruit { region, .. } | Order::Campaign { region, .. } if !region_ok(region) => {
             reject(w, cid, o, "no such region")
         }
@@ -485,8 +498,9 @@ fn expire_pacts(w: &mut World, ev: &mut Vec<String>, private: &mut Vec<(Communit
 fn produce(w: &mut World, orders: &Orders) {
     for (cid, o) in each(orders) {
         let Order::Produce { turns } = *o else { continue };
+        let top = crate::tree::top_effects(w, cid);
         let c = w.communities.get_mut(&cid).unwrap();
-        let (mut s, mut cr, mut k) = (3, 1, 1);
+        let (mut s, mut cr, mut k) = (3 + top.produce_supplies, 1 + top.produce_credit, 1 + top.produce_knowledge);
         if c.has(Focus::Growers) {
             s += 3;
         }
@@ -513,6 +527,7 @@ fn trade(w: &mut World, orders: &Orders, private: &mut Vec<(CommunityId, String)
         let home = w.communities[&cid].home as usize;
         let ledger = w.regions[home].has_commons(CommonsKind::Ledger);
         let devalued = hit_by(w, Emergency::Devaluation, home);
+        let trade_pct = crate::tree::top_effects(w, cid).trade_pct;
         let c = w.communities.get_mut(&cid).unwrap();
         let spent = credit.min(c.res.credit);
         let mut rate = w.config.trade_rate_pct;
@@ -522,6 +537,7 @@ fn trade(w: &mut World, orders: &Orders, private: &mut Vec<(CommunityId, String)
         if devalued {
             rate /= 2;
         }
+        rate = rate * (100 + trade_pct).max(0) / 100;
         let got = spent * rate / 100;
         c.res.credit -= spent;
         c.res.supplies += got;
@@ -599,6 +615,7 @@ fn recruit(w: &mut World, orders: &Orders) {
     let legit = w.concord.legitimacy;
     for (cid, o) in each(orders) {
         let Order::Recruit { region, turns } = *o else { continue };
+        let recruit_pct = crate::tree::region_effects(w, region as usize).0.recruit_pct;
         let r = &mut w.regions[region as usize];
         let c = w.communities.get_mut(&cid).unwrap();
         let mut base = turns * 2;
@@ -609,7 +626,7 @@ fn recruit(w: &mut World, orders: &Orders) {
         let mult = (1600 - r.compliance - legit / 2).clamp(200, 1500);
         let from_diaspora = w.diaspora.min(turns);
         w.diaspora -= from_diaspora;
-        c.res.people += base * mult / 1000 + from_diaspora;
+        c.res.people += base * mult / 1000 * (100 + recruit_pct).max(0) / 100 + from_diaspora;
         *r.influence.entry(cid).or_insert(0) += turns * 3;
         c.exposure += if c.has(Focus::Wardens) { turns * 4 } else { turns * 8 };
         clamp_permille(&mut c.exposure);
@@ -708,10 +725,25 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
                 issue.need,
                 if joint { " together" } else { "" }
             ));
+            if !issue.key.is_empty() {
+                crate::tree::solve(w, ri, &issue);
+            }
             completed.push((ri, t));
         }
     }
     completed
+}
+
+/// rules-12: KEEP a solved tree issue: its perk stays active and it can't be dismantled for a while.
+fn keep(w: &mut World, orders: &Orders) {
+    let day = w.day;
+    for (_, o) in each(orders) {
+        if let Order::Keep { region, ref key, .. } = *o {
+            if let Some(s) = w.regions.get_mut(region as usize).and_then(|r| r.solved.get_mut(key)) {
+                s.kept = day;
+            }
+        }
+    }
 }
 
 fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
@@ -794,6 +826,7 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<(
             continue;
         };
         let blackout = hit_by(w, Emergency::Blackout, region as usize);
+        let perk_pct = crate::tree::region_effects(w, region as usize).1.get(&house).copied().unwrap_or(0);
         let c = w.communities.get_mut(&cid).unwrap();
         let matched = c.focus.iter().any(|&f| house.countered_by(f));
         let base = if matched { 8 } else { 4 };
@@ -801,6 +834,7 @@ fn campaigns(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> BTreeMap<(
         if blackout {
             power /= 2;
         }
+        power = power * (100 + perk_pct).max(0) / 100;
         let ce = w.config.campaign_exposure;
         c.exposure += if c.has(Focus::Wardens) {
             turns * ce / 2
@@ -1161,7 +1195,9 @@ fn concord(
     // Table scaling: a shorter age recovers proportionally faster, so its total drift is the same.
     let drift = (w.config.grip_drift * w.concord.legitimacy + 999) / 1000;
     let day = w.day;
-    for r in w.regions.iter_mut() {
+    let recovery: Vec<i64> = (0..w.regions.len()).map(|ri| crate::tree::region_effects(w, ri).0.grip_recovery_pct).collect();
+    for (ri, r) in w.regions.iter_mut().enumerate() {
+        let drift = drift * (100 + recovery[ri]).max(0) / 100;
         for (h, g) in r.grip.iter_mut().enumerate() {
             if day >= r.respite_until[h] {
                 *g = (*g + drift).min(1000);
@@ -1197,6 +1233,8 @@ fn raid_watched(
             if c.has(Focus::Wardens) {
                 chance = chance * 3 / 4;
             }
+            let raid_pct = crate::tree::region_effects(w, home).0.raid_pct;
+            chance = chance * (100 + raid_pct).max(0) / 100;
             if !rng.chance(chance) {
                 continue;
             }
@@ -1387,6 +1425,7 @@ fn emergencies(w: &mut World, ev: &mut Vec<String>) {
 
 fn house_crackdowns(w: &mut World, ev: &mut Vec<String>, defence: &BTreeMap<(RegionId, usize), i64>) {
     emergencies(w, ev);
+    crate::tree::dismantles(w, ev);
     let size = w.config.house_crackdown_grip.max(1);
     let day = w.day;
     let (today, later): (Vec<HouseCrackdown>, Vec<HouseCrackdown>) =
@@ -1468,6 +1507,12 @@ fn upkeep(w: &mut World, ev: &mut Vec<String>) {
         .filter(|&id| mesh_regions.iter().any(|r| r.influence_of(id) > 0))
         .collect();
 
+    // rules-12: a home region's upkeep perk (a food co-op) lowers what members eat.
+    let upkeep_pct: BTreeMap<CommunityId, i64> = if w.config.issue_tree.is_some() {
+        w.communities.values().map(|c| (c.id, crate::tree::region_effects(w, c.home as usize).0.upkeep_pct)).collect()
+    } else {
+        BTreeMap::new()
+    };
     for c in w.communities.values_mut().filter(|c| !c.shattered) {
         // Living in fear wears people down.
         if c.exposure > w.config.fear_threshold {
@@ -1479,7 +1524,8 @@ fn upkeep(w: &mut World, ev: &mut Vec<String>) {
         }
         clamp_permille(&mut c.exposure);
 
-        c.res.supplies -= c.res.people / w.config.upkeep_divisor.max(1);
+        let eat = c.res.people / w.config.upkeep_divisor.max(1);
+        c.res.supplies -= eat * (100 + upkeep_pct.get(&c.id).copied().unwrap_or(0)).max(0) / 100;
         if c.res.supplies < 0 {
             let lost = ((-c.res.supplies) / 2 + 1).min(c.res.people);
             c.res.people -= lost;
@@ -1530,6 +1576,11 @@ fn shatter(w: &mut World, ev: &mut Vec<String>) {
 }
 
 fn refill_issues(w: &mut World, completed: Vec<(usize, i64)>, rng: &mut Rng) {
+    // rules-12: the tree decides what's open (no random refill).
+    if w.config.issue_tree.is_some() {
+        crate::tree::sync(w);
+        return;
+    }
     for (ri, tier) in completed {
         let id = w.next_issue_id;
         w.next_issue_id += 1;

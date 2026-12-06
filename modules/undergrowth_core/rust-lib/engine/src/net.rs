@@ -2392,6 +2392,12 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         _ => Vec::new(),
     };
     let emergencies = !concord_seats.is_empty() && spec["emergencies"].as_bool().unwrap_or(false);
+    // rules-12 (ADR-0042): "issue_tree": true (the built-in tree) or a tree object.
+    let issue_tree: Option<crate::tree::IssueTree> = match spec.get("issue_tree") {
+        Some(Value::Bool(true)) => Some(crate::tree::builtin()),
+        Some(v) if v.is_object() => Some(serde_json::from_value(v.clone()).map_err(|e| format!("issue_tree: {e}"))?),
+        _ => None,
+    };
     Ok(AgeConfig {
         name: spec["name"].as_str().unwrap_or("An age").to_string(),
         config: Config {
@@ -2428,6 +2434,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             emergency_days: if emergencies { 3 } else { 0 },
             emergency_legitimacy: if emergencies { 60 } else { 0 },
             emergency_loss_pct: if emergencies { 30 } else { 0 },
+            issue_tree: issue_tree.clone(),
             ..Config::default()
         },
         regions: if with_map {
@@ -2446,7 +2453,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             _ => None,
         },
         // An age is rules-11 only when it uses rules-11 features, so rules-10 clients can still play the rest.
-        rules: Some(if emergencies { RULES_VERSION.to_string() } else { "rules-10".to_string() }),
+        rules: Some(if issue_tree.is_some() { "rules-12".to_string() } else if emergencies { "rules-11".to_string() } else { "rules-10".to_string() }),
         // "reveal_services": [{"name", "key", "enc"}] — see ADR-0031.
         // "succession": {"name", "break_secs"} — the next age follows automatically (ADR-0030).
         succession: spec.get("succession").filter(|v| !v.is_null()).map(|v| crate::succession::Succession {

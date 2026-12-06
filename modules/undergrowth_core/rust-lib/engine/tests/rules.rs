@@ -228,14 +228,14 @@ fn emergencies_hit_regions_without_the_commons_once_per_age() {
     let credit_a = w.communities[&0].res.credit;
     let credit_b = w.communities[&1].res.credit;
     let legit = w.concord.legitimacy;
-    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation) });
+    w.house_plans.insert(House::Creditor, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation), dismantle: None });
     day(&mut w, vec![]);
     assert_eq!(w.emergencies.len(), 1, "announced");
     assert_eq!(w.emergencies[0].day, w.day, "lands tomorrow (= the new today)");
     assert!(w.concord.legitimacy <= legit - 45, "costs legitimacy (60, less a day's recovery): {legit} → {}", w.concord.legitimacy);
     let before: Vec<[i64; 4]> = w.regions.iter().map(|r| r.grip).collect();
     // Proposing the same kind again does nothing.
-    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation) });
+    w.house_plans.insert(House::Watch, HousePlan { watch: vec![], crackdown: None, emergency: Some(Emergency::Devaluation), dismantle: None });
     let rep = day(&mut w, vec![]);
     assert!(rep.events.iter().any(|e| e.contains("STATE OF EMERGENCY")), "{:?}", rep.events);
     assert_eq!(w.emergencies.len(), 1, "each kind once per age");

@@ -1,0 +1,444 @@
+//! rules-12 (ADR-0042): issue trees. An age may carry a pre-written, public catalogue of issues
+//! (`Config::issue_tree`, so its hash is part of the world id): a common layer of slots (one option
+//! drawn per age from the seed), a layer per region type, and keystones that also need a
+//! bordering region. Issues open when their requirements, commons and tier gates hold; solved
+//! issues stay solved and give perks while someone keeps them (Order::Keep); the Concord can
+//! dismantle a neglected one. Without a tree, nothing here runs and the old refill applies.
+
+use crate::*;
+use serde::{Deserialize, Serialize};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+
+/// The built-in tree (docs/design/issue-trees/issue-tree.json, copied to content/).
+pub fn builtin() -> IssueTree {
+    serde_json::from_str(include_str!("../content/issue-tree.json")).expect("built-in issue tree parses")
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct IssueTree {
+    #[serde(default)]
+    pub version: u32,
+    #[serde(default)]
+    pub rules: TreeRules,
+    pub common: Vec<Slot>,
+    pub types: BTreeMap<String, RegionType>,
+    #[serde(default)]
+    pub keystones: Vec<Node>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct TreeRules {
+    /// tier → common tiers that must be fully solved in the region first.
+    #[serde(default)]
+    pub tier_gates: BTreeMap<String, Vec<i64>>,
+    #[serde(default)]
+    pub maintain_every_days: u32,
+    #[serde(default)]
+    pub maintain_turns: i64,
+    #[serde(default)]
+    pub dismantle: DismantleRules,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct DismantleRules {
+    #[serde(default)]
+    pub cooldown_days_per_house: u32,
+    #[serde(default)]
+    pub progress_kept_pct: i64,
+    #[serde(default)]
+    pub legitimacy_cost: i64,
+    #[serde(default)]
+    pub protected_if_maintained_within_days: u32,
+    #[serde(default)]
+    pub never: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Slot {
+    pub slot: String,
+    pub tier: i64,
+    #[serde(default)]
+    pub requires: Vec<String>,
+    #[serde(default)]
+    pub needs_commons: Vec<CommonsKind>,
+    #[serde(default)]
+    pub perk: Option<Perk>,
+    pub options: Vec<SlotOption>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct SlotOption {
+    pub key: String,
+    pub need: Focus,
+    pub title: String,
+    #[serde(default)]
+    pub story: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RegionType {
+    pub label: String,
+    #[serde(default)]
+    pub blurb: String,
+    pub issues: Vec<Node>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Node {
+    pub key: String,
+    pub tier: i64,
+    pub need: Focus,
+    pub title: String,
+    #[serde(default)]
+    pub story: String,
+    #[serde(default)]
+    pub requires: Vec<String>,
+    #[serde(default)]
+    pub needs_commons: Vec<CommonsKind>,
+    #[serde(default)]
+    pub perk: Option<Perk>,
+    #[serde(default)]
+    pub capstone: bool,
+    /// Keystones: the region type they live in.
+    #[serde(default, rename = "in")]
+    pub home_type: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Perk {
+    #[serde(default)]
+    pub region: Option<Effects>,
+    #[serde(default)]
+    pub top: Option<Effects>,
+}
+
+/// What a perk changes. All in percent or per turn; summed over active perks.
+#[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct Effects {
+    #[serde(default)]
+    pub raid_pct: i64,
+    #[serde(default)]
+    pub recruit_pct: i64,
+    #[serde(default)]
+    pub trade_pct: i64,
+    #[serde(default)]
+    pub grip_recovery_pct: i64,
+    #[serde(default)]
+    pub campaign: Option<CampaignPerk>,
+    #[serde(default)]
+    pub produce_credit: i64,
+    #[serde(default)]
+    pub produce_supplies: i64,
+    #[serde(default)]
+    pub produce_knowledge: i64,
+    #[serde(default)]
+    pub upkeep_pct: i64,
+    /// Not applied yet (listed for the catalogue): alliances share presence; commons cheaper.
+    #[serde(default)]
+    pub alliance_presence: bool,
+    #[serde(default)]
+    pub build_cost_pct: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CampaignPerk {
+    pub house: House,
+    pub pct: i64,
+}
+
+/// Which layer a resolved node belongs to.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Layer {
+    Common,
+    Regional,
+    Keystone,
+}
+
+/// One node of a region's tree, with the age's draw applied.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Resolved {
+    /// For common slots: the slot name (what others require); else the node key.
+    pub key: String,
+    pub tier: i64,
+    pub need: Focus,
+    pub title: String,
+    pub story: String,
+    pub requires: Vec<String>,
+    pub needs_commons: Vec<CommonsKind>,
+    pub perk: Option<Perk>,
+    pub capstone: bool,
+    pub layer: Layer,
+    /// For common slots: "slot · 2 of 3".
+    pub slot_info: String,
+}
+
+/// A solved tree issue in a region.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Solved {
+    pub day: u32,
+    /// Last day someone kept it (solving counts).
+    pub kept: u32,
+    /// The top contributors (for `perk.top`).
+    pub top: Vec<CommunityId>,
+}
+
+/// Progress of an open issue whose requirements broke (a dismantle, a collapsed commons).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Paused {
+    pub progress: i64,
+    pub contributions: BTreeMap<CommunityId, i64>,
+}
+
+/// A dismantle the Concord carried out (for cooldowns and the record).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Dismantled {
+    pub house: House,
+    pub region: RegionId,
+    pub key: String,
+    pub day: u32,
+}
+
+/// A house's dismantle proposal: a solved issue in a region.
+#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub struct DismantleTarget {
+    pub region: RegionId,
+    pub key: String,
+}
+
+/// The option drawn for a slot: deterministic from the seed and the slot's name.
+pub fn draw(seed: u64, slot: &Slot) -> usize {
+    let h = Sha256::digest(format!("{seed}:{}", slot.slot).as_bytes());
+    let n = u64::from_be_bytes(h[..8].try_into().unwrap());
+    (n % slot.options.len().max(1) as u64) as usize
+}
+
+/// The region type for region index `i`: types in key order, dealt round-robin from a seeded start.
+pub fn region_type(tree: &IssueTree, seed: u64, i: usize) -> String {
+    let keys: Vec<&String> = tree.types.keys().collect();
+    if keys.is_empty() {
+        return String::new();
+    }
+    keys[(i + (seed % keys.len() as u64) as usize) % keys.len()].clone()
+}
+
+/// The nodes of a region of type `kind`, in a fixed order (layer, tier, key).
+pub fn nodes(tree: &IssueTree, seed: u64, kind: &str) -> Vec<Resolved> {
+    let mut out = Vec::new();
+    for s in &tree.common {
+        let i = draw(seed, s);
+        let Some(o) = s.options.get(i) else { continue };
+        out.push(Resolved {
+            key: s.slot.clone(),
+            tier: s.tier,
+            need: o.need,
+            title: o.title.clone(),
+            story: o.story.clone(),
+            requires: s.requires.clone(),
+            needs_commons: s.needs_commons.clone(),
+            perk: s.perk.clone(),
+            capstone: false,
+            layer: Layer::Common,
+            slot_info: format!("{} · {} of {}", s.slot, i + 1, s.options.len()),
+        });
+    }
+    let mut add = |n: &Node, layer: Layer| {
+        out.push(Resolved {
+            key: n.key.clone(),
+            tier: n.tier,
+            need: n.need,
+            title: n.title.clone(),
+            story: n.story.clone(),
+            requires: n.requires.clone(),
+            needs_commons: n.needs_commons.clone(),
+            perk: n.perk.clone(),
+            capstone: n.capstone,
+            layer,
+            slot_info: String::new(),
+        })
+    };
+    if let Some(t) = tree.types.get(kind) {
+        for n in &t.issues {
+            add(n, Layer::Regional);
+        }
+    }
+    for n in tree.keystones.iter().filter(|k| k.home_type.as_deref() == Some(kind)) {
+        add(n, Layer::Keystone);
+    }
+    out.sort_by(|a, b| (a.layer as u8, a.tier, &a.key).cmp(&(b.layer as u8, b.tier, &b.key)));
+    out
+}
+
+/// Why a node isn't open yet: missing requirements, commons, gate. Empty = open.
+pub fn missing(w: &World, ri: usize, n: &Resolved) -> Vec<String> {
+    let Some(tree) = w.config.issue_tree.as_ref() else { return Vec::new() };
+    let r = &w.regions[ri];
+    let all = nodes(tree, w.config.seed, &r.kind);
+    let title = |k: &str| all.iter().find(|x| x.key == k).map(|x| x.title.clone()).unwrap_or_else(|| k.to_string());
+    let mut miss = Vec::new();
+    for req in &n.requires {
+        if let Some(base) = req.strip_suffix("@neighbour") {
+            let ok = w.borders(r.id).iter().any(|&b| w.regions[b as usize].solved.contains_key(base));
+            if !ok {
+                miss.push(format!("{base} in a bordering region"));
+            }
+        } else if !r.solved.contains_key(req) {
+            miss.push(title(req));
+        }
+    }
+    for c in &n.needs_commons {
+        if !r.has_commons(*c) {
+            miss.push(format!("a {c:?}"));
+        }
+    }
+    if n.layer != Layer::Common {
+        if let Some(g) = tree.rules.tier_gates.get(&n.tier.to_string()) {
+            for x in all.iter().filter(|x| x.layer == Layer::Common && g.contains(&x.tier) && !r.solved.contains_key(&x.key)) {
+                if !n.requires.contains(&x.key) {
+                    miss.push(format!("{} (tier gate)", x.title));
+                }
+            }
+        }
+    }
+    miss
+}
+
+/// Open what can open, pause what can't. Run after setup and after every day.
+pub fn sync(w: &mut World) {
+    let Some(tree) = w.config.issue_tree.clone() else { return };
+    for ri in 0..w.regions.len() {
+        let all = nodes(&tree, w.config.seed, &w.regions[ri].kind);
+        for n in &all {
+            if w.regions[ri].solved.contains_key(&n.key) {
+                continue;
+            }
+            let open = w.regions[ri].issues.iter().position(|i| i.key == n.key);
+            let ok = missing(w, ri, n).is_empty();
+            match (open, ok) {
+                (Some(pos), false) => {
+                    let i = w.regions[ri].issues.remove(pos);
+                    w.regions[ri].paused.insert(n.key.clone(), Paused { progress: i.progress, contributions: i.contributions });
+                }
+                (None, true) => {
+                    let id = w.next_issue_id;
+                    w.next_issue_id += 1;
+                    let p = w.regions[ri].paused.remove(&n.key);
+                    w.regions[ri].issues.push(Issue {
+                        id,
+                        tier: n.tier,
+                        need: n.need,
+                        required: w.config.issue_cost_base + w.config.issue_cost_tier * n.tier * n.tier,
+                        progress: p.as_ref().map_or(0, |p| p.progress),
+                        contributions: p.map(|p| p.contributions).unwrap_or_default(),
+                        key: n.key.clone(),
+                    });
+                }
+                _ => {}
+            }
+        }
+    }
+}
+
+/// A solved node keeps its perk while kept within `maintain_every_days`.
+pub fn active(w: &World, s: &Solved) -> bool {
+    let every = w.config.issue_tree.as_ref().map_or(0, |t| t.rules.maintain_every_days);
+    every == 0 || w.day < s.kept + every
+}
+
+fn add(sum: &mut Effects, e: &Effects, camp: &mut BTreeMap<House, i64>) {
+    sum.raid_pct += e.raid_pct;
+    sum.recruit_pct += e.recruit_pct;
+    sum.trade_pct += e.trade_pct;
+    sum.grip_recovery_pct += e.grip_recovery_pct;
+    sum.produce_credit += e.produce_credit;
+    sum.produce_supplies += e.produce_supplies;
+    sum.produce_knowledge += e.produce_knowledge;
+    sum.upkeep_pct += e.upkeep_pct;
+    if let Some(c) = &e.campaign {
+        *camp.entry(c.house).or_insert(0) += c.pct;
+    }
+}
+
+/// The region's active perks, summed (campaign bonus per house separately).
+pub fn region_effects(w: &World, ri: usize) -> (Effects, BTreeMap<House, i64>) {
+    let mut sum = Effects::default();
+    let mut camp = BTreeMap::new();
+    let Some(tree) = w.config.issue_tree.as_ref() else { return (sum, camp) };
+    let r = &w.regions[ri];
+    for n in nodes(tree, w.config.seed, &r.kind) {
+        if let (Some(s), Some(e)) = (r.solved.get(&n.key), n.perk.as_ref().and_then(|p| p.region.as_ref())) {
+            if active(w, s) {
+                add(&mut sum, e, &mut camp);
+            }
+        }
+    }
+    (sum, camp)
+}
+
+/// A community's personal perks: the `top` part of active perks it helped solve, everywhere.
+pub fn top_effects(w: &World, cid: CommunityId) -> Effects {
+    let mut sum = Effects::default();
+    let mut camp = BTreeMap::new();
+    let Some(tree) = w.config.issue_tree.as_ref() else { return sum };
+    for r in &w.regions {
+        for n in nodes(tree, w.config.seed, &r.kind) {
+            if let (Some(s), Some(e)) = (r.solved.get(&n.key), n.perk.as_ref().and_then(|p| p.top.as_ref())) {
+                if s.top.contains(&cid) && active(w, s) {
+                    add(&mut sum, e, &mut camp);
+                }
+            }
+        }
+    }
+    sum
+}
+
+/// Record a finished tree issue (called from the issue step). Top contributors: everyone with at
+/// least a third of the progress, and always the largest.
+pub fn solve(w: &mut World, ri: usize, issue: &Issue) {
+    let max = issue.contributions.values().copied().max().unwrap_or(0);
+    let total: i64 = issue.contributions.values().sum::<i64>().max(1);
+    let top: Vec<CommunityId> =
+        issue.contributions.iter().filter(|(_, &v)| v == max || v * 3 >= total).map(|(&c, _)| c).collect();
+    let day = w.day;
+    w.regions[ri].solved.insert(issue.key.clone(), Solved { day, kept: day, top });
+}
+
+/// rules-12: the houses' dismantle proposals (first house in order with a valid target, once per day).
+pub fn dismantles(w: &mut World, ev: &mut Vec<String>) {
+    let Some(tree) = w.config.issue_tree.clone() else { return };
+    let d = &tree.rules.dismantle;
+    let day = w.day;
+    let plans: Vec<(House, DismantleTarget)> = w.house_plans.iter().filter_map(|(h, p)| p.dismantle.clone().map(|t| (*h, t))).collect();
+    for (house, t) in plans {
+        let ri = t.region as usize;
+        if ri >= w.regions.len() {
+            continue;
+        }
+        if w.dismantled.iter().any(|x| x.house == house && day < x.day + d.cooldown_days_per_house.max(1)) {
+            continue;
+        }
+        let Some(s) = w.regions[ri].solved.get(&t.key).cloned() else { continue };
+        if day < s.kept + d.protected_if_maintained_within_days {
+            continue;
+        }
+        let all = nodes(&tree, w.config.seed, &w.regions[ri].kind);
+        let Some(n) = all.iter().find(|n| n.key == t.key) else { continue };
+        let freed = w.regions[ri].avg_grip() < w.config.accord_grip_threshold;
+        if n.capstone && freed && d.never.iter().any(|x| x == "capstone_in_freed_region") {
+            continue;
+        }
+        w.regions[ri].solved.remove(&t.key);
+        let required = w.config.issue_cost_base + w.config.issue_cost_tier * n.tier * n.tier;
+        w.regions[ri].paused.insert(t.key.clone(), Paused { progress: required * d.progress_kept_pct.clamp(0, 100) / 100, contributions: BTreeMap::new() });
+        w.concord.legitimacy = (w.concord.legitimacy - d.legitimacy_cost).max(0);
+        w.dismantled.push(Dismantled { house, region: t.region, key: t.key.clone(), day });
+        ev.push(format!(
+            "{} dismantled \"{}\" in {}: it reopens at {}% and its perk is gone until rebuilt; what depended on it pauses.",
+            house.name(),
+            n.title,
+            w.regions[ri].name,
+            d.progress_kept_pct
+        ));
+        break; // one a day
+    }
+}

@@ -157,6 +157,9 @@ pub struct Config {
     /// home region lacks the matching commons.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub emergency_loss_pct: i64,
+    /// rules-12 (ADR-0042): the age's issue tree. Omitted when none (the old random refill).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub issue_tree: Option<crate::tree::IssueTree>,
 }
 
 fn is_zero(v: &i64) -> bool {
@@ -227,6 +230,7 @@ impl Default for Config {
             emergency_days: 0,
             emergency_legitimacy: 0,
             emergency_loss_pct: 0,
+            issue_tree: None,
         }
     }
 }

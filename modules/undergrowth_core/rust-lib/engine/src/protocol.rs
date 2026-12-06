@@ -42,13 +42,15 @@ pub struct NpcInfo {
 /// legitimacy; the Concord's seats vote after a Concord win.
 /// rules-11 (ADR-0043): the Concord's states of emergency (blackout, devaluation, bank closure).
 /// An age is published as rules-11 only when it turns them on; otherwise it stays rules-10.
-pub const RULES_VERSION: &str = "rules-11";
+/// rules-12 (ADR-0042): issue trees (an age may carry its issue catalogue; issues open by
+/// dependencies, commons and tier gates; perks with upkeep; the Concord can dismantle).
+pub const RULES_VERSION: &str = "rules-12";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 11;
+pub const SUPPORTED_RULES: u32 = 12;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -949,9 +951,9 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 let Some(candidates) = reveals.get(&(day, seat.key.clone())) else { continue };
                 let Some(o) = candidates.iter().find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k)) else { continue };
                 for order in o {
-                    if let Order::HousePlan { house, watch, crackdown, emergency } = order {
+                    if let Order::HousePlan { house, watch, crackdown, emergency, dismantle } = order {
                         if house == seat.house {
-                            world.house_plans.insert(house, crate::model::HousePlan { watch: watch.into_iter().take(64).collect(), crackdown, emergency });
+                            world.house_plans.insert(house, crate::model::HousePlan { watch: watch.into_iter().take(64).collect(), crackdown, emergency, dismantle });
                         }
                     }
                 }

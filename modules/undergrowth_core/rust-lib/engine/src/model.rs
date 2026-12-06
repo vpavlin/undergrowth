@@ -147,6 +147,9 @@ pub struct Issue {
     pub progress: i64,
     /// Contribution per community, used to split rewards.
     pub contributions: BTreeMap<CommunityId, i64>,
+    /// rules-12: the issue tree node this is (slot name for common ones). Omitted when none.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub key: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -173,6 +176,15 @@ pub struct Region {
     /// Per house: grip does not recover here before this day (campaign effect).
     #[serde(default)]
     pub respite_until: [u32; 4],
+    /// rules-12: the region's type in the age's issue tree (e.g. "port"). Omitted when none.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub kind: String,
+    /// rules-12: solved tree issues by key. Omitted when none.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub solved: BTreeMap<String, crate::tree::Solved>,
+    /// rules-12: progress of tree issues whose requirements broke. Omitted when none.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub paused: BTreeMap<String, crate::tree::Paused>,
 }
 
 /// rules-9: a house's crackdown announced for `day`.
@@ -190,6 +202,8 @@ pub struct HousePlan {
     pub crackdown: Option<RegionId>,
     /// rules-11: a state of emergency this house proposes (each kind once per age).
     pub emergency: Option<Emergency>,
+    /// rules-12: a solved tree issue this house tries to dismantle.
+    pub dismantle: Option<crate::tree::DismantleTarget>,
 }
 
 /// rules-11: the Concord's three states of emergency, once each per age (ADR-0043). Each hits the
@@ -442,6 +456,9 @@ pub struct World {
     /// rules-11: states of emergency announced or used this age (each kind once). Omitted when none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub emergencies: Vec<EmergencyRec>,
+    /// rules-12: tree issues the Concord dismantled. Omitted when none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub dismantled: Vec<crate::tree::Dismantled>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

@@ -17,7 +17,13 @@ pub enum Order {
         /// rules-11: propose a state of emergency for tomorrow (each kind once per age). Omitted when none.
         #[serde(default, skip_serializing_if = "Option::is_none")]
         emergency: Option<Emergency>,
+        /// rules-12: dismantle a solved tree issue nobody kept. Omitted when none.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        dismantle: Option<crate::tree::DismantleTarget>,
     },
+    /// rules-12: keep a solved tree issue in a region (its perk lapses without upkeep; a kept
+    /// issue can't be dismantled for a few days). Costs `turns` (the tree's maintain_turns).
+    Keep { region: RegionId, key: String, turns: i64 },
     /// Gather supplies, credit and knowledge.
     Produce { turns: i64 },
     /// Grow membership and influence in a region. Raises Exposure.
@@ -110,6 +116,7 @@ impl Order {
             | Order::Recruit { turns, .. }
             | Order::TackleIssue { turns, .. }
             | Order::Maintain { turns, .. }
+            | Order::Keep { turns, .. }
             | Order::Campaign { turns, .. }
             | Order::Contest { turns, .. }
             | Order::Poach { turns, .. }
