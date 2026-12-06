@@ -515,7 +515,7 @@ pub fn region_view(w: &World, ri: usize) -> serde_json::Value {
                 "solved_day": solved.map(|s| s.day + 1),
                 "top": solved.map(|s| s.top.iter().map(name).collect::<Vec<_>>()),
                 "kept_day": solved.map(|s| s.kept + 1),
-                "perk_active": solved.map(|s| active(w, s)),
+                "perk_active": solved.filter(|_| n.perk.is_some()).map(|s| active(w, s)),
                 "lapses_in": solved.filter(|_| every > 0 && n.perk.is_some()).map(|s| (s.kept + every).saturating_sub(w.day)),
             })
         })

@@ -372,6 +372,9 @@ Rectangle {
     // Opening TALK puts the cursor in the input, so typing never hits the shortcuts.
     onPageChanged: if (page === 7 && isNet) Qt.callLater(function () { talkInput.forceActiveFocus(); root.markRead() })
     property int regionSel: 0
+    // rules-12: the region screen shows the issue tree instead of the open issues; the selected node.
+    property bool showTree: false
+    property string treeSel: ""
     property int issueSel: 0
     property int orderSel: 0
     property int commSel: 0
@@ -413,6 +416,29 @@ Rectangle {
         var n = 0
         root.pending.forEach(function (o) { var k = Object.keys(o)[0]; if (o[k] && o[k].region === regionId) n++ })
         return n
+    }
+    // rules-12: lay out a region's tree: tier columns (keystones last), the common layer on top.
+    function treeLayout(nodes, width) {
+        var cols = 6, gap = 14, cw = Math.max(130, Math.floor((width - (cols - 1) * gap) / cols)), lane = 98
+        var out = [], rows = {}, commonIn = {}
+        for (var c = 0; c < cols; c++) commonIn[c] = nodes.filter(function (n) { return n.layer === "Common" && n.tier - 1 === c }).length
+        // The region's own layer starts below the common cards of its columns only (tier 3 and up).
+        var regionalTop = 0
+        for (var c2 = 2; c2 < cols; c2++) regionalTop = Math.max(regionalTop, commonIn[c2])
+        for (var i = 0; i < nodes.length; i++) {
+            var n = nodes[i], col = n.layer === "Keystone" ? 5 : n.tier - 1, band = n.layer === "Common" ? "c" : "r"
+            var k = band + col; rows[k] = (rows[k] || 0) + 1
+            var row = (band === "c" ? 0 : regionalTop) + rows[k] - 1
+            out.push(Object.assign({}, n, { x: col * (cw + gap) + 20, y: row * lane + (band === "r" ? 14 : 0) }))
+        }
+        var maxRow = 0
+        for (var j = 0; j < out.length; j++) maxRow = Math.max(maxRow, out[j].y)
+        return { nodes: out, height: maxRow + 96, cw: cw - 20 }
+    }
+    function treeNode(tr, key) {
+        if (!tr || !key) return null
+        for (var i = 0; i < tr.nodes.length; i++) if (tr.nodes[i].key === key) return tr.nodes[i]
+        return null
     }
     function selRegion() { return v && v.regions.length ? v.regions[Math.min(root.regionSel, v.regions.length - 1)] : null }
     function selIssue() { var r = selRegion(); return r && r.issues.length ? r.issues[Math.min(root.issueSel, r.issues.length - 1)] : null }
@@ -1499,9 +1525,119 @@ Rectangle {
                                     }
                                 }
                                 Rule { width: parent.width; c: pal.amber }
-                                T { text: "LOCAL ISSUES  ←→ select · [T] +1 turn"; color: pal.dim; font.pixelSize: 12; font.letterSpacing: 2 }
+                                Row {
+                                    spacing: 10
+                                    Btn { label: "LOCAL ISSUES"; c: !root.showTree || !(selRegion() && selRegion().tree) ? pal.amber : pal.dim; onHit: root.showTree = false }
+                                    Btn {
+                                        visible: !!selRegion() && !!selRegion().tree
+                                        label: "ISSUE TREE · " + (selRegion() && selRegion().tree ? selRegion().tree.label : "")
+                                        c: root.showTree ? pal.cyan : pal.dim
+                                        onHit: root.showTree = true
+                                    }
+                                    T { anchors.verticalCenter: parent.verticalCenter; visible: !root.showTree || !(selRegion() && selRegion().tree); text: "←→ select · [T] +1 turn"; color: pal.dim; font.pixelSize: 12 }
+                                }
+                                // rules-12: the region's issue tree — what's solved, open, locked, and what it waits for.
+                                Item {
+                                    id: treeMap
+                                    readonly property var tr: selRegion() ? selRegion().tree : null
+                                    readonly property bool on: root.showTree && !!tr
+                                    readonly property var laid: on ? root.treeLayout(tr.nodes, regionCol.width) : ({ nodes: [], height: 0, cw: 0 })
+                                    visible: on
+                                    width: regionCol.width
+                                    height: on ? laid.height : 0
+                                    onLaidChanged: edges.requestPaint()
+                                    Canvas {
+                                        id: edges
+                                        anchors.fill: parent
+                                        onPaint: {
+                                            var ctx = getContext("2d"); ctx.reset(); ctx.lineWidth = 2
+                                            var L = treeMap.laid, byKey = {}
+                                            for (var i = 0; i < L.nodes.length; i++) byKey[L.nodes[i].key] = L.nodes[i]
+                                            for (var j = 0; j < L.nodes.length; j++) {
+                                                var n = L.nodes[j], reqs = n.requires_keys || []
+                                                for (var q = 0; q < reqs.length; q++) {
+                                                    var y2 = n.y + 43 + (q - (reqs.length - 1) / 2) * 8
+                                                    if (reqs[q].indexOf("@") > 0) {
+                                                        ctx.strokeStyle = pal.magenta; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(n.x - 18, y2 + 30); ctx.lineTo(n.x - 18, y2); ctx.lineTo(n.x, y2); ctx.stroke(); ctx.setLineDash([]); continue
+                                                    }
+                                                    var p = byKey[reqs[q]]; if (!p) continue
+                                                    var x1 = p.x + L.cw, y1 = p.y + 43, mx = x1 + (n.x - x1) / 2 + (q - (reqs.length - 1) / 2) * 6
+                                                    ctx.strokeStyle = p.status === "solved" ? pal.green : (root.treeSel === n.key || root.treeSel === p.key ? pal.amber : "#2f4a3a")
+                                                    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(mx, y1); ctx.lineTo(mx, y2); ctx.lineTo(n.x, y2); ctx.stroke()
+                                                }
+                                            }
+                                        }
+                                    }
+                                    Repeater {
+                                        model: treeMap.laid.nodes
+                                        delegate: Rectangle {
+                                            required property var modelData
+                                            readonly property bool sel: root.treeSel === modelData.key
+                                            x: modelData.x; y: modelData.y; width: treeMap.laid.cw; height: 86
+                                            color: modelData.status === "solved" ? "#0a1a0a" : modelData.status === "open" ? "#061418" : pal.panel2
+                                            border.color: sel ? pal.amber : modelData.status === "solved" ? (modelData.perk_active === false ? pal.amber : pal.green) : modelData.status === "open" ? pal.cyan : pal.faint
+                                            border.width: sel || modelData.capstone || modelData.layer === "Keystone" ? 2 : 1
+                                            Rectangle { width: 3; height: parent.height; color: modelData.capstone || modelData.layer === "Keystone" ? pal.magenta : modelData.layer === "Common" ? pal.green : pal.cyan }
+                                            Column {
+                                                x: 9; y: 5; width: parent.width - 14; spacing: 2
+                                                T { width: parent.width; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight; font.pixelSize: 12; font.bold: true; lineHeight: 0.95
+                                                    text: (modelData.status === "solved" ? "✓ " : modelData.status === "open" ? "" : "🔒 ") + modelData.title
+                                                    color: modelData.status === "locked" || modelData.status === "paused" ? pal.dim : pal.text }
+                                                T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 10; color: pal.dim
+                                                    text: "T" + modelData.tier + " · " + String(modelData.need).toUpperCase() + (modelData.capstone ? " · CAPSTONE" : modelData.layer === "Keystone" ? " · KEYSTONE" : "") }
+                                                T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 10
+                                                    visible: modelData.status !== "locked"
+                                                    color: modelData.status === "solved" ? (modelData.perk_active === false ? pal.amber : pal.green) : pal.amber
+                                                    text: modelData.status === "solved" ? (modelData.perk_active === false ? "⚠ perk lapsed: KEEP" : modelData.lapses_in === 1 ? "⚠ keep it today" : "✓ day " + modelData.solved_day)
+                                                        : (modelData.progress || 0) + "/" + modelData.required + (modelData.status === "paused" ? " · paused" : "") }
+                                                T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 10; color: pal.amber; visible: (modelData.perk || []).length > 0; text: "★ perk" }
+                                            }
+                                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.treeSel = modelData.key; edges.requestPaint() } }
+                                        }
+                                    }
+                                }
+                                // The selected node, spelled out, with what you can do about it.
+                                Rectangle {
+                                    readonly property var n: treeMap.on ? root.treeNode(treeMap.tr, root.treeSel) : null
+                                    visible: !!n
+                                    width: regionCol.width; height: nCol.implicitHeight + 20
+                                    color: pal.panel2; border.color: pal.amber
+                                    Column {
+                                        id: nCol
+                                        x: 12; y: 10; width: parent.width - 24; spacing: 5
+                                        T { visible: !!parent.parent.n; text: parent.parent.n ? parent.parent.n.title : ""; font.bold: true; font.pixelSize: 15 }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 12
+                                            text: { var n = parent.parent.n; if (!n) return ""
+                                                return "tier " + n.tier + " · best at it: " + n.need + (n.slot ? " · common slot " + n.slot : n.layer === "Keystone" ? " · keystone" : " · " + treeMap.tr.label) + (n.capstone ? " · capstone" : "") + " · " + n.status }
+                                        }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; color: pal.cyan; font.italic: true; font.pixelSize: 12; text: parent.parent.n ? parent.parent.n.story : "" }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12
+                                            text: { var n = parent.parent.n; if (!n) return ""
+                                                var t = "Needs: " + ((n.requires || []).length ? n.requires.join(" + ") : "nothing") + ((n.needs_commons || []).length ? " + a " + n.needs_commons.join(" + a ") : "")
+                                                if ((n.missing || []).length) t += "\nStill waiting for: " + n.missing.join(" + ")
+                                                return t }
+                                        }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12; color: pal.amber; visible: !!parent.parent.n && (parent.parent.n.perk || []).length > 0
+                                            text: parent.parent.n ? "★ " + (parent.parent.n.perk || []).join("\n★ ") + (treeMap.tr.maintain_every_days ? "\n(the perk needs a KEEP at least every " + treeMap.tr.maintain_every_days + " days; unkept, the Concord can dismantle it)" : "") : "" }
+                                        T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12; color: pal.green; visible: !!parent.parent.n && parent.parent.n.status === "solved"
+                                            text: { var n = parent.parent.n; if (!n || n.status !== "solved") return ""
+                                                return "Solved on day " + n.solved_day + " by " + (n.top || []).join(", ") + " · last kept day " + n.kept_day + (n.lapses_in !== null && n.lapses_in !== undefined ? " · perk " + (n.perk_active ? "active, lapses in " + n.lapses_in + " day(s)" : "LAPSED") : "") }
+                                        }
+                                        Row {
+                                            spacing: 10
+                                            Btn { visible: !!parent.parent.parent.n && parent.parent.parent.n.status === "open" && parent.parent.parent.n.issue_id !== null
+                                                label: "TACKLE +1"; c: pal.amber
+                                                enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
+                                                onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: parent.parent.parent.n.issue_id, turns: 1, knowledge: 0 } }, "+1 Tackle " + parent.parent.parent.n.title) }
+                                            Btn { visible: !!parent.parent.parent.n && parent.parent.parent.n.status === "solved"
+                                                label: "KEEP +1"; c: pal.green
+                                                enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
+                                                onHit: root.addOrder({ Keep: { region: selRegion().id, key: parent.parent.parent.n.key, turns: 1 } }, "Keep " + parent.parent.parent.n.title) }
+                                        }
+                                    }
+                                }
                                 Repeater {
-                                    model: selRegion() ? selRegion().issues : []
+                                    model: (selRegion() && !(root.showTree && selRegion().tree)) ? selRegion().issues : []
                                     delegate: Rectangle {
                                         required property var modelData
                                         required property int index
