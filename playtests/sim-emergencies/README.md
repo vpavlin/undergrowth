@@ -32,3 +32,16 @@ ug-sim tf age-new --world http://files.pi5.office.mesh/undergrowth-tf/sim-e1 --n
 ## What to send back
 Reports (Concord + players) and diaries, per age, e.g. under `notes/undergrowth/sim-e1/`. I run the
 grip accounting and compare e1/e2 with c1.
+
+## Run 2 (after the results of run 1): hold 5 with emergencies
+The owner set the hold to **5 days in ages with emergencies** (now the default when `--emergencies`
+is given and `--hold-days` isn't). Rerun the matched pair against the **current standard**:
+
+| age | seed | emergencies | hold | Concord prompt |
+|---|---|---|---|---|
+| `sim-e1b` | 4242 | on | **5** (default: omit `--hold-days`) | `concord-prompt.txt`, `{HOLD}` = 5 |
+| `sim-c1b` | 4242 | off | 6 | **`concord-prompt-control.txt`** (no emergencies), `{HOLD}` = 6 |
+| `sim-e2b` | 9191 | on | **5** | `concord-prompt.txt`, `{HOLD}` = 5 |
+
+Players: the usual prompts; `player-addendum.txt` in e1b/e2b only; say "held 5 days" there (6 in c1b).
+Gate: e1b/e2b rules-11 with `accord_defence_days` 5; c1b rules-10 with 6.

@@ -36,6 +36,12 @@ The Concord gets three **states of emergency**, each usable **once per age**:
    `ug-sim tf age-new … --concord seats.json --emergencies`). Every other new age is still
    published as rules-10, so rules-10 clients (0.9.6) can play it.
 
+6. **The hold is 5 days in ages with emergencies** (default; `--hold-days` still overrides).
+   Simulation 2026-12-05 (`playtests/sim-emergencies/results/`): on the same seed, emergencies
+   delayed the 9th free region from day 23 to day 28, and both emergency ages went to the Concord
+   while the control's Accord won on day 29. The owner chose a 5-day hold (16% of a 30-day age)
+   over a weaker hit. To be confirmed by a rerun.
+
 ## Consequences
 
 - The commons become strategy: a table that builds Meshes, Ledgers and Vaults across its free

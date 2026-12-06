@@ -2404,7 +2404,9 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             table_density_pm: if spec["table_scale"].as_bool().unwrap_or(true) { 2000 } else { 0 },
             table_days: if spec["table_scale"].as_bool().unwrap_or(true) { 60 } else { 0 },
             // How many consecutive days the freed regions must hold before the Accord is ratified.
-            accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(Config::default().accord_defence_days),
+            // With the Concord's emergencies (ADR-0043) the default hold is 5 days (sim 2026-12-05:
+            // emergencies delayed the Accord ~5 days; owner: 5 of 30 is enough).
+            accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(if spec["emergencies"].as_bool().unwrap_or(false) && spec.get("concord_seats").is_some_and(|v| !v.is_null()) { 5 } else { Config::default().accord_defence_days }),
             // rules-6 (ADR-0037), the balance package: crackdowns once a third of the regions are
             // free, public talk raises exposure, two Accord author seats for players.
             // `"balance": false` turns it off.
