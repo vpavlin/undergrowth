@@ -198,13 +198,17 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                     "kind": m.kind, "built": m.built, "health": m.health,
                     "pledges": m.pledges.values().sum::<i64>(), "needed": cfg.commons_pledges,
                 })).collect::<Vec<_>>(),
+                // rules-12: the region's issue tree (null without one).
+                "tree": crate::tree::region_view(w, r.id as usize),
                 "issues": r.issues.iter().zip(catalog.describe_all(r)).map(|(i, d)| {
+                    let td = if i.key.is_empty() { None } else { crate::tree::describe(w, r.id as usize, &i.key) };
                     json!({
-                    "title": d.as_ref().map(|d| d.title),
-                    "story": d.as_ref().map(|d| d.story),
-                    "chain": d.as_ref().map(|d| d.chain),
-                    "step": d.as_ref().map(|d| d.step),
-                    "steps": d.as_ref().map(|d| d.steps),
+                    "key": i.key,
+                    "title": td.as_ref().map(|t| t.0.clone()).or_else(|| d.as_ref().map(|d| d.title.to_string())),
+                    "story": td.as_ref().map(|t| t.1.clone()).or_else(|| d.as_ref().map(|d| d.story.to_string())),
+                    "chain": if td.is_some() { None } else { d.as_ref().map(|d| d.chain) },
+                    "step": if td.is_some() { None } else { d.as_ref().map(|d| d.step) },
+                    "steps": if td.is_some() { None } else { d.as_ref().map(|d| d.steps) },
                     "id": i.id, "tier": i.tier, "need": i.need, "progress": i.progress,
                     "required": i.required, "remaining": i.required - i.progress,
                     "grip_cut": cfg.issue_grip * i.tier * w.cut_scale_pm() / 1000, "my_focus": c.has(i.need),
@@ -643,6 +647,26 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
                         _ => format!("trade is halved for communities whose home has no Ledger{}", if home_ok { " (yours has one)" } else { " — yours too" }),
                     }
                 )));
+            }
+        }
+    }
+    // rules-12: solved tree issues where I'm present whose perk lapses tomorrow (or did): keep them.
+    if let Some(tree) = cfg.issue_tree.as_ref() {
+        let every = tree.rules.maintain_every_days;
+        if every > 0 {
+            for (ri, r) in w.regions.iter().enumerate().filter(|(_, r)| r.influence_of(me) > 0) {
+                for (key, sv) in &r.solved {
+                    let left = (sv.kept + every).saturating_sub(w.day);
+                    if left <= 1 {
+                        if let Some(n) = crate::tree::nodes(tree, cfg.seed, &r.kind).into_iter().find(|n| &n.key == key && n.perk.is_some()) {
+                            let _ = ri;
+                            out.push((3, "warn", format!(
+                                "{} in {} {} — KEEP it (1 turn) or the Concord can dismantle it.",
+                                n.title, r.name, if left == 0 { "has lost its perk" } else { "loses its perk tomorrow" }
+                            )));
+                        }
+                    }
+                }
             }
         }
     }

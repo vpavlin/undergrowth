@@ -809,12 +809,10 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
             ));
             for i in r["issues"].as_array().into_iter().flatten() {
                 line(format!(
-                    "    issue #{} \"{}\" ({} {}/{}) needs {} · {}/{} ({} to go) · worth ~{} score shared{}{}",
+                    "    issue #{} \"{}\" ({}) needs {} · {}/{} ({} to go) · worth ~{} score shared{}{}",
                     i["id"],
                     s(&i["title"]),
-                    s(&i["chain"]),
-                    i["step"],
-                    i["steps"],
+                    if i["chain"].is_null() { format!("T{} · tree [{}]", i["tier"], s(&i["key"])) } else { format!("{} {}/{}", s(&i["chain"]), i["step"], i["steps"]) },
                     s(&i["need"]),
                     i["progress"],
                     i["required"],
@@ -840,6 +838,29 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
                     )
                 ));
                 line(format!("        {}", s(&i["story"])));
+            }
+            // rules-12: the region's issue tree — what's solved (and kept), what's locked and why.
+            let t = &r["tree"];
+            if t.is_object() {
+                let nodes: Vec<&Value> = t["nodes"].as_array().into_iter().flatten().collect();
+                let solved: Vec<String> = nodes.iter().filter(|x| x["status"] == "solved").map(|x| {
+                    let lapse = x["lapses_in"].as_u64();
+                    format!("{} [{}]{}", s(&x["title"]), s(&x["key"]), match lapse { Some(0) => " — perk LAPSED: Keep it".to_string(), Some(1) => " — perk lapses tomorrow: Keep it".to_string(), Some(d) => format!(" (kept, {d}d)"), None => String::new() })
+                }).collect();
+                line(format!("    TREE ({}): {} of {} solved{}", s(&t["label"]), solved.len(), nodes.len(), if solved.is_empty() { String::new() } else { format!(": {}", solved.join(" · ")) }));
+                for x in nodes.iter().filter(|x| x["status"] == "locked" || x["status"] == "paused") {
+                    let miss: Vec<String> = x["missing"].as_array().into_iter().flatten().map(s).collect();
+                    let perk: Vec<String> = x["perk"].as_array().into_iter().flatten().map(s).collect();
+                    line(format!(
+                        "      🔒 T{} {} [{}] needs {}{}{}",
+                        x["tier"], s(&x["title"]), s(&x["key"]), s(&x["need"]),
+                        if miss.is_empty() { String::new() } else { format!(" · waits for: {}", miss.join(" + ")) },
+                        if perk.is_empty() { String::new() } else { format!(" · ★ {}", perk.join("; ")) }
+                    ));
+                }
+                if !solved.is_empty() {
+                    line(format!("      keep a solved one: {{\"Keep\":{{\"region\":{},\"key\":\"KEY\",\"turns\":{}}}}} — perks lapse after {} days unkept, and the Concord can dismantle unkept ones", r["id"], 1, t["maintain_every_days"]));
+                }
             }
         }
         line(String::new());

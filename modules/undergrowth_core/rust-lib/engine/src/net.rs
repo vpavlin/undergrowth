@@ -1191,6 +1191,31 @@ impl<L: WorldLog> Net<L> {
                 if used.is_empty() { "none".into() } else { used.join("; ") }
             ));
         }
+        // rules-12: what the undergrowth built and stopped keeping — the Concord can dismantle it.
+        if let Some(tree) = w.config.issue_tree.as_ref() {
+            let d = &tree.rules.dismantle;
+            let mut targets = Vec::new();
+            for (ri, r) in w.regions.iter().enumerate() {
+                for (key, sv) in &r.solved {
+                    if w.day < sv.kept + d.protected_if_maintained_within_days {
+                        continue;
+                    }
+                    let n = crate::tree::nodes(tree, w.config.seed, &r.kind).into_iter().find(|n| &n.key == key);
+                    let Some(n) = n else { continue };
+                    if n.capstone && r.avg_grip() < w.config.accord_grip_threshold {
+                        continue;
+                    }
+                    targets.push(format!("[{ri}] {} \"{}\" T{} key {key}{}", r.name, n.title, n.tier, if n.perk.is_some() { " (has a perk)" } else { "" }));
+                }
+            }
+            let cooling = w.dismantled.iter().any(|x| x.house == house && w.day < x.day + d.cooldown_days_per_house.max(1));
+            line(format!(
+                "DISMANTLE (one a day for the Concord; per house every {} days; costs {} legitimacy; the issue reopens at {}%, its perk is gone, what depends on it pauses){}: add \"dismantle\":{{\"region\":ID,\"key\":\"KEY\"}} to your plan. Unkept and open to it now: {}",
+                d.cooldown_days_per_house, d.legitimacy_cost, d.progress_kept_pct,
+                if cooling { " — YOUR HOUSE IS COOLING DOWN" } else { "" },
+                if targets.is_empty() { "none".into() } else { targets.join("; ") }
+            ));
+        }
         line(String::new());
         line("COMMUNITIES by exposure ([id] name · P = player · exposure · people/trust · regions: influence) — protected ones can't be raided".into());
         let mut cs: Vec<&Community> = w.communities.values().filter(|c| !c.shattered).collect();

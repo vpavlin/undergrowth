@@ -274,13 +274,13 @@ pub fn missing(w: &World, ri: usize, n: &Resolved) -> Vec<String> {
     let Some(tree) = w.config.issue_tree.as_ref() else { return Vec::new() };
     let r = &w.regions[ri];
     let all = nodes(tree, w.config.seed, &r.kind);
-    let title = |k: &str| all.iter().find(|x| x.key == k).map(|x| x.title.clone()).unwrap_or_else(|| k.to_string());
+    let title = |k: &str| all.iter().find(|x| x.key == k).map(|x| x.title.clone()).unwrap_or_else(|| any_title(tree, k));
     let mut miss = Vec::new();
     for req in &n.requires {
         if let Some(base) = req.strip_suffix("@neighbour") {
             let ok = w.borders(r.id).iter().any(|&b| w.regions[b as usize].solved.contains_key(base));
             if !ok {
-                miss.push(format!("{base} in a bordering region"));
+                miss.push(format!("{} in a bordering region", any_title(tree, base)));
             }
         } else if !r.solved.contains_key(req) {
             miss.push(title(req));
@@ -293,14 +293,28 @@ pub fn missing(w: &World, ri: usize, n: &Resolved) -> Vec<String> {
     }
     if n.layer != Layer::Common {
         if let Some(g) = tree.rules.tier_gates.get(&n.tier.to_string()) {
-            for x in all.iter().filter(|x| x.layer == Layer::Common && g.contains(&x.tier) && !r.solved.contains_key(&x.key)) {
-                if !n.requires.contains(&x.key) {
-                    miss.push(format!("{} (tier gate)", x.title));
-                }
+            let left = all
+                .iter()
+                .filter(|x| x.layer == Layer::Common && g.contains(&x.tier) && !r.solved.contains_key(&x.key) && !n.requires.contains(&x.key))
+                .count();
+            if left > 0 {
+                let tiers: Vec<String> = g.iter().map(|t| t.to_string()).collect();
+                miss.push(format!("every common tier-{} issue here ({left} more)", tiers.join("/")));
             }
         }
     }
     miss
+}
+
+/// A title for any key in the tree (slots by their name, other types' issues, keystones).
+fn any_title(tree: &IssueTree, k: &str) -> String {
+    tree.types
+        .values()
+        .flat_map(|t| t.issues.iter())
+        .chain(tree.keystones.iter())
+        .find(|n| n.key == k)
+        .map(|n| n.title.clone())
+        .unwrap_or_else(|| format!("the {k} issue"))
 }
 
 /// Open what can open, pause what can't. Run after setup and after every day.
@@ -441,4 +455,77 @@ pub fn dismantles(w: &mut World, ev: &mut Vec<String>) {
         ));
         break; // one a day
     }
+}
+
+/// A perk in words, e.g. ["everyone here: raids −15%", "top contributors: +1 credit per PRODUCE"].
+pub fn perk_text(p: &Perk) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut f = |e: &Effects, who: &str| {
+        let mut v = Vec::new();
+        if e.raid_pct != 0 { v.push(format!("raid odds {:+}%", e.raid_pct)); }
+        if e.recruit_pct != 0 { v.push(format!("recruiting {:+}% people", e.recruit_pct)); }
+        if e.trade_pct != 0 { v.push(format!("trade {:+}%", e.trade_pct)); }
+        if e.grip_recovery_pct != 0 { v.push(format!("the houses' grip recovers {:+}%", e.grip_recovery_pct)); }
+        if let Some(c) = &e.campaign { v.push(format!("campaigns against {} {:+}%", c.house.name(), c.pct)); }
+        if e.produce_supplies != 0 { v.push(format!("{:+} supplies per PRODUCE turn", e.produce_supplies)); }
+        if e.produce_credit != 0 { v.push(format!("{:+} credit per PRODUCE turn", e.produce_credit)); }
+        if e.produce_knowledge != 0 { v.push(format!("{:+} knowledge per PRODUCE turn", e.produce_knowledge)); }
+        if e.upkeep_pct != 0 { v.push(format!("food upkeep {:+}%", e.upkeep_pct)); }
+        if e.alliance_presence { v.push("allies count as present (not active yet)".into()); }
+        if e.build_cost_pct != 0 { v.push(format!("commons cost {:+}% (not active yet)", e.build_cost_pct)); }
+        if !v.is_empty() { out.push(format!("{who}: {}", v.join(", "))); }
+    };
+    if let Some(e) = &p.region { f(e, "everyone here"); }
+    if let Some(e) = &p.top { f(e, "its top contributors"); }
+    out
+}
+
+/// Title and story of a tree issue in a region.
+pub fn describe(w: &World, ri: usize, key: &str) -> Option<(String, String)> {
+    let tree = w.config.issue_tree.as_ref()?;
+    nodes(tree, w.config.seed, &w.regions[ri].kind).into_iter().find(|n| n.key == key).map(|n| (n.title, n.story))
+}
+
+/// The region's tree for the view and the brief: every node with its state.
+pub fn region_view(w: &World, ri: usize) -> serde_json::Value {
+    use serde_json::json;
+    let Some(tree) = w.config.issue_tree.as_ref() else { return serde_json::Value::Null };
+    let r = &w.regions[ri];
+    let all = nodes(tree, w.config.seed, &r.kind);
+    let every = tree.rules.maintain_every_days;
+    let name = |c: &CommunityId| w.communities.get(c).map(|x| x.name.clone()).unwrap_or_default();
+    let title = |k: &str| all.iter().find(|x| x.key == k).map(|x| x.title.clone()).unwrap_or_else(|| k.trim_end_matches("@neighbour").to_string());
+    let list: Vec<serde_json::Value> = all
+        .iter()
+        .map(|n| {
+            let open = r.issues.iter().find(|i| i.key == n.key);
+            let solved = r.solved.get(&n.key);
+            let status = if solved.is_some() { "solved" } else if open.is_some() { "open" } else if r.paused.contains_key(&n.key) { "paused" } else { "locked" };
+            json!({
+                "key": n.key, "title": n.title, "story": n.story, "tier": n.tier, "need": n.need,
+                "layer": n.layer, "capstone": n.capstone, "slot": n.slot_info, "status": status,
+                "issue_id": open.map(|i| i.id),
+                "progress": open.map(|i| i.progress).or_else(|| r.paused.get(&n.key).map(|p| p.progress)),
+                "required": w.config.issue_cost_base + w.config.issue_cost_tier * n.tier * n.tier,
+                "requires": n.requires.iter().map(|k| if k.ends_with("@neighbour") { format!("{} (in a bordering region)", title(k)) } else { title(k) }).collect::<Vec<_>>(),
+                "requires_keys": n.requires,
+                "needs_commons": n.needs_commons,
+                "missing": if solved.is_some() || open.is_some() { Vec::new() } else { missing(w, ri, n) },
+                "perk": n.perk.as_ref().map(perk_text).unwrap_or_default(),
+                "solved_day": solved.map(|s| s.day + 1),
+                "top": solved.map(|s| s.top.iter().map(name).collect::<Vec<_>>()),
+                "kept_day": solved.map(|s| s.kept + 1),
+                "perk_active": solved.map(|s| active(w, s)),
+                "lapses_in": solved.filter(|_| every > 0 && n.perk.is_some()).map(|s| (s.kept + every).saturating_sub(w.day)),
+            })
+        })
+        .collect();
+    json!({
+        "kind": r.kind,
+        "label": tree.types.get(&r.kind).map(|t| t.label.clone()).unwrap_or_default(),
+        "blurb": tree.types.get(&r.kind).map(|t| t.blurb.clone()).unwrap_or_default(),
+        "nodes": list,
+        "maintain_every_days": every,
+        "tier_gates": tree.rules.tier_gates,
+    })
 }
