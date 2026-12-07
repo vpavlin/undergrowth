@@ -260,7 +260,7 @@ Rectangle {
     }
     Timer { interval: root.isNet ? 2000 : 2500; running: true; repeat: true; onTriggered: root.refresh() }
     Timer { id: toastTimer; interval: 6000; onTriggered: root.toast = "" }
-    Component.onCompleted: { root.refresh(); root.forceActiveFocus() }
+    Component.onCompleted: { root.loadZoom(); root.refresh(); root.forceActiveFocus() }
 
     // ----------------------------------------------------------- order helpers
     function orderKind(o) { for (var k in o) return k; return "" }
@@ -368,6 +368,21 @@ Rectangle {
     }
 
     // ---------------------------------------------------------------- navigation
+    property real zoom: 1.0
+    property var zoomStore: null
+    function setZoom(z) {
+        root.zoom = Math.round(Math.max(0.8, Math.min(2.0, z)) * 10) / 10
+        if (root.zoomStore) root.zoomStore.zoom = root.zoom
+        say("Zoom " + Math.round(root.zoom * 100) + "% (Ctrl+= / Ctrl+- / Ctrl+0)", pal.dim)
+    }
+    function loadZoom() {
+        try {
+            root.zoomStore = Qt.createQmlObject('import QtCore; Settings { category: "undergrowth"; property real zoom: 1.0 }', root, "zoomStore")
+            if (root.zoomStore && root.zoomStore.zoom > 0) root.zoom = root.zoomStore.zoom
+        } catch (e) { root.zoomStore = null }
+    }
+    readonly property bool noWorld: root.snap.mode !== "practice" && root.snap.mode !== "net"
+    function needsWorld(n) { return root.noWorld && n !== 1 && n !== 6 }
     property int page: 1         // 1 overview … 6 codex, 7 talk
     // Opening TALK puts the cursor in the input, so typing never hits the shortcuts.
     onPageChanged: if (page === 7 && isNet) Qt.callLater(function () { talkInput.forceActiveFocus(); root.markRead() })
@@ -382,8 +397,8 @@ Rectangle {
         var xy = String(p).split(",")
         if (xy.length !== 2) return
         root.sporeMoved = true
-        spore.x = Math.max(0, Math.min(root.width - 120, parseInt(xy[0])))
-        spore.y = Math.max(0, Math.min(root.height - 120, parseInt(xy[1])))
+        spore.x = Math.max(0, Math.min(zoomBox.width - 120, parseInt(xy[0])))
+        spore.y = Math.max(0, Math.min(zoomBox.height - 120, parseInt(xy[1])))
     }
     property bool sporeRestored: false
     onSnapChanged: if (!root.sporeRestored && snap.conv_names) { root.sporeRestored = true; Qt.callLater(root.restoreSpore) }
@@ -598,6 +613,11 @@ Rectangle {
     Timer { interval: 2000; repeat: true; running: root.pairView !== "" && root.pairBusy; onTriggered: root.refresh() }
 
     Keys.onPressed: function (e) {
+        if (e.modifiers & Qt.ControlModifier) {
+            if (e.key === Qt.Key_Plus || e.key === Qt.Key_Equal) { root.setZoom(root.zoom + 0.1); e.accepted = true; return }
+            if (e.key === Qt.Key_Minus) { root.setZoom(root.zoom - 0.1); e.accepted = true; return }
+            if (e.key === Qt.Key_0) { root.setZoom(1.0); e.accepted = true; return }
+        }
         if (root.detailsTitle !== "" && e.key === Qt.Key_Escape) { root.detailsTitle = ""; e.accepted = true; return }
         if (root.pairView !== "" && e.key === Qt.Key_Escape) { root.closePairing(); e.accepted = true; return }
         if (root.pairView !== "") return
@@ -843,7 +863,15 @@ Rectangle {
     }
 
     // ----------------------------------------------------------------- layout
+    // Everything visible is reparented into zoomBox: Ctrl+= / Ctrl+- / Ctrl+0 (and A− A+ in the sidebar) scale it.
+    Item {
+        id: zoomBox
+        width: root.width / root.zoom
+        height: root.height / root.zoom
+        transform: Scale { xScale: root.zoom; yScale: root.zoom }
+    }
     ColumnLayout {
+        parent: zoomBox
         anchors.fill: parent
         spacing: 0
 
@@ -915,7 +943,7 @@ Rectangle {
                             T {
                                 x: 12; anchors.verticalCenter: parent.verticalCenter
                                 text: "[" + modelData.n + "] " + modelData.label + root.navBadge(modelData.n)
-                                color: root.page === modelData.n ? modelData.c : root.navAlert(modelData.n) ? (modelData.n === 7 && root.unreadMentions() ? pal.magenta : modelData.c) : pal.text
+                                color: root.page === modelData.n ? modelData.c : root.needsWorld(modelData.n) ? pal.faint : root.navAlert(modelData.n) ? (modelData.n === 7 && root.unreadMentions() ? pal.magenta : modelData.c) : pal.text
                                 font.bold: root.page === modelData.n || root.navAlert(modelData.n)
                                 font.letterSpacing: 1
                             }
@@ -934,6 +962,12 @@ Rectangle {
                     T { visible: root.isNet; text: root.snap.identity ? "you: " + root.snap.identity.fingerprint : ""; color: pal.amber; font.pixelSize: 11 }
                     Item { width: 1; height: 8 }
                     Btn { label: root.hints ? "HINTS: ON" : "HINTS: OFF"; c: root.hints ? pal.green : pal.dim; onHit: root.hints = !root.hints }
+                    Row {
+                        spacing: 6
+                        Btn { label: "A−"; c: pal.dim; onHit: root.setZoom(root.zoom - 0.1) }
+                        Btn { label: "A+"; c: pal.dim; onHit: root.setZoom(root.zoom + 0.1) }
+                        T { visible: root.zoom !== 1.0; text: Math.round(root.zoom * 100) + "%"; color: pal.dim; font.pixelSize: 11; anchors.verticalCenter: parent.verticalCenter }
+                    }
                     Btn { label: "⇄ DEVICES"; c: pal.cyan; onHit: root.pairView = "menu" }
                     Btn {
                         visible: !!v
@@ -954,6 +988,7 @@ Rectangle {
                 Flickable {
                     anchors.fill: parent
                     anchors.margins: 24
+                    id: startFlick
                     visible: root.snap.mode !== "practice" && root.snap.mode !== "net"
                     contentHeight: startCol.height + 24
                     clip: true
@@ -977,6 +1012,20 @@ Rectangle {
                                 "     ╭────╯      ╰──╮       │           │       something is growing.",
                                 "     ┊             ┊        ┊           ┊"
                             ].join("\n")
+                        }
+                        Rectangle {
+                            width: 640; height: inviteCol.implicitHeight + 20
+                            color: Qt.rgba(pal.magenta.r, pal.magenta.g, pal.magenta.b, 0.08); border.color: pal.magenta; border.width: 1
+                            Column {
+                                id: inviteCol
+                                x: 12; y: 10; width: parent.width - 24; spacing: 6
+                                T { text: "GOT AN INVITE CODE?"; color: pal.magenta; font.bold: true; font.letterSpacing: 2 }
+                                T { width: parent.width; wrapMode: Text.WordWrap; color: pal.text; font.pixelSize: 12
+                                    text: "1. Paste the world address you were sent into JOIN A SHARED WORLD (below) and press OPEN.\n2. Name your community, pick one or two focuses, paste your invite code, press JOIN." }
+                                Btn { label: "↓ JOIN WITH AN INVITE"; c: pal.magenta; onHit: { startFlick.contentY = Math.max(0, Math.min(joinHeading.y - 10, startFlick.contentHeight - startFlick.height)); worldAddr.forceActiveFocus(); worldAddr.selectAll() } }
+                                T { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
+                                    text: "New to the game? The guide and rules are in CODEX [6] (works without a world), or try a practice world against bots first. Text too small? A+ in the sidebar, or Ctrl+=." }
+                            }
                         }
                         Rule { width: 640; c: pal.cyan }
                         T { text: "START A PRACTICE WORLD"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
@@ -1002,20 +1051,20 @@ Rectangle {
                         Btn { label: "BEGIN THE AGE"; hint: "ENTER"; c: pal.green; onHit: root.startWorld() }
                         Item { width: 1; height: 8 }
                         Rule { width: 640; c: pal.magenta }
-                        T { text: "OR PLAY THE TEST FLIGHT · one shared world, everyone folds the same log"; color: pal.magenta; font.bold: true; font.letterSpacing: 2 }
-                        T { text: "world address (test flight server; later: the chain) ›"; color: pal.dim; font.pixelSize: 12 }
+                        T { id: joinHeading; text: "JOIN A SHARED WORLD · with your invite (or play the test flight)"; color: pal.magenta; font.bold: true; font.letterSpacing: 2 }
+                        T { text: "world address (it came with your invite) ›"; color: pal.dim; font.pixelSize: 12 }
                         Row {
                             spacing: 10
                             TextField {
                                 id: worldAddr
                                 cursorDelegate: Rectangle { width: 2; color: pal.magenta; visible: worldAddr.activeFocus }
-                                width: 560; text: "http://files.pi5.office.mesh/undergrowth-tf/age-9b"
+                                width: 560; text: ""; placeholderText: "paste the world address you were sent (https://…)"; placeholderTextColor: pal.dim
                                 color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                 background: Rectangle { color: pal.panel2; border.color: worldAddr.activeFocus ? pal.magenta : pal.faint; border.width: 1 }
                                 Keys.onReturnPressed: root.act("net_open", [worldAddr.text], "World opened.")
                                 Keys.onEscapePressed: root.forceActiveFocus()
                             }
-                            Btn { label: "OPEN"; c: pal.magenta; onHit: root.act("net_open", [worldAddr.text], "World opened.") }
+                            Btn { label: "OPEN"; c: pal.magenta; onHit: { if (worldAddr.text.trim() === "") { root.say("Paste the world address first (it came with your invite).", pal.amber); worldAddr.forceActiveFocus(); return } root.act("net_open", [worldAddr.text.trim()], "World opened.") } }
                         }
                         T { text: root.snap.identity ? "you are key " + root.snap.identity.fingerprint + " on this machine" : ""; color: pal.amber; font.pixelSize: 12 }
                         Row {
@@ -2263,6 +2312,25 @@ Rectangle {
                     }
                 }
 
+                // ---------- A world page, but no world yet
+                Rectangle {
+                    anchors.fill: parent
+                    visible: root.needsWorld(root.page)
+                    color: pal.bg
+                    Column {
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width - 80, 640)
+                        spacing: 14
+                        T { text: ((root.pages.filter(function (p) { return p.n === root.page })[0] || {}).label || "") + " · needs a world"; color: pal.cyan; font.bold: true; font.letterSpacing: 2 }
+                        T { width: parent.width; wrapMode: Text.WordWrap; color: pal.text
+                            text: "This screen fills in once you're in a world. Join one with your invite, or start a practice world against bots, both on OVERVIEW [1]. The guide and the rules are readable now in CODEX [6]." }
+                        Row {
+                            spacing: 10
+                            Btn { label: "OVERVIEW · JOIN OR PRACTICE"; hint: "1"; c: pal.green; onHit: root.page = 1 }
+                            Btn { label: "CODEX · GUIDE & RULES"; hint: "6"; c: pal.cyan; onHit: root.page = 6 }
+                        }
+                    }
+                }
                 // ---------- Codex
                 Panel {
                     anchors.fill: parent
@@ -2618,6 +2686,7 @@ Rectangle {
         }
     }
     Item {
+        parent: zoomBox
         id: spore
         z: 50
         property real hop: 0
@@ -2700,6 +2769,7 @@ Rectangle {
 
     // ⇄ DEVICES panel (modal; CLOSE or Esc).
     Rectangle {
+        parent: zoomBox
         anchors.fill: parent
         visible: root.pairView !== ""
         color: Qt.rgba(0, 0, 0, 0.75)
@@ -2768,6 +2838,7 @@ Rectangle {
 
     // The details panel (ADR-0035): opened by "details ›" links, closed by a click or Esc.
     Rectangle {
+        parent: zoomBox
         anchors.fill: parent
         visible: root.detailsTitle !== ""
         color: Qt.rgba(0, 0, 0, 0.7)
