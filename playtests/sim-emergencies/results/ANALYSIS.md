@@ -106,3 +106,31 @@ Keep hold 5 for now.
 **Updated recommendation:** keep emergencies and trees **out of public ages** for now. Before
 deciding their numbers, measure the noise: repeat one cell (e.g. c2 and e2c on 9191) twice more.
 If the 9 → 6 gap holds, weaken emergencies further (+20, from day 10) and lighten the tree gates.
+
+# Replicates on seed 9191 (2026-12-07): how big is the noise?
+
+Two more runs of each arm on the same world (same day-1 root: d1aab75e2c6b for the controls,
+726db83b8ed5 for the emergency ages). Data in pi5's notes/undergrowth/sim-c2r1|c2r2|e2cr1|e2cr2.
+
+| seed 9191 | run 1 | run 2 | run 3 | mean |
+|---|---|---|---|---|
+| **control** (free / held) | c2 9 / 4 | c2r1 6 / 0 | c2r2 6 / 0 | **7.0** free |
+| **emergencies 2 × +30, hold 5** | e2c 6 / 0 | e2cr1 5 / 0 | e2cr2 7 / 0 | **6.0** free |
+
+Commons built (M/L/V): controls 4/1/0, 0/0/0, 6/1/1; emergency ages 6/3/7, 11/0/3, 3/1/3.
+
+- **The noise is as large as the effect.** Three controls on one world gave 9, 6, 6 free regions; the
+  "9 → 6" gap I read from single runs was mostly c2 being the best of three. The mean gap is one
+  region, inside the spread. No Accord in any of the six.
+- **9191 is a high-variance map, not just a hard one.** The emergency ages were tighter (5–7) than
+  the controls (6–9).
+- **Commons still matter more with emergencies** (every emergency age built shields), which is the
+  behaviour the mechanic was meant to cause.
+- Harness notes: one control's Concord (c2r2) sealed a BankClosure in a rules-10 age; it was a no-op.
+  Three Concord end reports were regenerated from their diaries after a supervisor bug (marked in
+  the files).
+
+**Recommendation (replaces the one above):** 2 × +30 with hold 5 shows **no measurable cost** on
+either seed: identical on 4242, within noise on 9191. It is fit for a public age's settings as far
+as AI play can tell. One age per arm is not enough to judge a mechanic; any future balance claim
+needs at least three runs per arm.
