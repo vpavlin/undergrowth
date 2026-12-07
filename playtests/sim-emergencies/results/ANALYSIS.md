@@ -92,7 +92,7 @@ Keep hold 5 for now.
 
 | seed 9191 | free regions at the end | held | 9+ free from |
 |---|---|---|---|
-| **c2 — control, no mechanics** | **9/12** | 4/6 (Concord holds, on the clock) | day 27 |
+| **c2 — control, no mechanics** | **9/12** | 4/6 (Concord holds, on the clock) | day 26 |
 | e2b — emergencies 3 × +60, hold 5 | 6/12 | 0/5 | never |
 | e2c — emergencies 2 × +30, hold 5 | 6/12 | 0/5 | never |
 | t2 — issue tree, hold 6 | 6/12 | 0/6 | never |
