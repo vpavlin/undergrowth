@@ -397,8 +397,8 @@ Rectangle {
         var xy = String(p).split(",")
         if (xy.length !== 2) return
         root.sporeMoved = true
-        spore.x = Math.max(0, Math.min(zoomBox.width - 120, parseInt(xy[0])))
-        spore.y = Math.max(0, Math.min(zoomBox.height - 120, parseInt(xy[1])))
+        spore.x = Math.max(0, Math.min(overlayBox.width - 120, parseInt(xy[0])))
+        spore.y = Math.max(0, Math.min(overlayBox.height - 120, parseInt(xy[1])))
     }
     property bool sporeRestored: false
     onSnapChanged: if (!root.sporeRestored && snap.conv_names) { root.sporeRestored = true; Qt.callLater(root.restoreSpore) }
@@ -864,8 +864,39 @@ Rectangle {
 
     // ----------------------------------------------------------------- layout
     // Everything visible is reparented into zoomBox: Ctrl+= / Ctrl+- / Ctrl+0 (and A− A+ in the sidebar) scale it.
+    // The game screen needs about 1300×800 (before zoom); below that it scrolls instead of cutting text off.
+    readonly property int minW: 1300
+    readonly property int minH: 800
+    Flickable {
+        id: zoomFlick
+        anchors.fill: parent
+        contentWidth: zoomBox.width * root.zoom
+        contentHeight: zoomBox.height * root.zoom
+        clip: true
+        interactive: false
+        boundsBehavior: Flickable.StopAtBounds
+        ScrollBar.vertical: ScrollBar { policy: zoomFlick.contentHeight > zoomFlick.height + 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.horizontal: ScrollBar { policy: zoomFlick.contentWidth > zoomFlick.width + 1 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        // The wheel scrolls the screen where nothing inside scrolls itself.
+        WheelHandler {
+            onWheel: function (ev) {
+                var dy = ev.angleDelta.y, dx = ev.angleDelta.x
+                if (ev.modifiers & Qt.ShiftModifier) { dx = dy; dy = 0 }
+                zoomFlick.contentY = Math.max(0, Math.min(zoomFlick.contentHeight - zoomFlick.height, zoomFlick.contentY - dy))
+                zoomFlick.contentX = Math.max(0, Math.min(zoomFlick.contentWidth - zoomFlick.width, zoomFlick.contentX - dx))
+            }
+        }
+        Item {
+            id: zoomBox
+            width: Math.max(zoomFlick.width / root.zoom, root.minW)
+            height: Math.max(zoomFlick.height / root.zoom, root.minH)
+            transform: Scale { xScale: root.zoom; yScale: root.zoom }
+        }
+    }
+    // Pop-ups and SPORE stay on the window (they don't scroll with the screen).
     Item {
-        id: zoomBox
+        id: overlayBox
+        z: 50
         width: root.width / root.zoom
         height: root.height / root.zoom
         transform: Scale { xScale: root.zoom; yScale: root.zoom }
@@ -2686,7 +2717,7 @@ Rectangle {
         }
     }
     Item {
-        parent: zoomBox
+        parent: overlayBox
         id: spore
         z: 50
         property real hop: 0
@@ -2769,7 +2800,7 @@ Rectangle {
 
     // ⇄ DEVICES panel (modal; CLOSE or Esc).
     Rectangle {
-        parent: zoomBox
+        parent: overlayBox
         anchors.fill: parent
         visible: root.pairView !== ""
         color: Qt.rgba(0, 0, 0, 0.75)
@@ -2838,7 +2869,7 @@ Rectangle {
 
     // The details panel (ADR-0035): opened by "details ›" links, closed by a click or Esc.
     Rectangle {
-        parent: zoomBox
+        parent: overlayBox
         anchors.fill: parent
         visible: root.detailsTitle !== ""
         color: Qt.rgba(0, 0, 0, 0.7)
