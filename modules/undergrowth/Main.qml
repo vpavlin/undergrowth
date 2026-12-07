@@ -376,6 +376,17 @@ Rectangle {
     property bool showTree: false
     // SPORE was dragged by the player: keep it where it was put.
     property bool sporeMoved: false
+    function restoreSpore() {
+        var p = snap.conv_names ? snap.conv_names["~spore"] : ""
+        if (!p) return
+        var xy = String(p).split(",")
+        if (xy.length !== 2) return
+        root.sporeMoved = true
+        spore.x = Math.max(0, Math.min(root.width - 120, parseInt(xy[0])))
+        spore.y = Math.max(0, Math.min(root.height - 120, parseInt(xy[1])))
+    }
+    property bool sporeRestored: false
+    onSnapChanged: if (!root.sporeRestored && snap.conv_names) { root.sporeRestored = true; Qt.callLater(root.restoreSpore) }
     property string treeSel: ""
     property int issueSel: 0
     property int orderSel: 0
@@ -2616,11 +2627,17 @@ Rectangle {
         // Drag SPORE anywhere; it stays there. Until moved it sits bottom-right (on TALK above the composer).
         anchors.right: root.sporeMoved ? undefined : parent.right
         anchors.bottom: root.sporeMoved ? undefined : parent.bottom
+        // A position saved earlier (kept with this world's local settings, like group names).
+        Component.onCompleted: root.restoreSpore()
         anchors.rightMargin: 20
         anchors.bottomMargin: root.page === 7 ? 110 : 58
         DragHandler {
             target: spore
-            onActiveChanged: if (active) root.sporeMoved = true
+            onActiveChanged: {
+                if (active) { root.sporeMoved = true; return }
+                // Remember where it was put (local, per world; stored alongside conversation names).
+                callVia("net_name_conv", [JSON.stringify({ conv: "~spore", name: Math.round(spore.x) + "," + Math.round(spore.y) })], function () {})
+            }
         }
         Rectangle {
             id: bubble
