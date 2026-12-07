@@ -2036,6 +2036,7 @@ impl<L: WorldLog> Net<L> {
                     f.players
                         .get(k)
                         .and_then(|i| name_of(Some(*i)))
+                        .or_else(|| f.join_names.get(k).map(|n| format!("{n} (joining)")))
                         .unwrap_or_else(|| fingerprint(k))
                 })
                 .collect::<Vec<_>>()
@@ -2057,7 +2058,9 @@ impl<L: WorldLog> Net<L> {
             let mut people: Vec<String> = names(&mut s.group.iter().chain([&s.from_key]).filter(|k| **k != me_key));
             people.sort();
             said.push(json!({
-                "from": name_of(s.from).unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
+                "from": name_of(s.from)
+                    .or_else(|| f.join_names.get(&s.from_key).map(|n| format!("{n} (joining)")))
+                    .unwrap_or_else(|| format!("({})", fingerprint(&s.from_key))),
                 "to": if to_names.is_empty() { None } else { Some(to_names.join(", ")) },
                 "text": text, "mine": mine, "private": s.cipher.is_some(), "archived": archived,
                 "mention": mention, "unread": fresh, "conv": conv, "people": people,
@@ -2467,6 +2470,7 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             emergency_legitimacy: if emergencies { 60 } else { 0 },
             emergency_loss_pct: if emergencies { 30 } else { 0 },
             issue_tree: issue_tree.clone(),
+            join_until_orders: true,
             ..Config::default()
         },
         regions: if with_map {
@@ -2485,7 +2489,8 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             _ => None,
         },
         // An age is rules-11 only when it uses rules-11 features, so rules-10 clients can still play the rest.
-        rules: Some(if issue_tree.is_some() { "rules-12".to_string() } else if emergencies { "rules-11".to_string() } else { "rules-10".to_string() }),
+        // Every new age now admits joins until the order window (rules-13), so it needs a rules-13 client.
+        rules: Some(RULES_VERSION.to_string()),
         // "reveal_services": [{"name", "key", "enc"}] — see ADR-0031.
         // "succession": {"name", "break_secs"} — the next age follows automatically (ADR-0030).
         succession: spec.get("succession").filter(|v| !v.is_null()).map(|v| crate::succession::Succession {
@@ -2746,7 +2751,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), 10, "plain ages stay rules-10; rules-11 only with emergencies");
+        assert_eq!(age.rules_level(), crate::protocol::SUPPORTED_RULES, "new ages use the newest rules level (rules-13: joins until the order window)");
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

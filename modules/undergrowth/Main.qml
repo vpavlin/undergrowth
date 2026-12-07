@@ -1057,8 +1057,9 @@ Rectangle {
                                 T { text: root.net ? "in " + root.clock(root.joinLeft()) : ""; color: pal.green; font.pixelSize: 30; font.bold: true }
                                 T {
                                     width: parent.width; wrapMode: Text.Wrap; color: pal.text; font.pixelSize: 13
-                                    text: "New communities enter when the current day is resolved. Nothing to do until then — this screen turns into the game by itself. You can close Basecamp and come back; your place is kept."
+                                    text: "New communities enter when the current day is resolved. Until then you can already TALK [7]: say hello, find allies. This screen turns into the game by itself; you can close Basecamp and come back, your place is kept."
                                 }
+                                Btn { label: "[7] TALK — meet the table"; c: pal.green; onHit: root.page = 7 }
                             }
                         }
                         // visitor: join form
@@ -2012,7 +2013,8 @@ Rectangle {
                     anchors.fill: parent
                     anchors.margins: 20
                     spacing: 14
-                    visible: !!v && root.page === 7
+                    // Players waiting to enter (joined, next day boundary) can already talk.
+                    visible: (!!v || (!!root.net && root.net.status === "joining")) && root.page === 7
                     Panel {
                         Layout.preferredWidth: 330
                         Layout.fillHeight: true

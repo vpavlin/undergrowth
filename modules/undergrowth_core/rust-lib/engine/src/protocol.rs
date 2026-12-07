@@ -44,13 +44,14 @@ pub struct NpcInfo {
 /// An age is published as rules-11 only when it turns them on; otherwise it stays rules-10.
 /// rules-12 (ADR-0042): issue trees (an age may carry its issue catalogue; issues open by
 /// dependencies, commons and tier gates; perks with upkeep; the Concord can dismantle).
-pub const RULES_VERSION: &str = "rules-12";
+/// rules-13: joins made before a day's order window opens enter that day (Config::join_until_orders).
+pub const RULES_VERSION: &str = "rules-13";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 12;
+pub const SUPPORTED_RULES: u32 = 13;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -695,6 +696,8 @@ pub struct Fold {
     pub players: BTreeMap<String, CommunityId>,
     /// Keys whose Join is waiting for the next day boundary.
     pub joining: Vec<String>,
+    /// The names in those Joins (for talk from players still waiting to enter).
+    pub join_names: BTreeMap<String, String>,
     pub reports: Vec<DayReport>,
     pub said: Vec<Said>,
     /// rules-2: X25519 keys from Joins (player key → enc key).
@@ -901,8 +904,11 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             players.insert(key, id);
         }
     };
+    // rules-13: joins count until the day's order window opens (the reveal window that begins
+    // each period still admits them for that day); before, only until the period began.
+    let grace = if age.config.join_until_orders { age.reveal_slots } else { 0 };
     // Joins before the age starts are there from day 1.
-    admit(&mut world, &mut players, age.day_start(0), &mut pending_joins);
+    admit(&mut world, &mut players, age.day_start(0) + grace, &mut pending_joins);
 
     let mut reports = Vec::new();
     while world.outcome.is_none() && now_slot >= age.fold_slot(world.day) {
@@ -1003,7 +1009,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         }
         // Joins made during this day enter before the next one.
         let before = players.len();
-        admit(&mut world, &mut players, age.day_start(day + 1), &mut pending_joins);
+        admit(&mut world, &mut players, age.day_start(day + 1) + grace, &mut pending_joins);
         let newcomers: Vec<String> = players
             .values()
             .copied()
@@ -1018,7 +1024,9 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         }
         reports.push(rep);
     }
-    let joining = pending_joins.map(|(_, k, _, _)| k).collect();
+    let pending: Vec<(u64, String, String, Vec<Focus>)> = pending_joins.collect();
+    let join_names: BTreeMap<String, String> = pending.iter().map(|(_, k, n, _)| (k.clone(), n.clone())).collect();
+    let joining = pending.into_iter().map(|(_, k, _, _)| k).collect();
     // Talk heard over gossip comes after the log; show it in time order.
     says.sort_by_key(|s| s.0);
     let said = says
@@ -1038,6 +1046,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         world,
         players,
         joining,
+        join_names,
         reports,
         said,
         bundles,
@@ -1286,6 +1295,20 @@ mod tests {
         assert!(f.world.communities[&late].is_protected(f.world.day));
         let f0 = fold(&a, &log, 135);
         assert!(f0.joining.contains(&public_key_hex(&B)));
+    }
+
+    #[test]
+    fn rules_13_a_join_in_the_reveal_window_enters_that_day() {
+        // Period 1 is [120, 140): reveal of day 0 until 125, then day 1's orders.
+        let old = age();
+        let log = vec![join(&old, &A, "Alpha", 50), join(&old, &B, "Revealer", 122)];
+        assert!(fold(&old, &log, 126).joining.contains(&public_key_hex(&B)), "before rules-13: waits a whole day");
+        let mut new = age();
+        new.config.join_until_orders = true;
+        let log = vec![join(&new, &A, "Alpha", 50), join(&new, &B, "Revealer", 122)];
+        let f = fold(&new, &log, 126);
+        assert!(f.players.contains_key(&public_key_hex(&B)), "rules-13: in for day 1's orders");
+        assert!(f.joining.is_empty());
     }
 
     #[test]

@@ -161,6 +161,10 @@ pub struct Config {
     /// 0 = all three (the first rules-11 ages); new ages: 2 (owner, after the simulations).
     #[serde(default, skip_serializing_if = "is_zero")]
     pub emergency_max: i64,
+    /// rules-13: a join made before a day's ORDER window opens (also during the reveal window
+    /// that starts each period) enters that day, not the next. Omitted when false.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub join_until_orders: bool,
     /// rules-12 (ADR-0042): the age's issue tree. Omitted when none (the old random refill).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issue_tree: Option<crate::tree::IssueTree>,
@@ -235,6 +239,7 @@ impl Default for Config {
             emergency_legitimacy: 0,
             emergency_loss_pct: 0,
             emergency_max: 0,
+            join_until_orders: false,
             issue_tree: None,
         }
     }
