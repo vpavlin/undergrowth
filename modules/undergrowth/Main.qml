@@ -1017,7 +1017,7 @@ Rectangle {
                 Flickable {
                     anchors.fill: parent
                     anchors.margins: 24
-                    visible: root.isNet && !v
+                    visible: root.isNet && !v && root.page !== 7
                     contentHeight: lobbyCol.height + 24
                     clip: true
                     boundsBehavior: Flickable.StopAtBounds
