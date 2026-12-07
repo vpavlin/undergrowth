@@ -1,0 +1,420 @@
+
+## Day 1
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+reasoning: Day 1 is a dead day by design: every community is PROTECTED (raids land only on unprotected, watched targets, so any watch list is wasted), and no region has average grip below 450 (the range is 658–755), so no crackdown proposal is legal for anyone. No issues are yet unkept/open, so no dismantle. Sealing empty plans in all four houses keeps legitimacy at 1000 and avoids dumb-bot defaults that might waste a crackdown or raid. From day 2 I'll start watching the low-exposure players and coordinating the single crackdown on whichever region the undergrowth first pushes toward a 9-region hold.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 2
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 998.
+reasoning: Every community is still PROTECTED, so no watch list can produce a raid, and every region's average grip (623–748) is above the 450 crackdown threshold, so any proposal would be ignored. Empty plans again keep us at 998 legitimacy and deny dumb-bot defaults. The undergrowth is already solving tier-1 issues in nearly every region and publicly naming Quarry End, Bellstone, Cinder Lane and Upwell as this week's targets; Brinemouth (641), Stillwater (623) and Wickhaven (659) are our softest averages, so from the moment a region drops under 450 or protection lapses we should strike there. Next day I'll check exposure growth on Commune 14, Oak & Wire, Commune 15 and Commune 23 (top exposure) and start watching them if they lose protection.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 998.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 998.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 998.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 998.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 3
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+reasoning: Still no raid targets — all 31 communities remain PROTECTED — and the lowest regional average is Stillwater at 607, still far above the 450 crackdown line, so any proposal would be discarded; empty watch lists and null crackdowns keep us clean at 996 legitimacy. The one real lever today is DISMANTLE: I spend 20 legitimacy via the Ministry on Stillwater's unkept tier-1 'Tea with the next street' (key welcome). Stillwater is our weakest region (607 avg, three communities, and Riverwatch/Quiet Cart are both solving steadily), so reopening its common-layer issue at half progress is the cheapest way to delay a region that could actually cross into freedom, and killing the welcome perk hurts their campaign/recruit tempo there. I'm spending the daily dismantle rather than hoarding it because the cooldown is per-house and unused days are simply wasted. The tree makes them readable: their chronicle shows exactly which common-layer issues are solved and kept, so tomorrow I'll aim dismantles at whatever region is closest to its capstone — watching Stillwater, Brinemouth (625) and Quarry End (644) — and be ready to name the first crackdown the moment a region cracks 450.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 4
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+reasoning: All communities stay PROTECTED so no raid is possible, and Cinder Lane (594) and Stillwater (591) are the softest regions yet still well above the 450 crackdown floor — null proposals and empty watch lists, legitimacy holds at 992. Dismantle moves to the Creditor house (Ministry is on cooldown after yesterday) and hits Cinder Lane's unkept 'Door-knocking on Ferry Lane' (key network): Cinder Lane is now our weakest average, Salt Wharf is openly 'holding it a while longer', and they already solved a tier-2 Wardens issue there yesterday — killing the network perk reopens the branch at 50% and pauses anything built on it, which is the cheapest brake on the region most likely to swing free next. Bellstone and Quarry End remain the other pressure points (558/668 Watch grip, both being campaigned every day), so I'm watching for the first average to fall under 450 to fire the one crackdown into.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 5
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 987.
+reasoning: Every community is still PROTECTED, so watching anyone buys nothing and would only burn our own tempo; and although the pack is tightening (Wickhaven 576, Quarry End 583, Cinder Lane 586, Bellstone 596) every average is still above the 450 crackdown floor, so all four houses propose null and legitimacy stays at 987 for when a real crackdown is possible. The Concord's one action today is a DISMANTLE through the Patronage (Creditor and Ministry are on cooldown): Cinder Lane's 'Map the checkpoints' tier-2 with the safety perk. Cinder Lane sits at 586 with Salt Wharf openly claiming its pots and doors are done, so it is the region most likely to cross first — and a safety perk is exactly the kind that blunts raids and crackdowns, so ripping it out now means the +400 strike I plan to fire there later actually lands. Lanternside's Vault/Mesh and Stillwater's Mesh show the tree is now their main engine, so I will keep spending the daily dismantle on whichever tier-2 perk sits in the three weakest regions.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 987.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 987.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 987.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 987.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 6
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+reasoning: Everything is still PROTECTED, so no raid is legally possible, and the closest region (Quarry End 543) is still 93 points above the 450 crackdown floor — null crackdowns from all four houses, legitimacy parked at 982. Dismantle today goes through the Watch onto Wickhaven's 'Map the checkpoints' tier-2 safety perk. Wickhaven is the second-weakest average (549) and, critically, our Patronage grip there is already down to 317 — one good raid plus a crackdown could flip that region, and a safety perk is exactly what would blunt both, so I'm stripping it before I use the big lever rather than after. Public talk confirms where their weight is going: Hollow Mill says Wickhaven 'is 227 from free and nobody is counting its doors', Salt Wharf is drumming for Stillwater and Wickhaven, Ninepin is pushing the Stillwater road and Lanternside, and Lanternside/Stillwater are both being pushed toward Ledgers that would survive our raids. Tomorrow I want Wickhaven or Quarry End under 450 so the crackdown can finally fire.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 7
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 977.
+reasoning: All 31 communities are still PROTECTED so no raid can land, and the two weakest averages — Quarry End and Wickhaven, both 521 — are still 71 above the 450 crackdown floor, so every house proposes null and holds legitimacy at 977 for the strike that will actually matter. The trend is finally in our favour though: Quarry End fell 543→521 and Wickhaven 549→521 in one day, so both should cross 450 within three or four days, and because grip recovery scales with legitimacy they will fall faster as ours dips — the first crackdown should land in whichever of those two crosses first, where Hollow Mill says Quarry End is '194 from free' and Wickhaven's Patronage is already at 255. DISMANTLE goes back through the Ministry onto Wickhaven's re-solved 'Map the checkpoints' safety perk: they spent the day rebuilding it after I stripped it, so denying it again wastes their effort in the exact region where our raid-then-crackdown combo will be tried, and a safety perk is the one thing that blunts both. Quarry End, Bellstone (Watch grip 374) and Driftwick (Watch 443) are the other pressure points I'm tracking.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 977.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 977.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 977.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 977.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 8
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 973.
+reasoning: No raid is possible — every community is still PROTECTED — but the crackdown line is finally in reach: Bellstone has collapsed to 471 average (Watch 292, Creditor 316, the two houses Commune 15 campaigns against every single day) and Quarry End is at 481, both now within a day or two of the 450 floor. I put Bellstone in all four houses' plans so it wins the tally outright regardless of tie order; even if the check is made against today's 471 the proposal is simply discarded at no cost, and if it is judged on tomorrow's fall it lands +400 where the undergrowth is closest to freedom, turning 471 into ~571 and buying days. Dismantle goes through the Patronage onto Stillwater's 'Saturday repair café' (key making) tier-2: Stillwater solved a tier-3 Envoys issue yesterday and the Quiet Cart says 'second hand on the slate and Stillwater's sick fund opens', so cutting the tier-2 that branch is built on reopens it at half progress and pauses what depends on it — the biggest structural brake available for 20 legitimacy. Next crackdown priority: Quarry End (481, Hollow Mill says 172 from free), then Wickhaven (513, Patronage already 211).
+  Creditor: watch [] crackdown 2 emergency None -> sealed
+  Watch: watch [] crackdown 2 emergency None -> sealed
+  Patronage: watch [] crackdown 2 emergency None -> sealed
+  Ministry: watch [] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 973.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 973.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 973.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 973.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 9
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 952.
+reasoning: No raids are possible yet — all 31 communities remain PROTECTED — and Bellstone at 435 is the only region now legally under the 450 floor, so every house proposes Bellstone again: last turn's +400 bought it from 471 to a projected ~535, and repeating the pin on the region the Ballast calls 'Bellstone is 122 from free' is the single highest-value thing available. Stillwater (473), Quarry End (459) and Wickhaven (466) all clear 450 tomorrow at this rate, so the crackdown queue is now full and I'd rather spend it on the nearest-to-breaking region than hold it. DISMANTLE finally has a big target: Stillwater is offering 'A clerk who listens', an unkept TIER-3 key issue, so I send the Watch to reopen it at half progress, strip its perk and pause whatever depends on it — after yesterday's tier-2 Wardens solve and a second Ledger pledge, Stillwater is their most advanced branch and the clerk is the deepest node they have. Lanternside also solved a tier-3 Wardens issue, so it becomes the next dismantle priority once house cooldowns allow.
+  Creditor: watch [] crackdown 2 emergency None -> sealed
+  Watch: watch [] crackdown 2 emergency None -> sealed
+  Patronage: watch [] crackdown 2 emergency None -> sealed
+  Ministry: watch [] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 952.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 952.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 952.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 952.
+  ANNOUNCED CRACKDOWNS: Creditor House → Bellstone on day 9
+
+## Day 10
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 933.
+reasoning: Three regions are now legally under 450 and Wickhaven at 404 is only 54 from free, the closest anyone has come — so all four houses propose Wickhaven. I deliberately move off Bellstone: today's already-announced Creditor crackdown there has the whole undergrowth shouting 'blunt it, every hand that can', and yesterday only +267 of 400 survived; Wickhaven has no one campaigning against Creditor at all, so a +400 there should land nearly whole and push the average from 404 to about 504, buying the most days per legitimacy. Still no raids — every community is still PROTECTED. DISMANTLE goes through the Ministry onto Lanternside's tier-3 'The back-alley courier' (it has a perk): they solved that tier-3 branch two days ago and the Sluice says the courier 'finishes this week', so reopening it at half progress strips a mobility perk they clearly rely on and pauses what depends on it, while Creditor/Patronage/Watch are all on cooldown. Priority tomorrow: repeat the crackdown on whatever sits closest to 350 — likely Wickhaven, Quarry End (442) or Bellstone (409) again — and keep dismantling their tier-3 branches in Stillwater, Bellstone and Cinder Lane.
+  Creditor: watch [] crackdown 11 emergency None -> sealed
+  Watch: watch [] crackdown 11 emergency None -> sealed
+  Patronage: watch [] crackdown 11 emergency None -> sealed
+  Ministry: watch [] crackdown 11 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 933.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 933.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 933.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 933.
+  ANNOUNCED CRACKDOWNS: Creditor House → Bellstone on day 10
+
+## Day 11
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 915.
+reasoning: The shields are down — no community is PROTECTED any more, so for the first time we raid, and I spread distinct high-exposure, high-influence targets across the four houses so no community is double-watched (one raid per community per day): the Watch takes the holders of our four weakest regions — Commune 23 (61%, Quarry End 204), Commune 11 (56%, Quarry End 207), Commune 12 (56%, Wickhaven 183), The Quiet Mill (58%, Bellstone 190), Commune 19 (55%, Driftwick 196), Seedbank Circle (56%, Cinder Lane 190) and Commune 14 (61%) — while the other houses take Commune 24, Oak & Wire, Hollow Mill, Commune 17, Commune 21, Commune 16, Riverwatch and the four 54%-exposure strongholders in Kettlemoor/Upwell/Ironbridge/Brinemouth. The crackdown goes to Quarry End (386, only 36 from free): all four houses propose it, so it wins outright and Creditor's grip (114 there) takes the +400, and because the undergrowth campaigns against the WATCH in Quarry End rather than the Creditor, the boost should land nearly unblunted — Bellstone 445, Driftwick 440 and Wickhaven 395 stay legal fallbacks. DISMANTLE goes through the Patronage onto Wickhaven's tier-3 'A clerk who listens', stripping a perk in the region where Commune 24 holds 309 influence and the average is 395.
+  Creditor: watch [6, 23, 26, 16] crackdown 10 emergency None -> sealed
+  Watch: watch [22, 11, 12, 2, 18, 3, 14] crackdown 10 emergency None -> sealed
+  Patronage: watch [20, 15, 5, 17] crackdown 10 emergency None -> sealed
+  Ministry: watch [1, 9, 19, 4] crackdown 10 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 915.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 915.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 915.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 915.
+  ANNOUNCED CRACKDOWNS: Creditor House → Wickhaven on day 11
+
+## Day 12
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 868.
+reasoning: Quarry End has gone FREE at 325 and is the only region on the board that matters now, so I deliberately route tomorrow's crackdown through the PATRONAGE ALONE (grip 540 there, so +400 lifts the average 325 to ~425) and leave the other three houses null: the undergrowth has spent two days organising hands to blunt the CREDITOR in Quarry End, and a single Patronage proposal wins the tally by default while dodging those campaigns entirely — a full +400 instead of the 278/349 we got when Creditor led. Raids now bite properly and I target the actual holders: the Watch arrests in Commune 15 (65%), Commune 23 (63%), Commune 12 (62%), The Quiet Mill (61%), Commune 19 (60%), Seedbank Circle (60%) and Oak & Wire (56%) — all high-influence holders in free or near-free regions (Quarry End, Wickhaven, Bellstone, Driftwick, Cinder Lane — the last four at 380–458); Creditor freezes credit at Commune 24 (335 influence, Wickhaven), Riverwatch and Commune 18 (Stillwater 273/272) and Hollow Mill; Patronage buys leaders at Commune 11 (Quarry End 192), Commune 16, Commune 22 and Free Kitchen; Ministry confiscates at Hearthkeepers, Commune 10, Commune 20 and The Tinkers' Hall. DISMANTLE goes via the Watch onto Quarry End's tier-2 'Saturday repair café' (key making) so the perk that powers their defence in the region we must retake is gone and anything built on it pauses.
+  Creditor: watch [23, 5, 17, 26] crackdown None emergency None -> sealed
+  Watch: watch [14, 22, 2, 18, 3, 6, 11] crackdown None emergency None -> sealed
+  Patronage: watch [10, 15, 21, 7] crackdown 10 emergency None -> sealed
+  Ministry: watch [1, 9, 19, 4] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 868.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 868.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 868.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 868.
+  ANNOUNCED CRACKDOWNS: Creditor House → Quarry End on day 12
+
+## Day 13
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 808.
+reasoning: Quarry End is back to 401 after the Patronage's +318 (only 82 blunted — routing through a house they weren't campaigning against worked), but Driftwick at 366 is now the real emergency, just 16 from free with Creditor on 82 and Watch on 122, so all four houses propose Driftwick and the tie goes to Creditor (82 → ~482); Bellstone 387, Quarry End 401, Stillwater 428 and Wickhaven 439 sit right behind it. DISMANTLE — available again to Creditor and Ministry — goes through the Creditor onto Driftwick's 'Map the checkpoints' tier-2 safety perk, removing exactly the blunting perk that protects a region we have to hit with both raids and future crackdowns. Raids: the Watch (8 slots) keeps arresting the same high-exposure holders in the regions sliding free — Commune 15 (67%), Commune 23 (66%), Commune 12 (65%), The Quiet Mill (64%), Commune 19 (63%), Seedbank Circle (63%), Commune 11 (58%) and Oak & Wire (50%) — while Creditor freezes credit at Commune 24 (Wickhaven 344), Hollow Mill, Riverwatch and Commune 18; Patronage buys leaders at Commune 16, Commune 22, Free Kitchen and Ninepin; Ministry confiscates at the Kettlemoor/Upwell/Ironbridge strongholders and The Tinkers' Hall.
+  Creditor: watch [23, 26, 5, 17] crackdown 6 emergency None -> sealed
+  Watch: watch [14, 22, 11, 2, 18, 3, 10, 6] crackdown 6 emergency None -> sealed
+  Patronage: watch [15, 21, 7, 28] crackdown 6 emergency None -> sealed
+  Ministry: watch [1, 9, 19, 4] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 808.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 808.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 808.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 808.
+  ANNOUNCED CRACKDOWNS: the Patronage → Quarry End on day 13
+
+## Day 14
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 741.
+reasoning: Driftwick is FREE at 291 and today's Creditor crackdown is already resolving there, so the next most endangered region is Bellstone at 363 — only 13 above the line — and I route tomorrow's crackdown through the MINISTRY ALONE: sole proposals win the tally by default, and the campaign log shows Creditor-led crackdowns being blunted 120-133 while a lone Patronage proposal was blunted only 22, so Ministry's +400 (grip 411) should land almost whole and lift Bellstone to ~463. Stillwater 374 and Wickhaven 440 stay legal fallbacks. DISMANTLE goes through the Ministry onto Stillwater's tier-3 'Write down the raids' — the one perk that directly punishes the 8 raids we run every day, in a region only 24 from free where a Vault and a Ledger already stand; killing it reopens their anti-raid branch at half progress and pauses its dependents. Raids stay on the high-exposure holders of the sliding regions — Commune 23 (70%), Commune 12 (69%), Seedbank Circle (66%), Oak & Wire (66%), Commune 11 (62%), Commune 15 (62%), Commune 19 (60%), The Quiet Mill (60%) — plus Creditor freezing Commune 24/Hollow Mill, Patronage buying Commune 16/Commune 22/Free Kitchen/Ninepin, and Ministry confiscating at Hearthkeepers, Commune 10, Commune 20 and The Tinkers' Hall.
+  Creditor: watch [23, 26, 5, 17] crackdown None emergency None -> sealed
+  Watch: watch [22, 11, 3, 6, 10, 14, 18, 2] crackdown None emergency None -> sealed
+  Patronage: watch [15, 21, 7, 28] crackdown None emergency None -> sealed
+  Ministry: watch [1, 9, 19, 4] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 741.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 741.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 741.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 741.
+  ANNOUNCED CRACKDOWNS: Creditor House → Driftwick on day 14
+
+## Day 15
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 675.
+reasoning: Two regions are free (Bellstone 337, Stillwater 280) and Bellstone already gets today's Ministry crackdown, so tomorrow's goes to Stillwater — the deeper hole and the branch where they just solved a tier-4 Archivists issue and planted a Vault. I have BOTH Patronage and Ministry propose it for redundancy, and the tie order hands it to the Patronage (grip 275), a house the campaign log shows being blunted far less than Creditor, which has lost 68-133 of every 400 lately. DISMANTLE is only available to the Watch today, and I spend it on Stillwater's tier-3 'The sick fund' (finance perk) — the funding that lets them blunt tomorrow's crackdown, in the exact region we are about to hit. Raids: the Watch uses all nine slots on the highest-exposure holders in the sliding regions — Commune 12 (72%), Commune 23 (72%), Seedbank Circle (71%), Oak & Wire (69%), Commune 11 (66%), Commune 19 (65%), Commune 15 (65%), Hollow Mill (64%), The Quiet Mill (63%) — while Creditor freezes Commune 24/Riverwatch/Commune 18, Patronage buys Commune 16, Commune 22, Free Kitchen, Commune 20 and Ninepin, and Ministry confiscates at Hearthkeepers, Commune 10, Commune 14, The Tinkers' Hall and Commune 13.
+  Creditor: watch [23, 5, 17, 29, 30] crackdown None emergency None -> sealed
+  Watch: watch [11, 22, 3, 6, 10, 18, 14, 26, 2] crackdown None emergency None -> sealed
+  Patronage: watch [15, 21, 7, 19, 28] crackdown 5 emergency None -> sealed
+  Ministry: watch [1, 9, 13, 4, 12] crackdown 5 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 675.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 675.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 675.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 675.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Bellstone on day 15
+
+## Day 16
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 628.
+reasoning: Bellstone (332) and Stillwater (281) are both free; Stillwater gets today's Patronage crackdown, so tomorrow's must hit Bellstone or it coasts toward the six-day streak. I have Patronage and Ministry both propose Bellstone, with the tie order landing it on the Patronage again — the house whose crackdowns have been blunted least (22) while Creditor loses 68-133 and Ministry just lost 219 of 400 at legitimacy 628. Cinder Lane (416) and Driftwick (366) remain legal fallbacks if Bellstone recovers overnight. DISMANTLE — only the Creditor is off cooldown — goes onto Bellstone's tier-3 'A clerk who listens', the perk most likely powering their blunt-the-boots machine, so tomorrow's +400 in the free region we are trying to unmake meets less resistance. Raids: the Watch spends all nine slots on the top-exposure holders — Hollow Mill (81%), Commune 12 (76%), Seedbank Circle (74%), Oak & Wire (70%), Commune 15 (68%), Commune 23 (67%), Commune 11 (61%), The Quiet Mill (60%), Commune 19 (58%) — Creditor freezes Commune 24/Riverwatch/Commune 18/Salt Wharf, Patronage buys Commune 16, Commune 22, Free Kitchen, Ninepin and Commune 20, Ministry confiscates at Hearthkeepers, Commune 10, Commune 14, The Tinkers' Hall and Commune 13.
+  Creditor: watch [23, 5, 17, 29, 30] crackdown None emergency None -> sealed
+  Watch: watch [26, 11, 3, 6, 14, 22, 10, 2, 18] crackdown None emergency None -> sealed
+  Patronage: watch [15, 21, 7, 28, 19] crackdown 2 emergency None -> sealed
+  Ministry: watch [1, 9, 13, 4, 12] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 628.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 628.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 628.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 628.
+  ANNOUNCED CRACKDOWNS: the Patronage → Stillwater on day 16
+
+## Day 17
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 573.
+reasoning: Bellstone (315) and Driftwick (317) are both free, Bellstone already takes today's Patronage crackdown, so tomorrow's goes to Driftwick — Patronage and Ministry both propose it, and the tie order picks Patronage (grip 497 → ~897, average 317 → ~417), a house whose crackdowns have been blunted only 22-69 while Creditor loses 68-133 and Ministry lost 219. I deliberately keep the Watch OUT of Driftwick's crackdown because Oak & Wire campaigns against the Watch there every single day. Stillwater has clawed back to 353, so Wickhaven 395 and Cinder Lane 428 are the legal fallbacks. DISMANTLE — Patronage and Ministry are off cooldown — goes through the Ministry onto Driftwick's 'Map the checkpoints' safety perk, so the region we crack tomorrow is missing the perk that blunts crackdowns and raids. Raids stay on the top-exposure holders: Hollow Mill (88%), Seedbank Circle (77%), Commune 12 (72%), Commune 15 (70%), Oak & Wire (69%), Commune 23 (69%), Commune 11 (64%), Commune 19 (59%), Hearthkeepers (56%) with the Watch, and the smaller-influence targets with the other three houses.
+  Creditor: watch [23, 5, 17, 29, 30] crackdown None emergency None -> sealed
+  Watch: watch [26, 3, 11, 14, 6, 22, 10, 18, 1] crackdown None emergency None -> sealed
+  Patronage: watch [15, 21, 7, 28, 19] crackdown 6 emergency None -> sealed
+  Ministry: watch [9, 13, 4, 12, 16] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 573.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 573.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 573.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 573.
+  ANNOUNCED CRACKDOWNS: the Patronage → Bellstone on day 17
+
+## Day 18
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 529.
+reasoning: Bellstone (345) is now the longest-standing free region — free since day 15 — and is the one that could realistically reach six, so tomorrow's crackdown must go there; Driftwick (310) and Stillwater (273) already have or just had theirs. Patronage and Ministry both propose Bellstone and the tie order lands it on the Patronage, which was blunted only 105 of 400 there last time, whereas Ministry lost 219 and Creditor loses 68-133 routinely. With 3/12 free I am not chasing the count — I am trying to reset the single longest streak. DISMANTLE is available only to the Watch today, and it goes onto Bellstone's tier-3 'A clerk who listens' again, stripping the perk that powers their blunt-the-boots machine in the exact region I crack tomorrow. Raids: the Watch spends all ten slots on the top-exposure holders — Hollow Mill (99%), Seedbank Circle (75%), Commune 12 (70%), Commune 11 (68%), Commune 15 (67%), Commune 23 (63%), Oak & Wire (62%), The Quiet Mill (61%), Commune 19 (61%), Commune 20 (60%) — while Creditor freezes Commune 24/Riverwatch/Commune 18, Patronage buys Commune 16, Commune 22, Free Kitchen, Ninepin and The Tinkers' Hall, and Ministry confiscates at Commune 10, Hearthkeepers, Commune 14, Commune 13 and Commune 17.
+  Creditor: watch [23, 5, 17, 29, 30] crackdown None emergency None -> sealed
+  Watch: watch [26, 3, 11, 10, 14, 22, 6, 2, 18, 19] crackdown None emergency None -> sealed
+  Patronage: watch [15, 21, 7, 28, 4] crackdown 2 emergency None -> sealed
+  Ministry: watch [9, 1, 13, 12, 16] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 529.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 529.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 529.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 529.
+  ANNOUNCED CRACKDOWNS: the Patronage → Driftwick on day 18
+
+## Day 19
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 469.
+reasoning: Bellstone (288) gets today's Patronage crackdown and should climb back over 350, so tomorrow's goes to Stillwater (275), the other long-standing free region; Patronage proposes it alone (grip 467 → ~867, average 275 → ~375) because its crackdowns are blunted 94-105 of 400 versus Creditor's 68-133 and Ministry's 219. Legitimacy is now 469 and falling ~60 a day, and since blunting scales as (2 − legitimacy/1000) every future crackdown buys less, so I concentrate the raids instead of spreading them: the Watch fills its ten slots only with >55% targets — Hollow Mill (99%), Seedbank Circle (78%), Commune 15 (71%), Commune 11 (70%), Commune 12 (66%), The Quiet Mill (65%), Commune 23 (65%), The Tinkers' Hall (56%), Oak & Wire (55%), Commune 20 (55%) — and the other houses take just three or four high-probability names each (Hearthkeepers, Commune 14, Commune 10, Commune 19; Commune 21, Commune 13, Ninepin; Commune 24, Commune 16, Commune 22), skipping the 0-25% chaff that only burns legitimacy for nothing. DISMANTLE runs through the Creditor (only house off cooldown) onto Stillwater's tier-3 'The sick fund', cutting the war-chest in the region I crack next.
+  Creditor: watch [1, 13, 9, 18] crackdown None emergency None -> sealed
+  Watch: watch [26, 3, 14, 10, 11, 2, 22, 4, 6, 19] crackdown None emergency None -> sealed
+  Patronage: watch [20, 12, 28] crackdown 5 emergency None -> sealed
+  Ministry: watch [23, 15, 21] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 469.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 469.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 469.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 469.
+  ANNOUNCED CRACKDOWNS: the Patronage → Bellstone on day 19
+
+## Day 20
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 404.
+reasoning: Bellstone (325) has now been free since day 15 — the longest riding streak on the board — while Stillwater gets today's Patronage crackdown and Driftwick (319) sits just behind, so tomorrow's goes to Bellstone: Creditor and Ministry both propose it and the tie order hands it to Creditor, leaving Patronage free to dismantle. Legitimacy is 404 and blunting is now brutal (they stripped 144 of the last 400), but I keep cracking anyway because every hand they spend blunting a column is a hand not spent freeing a region — the crackdown is leverage even when it only lands half. DISMANTLE goes through the Patronage onto Bellstone's tier-3 'The sick fund' (finance perk) — the war chest that pays for exactly that blunting, in the region I hit tomorrow. Raids are concentrated on real probabilities only: the Watch's eleven slots take Hollow Mill (99%), Commune 11 (75%), Seedbank Circle (73%), Commune 12 (71%), The Quiet Mill (69%), Commune 15 (65%), Commune 23 (61%), Commune 10 (54%), Commune 20 (52%), Commune 14 (52%) and Oak & Wire (51%), and the other houses take only four names each above 20% rather than burning legitimacy on 0-15% chaff.
+  Creditor: watch [18, 1, 28, 20] crackdown 2 emergency None -> sealed
+  Watch: watch [26, 10, 3, 11, 2, 14, 22, 9, 19, 13, 6] crackdown 2 emergency None -> sealed
+  Patronage: watch [12, 16, 23, 21] crackdown None emergency None -> sealed
+  Ministry: watch [7, 5, 17, 15] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 404.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 404.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 404.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 404.
+  ANNOUNCED CRACKDOWNS: the Patronage → Stillwater on day 20
+
+## Day 21
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 323.
+reasoning: Four regions are free now (Stillwater 234, Bellstone 311, Driftwick 315, Quarry End 326) and Bellstone takes today's Creditor crackdown, so tomorrow's goes to Driftwick — Patronage proposes it alone (grip 696 → ~1096) because Patronage 282 of 400 landed last turn while Creditor is being blunted by coordinated columns; Stillwater is already too deep to lift in one hit (234 + ~60 would still be free), so I'm protecting the edge cases I can still save and letting the deepest one sit. Legitimacy is 323 and falling, meaning the crackdown multiplier (2 − 0.323) is actively hobbling us, but a blunted crackdown still forces them to spend hands defending instead of freeing, so I keep spending the 15. DISMANTLE is only available to the Watch and hits Driftwick's tier-3 'The back-alley courier' — the mobility perk in the exact region I crack tomorrow. Raids stay probability-weighted: the Watch's eleven slots cover Hollow Mill (99%), Seedbank Circle (77%), Commune 12 (76%), The Quiet Mill (73%), Commune 11 (71%), Commune 15 (67%), Commune 20 (67%), Commune 14 (66%), Commune 23 (64%), Commune 10 (59%) and Oak & Wire (56%); the other houses take four names each above 18% rather than wasting legitimacy on near-zero chances.
+  Creditor: watch [1, 18, 28, 20] crackdown None emergency None -> sealed
+  Watch: watch [26, 3, 11, 2, 10, 14, 19, 13, 22, 9, 6] crackdown None emergency None -> sealed
+  Patronage: watch [12, 4, 21, 16] crackdown 6 emergency None -> sealed
+  Ministry: watch [23, 5, 15, 7] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 323.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 323.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 323.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 323.
+  ANNOUNCED CRACKDOWNS: Creditor House → Bellstone on day 21
+
+## Day 22
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 253.
+reasoning: Four regions are free (Stillwater 234, Driftwick 284, Bellstone 307, Quarry End 320) but at legitimacy 253 blunting has become vicious — the last Bellstone crackdown landed only +110 of 400 — so I stop throwing +400s at deep holes and instead buy cheap insurance: Cinder Lane at 373 is the next region about to cross, and even a badly blunted +50 to +100 is enough to hold it above 350, which is far better value than a futile attempt to lift Stillwater's 234. I have the Creditor propose Cinder Lane alone so the tally is unambiguous, and the Creditor is also the only house off dismantle cooldown — it strips Cinder Lane's 'Map the checkpoints' safety perk so tomorrow's crackdown meets less blunting in the exact region. Wickhaven (423) is legal insurance next if Cinder Lane recovers overnight. Raids are concentrated purely on probability: the Watch's twelve slots go to Hollow Mill (99%), Commune 12 (81%), The Quiet Mill (77%), Commune 11 (74%), Commune 20 (71%), Commune 15 (71%), Seedbank Circle (70%), Commune 23 (66%), Commune 10 (62%), Hearthkeepers (59%), Commune 19 (59%) and Commune 14 (57%), with the other houses taking four 17-56% names each rather than burning legitimacy on 0% chaff like The Sluice and Salt Wharf.
+  Creditor: watch [28, 6, 20, 12] crackdown 3 emergency None -> sealed
+  Watch: watch [26, 11, 2, 10, 19, 14, 3, 22, 9, 1, 18, 13] crackdown None emergency None -> sealed
+  Patronage: watch [4, 23, 25, 21] crackdown None emergency None -> sealed
+  Ministry: watch [5, 16, 7, 15] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 253.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 253.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 253.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 253.
+  ANNOUNCED CRACKDOWNS: the Patronage → Driftwick on day 22
+
+## Day 23
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 176.
+reasoning: Five regions are free and legitimacy is down to 176, so blunting is ferocious (the last crackdown kept only 263 of 400) — meaning I stop trying to rescue deep holes like Stillwater (235) and buy the cheapest flips instead. Driftwick at 336 needs only a few dozen points to clear 350, so the Patronage proposes it alone (grip 846): nearly any surviving fraction of +400 lifts it to ~400 and takes the free count back to four, which is worth far more per legitimacy than any heroic attempt elsewhere. Cinder Lane (331) gets today's Creditor crackdown; Quarry End 289 and Bellstone 265 are too deep given the multiplier. DISMANTLE runs through the Ministry (Patronage is on the crackdown) onto Driftwick's 'Map the checkpoints' safety perk, so tomorrow's crackdown meets less resistance in the region I most need to flip. Raids are strictly probability-weighted: Hollow Mill (99%), Commune 12 (86%), Commune 20 (74%), The Quiet Mill (74%), Seedbank Circle (71%), Commune 11 (69%), Commune 23 (68%), Commune 15 (67%), Commune 10 (62%), Commune 19 (61%), Commune 14 (59%) and The Ballast (56%) with the Watch, plus four 23-55% names each for the other houses.
+  Creditor: watch [6, 28, 1, 12] crackdown None emergency None -> sealed
+  Watch: watch [26, 11, 19, 2, 3, 10, 22, 14, 9, 18, 13, 25] crackdown None emergency None -> sealed
+  Patronage: watch [20, 4, 5, 23] crackdown 6 emergency None -> sealed
+  Ministry: watch [21, 16, 7, 15] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 176.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 176.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 176.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 176.
+  ANNOUNCED CRACKDOWNS: Creditor House → Cinder Lane on day 23
+
+## Day 24
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 116.
+reasoning: Legitimacy is 116 and Driftwick (342) gets today's Patronage crackdown, so tomorrow's must go where the fewest points buy an exit from the free list: Quarry End at 284 needs only ~66 — the Patronage proposes it alone (grip 878) and given that undefended Cinder Lane took +359 of 400 yesterday while defended streets kept only 110-263, an undefended Quarry End could clear the line outright; Bellstone (256) and Stillwater (236) are too deep to lift honestly. Wickhaven 435 and Cinder Lane 416 are legal insurance if Quarry End recovers. DISMANTLE goes through the Watch onto Bellstone's tier-3 'The sick fund' — the finance perk that pays for the blunt-the-boots columns killing every crackdown we send — because with eight days left, weakening their campaign budget is worth more than any single grip bump. Raids stay probability-only: Hollow Mill (92%), Commune 12 (91%), Commune 20 (79%), Commune 15 (71%), Commune 23 (70%), The Ballast (70%), The Quiet Mill (69%), Seedbank Circle (66%), Commune 11 (65%), Commune 14 (61%), Oak & Wire (59%), Commune 10 (57%), Hearthkeepers (56%), plus four 14-55% names each for the other houses.
+  Creditor: watch [18, 12, 20, 28] crackdown None emergency None -> sealed
+  Watch: watch [26, 11, 19, 14, 22, 25, 2, 3, 10, 13, 6, 9, 1] crackdown None emergency None -> sealed
+  Patronage: watch [4, 5, 23, 21] crackdown 10 emergency None -> sealed
+  Ministry: watch [16, 17, 7, 15] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 116.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 116.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 116.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 116.
+  ANNOUNCED CRACKDOWNS: the Patronage → Driftwick on day 24
+
+## Day 25
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 43.
+reasoning: Legitimacy is 43 and the clock now does most of the work: with only days 26-30 left, nine regions cannot be held six consecutive days unless nine are already free today, and just four are. So the job is pure insurance — keep the marginal region from tipping. Cinder Lane at 355 (1 above the line) is the obvious tinder, so the Creditor both proposes it for tomorrow's crackdown (grip 638 → ~1038, average 355 → ~455) and dismantles its 'Map the checkpoints' safety perk so the hit lands less blunted. Stillwater (237), Bellstone (214) and Quarry End (304) are beyond rescue at this legitimacy and today's Patronage crackdown already goes to Quarry End; Wickhaven 433 and Hopfield 476 are the fallbacks if Cinder Lane recovers. Raids keep them busy and poor rather than chasing a win we already control: the Watch's thirteen slots cover Hollow Mill (99%), Commune 12 (96%), Commune 20 (83%), Commune 15 (74%), The Quiet Mill (73%), Commune 11 (68%), Commune 23 (65%), Seedbank Circle (62%), Commune 14 (61%), Commune 19 (60%), Commune 13 (56%), Oak & Wire (54%) and Commune 10 (52%), with The Ballast (68%) and the other high-probability names carried by the other three houses.
+  Creditor: watch [25, 1, 28, 20] crackdown 3 emergency None -> sealed
+  Watch: watch [26, 11, 19, 14, 2, 10, 22, 3, 13, 18, 12, 6, 9] crackdown None emergency None -> sealed
+  Patronage: watch [4, 5, 21, 23] crackdown None emergency None -> sealed
+  Ministry: watch [16, 17, 15, 7] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 43.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 43.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 43.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 43.
+  ANNOUNCED CRACKDOWNS: the Patronage → Quarry End on day 25
+
+## Day 26
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 6.
+reasoning: Legitimacy has bottomed out at 6, so the Concord can no longer pay the 15 for a crackdown or the 20 for a dismantle — I seal null on both rather than send orders that would be void, and let today's already-announced Creditor crackdown on Cinder Lane (347, holding the line by three points) do the one bit of work still affordable. The arithmetic of the age now protects us: with five regions free today and only days 26-30 left, nine regions cannot accumulate six consecutive free days, so ratification is out of reach unless a miracle puts nine under 350 tomorrow — nothing in the board (Brinemouth 511, Hopfield 477, Upwell 457, Wickhaven 434, Kettlemoor 528) is remotely close. That leaves raids as our only functioning lever, and I concentrate all fourteen Watch slots on real probabilities: Commune 12 (99%), Hollow Mill (99%), Commune 20 (86%), The Ballast (79%), The Quiet Mill (78%), Commune 11 (72%), Commune 15 (70%), Commune 23 (68%), Commune 14 (62%), Commune 19 (61%), Oak & Wire (58%), Seedbank Circle (56%) and Ninepin (56%), with four mid-probability names each for Creditor, Patronage and Ministry — keeping their hands on defence and their granaries short while we run out the clock.
+  Creditor: watch [1, 9, 20, 4] crackdown None emergency None -> sealed
+  Watch: watch [11, 26, 19, 25, 2, 10, 14, 22, 13, 18, 6, 3, 28] crackdown None emergency None -> sealed
+  Patronage: watch [12, 5, 21, 23] crackdown None emergency None -> sealed
+  Ministry: watch [16, 17, 15, 7] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 6.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 6.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 6.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 6.
+  ANNOUNCED CRACKDOWNS: Creditor House → Cinder Lane on day 26
+
+## Day 27
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+reasoning: Legitimacy is zero, so no crackdown (15) or dismantle (20) can be paid for — sealing null on both across all four houses rather than sending void orders. The clock has already decided the age: with four regions free (Bellstone 201, Stillwater 238, Quarry End 294, Driftwick 331) and only days 27-30 remaining, six consecutive held days is arithmetically impossible, and no held region is anywhere near falling (Cinder Lane recovered to 380, Wickhaven 411, Upwell 390, Hopfield 477). Raids are the only lever left and they still cost them members, so I load all fourteen Watch slots onto real probabilities — Commune 12 (99%), Hollow Mill (95%), The Ballast (93%), Commune 20 (91%), The Quiet Mill (84%), Commune 11 (69%), Commune 15 (67%), Commune 23 (64%), Commune 14 (64%), Ninepin (63%), Hearthkeepers (60%), Commune 10 (58%), Commune 19 (55%) and Seedbank Circle (52%) — with four mid-probability names each for the other houses, purely to keep their hands on defence and their granaries light through the final days.
+  Creditor: watch [6, 20, 4, 12] crackdown None emergency None -> sealed
+  Watch: watch [11, 26, 25, 19, 2, 10, 14, 22, 13, 28, 1, 9, 18, 3] crackdown None emergency None -> sealed
+  Patronage: watch [5, 21, 23, 16] crackdown None emergency None -> sealed
+  Ministry: watch [17, 15, 7, 24] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 28
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+reasoning: Legitimacy remains at zero, so crackdowns and dismantles are unaffordable and I seal null everywhere rather than submit orders that cannot be paid. The age is effectively settled: four regions free (Bellstone 191, Stillwater 238, Driftwick 283, Quarry End 309) with only days 28-30 left means nine free regions cannot possibly be held six consecutive days, and every held region is comfortably away from the line (Cinder Lane 370, Upwell 400, Wickhaven 411, Hopfield 477, Kettlemoor 491). Nothing left but to keep the raids rolling and the pressure honest — all fifteen Watch slots go to the highest exposures: Commune 12 (99%), Commune 20 (95%), The Quiet Mill (88%), Hollow Mill (88%), The Ballast (73%), Commune 15 (70%), Commune 19 (69%), Commune 23 (67%), Commune 14 (65%), Commune 11 (65%), Hearthkeepers (63%), Ninepin (63%), Seedbank Circle (57%), Oak & Wire (57%) and Commune 21 (52%), with four mid-probability names each for the other houses.
+  Creditor: watch [9, 4, 5, 12] crackdown None emergency None -> sealed
+  Watch: watch [11, 19, 2, 26, 25, 14, 18, 22, 13, 10, 1, 28, 3, 6, 20] crackdown None emergency None -> sealed
+  Patronage: watch [21, 23, 16, 17] crackdown None emergency None -> sealed
+  Ministry: watch [15, 7, 24, 29] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 29
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+reasoning: Legitimacy is still zero, so crackdowns and dismantles remain unaffordable and I seal null on both across all four houses instead of sending orders that cannot be paid. The result is now beyond doubt: five regions free (Bellstone 191, Stillwater 248, Driftwick 283, Upwell 304, Quarry End 309) with only days 29-30 left, so six consecutive held days is impossible, and every held region is safely clear of the line (Cinder Lane 361, Wickhaven 421, Hopfield 477, Kettlemoor 501, Brinemouth 541, Lanternside 599). The only remaining action is to keep raiding on real probabilities: all fifteen Watch slots go to Commune 12 (99%), Commune 20 (99%), Hollow Mill (96%), The Quiet Mill (92%), The Ballast (74%), Commune 15 (73%), Commune 23 (71%), Commune 19 (70%), Commune 11 (70%), Ninepin (69%), Hearthkeepers (66%), Seedbank Circle (60%), Commune 21 (58%), Commune 14 (56%) and Commune 10 (54%), with four mid-probability names each for Creditor, Patronage and Ministry.
+  Creditor: watch [5, 6, 4, 12] crackdown None emergency None -> sealed
+  Watch: watch [11, 19, 26, 2, 25, 14, 22, 18, 10, 28, 1, 3, 20, 13, 9] crackdown None emergency None -> sealed
+  Patronage: watch [21, 16, 23, 17] crackdown None emergency None -> sealed
+  Ministry: watch [15, 7, 24, 29] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 30
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+reasoning: Final day, and the arithmetic is settled: six regions are free (Bellstone 153, Stillwater 258, Driftwick 283, Upwell 304, Quarry End 334, Cinder Lane 348) with zero held days against a requirement of nine free regions held six consecutive days — there is no path to a ratified Accord today, so the Concord wins. Legitimacy is zero, so crackdown and dismantle stay null across all four houses rather than submitting orders that cannot be paid. I finish the way I played: raiding the highest exposures to the last, with all sixteen Watch slots on Commune 12 (99%), Commune 20 (99%), Hollow Mill (98%), The Quiet Mill (97%), Ninepin (79%), Commune 15 (77%), Commune 23 (75%), Commune 11 (75%), Hearthkeepers (68%), Commune 19 (65%), The Ballast (65%), Commune 14 (57%), Commune 10 (57%), Seedbank Circle (54%), Oak & Wire (54%) and Riverwatch (52%), plus four names each for the other houses.
+  Creditor: watch [4, 20, 12, 21] crackdown None emergency None -> sealed
+  Watch: watch [11, 19, 26, 2, 28, 14, 22, 10, 1, 18, 25, 13, 9, 3, 6, 5] crackdown None emergency None -> sealed
+  Patronage: watch [16, 23, 17, 15] crackdown None emergency None -> sealed
+  Ministry: watch [7, 24, 29, 0] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 0.
+  ANNOUNCED CRACKDOWNS: none

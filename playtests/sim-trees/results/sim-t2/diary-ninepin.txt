@@ -1,0 +1,190 @@
+15:21:09 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":53,"turns":10}},{"Produce":{"turns":8}}],"say":"Brinemouth settles its payday at one table — that\'s wher'
+15:21:09 day 1 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 53, "turns": 10}}, {"Produce": {"turns": 8}}]
+    say: Brinemouth settles its payday at one table — that's where the bowls are. Counting rooms, mind Lanternside instead. -> Said.
+15:28:36 day 1 revealed
+15:30:48 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":55,"turns":10}},{"Keep":{"region":4,"key":"money","turns":1}},{"Produce":{"turns":7}}],"say":"Brinemouth'
+15:30:48 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 55, "turns": 10}}, {"Keep": {"region": 4, "key": "money", "turns": 1}}, {"Produce": {"turns": 7}}]
+    say: Brinemouth: the tea pot crosses the street this week — Ninepin holds it. Knockers keep the doors; we'll keep the table. -> Said.
+15:38:35 day 2 revealed
+15:40:47 day 3 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":0,"issue":37,"turns":14}},{"Keep":{"region":4,"key":"money","turns":1}}],"say":'
+15:40:47 day 3 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 0, "issue": 37, "turns": 14}}, {"Keep": {"region": 4, "key": "money", "turns": 1}}]
+    say: Hopfield's doors are still unknocked — Ninepin's knockers walk that way this week, bowls in hand. -> Said.
+15:48:35 day 3 revealed
+15:50:49 day 4 reply 1: '{"orders":[{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":45,"turns":11}},{"Produce":{"turns":4}},{"Keep":{"region":4,"key":"mo'
+15:50:49 day 4 SEALED attempt 1: [{"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 45, "turns": 11}}, {"Produce": {"turns": 4}}, {"Keep": {"region": 4, "key": "mon
+    say: Lanternside's night shift eats cold — Ninepin's pots stay on that street while the rest of you chase doors. -> Said.
+15:58:38 day 4 revealed
+16:00:51 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":92,"turns":9}},{"Produce":{"turns":8}},{"Keep":{"region":4,"key":"money","turns":1}}],"say":"Ninepin\'s h'
+16:00:51 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 92, "turns": 9}}, {"Produce": {"turns": 8}}, {"Keep": {"region": 4, "key": "money", "turns": 1}}]
+    say: Ninepin's hands are on the Stillwater road this week — Wickhaven can wait its turn at the pot. -> Said.
+16:08:30 day 5 revealed
+16:10:48 day 6 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":109,"turns":10}},{"Produce":{"turns":6}},{"Keep":{"region":0,"key":"safety","turns":1}},{"Keep":{"region'
+16:10:49 day 6 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 109, "turns": 10}}, {"Produce": {"turns": 6}}, {"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"Keep": {"region":
+    say: Hollow Mill — Ninepin takes you up on Wickhaven. A pot goes down there this week and the counting starts at my door. -> Said.
+16:18:38 day 6 revealed
+16:20:50 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":108,"turns":11}},{"TackleIssue":{"region":2,"issue":109,"turns":6}},{"Keep":{"region":0,"key":"safety","'
+16:20:50 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 108, "turns": 11}}, {"TackleIssue": {"region": 2, "issue": 109, "turns": 6}}, {"Keep": {"region": 0, "key": "safety", "t
+    say: Wickhaven's pots are set and the knocking starts Thursday — knockers wanted, bowls welcome. -> Said.
+16:28:30 day 7 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+16:28:30 day 7 revealed
+16:30:21 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:37 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":109,"turns":16}},{"Keep":{"region":0,"key":"safety","turns":1}},{"Produce":{"turns":1}}],"say":"Ninepin\''
+16:30:38 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 109, "turns": 16}}, {"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"Produce": {"turns": 1}}]
+    say: Ninepin's knockers are in Hopfield this week, counting doors nobody's opened — the Wickhaven pots keep till Sunday. -> Said.
+16:38:30 day 8 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+16:38:30 day 8 revealed
+16:40:21 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:21 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:40:43 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":109,"turns":2}},{"Campaign":{"region":2,"house":"Creditor","turns":12}},{"Produce":{"turns":3}},{"Keep":'
+16:40:45 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 109, "turns": 2}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 12}}, {"Produce": {"turns": 3}}, {"Keep": {"
+    say: Wickhaven gets its pot Sunday, as promised — bowls and slates both. The counting doesn't stop for weather. -> Said.
+16:48:36 day 9 revealed
+16:50:26 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:26 day 10 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:50:55 day 10 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":12}},{"Produce":{"turns":5}},{"Keep":{"region":0,"key":"safety","turns":1}},{"AcceptPact'
+16:50:55 day 10 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 20 turns but you have 18. Fix the orders and run `tf orders` again.
+16:51:00 day 10 reply 2: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":10}},{"Produce":{"turns":5}},{"Keep":{"region":0,"key":"safety","turns":1}},{"AcceptPact'
+16:51:00 day 10 SEALED attempt 2: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 10}}, {"Produce": {"turns": 5}}, {"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"AcceptPact": 
+    say: Bellstone's four hundred is a debt, and debts get refused. Wickhaven's pot still stands Sunday; Brinemouth's yard gets m -> Said.
+16:58:32 day 10 revealed
+17:00:24 day 11 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+17:00:24 day 11 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:00:48 day 11 reply 1: '{"orders":[{"Recruit":{"region":8,"turns":2}},{"TackleIssue":{"region":8,"issue":118,"turns":14}},{"Keep":{"region":0,"key":"back_alley_courier","turn'
+17:00:49 day 11 SEALED attempt 1: [{"Recruit": {"region": 8, "turns": 2}}, {"TackleIssue": {"region": 8, "issue": 118, "turns": 14}}, {"Keep": {"region": 0, "key": "back_alley_courier", "turns":
+    say: Wickhaven's four hundred gets my hands today — the pot can wait till the boots are blunted. -> Said.
+17:08:31 day 11 revealed
+17:10:22 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −48 in Brinemouth (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens)
+17:10:22 day 12 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+17:10:22 day 12 WARN: ⚠ You're among the 3 weakest communities in Lanternside (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:10:22 day 12 WARN: ⚠ Community plots on the rail yard in Brinemouth loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:10:42 day 12 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":4}},{"TackleIssue":{"region":8,"issue":118,"turns":13}},{"Keep":{"region":4,"key":"community_plots","turns":'
+17:10:45 day 12 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 4}}, {"TackleIssue": {"region": 8, "issue": 118, "turns": 13}}, {"Keep": {"region": 4, "key": "community_plots", "turns": 1}
+    say: Quarry End's four hundred gets my spare hands — the boots don't get to write in our column. -> Said.
+17:18:38 day 12 revealed
+17:20:26 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Bellstone (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+17:20:26 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+17:20:26 day 13 WARN: ⚠ You're among the 3 weakest communities in Lanternside (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:20:26 day 13 WARN: ⚠ Map the checkpoints in Lanternside loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:20:48 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":118,"turns":14}},{"Keep":{"region":0,"key":"safety","turns":1}},{"Produce":{"turns":3}}],"say":"Quarry E'
+17:20:49 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 118, "turns": 14}}, {"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"Produce": {"turns": 3}}]
+    say: Quarry End's four hundred gets Ninepin's hands before the pot does — the Patronage doesn't get to buy a street twice. -> Said.
+17:28:32 day 13 revealed
+17:30:25 day 14 WARN: ⚠ Yesterday you were pushed back 2 time(s): −38 in Brinemouth (Commune 14), −46 in Bellstone (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence ther
+17:30:25 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+17:30:25 day 14 WARN: ⚠ You're among the 3 weakest communities in Lanternside (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:30:53 day 14 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":4,"issue":88,"turns":9}},{"Keep":{"region":8,"key":"safety","turns":1}},{"Keep":{"region":'
+17:30:54 day 14 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 4, "issue": 88, "turns": 9}}, {"Keep": {"region": 8, "key": "safety", "turns": 1}}, {"Keep": {"region": 0
+    say: Driftwick's four hundred gets Ninepin's hands today — the Creditor's boots don't walk on our water. -> Said.
+17:38:38 day 14 revealed
+17:40:30 day 15 WARN: ⚠ Yesterday you were pushed back 1 time(s): −33 in Lanternside (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus 
+17:40:30 day 15 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Ministry of Co
+17:40:30 day 15 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:40:30 day 15 WARN: ⚠ Bellstone is barely free (average grip 337, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+17:40:51 day 15 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":14}},{"Keep":{"region":4,"key":"safety","turns":1}},{"Keep":{"region":4,"key":"community'
+17:40:51 day 15 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 14}}, {"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"Keep": {"region": 4, "key": "community_p
+    say: Ninepin's hands stay on Driftwick's water this week — Bellstone held itself free once, it can do it again. -> Said.
+17:48:36 day 15 revealed
+17:50:27 day 16 WARN: ⚠ Yesterday you were pushed back 2 time(s): −60 in Brinemouth (The Tinkers' Hall), −69 in Brinemouth (Commune 14). How a push is decided: each attacker turn brings 3–6 force; you hold with your influe
+17:50:27 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+17:50:27 day 16 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:50:27 day 16 WARN: ⚠ Bellstone is barely free (average grip 332, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+17:50:52 day 16 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":12}},{"Produce":{"turns":6}}],"say":"Stillwater\'s four hundred gets Ninepin\'s hands toda'
+17:50:53 day 16 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 12}}, {"Produce": {"turns": 6}}]
+    say: Stillwater's four hundred gets Ninepin's hands today — no house gets to buy a street that's already refused it. -> Said.
+17:58:39 day 16 revealed
+18:00:28 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −48 in Hopfield (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+18:00:28 day 17 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:00:28 day 17 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:00:52 day 17 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Patronage","turns":10}},{"TackleIssue":{"region":2,"issue":86,"turns":5}},{"AcceptPact":{"pact":20}},{"Kee'
+18:00:53 day 17 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Patronage", "turns": 10}}, {"TackleIssue": {"region": 2, "issue": 86, "turns": 5}}, {"AcceptPact": {"pact": 20}}, {"Keep":
+    say: Wickhaven's four hundred is a levy on movement — Ninepin's turns go there before the pot does. -> Said.
+18:08:39 day 17 revealed
+18:10:28 day 18 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:10:28 day 18 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:10:28 day 18 WARN: ⚠ Bellstone is barely free (average grip 345, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+18:10:51 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":8,"issue":93,"turns":6}},{"Campaign":{"region":2,"house":"Patronage","turns":6}},{"Produce":{"turns":6}}],"say":"D'
+18:10:53 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 8, "issue": 93, "turns": 6}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 6}}, {"Produce": {"turns": 6}}]
+    say: Driftwick's four hundred gets Ninepin's hands — the Patronage doesn't get to price our water. -> Said.
+18:18:30 day 18 revealed
+18:20:23 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −23 in Hopfield (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+18:20:23 day 19 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:20:23 day 19 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:20:47 day 19 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Patronage","turns":11}},{"Produce":{"turns":7}}],"say":"Cinder Lane\'s clerk wants a stamp and a signature '
+18:20:51 day 19 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Patronage", "turns": 11}}, {"Produce": {"turns": 7}}]
+    say: Cinder Lane's clerk wants a stamp and a signature — Ninepin's hands go on that counter this week. -> Said.
+18:28:30 day 19 revealed
+18:30:22 day 20 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+18:30:22 day 20 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:30:22 day 20 WARN: ⚠ Bellstone is barely free (average grip 325, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+18:30:40 day 20 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Patronage","turns":10}},{"Produce":{"turns":7}},{"Keep":{"region":2,"key":"safety","turns":1}}],"say":"Sti'
+18:30:44 day 20 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Patronage", "turns": 10}}, {"Produce": {"turns": 7}}, {"Keep": {"region": 2, "key": "safety", "turns": 1}}]
+    say: Stillwater's four hundred is the debt of the week — Ninepin's hands go there while the granary fills. -> Said.
+18:38:34 day 20 revealed
+18:40:30 day 21 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+18:40:30 day 21 WARN: ⚠ You're among the 3 weakest communities in Bellstone (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:40:52 day 21 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Creditor","turns":11}},{"Keep":{"region":2,"key":"finance","turns":1}},{"Produce":{"turns":6}}],"say":"Nin'
+18:40:53 day 21 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Creditor", "turns": 11}}, {"Keep": {"region": 2, "key": "finance", "turns": 1}}, {"Produce": {"turns": 6}}]
+    say: Ninepin's hands go to Wickhaven's doors today — the boots can write whatever they like in a column nobody reads. -> Said.
+18:48:31 day 21 revealed
+18:50:24 day 22 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:50:24 day 22 WARN: ⚠ You're among the 3 weakest communities in Bellstone (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:50:24 day 22 WARN: ⚠ Exposure 564 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:50:47 day 22 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":142,"turns":12}},{"LieLow":{"turns":3}},{"Produce":{"turns":3}}],"say":"Ninepin\'s warehouses stay shut t'
+18:50:51 day 22 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 142, "turns": 12}}, {"LieLow": {"turns": 3}}, {"Produce": {"turns": 3}}]
+    say: Ninepin's warehouses stay shut this week — let the boots count empty shelves for a change. -> Said.
+18:58:31 day 22 revealed
+19:00:23 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:00:23 day 23 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:00:23 day 23 WARN: ⚠ Exposure 534 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:00:40 day 23 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":155,"turns":8}},{"Keep":{"region":2,"key":"safety","turns":1}},{"LieLow":{"turns":4}},{"Produce":{"turns'
+19:00:45 day 23 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 155, "turns": 8}}, {"Keep": {"region": 2, "key": "safety", "turns": 1}}, {"LieLow": {"turns": 4}}, {"Produce": {"turns":
+    say: Ninepin keeps its shelves shut and its ink dry this week — the square gets its page when it gets it. -> Said.
+19:08:38 day 23 revealed
+19:10:30 day 24 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+19:10:30 day 24 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:10:56 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":2,"issue":155,"turns":15}},{"Keep":{"region":2,"key":"finance","turns":1}},{"Produce":{"turns":2}}],"say":"Driftwi'
+19:10:59 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 2, "issue": 155, "turns": 15}}, {"Keep": {"region": 2, "key": "finance", "turns": 1}}, {"Produce": {"turns": 2}}]
+    say: Driftwick's four hundred gets Ninepin's spare hands — a levy on movement is a debt this table knows how to refuse. -> Said.
+19:18:30 day 24 revealed
+19:20:23 day 25 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+19:20:23 day 25 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:20:45 day 25 reply 1: '{"orders":[{"Campaign":{"region":10,"house":"Patronage","turns":12}},{"Produce":{"turns":6}}],"say":"Quarry End\'s four hundred meets Ninepin\'s hands —'
+19:20:51 day 25 SEALED attempt 1: [{"Campaign": {"region": 10, "house": "Patronage", "turns": 12}}, {"Produce": {"turns": 6}}]
+    say: Quarry End's four hundred meets Ninepin's hands — the Patronage can write in its own column and read it alone. -> Said.
+19:28:32 day 25 revealed
+19:30:28 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:30:28 day 26 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:30:28 day 26 WARN: ⚠ Exposure 566 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:30:48 day 26 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Creditor","turns":11}},{"Keep":{"region":2,"key":"safety","turns":1}},{"Produce":{"turns":6}}],"say":"Cind'
+19:30:49 day 26 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Creditor", "turns": 11}}, {"Keep": {"region": 2, "key": "safety", "turns": 1}}, {"Produce": {"turns": 6}}]
+    say: Cinder Lane's four hundred meets Ninepin's hands — the Concord's column is short ink and ours isn't. -> Said.
+19:38:30 day 26 revealed
+19:40:22 day 27 WARN: ⚠ You're among the 3 weakest communities in Bellstone (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:40:22 day 27 WARN: ⚠ Exposure 632 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:40:28 day 27 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":158,"turns":12}},{"Keep":{"region":2,"key":"finance","turns":1}},{"Ke'
+19:40:33 day 27 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 158, "turns": 12}}, {"Keep": {"region": 2, "key": "finance", "turns": 1}}, {"Kee
+    say: Cinder Lane's column still wants hands — Ninepin's go there, and the granary keeps filling behind the door. -> Said.
+19:48:39 day 27 revealed
+19:50:29 day 28 WARN: ⚠ You're among the 3 weakest communities in Lanternside (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:50:29 day 28 WARN: ⚠ Exposure 628 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:50:29 day 28 WARN: ⚠ The back-alley courier in Lanternside has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+19:50:51 day 28 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":138,"turns":18}}],"say":"Lamps low, granary counted twice this week — Ninepin\'s doors stay shut and the '
+19:50:53 day 28 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 138, "turns": 18}}]
+    say: Lamps low, granary counted twice this week — Ninepin's doors stay shut and the boots can knock on nothing. -> Said.
+19:58:36 day 28 revealed
+20:00:30 day 29 WARN: ⚠ You're among the 3 weakest communities in Lanternside (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+20:00:30 day 29 WARN: ⚠ Exposure 688 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:00:30 day 29 WARN: ⚠ The back-alley courier in Lanternside has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+20:00:49 day 29 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":138,"turns":2}},{"TackleIssue":{"region":2,"issue":161,"turns":15}},{"Keep":{"region":0,"key":"back_alle'
+20:00:51 day 29 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 138, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 161, "turns": 15}}, {"Keep": {"region": 0, "key": "back_alley_
+    say: The Ministry's own files are on the table in Bellstone — come read your street's page while the ink's still wet. -> Said.
+20:08:34 day 29 revealed
+20:10:29 day 30 WARN: ⚠ You're among the 3 weakest communities in Lanternside (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+20:10:29 day 30 WARN: ⚠ Exposure 793 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:10:29 day 30 WARN: ⚠ The dock union in Lanternside has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+20:10:51 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":158,"turns":13}},{"Keep":{"region":0,"key":"safety","turns":1}},{"Keep":{"region":0,"key":"finance","tur'
+20:10:54 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 158, "turns": 13}}, {"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"Keep": {"region": 0, "key": "finance", "turn
+    say: Ninepin kept what it built — the pots, the pages and the doors. Whatever the season's count says, the shelves are full a -> Said.
+20:18:39 day 30 revealed
+20:20:26 AGE OVER
+20:20:26 loop ends after 30 days

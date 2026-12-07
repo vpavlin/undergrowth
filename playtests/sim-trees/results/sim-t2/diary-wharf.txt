@@ -1,0 +1,193 @@
+15:21:11 day 1 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":9,"turns":3}},{"TackleIssue":{"region":3,"issue":50,"turns":10}}],"say":"Kettle Row of Salt Wh'
+15:21:11 day 1 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 9, "turns": 3}}, {"TackleIssue": {"region": 3, "issue": 50, "turns": 10}}]
+    say: Kettle Row of Salt Wharf, here. We're putting hands to the street pot in Cinder Lane this week — bowls and neighbours bo -> Said.
+15:28:37 day 1 revealed
+15:30:49 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":3,"issue":87,"turns":13}}],"say":"Salt Wharf here, and Kettle Row with me. Still at the po'
+15:30:49 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 3, "issue": 87, "turns": 13}}]
+    say: Salt Wharf here, and Kettle Row with me. Still at the pots in Cinder Lane this week, and I'll say it plainly: what the p -> Said.
+15:38:36 day 2 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+15:38:36 day 2 revealed
+15:40:46 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":87,"turns":8}},{"TackleIssue":{"region":3,"issue":48,"turns":4}},{"Produce":{"turns":4}}],"say":"Kettle '
+15:40:46 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 87, "turns": 8}}, {"TackleIssue": {"region": 3, "issue": 48, "turns": 4}}, {"Produce": {"turns": 4}}]
+    say: Kettle Row of Salt Wharf, still here. The Quiet Cart, Ironbridge is a good pot — knock loudly and count me a friend. Sal -> Said.
+15:48:34 day 3 revealed
+15:50:49 day 4 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":5,"turns":3}},{"TackleIssue":{"region":9,"issue":94,"turns":10}}],"say":"Kettle Row of Salt Wh'
+15:50:49 day 4 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 5, "turns": 3}}, {"TackleIssue": {"region": 9, "issue": 94, "turns": 10}}]
+    say: Kettle Row of Salt Wharf, still at it. Cinder Lane's pots are done and its doors are counted — what's left there is the  -> Said.
+15:58:37 day 4 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+15:58:37 day 4 revealed
+16:00:53 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":94,"turns":13}},{"Produce":{"turns":3}}],"say":"Kettle Row of Salt Wharf, still here and still talking. '
+16:00:54 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 94, "turns": 13}}, {"Produce": {"turns": 3}}]
+    say: Kettle Row of Salt Wharf, still here and still talking. Cinder Lane's tea pot is a whisker from done — someone top it of -> Said.
+16:08:32 day 5 revealed
+16:10:23 day 6 WARN: ⚠ Map the checkpoints in Cinder Lane loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:10:47 day 6 reply 1: '{"orders":[{"Keep":{"region":3,"key":"map_the_checkpoints","turns":1}},{"TackleIssue":{"region":9,"issue":94,"turns":7}},{"Produce":{"turns":4}},{"Tac'
+16:10:47 day 6 SEALED attempt 1: [{"Keep": {"region": 3, "key": "map_the_checkpoints", "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 94, "turns": 7}}, {"Produce": {"turns": 4}}, {"Tackle
+    say: Kettle Row of Salt Wharf, and I'll say this plainly to whoever's listening: the checkpoints in Cinder Lane need one hand -> ug-sim: Too long: 551 characters, the limit is 500. Shorten 
+16:18:37 day 6 revealed
+16:20:26 day 7 WARN: ⚠ Map the checkpoints in Cinder Lane has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+16:20:55 day 7 reply 1: '{"orders":[{"Keep":{"region":3,"key":"safety","turns":1}},{"TackleIssue":{"region":5,"issue":89,"turns":13}},{"Produce":{"turns":3}}],"say":"Kettle Ro'
+16:20:56 day 7 SEALED attempt 1: [{"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 89, "turns": 13}}, {"Produce": {"turns": 3}}]
+    say: Kettle Row of Salt Wharf, and still talking. Cinder Lane's map needs one hand on it tomorrow — a cheap favour, and I pay -> ug-sim: Too long: 518 characters, the limit is 500. Shorten 
+16:28:35 day 7 revealed
+16:30:28 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:51 day 8 reply 1: '{"orders":[{"AcceptPact":1},{"TackleIssue":{"region":5,"issue":89,"turns":10}},{"Produce":{"turns":5}}],"say":"Kettle Row of Salt Wharf, and I\'ll say '
+16:30:52 day 8 refused attempt 1: ug-sim: orders must be a JSON array: invalid type: integer `1`, expected struct variant Order::AcceptPact at line 1 colu
+16:30:58 day 8 reply 2: '{"orders":[{"AcceptPact":{"pact":1}},{"TackleIssue":{"region":5,"issue":89,"turns":10}},{"Produce":{"turns":5}}],"say":"Kettle Row of Salt Wharf, and '
+16:30:58 day 8 SEALED attempt 2: [{"AcceptPact": {"pact": 1}}, {"TackleIssue": {"region": 5, "issue": 89, "turns": 10}}, {"Produce": {"turns": 5}}]
+    say: Kettle Row of Salt Wharf, and I'll say it to Riverwatch plain and public: yes. Fifteen on the bond and twelve days of pe -> ug-sim: Too long: 580 characters, the limit is 500. Shorten 
+16:38:39 day 8 revealed
+16:40:29 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:29 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:40:29 day 9 WARN: ⚠ Map the checkpoints in Upwell loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:40:55 day 9 reply 1: '{"orders":[{"Keep":{"region":9,"key":"safety","turns":1}},{"Recruit":{"region":3,"turns":3}},{"TackleIssue":{"region":5,"issue":122,"turns":9}},{"Prod'
+16:40:55 day 9 SEALED attempt 1: [{"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"Recruit": {"region": 3, "turns": 3}}, {"TackleIssue": {"region": 5, "issue": 122, "turns": 9}}, {"Produ
+    say: Kettle Row of Salt Wharf. Bellstone's crackdown is Creditor House throwing weight at a street that's nearly free — put e -> Said.
+16:48:36 day 9 revealed
+16:50:26 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:26 day 10 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:50:26 day 10 WARN: ⚠ Map the checkpoints in Cinder Lane loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:50:54 day 10 reply 1: '{"orders":[{"Keep":{"region":3,"key":"safety","turns":1}},{"Recruit":{"region":3,"turns":4}},{"TackleIssue":{"region":5,"issue":122,"turns":7}},{"Prod'
+16:50:54 day 10 SEALED attempt 1: [{"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"Recruit": {"region": 3, "turns": 4}}, {"TackleIssue": {"region": 5, "issue": 122, "turns": 7}}, {"Produ
+    say: Kettle Row of Salt Wharf. Bellstone again — the Creditor's four hundred boots want blunting and every hand on the table  -> ug-sim: Too long: 512 characters, the limit is 500. Shorten 
+16:58:36 day 10 revealed
+17:00:26 day 11 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+17:00:26 day 11 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:00:26 day 11 WARN: ⚠ Map the checkpoints in Stillwater loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:00:49 day 11 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"TackleIssue":{"region":5,"issue":122,"turns":4}},{"Recruit":{"region":3,"turns":5}},{"Prod'
+17:00:49 day 11 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 122, "turns": 4}}, {"Recruit": {"region": 3, "turns": 5}}, {"Produ
+    say: Kettle Row of Salt Wharf. Wickhaven today — the Creditor wants four hundred boots on a street that's nearly free, and I' -> Said.
+17:08:31 day 11 revealed
+17:10:23 day 12 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+17:10:23 day 12 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:10:23 day 12 WARN: ⚠ Map the checkpoints in Upwell loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:10:45 day 12 reply 1: '{"orders":[{"Keep":{"region":9,"key":"safety","turns":1}},{"TackleIssue":{"region":5,"issue":123,"turns":6}},{"Recruit":{"region":3,"turns":2}},{"Prod'
+17:10:47 day 12 SEALED attempt 1: [{"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 123, "turns": 6}}, {"Recruit": {"region": 3, "turns": 2}}, {"Produ
+    say: Kettle Row of Salt Wharf. Quarry End gets the same answer Wickhaven got — hands on the Creditor, not banners, and two of -> ug-sim: Too long: 588 characters, the limit is 500. Shorten 
+17:18:31 day 12 revealed
+17:20:22 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+17:20:22 day 13 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:20:22 day 13 WARN: ⚠ Map the checkpoints in Cinder Lane loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:20:42 day 13 reply 1: '{"orders":[{"Keep":{"region":3,"key":"safety","turns":1}},{"Produce":{"turns":5}},{"TackleIssue":{"region":5,"issue":123,"turns":8}},{"Recruit":{"regi'
+17:20:45 day 13 SEALED attempt 1: [{"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 5, "issue": 123, "turns": 8}}, {"Recruit": {"region
+    say: Kettle Row of Salt Wharf, and I'll be honest with this table: Quarry End's column is the Creditor's, and the Patronage i -> ug-sim: Too long: 563 characters, the limit is 500. Shorten 
+17:28:29 day 13 revealed
+17:30:20 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+17:30:20 day 14 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:30:20 day 14 WARN: ⚠ Map the checkpoints in Stillwater loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:30:37 day 14 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"Produce":{"turns":5}},{"TackleIssue":{"region":5,"issue":123,"turns":9}},{"Campaign":{"reg'
+17:30:40 day 14 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 5, "issue": 123, "turns": 9}}, {"Campaign": {"regio
+    say: Kettle Row of Salt Wharf, and I'll say it plainly because plain is what this table deserves: Quarry End's boots don't ge -> ug-sim: Too long: 599 characters, the limit is 500. Shorten 
+17:38:35 day 14 revealed
+17:40:29 day 15 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Ministry of Co
+17:40:29 day 15 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:40:29 day 15 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (19 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 65 credit buys 130 supplies (one turn). Starving members leave.
+17:40:52 day 15 reply 1: '{"orders":[{"Trade":{"credit":65}},{"Keep":{"region":9,"key":"safety","turns":1}},{"TackleIssue":{"region":9,"issue":137,"turns":12}},{"Campaign":{"re'
+17:40:53 day 15 SEALED attempt 1: [{"Trade": {"credit": 65}}, {"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 137, "turns": 12}}, {"Campaign": {"regi
+    say: Kettle Row of Salt Wharf, and hear me out, friends: Cinder Lane is sixty-six from free — sixty-six! — and nobody at this -> ug-sim: Too long: 608 characters, the limit is 500. Shorten 
+17:48:38 day 15 revealed
+17:50:31 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+17:50:31 day 16 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:50:57 day 16 reply 1: '{"orders":[{"Keep":{"region":5,"key":"finance","turns":1}},{"TackleIssue":{"region":9,"issue":137,"turns":15}}],"say":"Kettle Row of Salt Wharf. Commu'
+17:50:58 day 16 SEALED attempt 1: [{"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 137, "turns": 15}}]
+    say: Kettle Row of Salt Wharf. Commune 18 — I'll say it to your face and in public: my purse is empty this week, every coin w -> ug-sim: Too long: 545 characters, the limit is 500. Shorten 
+17:58:33 day 16 revealed
+18:00:27 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −40 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+18:00:27 day 17 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:00:27 day 17 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+18:00:27 day 17 WARN: ⚠ Map the checkpoints in Cinder Lane has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+18:00:55 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":137,"turns":5}},{"Keep":{"region":3,"key":"safety","turns":1}},{"Keep":{"region":5,"key":"safety","turns'
+18:00:55 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 137, "turns": 5}}, {"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"Keep": {"region": 5, "key": "safety", "turns"
+    say: Kettle Row of Salt Wharf, and I'll not dress it up: Commune 10 pushed me out of Upwell's water yesterday and took forty  -> ug-sim: Too long: 574 characters, the limit is 500. Shorten 
+18:08:31 day 17 revealed
+18:10:23 day 18 WARN: ⚠ Yesterday you were pushed back 1 time(s): −56 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+18:10:23 day 18 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:10:23 day 18 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+18:10:50 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":145,"turns":10}},{"Campaign":{"region":6,"house":"Patronage","turns":2}},{"Recruit":{"region":9,"turns":'
+18:10:53 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 145, "turns": 10}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 2}}, {"Recruit": {"region": 9, "turns": 2}
+    say: Kettle Row of Salt Wharf. Commune 18, twice now you've offered and twice my purse has been empty — four credit to my nam -> ug-sim: Too long: 676 characters, the limit is 500. Shorten 
+18:18:30 day 18 revealed
+18:20:23 day 19 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:20:23 day 19 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+18:20:23 day 19 WARN: ⚠ Your 74 people eat 24 supplies a day — about 6 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:20:48 day 19 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":5,"issue":145,"turns":7}},{"Keep":{"region":5,"key":"finance","turns":1}},{"Campaign":{"re'
+18:20:51 day 19 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 5, "issue": 145, "turns": 7}}, {"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"Campaign": {"regi
+    say: Kettle Row of Salt Wharf, and first things first: seventy-four people at my table eat twenty-four sacks a day, so six of -> ug-sim: Too long: 719 characters, the limit is 500. Shorten 
+18:28:39 day 19 revealed
+18:30:29 day 20 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the in
+18:30:29 day 20 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+18:30:58 day 20 reply 1: '{"orders":[{"AcceptPact":{"pact":31}},{"AcceptPact":{"pact":34}},{"TackleIssue":{"region":5,"issue":145,"turns":11}},{"Produce":{"turns":3}}],"say":"K'
+18:30:59 day 20 SEALED attempt 1: [{"AcceptPact": {"pact": 31}}, {"AcceptPact": {"pact": 34}}, {"TackleIssue": {"region": 5, "issue": 145, "turns": 11}}, {"Produce": {"turns": 3}}]
+    say: Kettle Row of Salt Wharf, and today I'm a happy man: Seedbank Circle and Commune 22 both offered a hand and I'm taking b -> ug-sim: Too long: 715 characters, the limit is 500. Shorten 
+18:38:36 day 20 revealed
+18:40:31 day 21 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+18:40:31 day 21 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+18:40:31 day 21 WARN: ⚠ Your 79 people eat 26 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:40:59 day 21 reply 1: '{"orders":[{"BuildCommons":{"region":3,"kind":"Mesh"}},{"Produce":{"turns":4}},{"Campaign":{"region":2,"house":"Creditor","turns":1}}],"say":"Kettle R'
+18:41:00 day 21 SEALED attempt 1: [{"BuildCommons": {"region": 3, "kind": "Mesh"}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 1}}]
+    say: Kettle Row of Salt Wharf, and here's my money where my mouth is: Salt Wharf puts a Mesh down in Cinder Lane this week. T -> ug-sim: Too long: 726 characters, the limit is 500. Shorten 
+18:48:38 day 21 revealed
+18:50:28 day 22 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:50:28 day 22 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+18:50:28 day 22 WARN: ⚠ Your 79 people eat 26 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:50:55 day 22 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":153,"turns":20}},{"Produce":{"turns":4}}],"say":"Kettle Row of Salt Wharf, and I\'ll allow myself one boa'
+18:50:56 day 22 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 153, "turns": 20}}, {"Produce": {"turns": 4}}]
+    say: Kettle Row of Salt Wharf, and I'll allow myself one boast: the Mesh in Cinder Lane is up, and it went up with Seedbank a -> ug-sim: Too long: 647 characters, the limit is 500. Shorten 
+18:58:35 day 22 revealed
+19:00:32 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:00:32 day 23 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:00:32 day 23 WARN: ⚠ Your 84 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:00:59 day 23 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":144,"turns":8}},{"Campaign":{"region":3,"house":"Creditor","turns":2}}],"say":"K'
+19:01:00 day 23 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 144, "turns": 8}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 2}}]
+    say: Kettle Row of Salt Wharf, and listen: Cinder Lane is FREE. Three hundred and thirty-one and falling, and the courier run -> ug-sim: Too long: 714 characters, the limit is 500. Shorten 
+19:08:39 day 23 revealed
+19:10:31 day 24 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+19:10:31 day 24 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:10:31 day 24 WARN: ⚠ Your 84 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:10:56 day 24 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":3,"issue":144,"turns":7}},{"Campaign":{"region":6,"house":"Patronage","turns":3}}],"say":"'
+19:10:58 day 24 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 3, "issue": 144, "turns": 7}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 3}}]
+    say: Kettle Row of Salt Wharf. The Creditor wrote four hundred into Cinder Lane's column yesterday — that's what a crackdown  -> ug-sim: Too long: 824 characters, the limit is 500. Shorten 
+19:18:39 day 24 revealed
+19:20:30 day 25 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+19:20:30 day 25 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:20:30 day 25 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:20:55 day 25 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":3,"house":"Watch","turns":6}},{"Campaign":{"region":3,"house":"Ministry","turns":1}},{"Keep":'
+19:20:56 day 25 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 6}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 1}}, {"Keep": {"
+    say: Kettle Row of Salt Wharf, and here's the whole arithmetic of the day, plain as a bill of lading: Cinder Lane is six from -> ug-sim: Too long: 785 characters, the limit is 500. Shorten 
+19:28:37 day 25 revealed
+19:30:28 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:30:28 day 26 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:30:28 day 26 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:30:52 day 26 reply 1: '{"orders":[{"Produce":{"turns":8}},{"Campaign":{"region":3,"house":"Creditor","turns":4}},{"BuildCommons":{"region":3,"kind":"Ledger"}}],"say":"Kettle'
+19:30:53 day 26 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 4}}, {"BuildCommons": {"region": 3, "kind": "Ledger"}}]
+    say: Kettle Row of Salt Wharf, and I'll keep this short because the sums are the speech: Cinder Lane is free at three-forty-s -> ug-sim: Too long: 907 characters, the limit is 500. Shorten 
+19:38:35 day 26 revealed
+19:40:27 day 27 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:40:27 day 27 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:40:27 day 27 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 41 credit buys 82 supplies (one turn). Starving members leave.
+19:40:49 day 27 reply 1: '{"orders":[{"Trade":{"credit":41}},{"Campaign":{"region":3,"house":"Watch","turns":10}},{"BuildCommons":{"region":3,"kind":"Ledger"}},{"Campaign":{"re'
+19:40:51 day 27 SEALED attempt 1: [{"Trade": {"credit": 41}}, {"Campaign": {"region": 3, "house": "Watch", "turns": 10}}, {"BuildCommons": {"region": 3, "kind": "Ledger"}}, {"Campaign": {"region
+    say: Kettle Row of Salt Wharf, and today's business is small and honest: I've sold my spare coin for grain, because a wharf w -> ug-sim: Too long: 921 characters, the limit is 500. Shorten 
+19:48:34 day 27 revealed
+19:50:30 day 28 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+19:50:30 day 28 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:50:56 day 28 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":8}},{"Campaign":{"region":3,"house":"Ministry","turns":3}},{"Recruit":{"region":7,"turns":2'
+19:50:57 day 28 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 8}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 3}}, {"Recruit": {"region": 7, "turns": 2}}
+    say: Kettle Row of Salt Wharf, and one confession first, because this table deserves the truth: I couldn't pledge the second  -> ug-sim: Too long: 942 characters, the limit is 500. Shorten 
+19:58:40 day 28 revealed
+20:00:32 day 29 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+20:00:32 day 29 WARN: ⚠ Your 89 people eat 29 supplies a day — about 8 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+20:00:51 day 29 reply 1: '{"orders":[{"Campaign":{"region":3,"house":"Watch","turns":8}},{"Campaign":{"region":3,"house":"Ministry","turns":8}}],"say":"Kettle Row of Salt Wharf'
+20:00:53 day 29 SEALED attempt 1: [{"Campaign": {"region": 3, "house": "Watch", "turns": 8}}, {"Campaign": {"region": 3, "house": "Ministry", "turns": 8}}]
+    say: Kettle Row of Salt Wharf, and every hand I have goes to one street today: Cinder Lane is twelve from free, the Watch is  -> ug-sim: Too long: 1032 characters, the limit is 500. Shorten
+20:08:37 day 29 revealed
+20:10:27 day 30 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Ironbridge (Commune 20). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus th
+20:10:27 day 30 WARN: ⚠ You're among the 3 weakest communities in Cinder Lane (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+20:10:27 day 30 WARN: ⚠ Your 89 people eat 29 supplies a day — about 8 of your 16 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+20:10:27 day 30 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (29 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 4 credit buys 8 supplies (one turn). Starving members leave.
+20:10:50 day 30 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Campaign":{"region":3,"house":"Creditor","turns":6}},{"TackleIssue":{"region":2,"issue":161,"turns":6}}],"say":"K'
+20:10:53 day 30 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 6}}, {"TackleIssue": {"region": 2, "issue": 161, "turns": 6}}]
+    say: Kettle Row of Salt Wharf, last day of the season, and here's my closing word to this whole table. Cinder Lane is free at -> ug-sim: Too long: 1097 characters, the limit is 500. Shorten
+20:18:38 day 30 revealed
+20:20:25 AGE OVER
+20:20:25 loop ends after 30 days

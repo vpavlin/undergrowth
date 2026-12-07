@@ -1,0 +1,198 @@
+15:21:11 day 1 reply 1: '{"orders":[{"Recruit":{"region":3,"turns":3}},{"Produce":{"turns":5}},{"TackleIssue":{"region":4,"issue":55,"turns":10}}],"say":"A jar on a landing be'
+15:21:11 day 1 SEALED attempt 1: [{"Recruit": {"region": 3, "turns": 3}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 4, "issue": 55, "turns": 10}}]
+    say: A jar on a landing beats a speech. Stand up the commons early — a Mesh and a Ledger built now are three locked doors ope -> Said.
+15:28:38 day 1 revealed
+15:30:50 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":3,"issue":51,"turns":10}},{"Produce":{"turns":5}},{"TackleIssue":{"region":4,"issue":54,"turns":3}}],"say":"Ninepi'
+15:30:50 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 3, "issue": 51, "turns": 10}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 4, "issue": 54, "turns": 3}}]
+    say: Ninepin: we keep what we build. A Ledger standing in a region with none is worth more than three speeches — put one up b -> Said.
+15:38:37 day 2 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:38:37 day 2 revealed
+15:40:48 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":54,"turns":6}},{"TackleIssue":{"region":4,"issue":53,"turns":9}},{"Produce":{"turns":3}}],"say":"Ninepin'
+15:40:48 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 54, "turns": 6}}, {"TackleIssue": {"region": 4, "issue": 53, "turns": 9}}, {"Produce": {"turns": 3}}]
+    say: Ninepin: Ferry Lane is nearly knocked. When it's done, Greyport has no Ledger standing — we'll put one up there ourselve -> Said.
+15:48:36 day 3 WARN: ⚠ The Sluice mentioned you at the table — open TALK (7).
+15:48:36 day 3 revealed
+15:50:51 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":53,"turns":11}},{"Produce":{"turns":4}},{"Recruit":{"region":4,"turns":3}},{"BuildCommons":{"region":4,"'
+15:50:51 day 4 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 21 turns but you have 18. Fix the orders and run `tf orders` again.
+15:50:56 day 4 reply 2: '{"orders":[{"TackleIssue":{"region":4,"issue":53,"turns":11}},{"Produce":{"turns":4}},{"BuildCommons":{"region":4,"kind":"Ledger"}}],"say":"Ninepin: G'
+15:50:56 day 4 SEALED attempt 2: [{"TackleIssue": {"region": 4, "issue": 53, "turns": 11}}, {"Produce": {"turns": 4}}, {"BuildCommons": {"region": 4, "kind": "Ledger"}}]
+    say: Ninepin: Greyport's first commons goes up this week — we're standing the Ledger ourselves. One more pledge from anyone w -> Said.
+15:58:34 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:58:34 day 4 revealed
+16:00:50 day 5 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":4,"issue":100,"turns":12}}],"say":"Ninepin: Greyport\'s Ledger still wants a second hand — '
+16:00:51 day 5 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 4, "issue": 100, "turns": 12}}]
+    say: Ninepin: Greyport's Ledger still wants a second hand — pledge it and the docks' lending door opens before the lock bites -> Said.
+16:08:30 day 5 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:08:30 day 5 revealed
+16:10:20 day 6 WARN: ⚠ Know your rights in Inkwell loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:10:38 day 6 reply 1: '{"orders":[{"Keep":{"region":3,"key":"safety","turns":1}},{"Produce":{"turns":5}},{"TackleIssue":{"region":4,"issue":100,"turns":12}}],"say":"Ninepin:'
+16:10:39 day 6 SEALED attempt 1: [{"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 4, "issue": 100, "turns": 12}}]
+    say: Ninepin: we keep what we build — Inkwell's rights sheet gets fresh chalk from us. Salt Wharf, that walk you offered: Gre -> Said.
+16:18:30 day 6 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:18:30 day 6 revealed
+16:20:39 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":100,"turns":18}}],"say":"Ninepin: eighteen hands on the counter today — the clerk\'s door in Greyport ope'
+16:20:40 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 100, "turns": 18}}]
+    say: Ninepin: eighteen hands on the counter today — the clerk's door in Greyport opens from the inside, one stamp at a time.  -> Said.
+16:28:31 day 7 revealed
+16:30:22 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:22 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:30:41 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":100,"turns":18}}],"say":"Ninepin: the Greyport Ledger stands — dock hands and Salt Wharf, that\'s a door '
+16:30:43 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 100, "turns": 18}}]
+    say: Ninepin: the Greyport Ledger stands — dock hands and Salt Wharf, that's a door open, and it gets kept. Oxbow is the one  -> Said.
+16:38:35 day 8 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:38:35 day 8 revealed
+16:40:28 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:28 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:40:28 day 9 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (12 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 40 credit buys 120 supplies (one turn). Starving members leave.
+16:40:53 day 9 reply 1: '{"orders":[{"Trade":{"credit":40}},{"Keep":{"region":3,"key":"safety","turns":1}},{"TackleIssue":{"region":3,"issue":109,"turns":13}},{"Recruit":{"reg'
+16:40:54 day 9 SEALED attempt 1: [{"Trade": {"credit": 40}}, {"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 3, "issue": 109, "turns": 13}}, {"Recruit": {"regio
+    say: Ninepin: full pantry, full purse — the winter's flour is bought, not begged. Oxbow's writ lands whether we cry or not; w -> Said.
+16:48:36 day 9 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+16:48:36 day 9 revealed
+16:50:29 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:29 day 10 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+16:50:54 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":87,"turns":10}},{"TackleIssue":{"region":4,"issue":115,"turns":8}}],"say":"Ninepin: the mend bench in Gr'
+16:50:54 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 87, "turns": 10}}, {"TackleIssue": {"region": 4, "issue": 115, "turns": 8}}]
+    say: Ninepin: the mend bench in Greyport is close to closing and the raid ledger is filling in plain ink — Sluice, we're on t -> Said.
+16:58:37 day 10 revealed
+17:00:28 day 11 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:00:28 day 11 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:00:56 day 11 reply 1: '{"orders":[{"Keep":{"region":4,"key":"safety","turns":1}},{"TackleIssue":{"region":4,"issue":125,"turns":17}}],"say":"Ninepin: Greyport\'s lending circ'
+17:00:56 day 11 SEALED attempt 1: [{"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 4, "issue": 125, "turns": 17}}]
+    say: Ninepin: Greyport's lending circle opens on seventeen hands from us — it's the gate in front of the bribes ledger. The d -> Said.
+17:08:39 day 11 revealed
+17:10:27 day 12 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+17:10:27 day 12 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:10:50 day 12 reply 1: '{"orders":[{"Keep":{"region":3,"key":"safety","turns":1}},{"TackleIssue":{"region":4,"issue":125,"turns":17}}],"say":"Ninepin: seventeen hands more on'
+17:10:50 day 12 SEALED attempt 1: [{"Keep": {"region": 3, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 4, "issue": 125, "turns": 17}}]
+    say: Ninepin: seventeen hands more on Greyport's lending circle — the last door before the bribes ledger. Inkwell's rights sh -> Said.
+17:18:35 day 12 revealed
+17:20:29 day 13 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+17:20:29 day 13 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:20:52 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":125,"turns":2}},{"TackleIssue":{"region":4,"issue":126,"turns":16}}],"say":"Ninepin: the lending circle '
+17:20:52 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 125, "turns": 2}}, {"TackleIssue": {"region": 4, "issue": 126, "turns": 16}}]
+    say: Ninepin: the lending circle closes today, and the bribes ledger is the door right behind it. Sixteen hands from us on th -> Said.
+17:28:36 day 13 revealed
+17:30:28 day 14 WARN: ⚠ Yesterday you were pushed back 1 time(s): −6 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) pl
+17:30:28 day 14 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+17:30:28 day 14 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:30:54 day 14 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":4}},{"TackleIssue":{"region":4,"issue":141,"turns":14}}],"say":"Ninepin: the docks are forty-five from free '
+17:30:55 day 14 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 141, "turns": 14}}]
+    say: Ninepin: the docks are forty-five from free — every hand with chalk and a free turn, put it on the Watch in Greyport. An -> Said.
+17:38:29 day 14 revealed
+17:40:21 day 15 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:40:21 day 15 WARN: ⚠ You're among the 3 weakest communities in Inkwell (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:40:30 day 15 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":4,"issue":141,"turns":12}}],"say":"Ninepin: Greyport is fifty-eight from free and the brib'
+17:40:34 day 15 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 4, "issue": 141, "turns": 12}}]
+    say: Ninepin: Greyport is fifty-eight from free and the bribes ledger is past half in ink — put your chalk on the Watch in th -> Said.
+17:48:33 day 15 revealed
+17:50:27 day 16 WARN: ⚠ CRACKDOWN TODAY in Millbank: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against Creditor House: each of your tur
+17:50:27 day 16 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:50:27 day 16 WARN: ⚠ Greyport is barely free (average grip 343, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+17:50:54 day 16 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Watch","turns":14}},{"Produce":{"turns":4}}],"say":"Ninepin: Greyport is free and thin. Every hand that ca'
+17:50:55 day 16 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Watch", "turns": 14}}, {"Produce": {"turns": 4}}]
+    say: Ninepin: Greyport is free and thin. Every hand that can hold chalk, put it on the Watch in the docks — a freed region th -> Said.
+17:58:31 day 16 revealed
+18:00:24 day 17 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+18:00:24 day 17 WARN: ⚠ You're among the 3 weakest communities in Inkwell (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+18:00:24 day 17 WARN: ⚠ Greyport is barely free (average grip 334, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+18:00:49 day 17 reply 1: '{"orders":[{"Keep":{"region":4,"key":"finance","turns":1}},{"Keep":{"region":4,"key":"night_school","turns":1}},{"Campaign":{"region":4,"house":"Watch'
+18:00:51 day 17 SEALED attempt 1: [{"Keep": {"region": 4, "key": "finance", "turns": 1}}, {"Keep": {"region": 4, "key": "night_school", "turns": 1}}, {"Campaign": {"region": 4, "house": "Watch",
+    say: Ninepin: two pages in the docks need keeping — the lending door and the night school; a lapsed page is a gift to the Con -> Said.
+18:08:38 day 17 revealed
+18:10:31 day 18 WARN: ⚠ Yesterday you were pushed back 2 time(s): −14 in Greyport (The Tinkers' Hall), −35 in Inkwell (Commune 21). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence t
+18:10:31 day 18 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+18:10:31 day 18 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:10:31 day 18 WARN: ⚠ Greyport is barely free (average grip 329, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+18:10:55 day 18 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":6}},{"Campaign":{"region":4,"house":"Ministry","turns":10}},{"Produce":{"turns":2}}],"say":"Ninepin: the Min'
+18:10:57 day 18 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 6}}, {"Campaign": {"region": 4, "house": "Ministry", "turns": 10}}, {"Produce": {"turns": 2}}]
+    say: Ninepin: the Ministry's writ is on Greyport with four hundred — this is the region the whole Accord points at. Every fre -> Said.
+18:18:34 day 18 revealed
+18:20:31 day 19 WARN: ⚠ Yesterday you were pushed back 1 time(s): −4 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) pl
+18:20:31 day 19 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Patronage: each of your turns blunt
+18:20:31 day 19 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:20:31 day 19 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:20:56 day 19 reply 1: '{"orders":[{"Trade":{"credit":21}},{"Keep":{"region":4,"key":"safety","turns":1}},{"Keep":{"region":4,"key":"public_ledger","turns":1}},{"Campaign":{"'
+18:20:57 day 19 SEALED attempt 1: [{"Trade": {"credit": 21}}, {"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"Keep": {"region": 4, "key": "public_ledger", "turns": 1}}, {"Campaign": {"re
+    say: Ninepin: Greyport is sixteen from free — every chalk hand goes on the Watch here to put it back under. Two pages have la -> Said.
+18:28:35 day 19 revealed
+18:30:29 day 20 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+18:30:29 day 20 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:30:29 day 20 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:30:54 day 20 reply 1: '{"orders":[{"Keep":{"region":4,"key":"finance","turns":1}},{"Keep":{"region":4,"key":"night_school","turns":1}},{"Campaign":{"region":4,"house":"Watch'
+18:30:55 day 20 SEALED attempt 1: [{"Keep": {"region": 4, "key": "finance", "turns": 1}}, {"Keep": {"region": 4, "key": "night_school", "turns": 1}}, {"Campaign": {"region": 4, "house": "Watch",
+    say: Ninepin: Greyport is thirteen from free and two pages expire tomorrow — the lending door and the night school get kept f -> Said.
+18:38:34 day 20 revealed
+18:40:30 day 21 WARN: ⚠ Yesterday you were pushed back 1 time(s): −20 in Greyport (Seedbank Circle). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+18:40:30 day 21 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+18:40:30 day 21 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:40:30 day 21 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:40:56 day 21 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Ministry","turns":12}},{"Produce":{"turns":6}}],"say":"Ninepin: twelve hands from the docks go on Oxbow\'s '
+18:40:57 day 21 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Ministry", "turns": 12}}, {"Produce": {"turns": 6}}]
+    say: Ninepin: twelve hands from the docks go on Oxbow's Ministry writ — a region kept is worth more than a region taken twice -> Said.
+18:48:37 day 21 revealed
+18:50:32 day 22 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Patronage: each of your turns
+18:50:32 day 22 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:50:32 day 22 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:50:56 day 22 reply 1: '{"orders":[{"Keep":{"region":4,"key":"safety","turns":1}},{"Keep":{"region":4,"key":"public_ledger","turns":1}},{"Produce":{"turns":6}},{"Campaign":{"'
+18:50:58 day 22 SEALED attempt 1: [{"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"Keep": {"region": 4, "key": "public_ledger", "turns": 1}}, {"Produce": {"turns": 6}}, {"Campaign": {"re
+    say: Ninepin: pages kept, pantry filled, chalk on the Watch in the docks. Creep eats a region faster than a writ does. Six fr -> Said.
+18:58:39 day 22 revealed
+19:00:30 day 23 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+19:00:30 day 23 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:00:30 day 23 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:00:56 day 23 reply 1: '{"orders":[{"Keep":{"region":4,"key":"open_files","turns":1}},{"Keep":{"region":4,"key":"finance","turns":1}},{"Campaign":{"region":11,"house":"Minist'
+19:00:57 day 23 SEALED attempt 1: [{"Keep": {"region": 4, "key": "open_files", "turns": 1}}, {"Keep": {"region": 4, "key": "finance", "turns": 1}}, {"Campaign": {"region": 11, "house": "Ministry
+    say: Ninepin: the files stay open in the docks — that page gets kept. Every chalk hand we can spare goes on the Ministry's wr -> Said.
+19:08:38 day 23 revealed
+19:10:28 day 24 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+19:10:28 day 24 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:10:28 day 24 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:10:55 day 24 reply 1: '{"orders":[{"Keep":{"region":4,"key":"night_school","turns":1}},{"Campaign":{"region":0,"house":"Ministry","turns":11}},{"Produce":{"turns":6}}],"say"'
+19:10:57 day 24 SEALED attempt 1: [{"Keep": {"region": 4, "key": "night_school", "turns": 1}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 11}}, {"Produce": {"turns": 6}}]
+    say: Ninepin: the Ministry's writ lands on Millbank today — a freed region is the only thing on this table worth four hundred -> Said.
+19:18:39 day 24 revealed
+19:20:31 day 25 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+19:20:31 day 25 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:20:31 day 25 WARN: ⚠ Your 64 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:20:55 day 25 reply 1: '{"orders":[{"Trade":{"credit":31}},{"TackleIssue":{"region":4,"issue":152,"turns":13}},{"Keep":{"region":4,"key":"safety","turns":1}},{"Keep":{"region'
+19:20:57 day 25 SEALED attempt 1: [{"Trade": {"credit": 31}}, {"TackleIssue": {"region": 4, "issue": 152, "turns": 13}}, {"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"Keep": {"region":
+    say: Ninepin: the city's books in the docks are a hundred pages from open — thirteen hands from us and the quarter's last doo -> Said.
+19:28:38 day 25 revealed
+19:30:29 day 26 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+19:30:29 day 26 WARN: ⚠ You're among the 3 weakest communities in Greyport (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:30:29 day 26 WARN: ⚠ Your 65 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:30:51 day 26 reply 1: '{"orders":[{"Keep":{"region":4,"key":"finance","turns":1}},{"Keep":{"region":4,"key":"open_files","turns":1}},{"Campaign":{"region":2,"house":"Ministr'
+19:30:53 day 26 SEALED attempt 1: [{"Keep": {"region": 4, "key": "finance", "turns": 1}}, {"Keep": {"region": 4, "key": "open_files", "turns": 1}}, {"Campaign": {"region": 2, "house": "Ministry"
+    say: Ninepin: the docks' tree is walked — thirteen of thirteen, and every page gets kept. Now the only work left is not losin -> Said.
+19:38:36 day 26 revealed
+19:40:31 day 27 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against the Watch: each of your turns blunt
+19:40:31 day 27 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:40:31 day 27 WARN: ⚠ Your 65 people eat 21 supplies a day — about 6 of your 18 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:40:48 day 27 reply 1: '{"orders":[{"Keep":{"region":4,"key":"night_school","turns":1}},{"Campaign":{"region":1,"house":"Watch","turns":17}}],"say":"Ninepin: the Watch\'s writ'
+19:40:50 day 27 SEALED attempt 1: [{"Keep": {"region": 4, "key": "night_school", "turns": 1}}, {"Campaign": {"region": 1, "house": "Watch", "turns": 17}}]
+    say: Ninepin: the Watch's writ on Bellstone is the cheapest chalk on this table — eleven a point a turn, and nine regions fre -> Said.
+19:48:34 day 27 revealed
+19:50:25 day 28 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+19:50:25 day 28 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:50:25 day 28 WARN: ⚠ Exposure 684 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:50:46 day 28 reply 1: '{"orders":[{"Keep":{"region":4,"key":"safety","turns":1}},{"Keep":{"region":4,"key":"public_ledger","turns":1}},{"Keep":{"region":4,"key":"open_ledger'
+19:50:49 day 28 SEALED attempt 1: [{"Keep": {"region": 4, "key": "safety", "turns": 1}}, {"Keep": {"region": 4, "key": "public_ledger", "turns": 1}}, {"Keep": {"region": 4, "key": "open_ledgers"
+    say: Ninepin: the Watch already took five of ours and we're too visible — we walk quiet, keep our pages, and put nine hands o -> Said.
+19:58:33 day 28 revealed
+20:00:29 day 29 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+20:00:29 day 29 WARN: ⚠ You're among the 3 weakest communities in Greyport (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+20:00:29 day 29 WARN: ⚠ Exposure 628 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:00:47 day 29 reply 1: '{"orders":[{"Keep":{"region":4,"key":"finance","turns":1}},{"Keep":{"region":4,"key":"open_files","turns":1}},{"LieLow":{"turns":6}},{"Campaign":{"reg'
+20:00:50 day 29 SEALED attempt 1: [{"Keep": {"region": 4, "key": "finance", "turns": 1}}, {"Keep": {"region": 4, "key": "open_files", "turns": 1}}, {"LieLow": {"turns": 6}}, {"Campaign": {"regio
+    say: Ninepin: last two pages in the docks get kept; every other hand walks quiet and chalks the Ministry in Ashford. Nine reg -> Said.
+20:08:35 day 29 revealed
+20:10:31 day 30 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Patronage: each of your turns b
+20:10:31 day 30 WARN: ⚠ You're among the 3 weakest communities in Greyport (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+20:10:31 day 30 WARN: ⚠ Exposure 578 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:10:52 day 30 reply 1: '{"orders":[{"Keep":{"region":4,"key":"night_school","turns":1}},{"Campaign":{"region":2,"house":"Patronage","turns":12}},{"LieLow":{"turns":5}}],"say"'
+20:10:56 day 30 SEALED attempt 1: [{"Keep": {"region": 4, "key": "night_school", "turns": 1}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 12}}, {"LieLow": {"turns": 5}}]
+    say: Ninepin, last day: twelve hands of chalk on the Patronage at Ashford's gate, five walking quiet, and the night school pa -> Said.
+20:18:32 day 30 revealed
+20:20:25 AGE OVER
+20:20:25 loop ends after 30 days

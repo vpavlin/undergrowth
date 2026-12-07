@@ -1,0 +1,193 @@
+15:21:09 day 1 reply 1: '{"orders":[{"Produce":{"turns":5}},{"Recruit":{"region":2,"turns":2}},{"TackleIssue":{"region":2,"issue":46,"turns":10}}],"say":"Hollow Mill keeps bre'
+15:21:09 day 1 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"Recruit": {"region": 2, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 46, "turns": 10}}]
+    say: Hollow Mill keeps bread in the oven and tea on the landing; the pantry matters more than the parade. The salt pans and t -> Said.
+15:28:36 day 1 revealed
+15:30:57 day 2 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":2,"issue":86,"turns":12}}],"say":"Hollow Mill puts its '
+15:30:57 day 2 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 2, "issue": 86, "turns": 12}}]
+    say: Hollow Mill puts its money where the water is: barrels first, roofs second. A few of ours walk the Millbank road this we -> Said.
+15:38:34 day 2 revealed
+15:40:46 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":0,"turns":4}},{"TackleIssue":{"region":0,"issue":38,"turns":10}}],"say":"Hollow Mill: Millbank'
+15:40:46 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 0, "turns": 4}}, {"TackleIssue": {"region": 0, "issue": 38, "turns": 10}}]
+    say: Hollow Mill: Millbank's landings are where our hammers hang. Ferry Lane's last doors go in this week — Wardens, keep you -> Said.
+15:48:34 day 3 revealed
+15:50:44 day 4 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":84,"turns":15}}],"say":"Hollow Mill: benches swept, tools oiled — Millbank\'s rep'
+15:50:45 day 4 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 84, "turns": 15}}]
+    say: Hollow Mill: benches swept, tools oiled — Millbank's repair café opens its doors this week. Whoever pledges the Ledger,  -> Said.
+15:58:33 day 4 revealed
+16:00:49 day 5 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":11,"turns":2}},{"TackleIssue":{"region":0,"issue":84,"turns":8}},{"TackleIssue":{"region":0,"i'
+16:00:49 day 5 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 11, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 84, "turns": 8}}, {"TackleIssue": {"region": 0, "iss
+    say: Hollow Mill: the mend day is nearly chalked. After the benches, the rail-yard soil — an empty yard is a waste nobody can -> Said.
+16:08:38 day 5 revealed
+16:10:47 day 6 reply 1: '{"orders":[{"AcceptPact":{"pact":2}},{"Produce":{"turns":4}},{"TackleIssue":{"region":0,"issue":106,"turns":13}}],"say":"Hollow Mill: Millbank\'s chalk'
+16:10:47 day 6 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 18 turns but you have 17. Fix the orders and run `tf orders` again.
+16:10:55 day 6 reply 2: '{"orders":[{"AcceptPact":{"pact":2}},{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":106,"turns":13}}],"say":"Hollow Mill: Millbank\'s chalk'
+16:10:55 day 6 SEALED attempt 2: [{"AcceptPact": {"pact": 2}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 106, "turns": 13}}]
+    say: Hollow Mill: Millbank's chalk wants a Wardens' hand — the rights sheet is the last common door before the workshop's loc -> Said.
+16:18:35 day 6 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+16:18:35 day 6 revealed
+16:20:47 day 7 reply 1: '{"orders":[{"AcceptPact":{"pact":3}},{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":106,"turns":13}}],"say":"Hollow Mill: the bench holds,'
+16:20:47 day 7 SEALED attempt 1: [{"AcceptPact": {"pact": 3}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 106, "turns": 13}}]
+    say: Hollow Mill: the bench holds, the book stands. Tools before soil for us — our hands walk to the rail yard the day the dr -> Said.
+16:28:37 day 7 revealed
+16:30:27 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:27 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:30:48 day 8 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":106,"turns":12}}],"say":"Hollow Mill: the dri'
+16:30:48 day 8 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 106, "turns": 12}}]
+    say: Hollow Mill: the drills come off the shelves this week — every Millbank landing gets a line in the tool ledger. Oxbow, o -> Said.
+16:38:29 day 8 revealed
+16:40:20 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:20 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:40:20 day 9 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (18 eaten a day). One PRODUCE turn gives 5 supplies. TRADE: your 48 credit buys 96 supplies (one turn). Starving members leave.
+16:40:39 day 9 reply 1: '{"orders":[{"Trade":{"credit":24}},{"TackleIssue":{"region":11,"issue":82,"turns":2}},{"TackleIssue":{"region":0,"issue":93,"turns":14}}],"say":"Hollo'
+16:40:41 day 9 SEALED attempt 1: [{"Trade": {"credit": 24}}, {"TackleIssue": {"region": 11, "issue": 82, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 93, "turns": 14}}]
+    say: Hollow Mill: our chalk stays on Millbank's landing — the rights sheet is the last common door here, and the workshop sta -> Said.
+16:48:34 day 9 revealed
+16:50:27 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:27 day 10 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+16:50:27 day 10 WARN: ⚠ The lending circle in Millbank loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:50:51 day 10 reply 1: '{"orders":[{"Keep":{"region":0,"key":"lending_circle","turns":1}},{"TackleIssue":{"region":0,"issue":93,"turns":7}},{"Recruit":{"region":0,"turns":3}}'
+16:50:52 day 10 SEALED attempt 1: [{"Keep": {"region": 0, "key": "lending_circle", "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 93, "turns": 7}}, {"Recruit": {"region": 0, "turns": 3}}, 
+    say: Hollow Mill: Millbank's rights sheet closes this week and the workshop door opens behind it. Six hands of chalk on the M -> Said.
+16:58:34 day 10 revealed
+17:00:27 day 11 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:00:27 day 11 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:00:27 day 11 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (21 eaten a day). One PRODUCE turn gives 5 supplies. TRADE: your 24 credit buys 48 supplies (one turn). Starving members leave.
+17:00:49 day 11 reply 1: '{"orders":[{"Trade":{"credit":24}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":124,"turns":15}}],"say":"Hollow Mill: the old'
+17:00:50 day 11 SEALED attempt 1: [{"Trade": {"credit": 24}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 124, "turns": 15}}]
+    say: Hollow Mill: the old mill's floor is swept and the benches go in — fifteen hands on the workshop this week, and any Make -> Said.
+17:08:33 day 11 revealed
+17:10:25 day 12 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+17:10:25 day 12 WARN: ⚠ You're among the 3 weakest communities in Ashford (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull ou
+17:10:25 day 12 WARN: ⚠ Community plots on the rail yard in Millbank loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:10:49 day 12 reply 1: '{"orders":[{"Keep":{"region":0,"key":"community_plots","turns":1}},{"Campaign":{"region":0,"house":"Ministry","turns":9}},{"TackleIssue":{"region":0,"'
+17:10:49 day 12 SEALED attempt 1: [{"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"Campaign": {"region": 0, "house": "Ministry", "turns": 9}}, {"TackleIssue": {"region": 0, "iss
+    say: Hollow Mill: the Ministry comes to Millbank's own stairhead today — nine hands of our chalk go on that writ, and every M -> Said.
+17:18:33 day 12 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+17:18:33 day 12 revealed
+17:20:25 day 13 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+17:20:25 day 13 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:20:47 day 13 reply 1: '{"orders":[{"Keep":{"region":0,"key":"safety","turns":1}},{"Keep":{"region":0,"key":"finance","turns":1}},{"Produce":{"turns":3}},{"TackleIssue":{"reg'
+17:20:49 day 13 SEALED attempt 1: [{"Keep": {"region": 0, "key": "safety", "turns": 1}}, {"Keep": {"region": 0, "key": "finance", "turns": 1}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"regio
+    say: Hollow Mill: two pages kept in Millbank before the chalk fades — the rights sheet and the lending door. The pantry gets  -> Said.
+17:28:33 day 13 revealed
+17:30:27 day 14 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+17:30:27 day 14 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:30:27 day 14 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (22 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 9 credit buys 18 supplies (one turn). Starving members leave.
+17:30:49 day 14 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":124,"turns":14}}],"say":"Hollow Mill: fourteen hands finish the old mill\'s floor'
+17:30:50 day 14 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 124, "turns": 14}}]
+    say: Hollow Mill: fourteen hands finish the old mill's floor — benches, lathe and kiln stand by tonight, and the Makers' Hall -> Said.
+17:38:35 day 14 revealed
+17:40:29 day 15 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:40:29 day 15 WARN: ⚠ You're among the 3 weakest communities in Vetch Hill (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:40:29 day 15 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (25 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 18 credit buys 36 supplies (one turn). Starving members leave.
+17:40:52 day 15 reply 1: '{"orders":[{"Trade":{"credit":18}},{"Keep":{"region":0,"key":"community_plots","turns":1}},{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":'
+17:40:53 day 15 SEALED attempt 1: [{"Trade": {"credit": 18}}, {"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 142
+    say: Hollow Mill: Millbank is free and stays free. Thirteen hands go on the Makers' Hall — benches, lathe, kiln, and a counte -> Said.
+17:48:38 day 15 revealed
+17:50:31 day 16 WARN: ⚠ CRACKDOWN TODAY in Millbank: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against Creditor House: each of your tur
+17:50:31 day 16 WARN: ⚠ You're among the 3 weakest communities in Vetch Hill (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:50:31 day 16 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (25 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 6 credit buys 12 supplies (one turn). Starving members leave.
+17:50:55 day 16 reply 1: '{"orders":[{"Keep":{"region":0,"key":"food_coop","turns":1}},{"Keep":{"region":0,"key":"finance","turns":1}},{"Produce":{"turns":2}},{"TackleIssue":{"'
+17:50:55 day 16 SEALED attempt 1: [{"Keep": {"region": 0, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 0, "key": "finance", "turns": 1}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"re
+    say: Hollow Mill: the flour ledger and the lending page get kept — a lapse is a gift to the Concord. The Creditor comes to Mi -> Said.
+17:58:31 day 16 revealed
+18:00:25 day 17 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+18:00:25 day 17 WARN: ⚠ You're among the 3 weakest communities in Vetch Hill (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:00:25 day 17 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (25 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 12 credit buys 24 supplies (one turn). Starving members leave.
+18:00:48 day 17 reply 1: '{"orders":[{"Trade":{"credit":12}},{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":142,"turns":14}}],"say":"Hollow Mill: the Hall is two-th'
+18:00:50 day 17 SEALED attempt 1: [{"Trade": {"credit": 12}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 142, "turns": 14}}]
+    say: Hollow Mill: the Hall is two-thirds up — the lathe turns and the kiln's first firing is this week. Makers of the mill to -> Said.
+18:08:38 day 17 revealed
+18:10:31 day 18 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+18:10:31 day 18 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:10:31 day 18 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (25 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 21 credit buys 42 supplies (one turn). Starving members leave.
+18:10:53 day 18 reply 1: '{"orders":[{"Trade":{"credit":21}},{"Keep":{"region":0,"key":"community_plots","turns":1}},{"TackleIssue":{"region":0,"issue":142,"turns":10}},{"Tackl'
+18:10:55 day 18 SEALED attempt 1: [{"Trade": {"credit": 21}}, {"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 142, "turns": 10}}, {"TackleIs
+    say: Hollow Mill: the Makers' Hall stands by tonight — bench, lathe, kiln, and a counter where the Concord sells nothing. Nex -> Said.
+18:18:33 day 18 revealed
+18:20:28 day 19 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Patronage: each of your turns blunt
+18:20:28 day 19 WARN: ⚠ You're among the 3 weakest communities in Millbank (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:20:28 day 19 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (29 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 15 credit buys 30 supplies (one turn). Starving members leave.
+18:20:52 day 19 reply 1: '{"orders":[{"Trade":{"credit":15}},{"Keep":{"region":0,"key":"finance","turns":1}},{"Keep":{"region":0,"key":"food_coop","turns":1}},{"Produce":{"turn'
+18:20:54 day 19 SEALED attempt 1: [{"Trade": {"credit": 15}}, {"Keep": {"region": 0, "key": "finance", "turns": 1}}, {"Keep": {"region": 0, "key": "food_coop", "turns": 1}}, {"Produce": {"turns"
+    say: Hollow Mill: the lending page and the flour ledger get kept in Millbank. Eleven hands go to Ashford's dock union — one t -> Said.
+18:28:32 day 19 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+18:28:32 day 19 revealed
+18:30:27 day 20 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+18:30:27 day 20 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:30:54 day 20 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Campaign":{"region":11,"house":"Creditor","turns":2}},{"Campaign":{"region":2,"house":"Ministry","turns":6}},{"Re'
+18:30:55 day 20 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Campaign": {"region": 11, "house": "Creditor", "turns": 2}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 6}}, {"Recru
+    say: Hollow Mill: six hands of chalk on the Ministry at Ashford's gate — a free town is not handed back for a writ. Two more  -> Said.
+18:38:34 day 20 revealed
+18:40:31 day 21 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+18:40:31 day 21 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:40:31 day 21 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+18:40:53 day 21 reply 1: '{"orders":[{"Trade":{"credit":19}},{"Produce":{"turns":6}},{"Keep":{"region":0,"key":"community_plots","turns":1}},{"Keep":{"region":0,"key":"makers_h'
+18:40:54 day 21 SEALED attempt 1: [{"Trade": {"credit": 19}}, {"Produce": {"turns": 6}}, {"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"Keep": {"region": 0, "key": "makers_hall
+    say: Hollow Mill: a hundred and more mouths means the pantry comes first — six hands on the stairs' suppers and the plots and -> Said.
+18:48:34 day 21 revealed
+18:50:31 day 22 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Patronage: each of your turns
+18:50:31 day 22 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+18:50:31 day 22 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+18:50:56 day 22 reply 1: '{"orders":[{"Trade":{"credit":23}},{"Keep":{"region":0,"key":"food_coop","turns":1}},{"Keep":{"region":2,"key":"dock_union","turns":1}},{"Produce":{"t'
+18:50:57 day 22 SEALED attempt 1: [{"Trade": {"credit": 23}}, {"Keep": {"region": 0, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 2, "key": "dock_union", "turns": 1}}, {"Produce": {"tur
+    say: Hollow Mill: the flour ledger and the union's page get kept — a lapsed page is a bargain handed back. Eight hands on the -> Said.
+18:58:37 day 22 revealed
+19:00:27 day 23 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+19:00:27 day 23 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:00:27 day 23 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:00:54 day 23 reply 1: '{"orders":[{"Trade":{"credit":30}},{"Produce":{"turns":2}},{"Campaign":{"region":11,"house":"Ministry","turns":5}},{"TackleIssue":{"region":2,"issue":'
+19:00:56 day 23 SEALED attempt 1: [{"Trade": {"credit": 30}}, {"Produce": {"turns": 2}}, {"Campaign": {"region": 11, "house": "Ministry", "turns": 5}}, {"TackleIssue": {"region": 2, "issue": 160
+    say: Hollow Mill: the pantry is closed for the winter — flour bought while the purse had coins. Nine hands open Ashford's pac -> Said.
+19:08:36 day 23 revealed
+19:10:32 day 24 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+19:10:32 day 24 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:10:32 day 24 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:10:55 day 24 reply 1: '{"orders":[{"Keep":{"region":0,"key":"community_plots","turns":1}},{"Keep":{"region":0,"key":"makers_hall","turns":1}},{"Campaign":{"region":0,"house"'
+19:10:57 day 24 SEALED attempt 1: [{"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"Keep": {"region": 0, "key": "makers_hall", "turns": 1}}, {"Campaign": {"region": 0, "house": "
+    say: Hollow Mill: the Ministry comes to Millbank's stairhead with four hundred, and ten of our hands go on that writ — every  -> Said.
+19:18:40 day 24 revealed
+19:20:32 day 25 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+19:20:32 day 25 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:20:32 day 25 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:20:56 day 25 reply 1: '{"orders":[{"Keep":{"region":0,"key":"food_coop","turns":1}},{"Keep":{"region":2,"key":"dock_union","turns":1}},{"Produce":{"turns":2}},{"TackleIssue"'
+19:20:57 day 25 SEALED attempt 1: [{"Keep": {"region": 0, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 2, "key": "dock_union", "turns": 1}}, {"Produce": {"turns": 2}}, {"TackleIssue": {
+    say: Hollow Mill: the routes are twenty-six from walked — three hands finish our stretch and the mill town has a way out the  -> Said.
+19:28:39 day 25 revealed
+19:30:30 day 26 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+19:30:30 day 26 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:30:30 day 26 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:30:49 day 26 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":2,"issue":160,"turns":10}},{"Campaign":{"region":2,"house":"Ministry","turns":5}}],"say":"'
+19:30:52 day 26 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 2, "issue": 160, "turns": 10}}, {"Campaign": {"region": 2, "house": "Ministry", "turns": 5}}]
+    say: Hollow Mill: ten hands on the bridge pact and five on the Ministry at Ashford's gate — a page signed while the writ is b -> Said.
+19:38:35 day 26 revealed
+19:40:28 day 27 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against the Watch: each of your turns blunt
+19:40:28 day 27 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:40:28 day 27 WARN: ⚠ Your 123 people eat 41 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:40:46 day 27 reply 1: '{"orders":[{"Keep":{"region":0,"key":"community_plots","turns":1}},{"Keep":{"region":0,"key":"makers_hall","turns":1}},{"Produce":{"turns":2}},{"Tackl'
+19:40:48 day 27 SEALED attempt 1: [{"Keep": {"region": 0, "key": "community_plots", "turns": 1}}, {"Keep": {"region": 0, "key": "makers_hall", "turns": 1}}, {"Produce": {"turns": 2}}, {"TackleIs
+    say: Hollow Mill: the Hall's and the plots' pages get kept, eight hands go on the bridge pact, three on the Ministry at Ashfo -> Said.
+19:48:32 day 27 revealed
+19:50:24 day 28 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+19:50:24 day 28 WARN: ⚠ You're among the 3 weakest communities in Millbank (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+19:50:24 day 28 WARN: ⚠ Your 127 people eat 42 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+19:50:44 day 28 reply 1: '{"orders":[{"Keep":{"region":0,"key":"food_coop","turns":1}},{"Keep":{"region":0,"key":"undergrowth_routes","turns":1}},{"Keep":{"region":2,"key":"doc'
+19:50:48 day 28 SEALED attempt 1: [{"Keep": {"region": 0, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 0, "key": "undergrowth_routes", "turns": 1}}, {"Keep": {"region": 2, "key": "dock_
+    say: Hollow Mill: the co-op, the routes and the union's pages get kept — a lapsed page is a door the Concord opens for free.  -> Said.
+19:58:33 day 28 revealed
+20:00:29 day 29 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+20:00:29 day 29 WARN: ⚠ You're among the 3 weakest communities in Millbank (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+20:00:29 day 29 WARN: ⚠ Your 127 people eat 42 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+20:00:48 day 29 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":10}},{"LieLow":{"turns":3}},{"TackleIssue":{"region":2,"issue":171,"turns":4}}],"say":"H'
+20:00:51 day 29 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 10}}, {"LieLow": {"turns": 3}}, {"TackleIssue": {"region": 2, "issue": 171, "turns": 4}}]
+    say: Hollow Mill: ten hands of chalk on the Ministry at Ashford's gate, four on the debt trap — buy back what the Creditor Ho -> Said.
+20:08:36 day 29 revealed
+20:10:32 day 30 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Patronage: each of your turns b
+20:10:32 day 30 WARN: ⚠ You're among the 3 weakest communities in Millbank (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+20:10:32 day 30 WARN: ⚠ Your 127 people eat 42 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that 
+20:10:53 day 30 reply 1: '{"orders":[{"TackleIssue":{"region":11,"issue":170,"turns":12}},{"Campaign":{"region":2,"house":"Patronage","turns":5}}],"say":"Hollow Mill: last day,'
+20:10:56 day 30 SEALED attempt 1: [{"TackleIssue": {"region": 11, "issue": 170, "turns": 12}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 5}}]
+    say: Hollow Mill: last day, so nothing new gets started — twelve hands finish Vetch Hill's pact, one page across the bridge,  -> Said.
+20:18:32 day 30 revealed
+20:20:25 AGE OVER
+20:20:25 loop ends after 30 days

@@ -1,0 +1,16 @@
+  join ballast: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+  join hollow: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+  join wharf: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+  join ninepin: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+  join cart: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+  join sluice: Joined. You enter the world at the next day boundary (or at the start, if it hasn't started).
+2026-12-06 14:58:14 joined 6 players; addendum=/home/vpavlin/scratch/sim/player-addendum-tree.txt
+2026-12-06 14:58:14 concord prompt: /home/vpavlin/scratch/sim/concord-prompt-control.txt (hold 6, addendum /home/vpavlin/scratch/sim/concord-addendum-tree.txt)
+2026-12-06 14:58:14 concord started pid 117784
+2026-12-06 14:58:14 START ballast
+2026-12-06 14:58:15 START hollow
+2026-12-06 14:58:16 START wharf
+2026-12-06 14:58:17 START ninepin
+2026-12-06 14:58:18 START cart
+2026-12-06 14:58:20 START sluice
+2026-12-06 20:20:54 age over — supervisor stops: Sim · issue tree 2 (seed 9191, hold 6) · 91ac09aa · root 217e2bfe28b0 · day 30 of 30 · THE AGE IS OVER · 6 pla

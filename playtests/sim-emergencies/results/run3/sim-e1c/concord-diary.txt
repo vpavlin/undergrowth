@@ -1,0 +1,377 @@
+
+## Day 1
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 1000.
+reasoning: Day 1 is a dead day for the Concord: every community is PROTECTED (raid-immune) and every region's average grip is 627+, far above the 450 crackdown threshold, so no raid or crackdown can land. Spending a watched slot would only burn legitimacy and exposure for nothing, so all four houses sit empty. I'm also holding both emergencies in reserve — on day 1 they would add +30 grip to 12 already-held regions with zero effect on the Accord count, wasting 60 legitimacy and one of only two shots. The plan is to bank legitimacy and emergency timing for the mid/late game, when regions actually drop below 350 and a devaluation/blackout can hit free regions with no shields — ideally timed to break a 5-day streak near the end rather than break a held streak that doesn't exist yet.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 1000.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 1000.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 1000.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 1000.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 2
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 998.
+reasoning: Same dead board as day 1: all 30 communities are still PROTECTED, so no raid can land anywhere, and the lowest region average (Vetch Hill 600, Oxbow 670) is still far above the 450 crackdown threshold, so no crackdown is legal. However, the undergrowth is clearly active — three campaigns against Watch grip yesterday (Oxbow −47, Ashford −47, Saltmarsh −47) and the whole set of communities is grinding tier-1 issues and pushing influence into neighbouring regions (Riverwatch, Hollow Mill, Salt Wharf, The Ballast all now straddle two regions). That is how they'll build the multi-region influence needed to free things later, so I'm banking legitimacy at ~998 and holding both emergencies: with 12 unshielded regions a day-2 emergency would buy +30 grip into already-held ground and burn 60 legitimacy plus one of only two shots for nothing. Next days I'll start watching the highest-influence, multi-region communities as soon as protection lifts, and keep crackdown proposals loaded for whichever region first slips toward 450.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 998.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 998.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 998.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 998.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 3
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 993.
+reasoning: Third dead day for the Concord: every community is still PROTECTED so no raid can land, and every region average (lowest Vetch Hill 573, then Oxbow 630) is well clear of the 450 crackdown floor, so there is literally no legal action to take. What matters is what they built: Meshes now stand in Greyport and Inkwell and Bellstone is next — Ninepin openly told them to shield before the announcement, and they are doing it. That discounts Blackout (already down from 12 to 10 regions and falling), so if I use a Blackout it must be soon or not at all; Devaluation and BankClosure are still at 12 unshielded regions. I am still not firing today: today's regions are held at 600-780 average, so +30 grip changes nothing and would cost 60 legitimacy plus a shot. Watch the trend instead — Oxbow 630 and Vetch Hill 573 are bleeding fastest (Oxbow -47/day from Oak & Wire), and once any region dips under 450 I'll load a crackdown there immediately and start stacking crackdown + emergency to bounce a region that has just gone free.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 993.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 993.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 993.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 993.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 4
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 983.
+reasoning: Still nothing legal — all 30 communities remain PROTECTED so no raid can land, and no region is below the 450 crackdown floor (lowest Vetch Hill 564, Oxbow 609, Saltmarsh 619). But the shape of the age is now clear: three Meshes already standing (Greyport, Inkwell, Millbank, Yarrow Cross building), Oxbow's Ledger half up, and they have read Ninepin's advice out loud — shields before announcements. Blackout has already decayed from 12 to 8 regions in one day, and at that rate it will be a dead letter by the time regions are actually free, so I will spend Blackout EARLY-mid while it still bites (its real value is halving campaigns in unshielded regions for 3 days, plus +30 grip), and keep Devaluation and BankClosure — still 12 unshielded regions each — in reserve for the late game, where +30 average grip across a dozen just-freed regions is the single best streak-breaker I have. Trigger: propose crackdowns in Oxbow/Greyport/Vetch Hill the day any of them dips under 450 (Oxbow is already 430 for my house alone), and fire the emergencies on consecutive days around day 15-20 when 9 regions are close to free but not yet held 5 days.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 983.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 983.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 983.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 983.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 5
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 973.
+reasoning: Fifth dead day: all 30 communities still PROTECTED, and the lowest region averages are Greyport and Vetch Hill at 556 — still above the 450 floor, so no raid and no legal crackdown exist. The trend is what I'm buying time with: they campaign only ~45 grip/day in each home region and are now spending their turns on shields instead — Meshes in Greyport/Bellstone/Wickhaven/Inkwell/Millbank/Yarrow Cross, Vault in Millbank, Ledger in Oxbow — so Oxbow 588, Greyport 556, Vetch Hill 556 and Saltmarsh 598 are still nowhere near 350. That means the free-region count will stay near zero for a while, and the smart play is to keep hoarding legitimacy (973) and both emergency shots until regions are genuinely tipping — a +30 across 11 regions on day 20 is worth ten of them today (Blackout is already down to 6 unshielded regions and shrinking, so I will only use it as a campaign-halving turn if a mid-game surge starts). Today: nothing spent, nothing to spend it on.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 973.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 973.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 973.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 973.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 6
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 959.
+reasoning: Sixth day, still nothing legal: every community remains PROTECTED (no raid target exists) and the four softest regions — Greyport 512, Saltmarsh 523, Oxbow 548, Vetch Hill 548 — are all still above the 450 crackdown floor. But we are on the cusp and I can see exactly where the fight is: they have declared their targets out loud, nine campaigns against the Watch concentrated in Greyport (Ministry's grip only 337), Oxbow, Ashford, Saltmarsh, each burning ~45/day, while the rest of the map sits at 620-730 untouched. Greyport (512) and Saltmarsh (523) should cross 450 within one to two days, and tomorrow I will propose the crackdown from ALL FOUR houses on whichever crosses first so it wins the vote outright and adds +400 to that house there — that single move resets a region they've spent six days on. I am holding both emergencies (973->959 legitimacy, drift staying strong) and both still-hit-11/10 regions; they will be fired only once 9 regions are genuinely near-free and a 5-day streak is forming, which given their narrow spread (4 regions contested) may well never happen — in which case day 30 arrives with the Accord unratified and I keep the shots unused.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 959.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 959.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 959.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 959.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 7
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 947.
+reasoning: First real move available: Greyport's average has fallen to 445, under the 450 floor, while Oxbow (475) and Saltmarsh (480) are right behind it — and the undergrowth has told us exactly where they're pushing (Ballast on Ministry in Greyport, Ninepin on Ministry, Salt Wharf on Patronage; Oak & Wire on Watch in Oxbow; Commune 23 on Watch in Saltmarsh; Commune 15 on Watch in Ashford). So all four houses propose crackdown on region 4: Greyport wins the vote outright and, as first proposer, the +400 lands on the Creditor — the one house nobody has announced a campaign against, so it should arrive unblunted (+100 to the average, 445 → ~545, a two-day reset on six days of their work). Raids remain impossible (all 30 communities PROTECTED), so every watch list stays empty rather than burning legitimacy for nothing, and I keep holding both emergencies: they contest only four or five regions and need NINE free for five straight days, so a +30 sprinkle across 10 regions is worth far more saved for the moment a streak actually starts — if it ever does.
+  Creditor: watch [] crackdown 4 emergency None -> sealed
+  Watch: watch [] crackdown 4 emergency None -> sealed
+  Patronage: watch [] crackdown 4 emergency None -> sealed
+  Ministry: watch [] crackdown 4 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 947.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 947.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 947.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 947.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 8
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 922.
+reasoning: Three regions are now under the 450 floor — Oxbow 415, Saltmarsh 422, Greyport 425 — so the crackdown matters. I pick Oxbow (region 6): Greyport's crackdown already landed on the Creditor and the undergrowth has openly said their spare turns tomorrow go at that house in the docks (Sluice, Ninepin, Ballast all calling it), so cracking down there again would be blunted; Saltmarsh's Creditor grip (295) is the Quiet Cart's named target too. In Oxbow nobody has claimed the Creditor — their campaigns hit the Watch (141, the weakest grip on the whole map) and the Ministry — so +400 to Creditor's 189 lifts Oxbow's average from 415 to ~515 with nothing campaigning against it, undoing roughly two days of Oak & Wire's work while all four houses propose it so the vote is uncontested. Raids stay empty (still zero unprotected communities, eight days running), and I hold both emergencies again: three contested regions is still a long way from the nine free regions for five straight days the Accord needs, so the +30 shots stay in the magazine for the moment a streak actually begins.
+  Creditor: watch [] crackdown 6 emergency None -> sealed
+  Watch: watch [] crackdown 6 emergency None -> sealed
+  Patronage: watch [] crackdown 6 emergency None -> sealed
+  Ministry: watch [] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 922.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 922.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 922.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 922.
+  ANNOUNCED CRACKDOWNS: Creditor House → Greyport on day 8
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 9
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 900.
+reasoning: The board is tightening: Greyport 386, Oxbow 394, Saltmarsh 364, Ashford (Watch 348) dropping, so I crack down on Saltmarsh (region 10) — 364 is the closest region to the 350 line and its Creditor grip is already only 218, so even a heavy blunt keeps it out of reach. Oxbow is already announced (+400 landing there today from the Greyport-analogue crackdown) so I don't double up, and all four houses propose Saltmarsh so the vote is uncontested and the Creditor takes the +400. Watching the arithmetic they're doing out loud is instructive: Ballast says 'four hundred grip against two hundred turns is the Concord's game', and Creditor's Greyport crackdown still landed +243 after 157 was blunted — so crackdowns keep working, and the undergrowth is openly conceding Greyport as lost while trying to hold Oxbow and Bellstone. That tells me the marginal value of my remaining shots is falling, not rising: they are pushing four regions (Greyport, Oxbow, Saltmarsh, Ashford) and need NINE free for five days, so I still hold both emergencies — a +30 across 10 unshielded regions is my streak-breaker, and no streak exists yet. Raids remain impossible; all 30 communities are PROTECTED for a ninth day.
+  Creditor: watch [] crackdown 10 emergency None -> sealed
+  Watch: watch [] crackdown 10 emergency None -> sealed
+  Patronage: watch [] crackdown 10 emergency None -> sealed
+  Ministry: watch [] crackdown 10 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 900.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 900.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 900.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 900.
+  ANNOUNCED CRACKDOWNS: Creditor House → Oxbow on day 9
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 10
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 872.
+reasoning: Two regions are free (Greyport 297, Saltmarsh 337) but the streak is 0/5 and Saltmarsh already has my +400 landing on it today, so Greyport is the one to rescue. I propose the crackdown from the MINISTRY ALONE, not from all four houses: with a single proposal Greyport still wins uncontested, but the +400 lands on Ministry's grip there — currently 13, the absolute collapse and the house their whole Greyport strategy is built on ('Salt Wharf's Patronage... the thinnest house', Ninepin's Watch, Ballast's Ministry). Fixing a 13-grip house to ~400 both lifts the average past 350 and destroys their easiest lever permanently, whereas dumping the +400 on Creditor's 580 is a wasted buffer. They can blunt it by campaigning Ministry in Greyport tomorrow, but the Ballast has just announced he is leaving for Bellstone and the Wharf, Sluice and Cart are all pointed at Creditor/Patronage/Watch, so the defenders are thinning exactly where I'm striking. Raids still impossible (all PROTECTED — though the undergrowth is now openly talking about 'protection ending' and keeping their seals, so I'll be ready the moment it does). Both emergencies still held: Devaluation would hit 10 unshielded regions and would knock Saltmarsh back over the line, but two free regions on day 10 is nowhere near nine, and I want my +30s for the day a streak actually exists.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown 4 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 872.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 872.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 872.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 872.
+  ANNOUNCED CRACKDOWNS: Creditor House → Saltmarsh on day 10
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 11
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 847.
+reasoning: Protection has lapsed, so the whole Concord comes alive at once. Free count went 0 → 2 → 3 in three days (Greyport 238, Oxbow 312, Saltmarsh 328) and the streak clock only matters at nine, so today I go for three things. (1) Emergency Devaluation, announced by Creditor: it lands +30 on the ten regions without a Ledger — that alone unfrees Saltmarsh (328 → ~358) and lifts Vetch Hill 413, Ashford 481, Bellstone 495, Tanners Row 473 out of free range — and strips 30% of the credit and halves the trade of every community whose home has no Ledger for three days. Credit is what pays for their campaigns and their shields, so starving it now compounds across the remaining eighteen days; I keep BankClosure in reserve as the late streak-breaker since Vaults are rarer than Ledgers. (2) Crackdown on Oxbow (region 6), proposed by Ministry ALONE so the +400 lands on Ministry's 487 rather than Creditor (135, which the Quiet Cart has openly named as its target) — Oxbow has its own Ledger so the emergency won't touch it, but +400 to Ministry lifts the average 312 → ~412 and unfrees it. (3) Raids, now that they're raidable: every roof I watch is a named campaigner or a top-exposure community — Oak & Wire, Ninepin, Commune 23, Commune 11, the Ballast, the Quiet Cart, the Quiet Mill, Commune 15 — with Creditor freezing their credit, Patronage buying off the loudest leaders (Ballast, Cart, Communes 23/11/19) and Ministry confiscating knowledge and supplies from the issue-solvers (Seedbank Circle, Hollow Mill, Commune 19). I would rather arrest the six people who actually move grip than a hundred spectators, and every +80 exposure makes tomorrow's arrest likelier still.
+  Creditor: watch [25, 29, 22, 10, 6, 28] crackdown None emergency Devaluation -> sealed
+  Watch: watch [6, 28, 22, 10, 25, 29, 2, 14] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 22, 10, 11, 19] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 6, 19, 2, 22] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 847.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 847.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 847.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 847.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Greyport on day 11
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 12
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 726.
+reasoning: Three regions still free (Greyport 288, Oxbow 302, Saltmarsh 275) and the streak is still 0/5 — the danger is the NEXT one to fall, not these three, so the crackdown goes to Vetch Hill (418), proposed by Patronage ALONE: its Patronage grip has collapsed to 35 and Commune 24 is sitting on 393 influence there, so that is the street they are about to open, and +400 on a 35-grip house both lifts the average out of free range and rebuilds the exact wall they are hitting. I picked Vetch Hill over Tanners Row (421) because no campaign has ever been logged against a house in Vetch Hill, while Tanners Row's Patronage (133) is already inside their envelope. Raids now pay for themselves — last night's cost roughly 4-5 legitimacy a raid for real damage (8-13 credit frozen, 25-26 trust bought off the Cart and Commune 23, knowledge and supplies lifted from Hollow Mill and Oak & Wire), so I widen the net this time: Watch arrests the campaigners who actually move grip (Commune 15, Commune 23, Commune 11, Oak & Wire, Commune 24, Ninepin), Creditor freezes credit in the same four streets, Patronage buys off the table's own leaders (Ballast, Quiet Cart, Ninepin, Hollow Mill — the people who coordinate the whole resistance, worth more than any single commune) and Ministry lifts knowledge and supplies from the issue-solvers (Seedbank Circle, Hollow Mill, Commune 24, Commune 19, Quiet Mill). BankClosure stays holstered: the only three free regions are Greyport and Oxbow (Vaulted, immune) and Saltmarsh (275 + 30 is still free), so it would buy me nothing today that it would not buy far more dearly on the day a ninth region tips.
+  Creditor: watch [22, 10, 14, 6, 25, 29] crackdown None emergency None -> sealed
+  Watch: watch [14, 22, 6, 23, 10, 28, 25, 29] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 28, 26, 22, 10] crackdown 11 emergency None -> sealed
+  Ministry: watch [3, 26, 23, 19, 2, 6] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 726.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 726.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 726.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 726.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Oxbow on day 12
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 13
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 669.
+reasoning: The Devaluation landed (+30 across nine Ledger-less regions) but legitimacy is the story now: 847 → 726 → 669 in two days, and my Oxbow crackdown only put +122 of 400 through. Grip drift is scaled by legitimacy and blunting is scaled by it too, so legitimacy is the real war-chest and I am cutting raid volume hard — from ~17 watches down to nine, aimed only at the true engines (Commune 23 and Commune 11 in Saltmarsh, Oak & Wire in Oxbow, Commune 15 in Ashford, Commune 24 in Vetch Hill), with Patronage buying off the Ballast and Ministry stripping Seedbank Circle and Hollow Mill. The crackdown goes to Vetch Hill (409) a second time, but named by MINISTRY this time, not Patronage: a 523-grip Ministry that no one has ever campaigned in that street lifts the average ~+50-100 and, more importantly, takes the fourth region off the board — with drift weakening as my legitimacy falls, a region that goes free now may never come back, so I defend the line at three rather than chase the three already gone (Greyport 235, Oxbow 275, Saltmarsh 285 each need ~460 grip of crackdown, which at current blunting is three days of shots). BankClosure stays loaded: its seven Vault-less regions are exactly the mid-table streets (Ashford, Tanners Row, Nettlecombe, Wickhaven, Yarrow Cross, Saltmarsh, Vetch Hill), and on the day an eighth or ninth region tips that flat +30 is the cheapest streak-breaker I will ever have.
+  Creditor: watch [22, 10] crackdown None emergency None -> sealed
+  Watch: watch [25, 22, 10, 6] crackdown None emergency None -> sealed
+  Patronage: watch [25] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26] crackdown 11 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 669.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 669.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 669.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 669.
+  ANNOUNCED CRACKDOWNS: the Patronage → Vetch Hill on day 13
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+  • STATE OF EMERGENCY: the devaluation by Creditor House. Every house's grip +30 in 9 region(s) without a Ledger (Bellstone, Ashford, Inkwell, Yarrow Cross, Tanners Row, Nettlecombe, Wickhaven, Saltmarsh, Vetch Hill); communities whose home has no Ledger lose 30% of their credit, and trade there is h
+
+## Day 14
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 634.
+reasoning: Three free and holding (Greyport 241, Oxbow 244, Saltmarsh 229) — but they are now openly hunting the fourth, and the arithmetic of my legitimacy (634, falling ~35/day, blunting already eating half of every crackdown) says a region that goes free under me stays free. So the crackdown goes to Tanners Row (390), proposed by PATRONAGE alone: its Patronage grip is down to 43 and that is precisely the gate they are prying at, so +400 there (even blunted to ~200) rebuilds the one wall between them and a fourth street and lifts the average out of free range at the cheapest price on the board. I chose it over Bellstone (422, still well-defended — 562/601) and Ashford (450, right on the line and not legally under it). Raids stay lean and aimed at the six that actually move grip: Creditor freezes credit in Saltmarsh and Ashford, Watch arrests the Ballast (823 exposure — 82% chance, and every arrest widens the door for tomorrow), the Commons 23/11, Oak & Wire and Commune 15, Patronage buys off the table's own leaders (Ballast, Quiet Cart, Commune 20) and Ministry strips knowledge and supplies from Seedbank Circle, Hollow Mill and Commune 24, whose 493 influence in Vetch Hill is the next thing they will use. BankClosure stays loaded and unfired: its seven Vault-less regions (Ashford, Tanners Row, Nettlecombe, Wickhaven, Yarrow Cross, Saltmarsh, Vetch Hill) are exactly the streets that will be sitting at 350-380 when the eighth and ninth tip, and a flat +30 across them the day a streak starts is worth far more than the same +30 sprinkled today.
+  Creditor: watch [22, 10, 14] crackdown None emergency None -> sealed
+  Watch: watch [25, 22, 6, 10, 14, 23] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19] crackdown 7 emergency None -> sealed
+  Ministry: watch [3, 26, 23, 11] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 634.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 634.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 634.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 634.
+  ANNOUNCED CRACKDOWNS: none
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 15
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 581.
+reasoning: Four free now (Greyport 184, Oxbow 239, Saltmarsh 240, Tanners Row 338) and Bellstone (353) is next, so the pace is the problem: they are taking roughly a region every day and a half, which puts nine somewhere around day 22-23 and ratification near day 27. The crackdown goes to Tanners Row, proposed by MINISTRY alone — its Patronage has collapsed to 0 and its Ministry sits at 449, so +400 on the Ministry lifts the average 338 → ~438 and takes a free region back off the board at the cheapest price available anywhere (even a savagely blunted +50 still lands it above 350). I deliberately do NOT name Patronage there: yesterday's announcement named it and that is exactly why it is at zero — I want the wall built where their blunters are not already swinging. Bellstone I leave to tomorrow's shot; it needs ~100 of average and even a perfect crackdown only just clears the line, while Tanners Row needs twelve. Raids stay lean at fourteen because legitimacy (581) is now worth more than any single raid: they are the ones who need credit for campaigns and supplies for shields, so Creditor freezes credit on Oak & Wire, Commune 23 and Commune 11, Watch arrests the Ballast (937 exposure), Commune 20, Oak & Wire, Commune 23 and Commune 14, Patronage buys off the Ballast, the Cart and Commune 20, and Ministry strips knowledge and supplies from Seedbank Circle, Hollow Mill, Commune 24 and Commune 14 — note I skip Free Kitchen entirely, whose exposure is 0 and whose arrest would be a certainty of nothing. BankClosure stays loaded for the day they reach eight or nine, where a flat +30 can break the streak at the moment it starts.
+  Creditor: watch [6, 22, 10] crackdown None emergency None -> sealed
+  Watch: watch [25, 19, 6, 22, 14] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 23, 14] crackdown 7 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 581.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 581.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 581.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 581.
+  ANNOUNCED CRACKDOWNS: the Patronage → Tanners Row on day 15
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 16
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 523.
+reasoning: Five free (Bellstone 349, Ashford 327, Greyport 196, Oxbow 217, Saltmarsh 246) is the worst count yet and the pace is the threat, so the crackdown goes to BELLSTONE, named by CREDITOR alone: it is one grip below the line, their whole table has announced turns there (Cart three, Sluice, Wharf, Ballast's ledger), and nobody is campaigning the Creditor in that street — Salt Wharf is on the Patronage, the Sluice and Cart on the Ministry — so +400 on a 447-grip Creditor lifts the average 349 → ~449 with almost nothing to blunt it, taking the count from five back to four and turning nine communities' worth of their effort into a wasted fortnight. That is worth more than shoring up Vetch Hill (439), which needs another 89 of average before it even becomes a candidate. Legitimacy is down to 523 and every crackdown from here lands at maybe half strength, so raids stay lean and precisely aimed: Creditor freezes credit on the free regions' engines (Oak & Wire, Commune 23, Commune 11, Commune 15) plus Salt Wharf, whose Ledger-building is what makes the rest of the map expensive to buy back, Watch arrests the Ballast (970 exposure now — that arrest will not miss), Commune 23, Oak & Wire, Commune 11, Commune 15 and Ninepin, Patronage buys off the Ballast, the Cart and Commune 20, and Ministry takes knowledge and supplies off Seedbank Circle, Hollow Mill, Commune 15 and Commune 14. BankClosure stays loaded even though it has decayed to five Vault-less regions — a flat +30 is the only lever I own that legitimacy cannot blunt.
+  Creditor: watch [6, 22, 10, 14, 27, 25] crackdown 1 emergency None -> sealed
+  Watch: watch [25, 22, 6, 10, 14, 28] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 14, 13] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 523.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 523.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 523.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 523.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Tanners Row on day 16
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 17
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 456.
+reasoning: Six free on day 17 and the slope is steepening — Vetch Hill 433 next, then Wickhaven 548 and Inkwell 526 — which puts nine inside a week and a streak inside the age, so the time for hoarding is over. BankClosure goes up today, declared by Patronage: the four Vault-less regions are exactly Saltmarsh, Tanners Row, Wickhaven and Vetch Hill, so a flat +30 (which legitimacy cannot blunt, unlike my crackdowns, last of which put a pathetic +46 of 400 through) unfrees Tanners Row outright, pushes Vetch Hill to ~463 and Wickhaven to ~578, and strips 30% of the supplies off Commune 11, Commune 23, Commune 16, Free Kitchen, Communes 20/22/21, Commune 10, Commune 24 and Commune 12 — most of the hands that actually campaign. The crackdown doubles down on TANNERS ROW (345), named by CREDITOR: even a blunted +46 lifts the average past 350, and the Ballast has announced thirteen turns at the Ministry there, so I build the wall where their swings are not landing. I keep Blackout unfired: its three Mesh-less regions and its three days of HALVED CAMPAIGNS are the only thing that can stop a streak once it starts, and I want that card for day 22-24, not now. Raids stay minimal — legitimacy 456 is nearly spent and everything I do is priced in it.
+  Creditor: watch [6, 22, 10, 14] crackdown 7 emergency None -> sealed
+  Watch: watch [23, 22, 6, 10, 14, 29] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19] crackdown None emergency BankClosure -> sealed
+  Ministry: watch [3, 26, 11] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 456.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 456.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 456.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 456.
+  ANNOUNCED CRACKDOWNS: Creditor House → Bellstone on day 17
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 18
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 330.
+reasoning: Six free and locked: at legitimacy 330 the daily grip drift has essentially stopped, my crackdowns now get blunted to nothing (Bellstone went through 0 of 400), and BankClosure's four Vault-less regions were swamped by a day of campaigning — Tanners Row fell from 375 back to 271. So the war is no longer about the six that are gone; it is about the seventh, eighth and ninth. Blackout goes up today, declared by Watch: the three Mesh-less streets are almost certainly Saltmarsh, Tanners Row and VETCH HILL, and Vetch Hill (432) is the next gate in their queue — a flat +30 takes it to ~462 and, far more importantly, halves every campaign there for three days, which at their pace is the single cheapest way to push the ninth region past day 25 and out of reach of a five-day streak. The crackdown stacks on the same street, deliberately named PATRONAGE: its grip is already 46, so the blunt turns they will throw at the named house cost them real effort in a house that is already dead, and my announcement gives them nothing new to hurt. Raids pivot to the engines of the NEXT three gates rather than the lost six — Commune 24 (511 influence in Vetch Hill), Commune 10, Commune 21/22 and Commune 16 for Wickhaven and Inkwell, Commune 18 and Riverwatch for Yarrow Cross — with Creditor freezing their credit, Patronage buying off the Ballast and Cart, and Ministry stripping knowledge and supplies off Seedbank Circle and Hollow Mill. Raids are cheaper now than crackdowns precisely because legitimacy has almost no drift left to protect.
+  Creditor: watch [23, 9, 20, 21, 15, 17] crackdown None emergency None -> sealed
+  Watch: watch [23, 9, 20, 21, 15, 17, 24, 1, 11] crackdown 11 emergency Blackout -> sealed
+  Patronage: watch [25, 29, 19, 23, 9] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 15, 20, 9] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 330.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 330.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 330.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 330.
+  ANNOUNCED CRACKDOWNS: Creditor House → Tanners Row on day 18
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 19
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 272.
+reasoning: Six free and frozen (drift is dead at legitimacy 272 — and note the Concord's own success: Ninepin has been shattered), so every remaining move is about keeping the seventh, eighth and ninth gates shut. Two fronts: INKWELL has slipped to 433 and needs only 68 grip to go back over the line, so the crackdown goes there, named by CREDITOR — Salt Wharf has announced its turns at Inkwell's Patronage, so naming a different house means the blunt swings land somewhere they were not planning. VETCH HILL (390) is the other and more imminent gate, and it gets the Blackout: even at the reduced two Mesh-less regions a flat +30 plus three days of HALVED campaigns is the only lever left that legitimacy cannot blunt, and at my depleted legitimacy nothing else I own can hold a street that is already 40 under. I also re-declare it because the brief still lists it available, and if the engine counts it as already spent the declaration is simply void — the downside is nil and the upside is the seventh gate. Raids ignore the six lost streets entirely and go at the engines of the next three: Commune 24 (523 influence in Vetch Hill), Commune 16 (414 in Inkwell), Commune 21/22 and Commune 10, Commune 18 and Riverwatch, with Creditior freezing, Patronage buying off the Ballast and Cart and Ministry stripping supplies from Seedbank and Hollow Mill.
+  Creditor: watch [23, 15, 20, 21, 9, 17] crackdown 3 emergency None -> sealed
+  Watch: watch [23, 15, 20, 21, 9, 17, 11, 19] crackdown None emergency Blackout -> sealed
+  Patronage: watch [25, 29, 19, 23] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 15, 20, 9] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 272.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 272.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 272.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 272.
+  ANNOUNCED CRACKDOWNS: the Watch → Vetch Hill on day 19
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+  • STATE OF EMERGENCY: the bank closure by the Patronage. Every house's grip +30 in 3 region(s) without a Vault (Tanners Row, Saltmarsh, Vetch Hill); communities whose home has no Vault lose 30% of their supplies.
+
+## Day 20
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 221.
+reasoning: They are stuck at six and I want them stuck there: the two next gates are Vetch Hill (407) and Inkwell (429), and both of my last crackdowns actually bit (+213 in Vetch Hill, 187 blunted). So the crackdown returns to VETCH HILL, named by MINISTRY this time — the whole undergrowth table has announced its turns at the Watch there (Salt Wharf three, Cart seven, Mill three, Sluice on the wall), which means a Ministry crackdown on 409 grip should land nearly whole: +400 on the Ministry takes the average from 407 to ~507, and even a savagely blunted half keeps it above 460. Naming Watch again would just feed their swing. Blackout I do not re-declare: the age has already spent its two emergencies (Devaluation and BankClosure both landed) and my day-19 Watch declaration produced nothing in the chronicle, so it is spent or blocked either way and I will not chase a dead card. Raids continue to be the cheapest damage I own at 221 legitimacy — the Watch arrested 19 of Commune 24's members yesterday and that is exactly the right target: Commune 24 (550 influence in Vetch Hill), Commune 16 (414 in Inkwell), Commune 21 and Commune 10 for Wickhaven, Commune 18 and Riverwatch for Yarrow Cross, with Creditor freezing credit on the same streets, Patronage buying off the Ballast and Cart, and Ministry taking knowledge and supplies from Seedbank Circle and Hollow Mill. The aim is simple arithmetic: no seventh gate before day 25.
+  Creditor: watch [23, 15, 20, 21, 9, 17] crackdown None emergency None -> sealed
+  Watch: watch [23, 15, 3, 9, 21, 20, 19, 11, 14, 22, 18] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19, 23] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 15, 20, 9] crackdown 11 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 221.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 221.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 221.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 221.
+  ANNOUNCED CRACKDOWNS: Creditor House → Inkwell on day 20
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 21
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 161.
+reasoning: They are still stuck at six and the two gates leaning are Vetch Hill (355, with my Ministry crackdown landing on it today) and YARROW CROSS, which dropped from 542 to 443 in a single day because Hearthkeepers walked in with 128 influence and Commune 18 already holds 345 — that is the new front, and 443 needs only seven of average to fall. So the crackdown goes to region 5, named by PATRONAGE: nobody at their table has announced a single turn against the Patronage in Yarrow Cross (Ballast is on Inkwell's Ministry, Cart on Inkwell's Creditor, Wharf on Inkwell's Patronage, Mill on Vetch Hill's Ministry), so this one has a real chance of landing nearly whole at a legitimacy where almost everything else I fire is blunted to a stub — Inkwell got literally 0 of 400 through yesterday. Legitimacy is 161 and my drift modifier is effectively gone, which means raids are now my only cheap currency: the Watch goes after the engines of the next three gates (Commune 18 and Hearthkeepers and Riverwatch for Yarrow Cross, Commune 16 and Seedbank Circle and Commune 21 for Inkwell, Commune 10/22 for Wickhaven, Commune 24 and Commune 12 for Vetch Hill), Creditor freezes credit on the same streets, Patronage buys off the Ballast, Cart and Commune 15, and Ministry strips supplies from Seedbank, Hollow Mill and Commune 18. The arithmetic I am defending is no seventh gate before day 25.
+  Creditor: watch [17, 15, 20, 9, 21, 23] crackdown None emergency None -> sealed
+  Watch: watch [17, 1, 5, 15, 3, 20, 9, 21, 23, 11, 14, 2] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19, 23, 14] crackdown 11 emergency None -> sealed
+  Ministry: watch [3, 26, 15, 20, 17] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 161.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 161.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 161.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/5 days. Legitimacy 161.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Vetch Hill on day 21
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 22
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/5 days. Legitimacy 101.
+reasoning: Nine free and day one of five held — the streak is running and the whole game is now one number: get ANY single region back over 350 and the count resets to zero. The cheapest is WICKHAVEN at 336, needing only +14 of average (56 grip), so the crackdown goes there, named by MINISTRY alone (429 → 829 takes the average to ~436): nobody at that table has announced a turn in Wickhaven all age, they are all pointed at Vetch Hill's Patronage and Inkwell, so this is the one crackdown most likely to survive the blunt. Vetch Hill (299) also gets today's already-announced Patronage crackdown landing on it, so I may get the reset twice over — the streak only needs to break once. Everything else goes into the escalation the rules just handed me: 28 watch slots and two raids per community per day. I put the Watch across the holders of all nine free streets — Commune 16 and Seedbank in Inkwell, Tinkers' Hall 717 and Commune 17 480 in Greyport, Commune 10 445 in Wickhaven, Commune 24 553 in Vetch Hill, the Quiet Mill and Commune 15 in Ashford, Hearthkeepers and Commune 14 in Bellstone, Free Kitchen 348 in Tanners Row — while Creditor freezes their credit, Patronage buys off the Ballast, Cart, Commune 20 and Commune 24, and Ministry strips supplies from Seedbank, Hollow Mill and Commune 18. At legitimacy 101 the drift I was protecting is already gone, so raids are free damage; arrests and bought leaders are the only currency left that can thin the nine gates from the inside.
+  Creditor: watch [23, 10, 22, 15, 2, 6, 18, 9, 14, 3] crackdown None emergency None -> sealed
+  Watch: watch [1, 13, 3, 5, 2, 14, 26, 15, 20, 4, 16, 6, 18, 30, 7, 21, 19, 9, 24, 10, 22, 23, 11, 12, 17, 8, 25, 0] crackdown None emergency None -> sealed
+  Patronage: watch [25, 29, 19, 23, 10, 7] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 15, 20, 9, 17] crackdown 9 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/5 days. Legitimacy 101.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/5 days. Legitimacy 101.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/5 days. Legitimacy 101.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/5 days. Legitimacy 101.
+  ANNOUNCED CRACKDOWNS: the Patronage → Vetch Hill on day 22
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 23
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/5 days. Legitimacy 7.
+reasoning: Nine gates, two days held, and the only number that matters is one: get a single free region back above 350 and the count returns to zero. Wickhaven (337) is the one — it needs 13 of average, my Ministry crackdown is landing there today, and I propose the SAME street again tomorrow, named by CREDITOR this time: at 191 grip it takes only 56 of the 400 to push the average to ~351, so even 86% blunting fails to save them, and nobody at their table has ever campaigned the Creditor in Wickhaven. Legitimacy is 7 so a crackdown may simply not be affordable — I propose it anyway, because it costs nothing and the already-announced one may already have done the work. Both emergencies are spent by the age's limit, so the rest of my leverage is pure escalation: 28 watch slots, two raids per community. I am not spreading these — I am hunting the people who hold the gates together. The QUIET CART is down to 43 people, morale collapsing and two members lost: two raids at 97% will take the last of it, exactly as Ninepin was shattered. Same treatment for the Ballast (65 people) and Salt Wharf, then the big holders — Commune 15 at 656 exposure, Commune 12, Commune 24, Oak & Wire, Commune 19, Commune 11, Seedbank Circle — with Creditor freezing credit, Patronage buying off leaders and Ministry stripping supplies from the issue-solvers. At 7 legitimacy I have nothing left to protect; raids are the only currency I own that still buys anything.
+  Creditor: watch [29, 25, 14, 23, 6, 18, 10, 3, 2, 22] crackdown 9 emergency None -> sealed
+  Watch: watch [29, 25, 26, 27, 30, 14, 11, 23, 6, 18, 10, 3, 22, 2, 19, 17, 5, 9, 12, 21, 13, 20, 16, 1, 0, 24, 8, 7] crackdown None emergency None -> sealed
+  Patronage: watch [29, 25, 19, 23, 10, 7] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 18, 20, 9, 17] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/5 days. Legitimacy 7.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/5 days. Legitimacy 7.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/5 days. Legitimacy 7.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/5 days. Legitimacy 7.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Wickhaven on day 23
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 24
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/5 days. Legitimacy 6.
+reasoning: Three days held and two to go — they ratify at day 25's reveal unless a single gate goes back over 350, so this is the last real shot. Wickhaven is dead as a lever (they answered my Creditor crackdown by knocking it from 337 to 241) and my legitimacy is 6, meaning crackdowns are near-worthless: the ones I fired at 161 and 101 were blunted to zero. So I pick the region with the most slack and the least watched house — ASHFORD (310), named by PATRONAGE: Ashford's Patronage is 600 and nobody at that table has campaigned a Patronage there all age (Commune 15 hits the Watch, Hollow Mill hits the Ministry), so if any +400 gets through tonight it is this one, and +40 of average is all I need. Everything else is the only currency I have left: 30 watch slots and two raids each. The QUIET CART has 32 people, one member left and is collapsing — two raids finish what Ninepin's shattering started, and I want that player gone before the fifth morning. Same treatment for the Ballast (62 people, 62 trust), Hollow Mill, Salt Wharf and the heavy holders Commune 23, Commune 20, Commune 12, Oak & Wire, with Creditor freezing their credit, Patronage buying off the Cart and Ballast and Ministry stripping supplies from Seedbank and the Quiet Mill. If the streak cannot be broken by grip, I break the people who hold it.
+  Creditor: watch [29, 25, 26, 22, 19, 6, 14, 2, 3] crackdown None emergency None -> sealed
+  Watch: watch [29, 25, 26, 27, 22, 19, 11, 6, 14, 2, 18, 10, 3, 4, 23, 30, 12, 21, 13, 20, 17, 5, 9, 8, 1, 16, 24, 7, 15, 0] crackdown None emergency None -> sealed
+  Patronage: watch [29, 25, 26, 22, 19, 13] crackdown 2 emergency None -> sealed
+  Ministry: watch [3, 26, 18, 14, 2, 19] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/5 days. Legitimacy 6.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/5 days. Legitimacy 6.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/5 days. Legitimacy 6.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/5 days. Legitimacy 6.
+  ANNOUNCED CRACKDOWNS: Creditor House → Wickhaven on day 24
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha
+
+## Day 25
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/5 days. Legitimacy 6.
+reasoning: Four days held, one to go: they ratify at tonight's reveal unless one gate climbs past 350, and the whole age rests on the crackdown I locked in yesterday — PATRONAGE in ASHFORD, 300, needing 50 of average. Reading their talk, Hollow Mill has sent nine turns at Ashford's MINISTRY and nobody else has named a Patronage there at all, so that +400 may land nearly whole and put Ashford at ~400; if it does, the count goes back to zero and they need five fresh mornings with only day 26-30 left. Everything else is insurance and spite. Insurance: I propose the same treatment for VETCH HILL (300) tomorrow, named by CREDITOR this time (492 grip, and their campaigners there are all swinging at the Watch) — if Ashford fails tonight, Vetch Hill is the other gate with 50 to give. Spite: 30 watch slots, two raids each, at legitimacy 6 where nothing else I own works. The QUIET CART has 29 people and one member left — two raids and that player is gone before the fifth morning; the Ballast is down to 60 people and 60 trust; and behind them Commune 12, Commune 19, Commune 23, Commune 20, Salt Wharf, Seedbank Circle and the Quiet Mill take arrests while Creditor freezes credit, Patronage buys off leaders and Ministry strips supplies. If tonight's levy breaks on a buried Patronage, I win the age; if it does not, I at least leave the undergrowth too thin to enjoy it.
+  Creditor: watch [29, 25, 26, 22, 19, 11, 18, 10, 3] crackdown 11 emergency None -> sealed
+  Watch: watch [29, 25, 26, 27, 11, 18, 22, 19, 10, 6, 3, 12, 14, 2, 23, 4, 30, 13, 21, 16, 9, 5, 17, 8, 1, 7, 15, 0, 20, 24] crackdown None emergency None -> sealed
+  Patronage: watch [29, 25, 26, 22, 19, 13] crackdown None emergency None -> sealed
+  Ministry: watch [3, 26, 18, 14, 2, 19] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/5 days. Legitimacy 6.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/5 days. Legitimacy 6.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/5 days. Legitimacy 6.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/5 days. Legitimacy 6.
+  ANNOUNCED CRACKDOWNS: the Patronage → Ashford on day 25
+  STATES OF EMERGENCY (2 per age, each kind at most once, announced a day ahead, cost 60 legitimacy): tomorrow every house's grip +30 in each region without the matching commons; Blackout also halves issue work and campaigns there for 3 days; Devaluation takes 30% credit from communities whose home ha

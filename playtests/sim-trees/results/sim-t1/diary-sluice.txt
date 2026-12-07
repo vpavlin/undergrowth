@@ -1,0 +1,186 @@
+15:21:18 day 1 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":4}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":62,"turns":8}}],"say":"Sluice here. Oxbow\'s c'
+15:21:18 day 1 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 4}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 62, "turns": 8}}]
+    say: Sluice here. Oxbow's channels still run: three crews, one set of gates. Today we're on water and food — barrels on the r -> Said.
+15:28:34 day 1 revealed
+15:30:45 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":62,"turns":12}},{"Produce":{"turns":4}}],"say":"Sluice here. Water first in Oxbow — barrels on the roofs'
+15:30:45 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 62, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Sluice here. Water first in Oxbow — barrels on the roofs, pots on the stairs, and we're not moving until the stairwells  -> Said.
+15:38:32 day 2 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:38:32 day 2 revealed
+15:40:43 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":92,"turns":14}},{"Produce":{"turns":2}}],"say":"Sluice here. Roofs measured, crews up — Oxbow\'s barrels '
+15:40:44 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 92, "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Sluice here. Roofs measured, crews up — Oxbow's barrels get done this week, and the till on the landing wants a second n -> Said.
+15:48:32 day 3 WARN: ⚠ The Ballast mentioned you at the table — open TALK (7).
+15:48:32 day 3 revealed
+15:50:39 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":92,"turns":16}}],"say":"Sluice here. Oxbow\'s barrels are cut and stacked — roofs again today, and the ja'
+15:50:40 day 4 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 92, "turns": 16}}]
+    say: Sluice here. Oxbow's barrels are cut and stacked — roofs again today, and the jar's notebook gets another hand on our la -> Said.
+15:58:29 day 4 revealed
+16:00:36 day 5 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Ledger"}},{"Produce":{"turns":5}},{"TackleIssue":{"region":6,"issue":103,"turns":11}}],"say":"Sluice he'
+16:00:37 day 5 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 19 turns but you have 16. Fix the orders and run `tf orders` again.
+16:00:51 day 5 reply 2: '{"orders":[{"BuildCommons":{"region":6,"kind":"Ledger"}},{"Produce":{"turns":5}},{"TackleIssue":{"region":6,"issue":103,"turns":8}}],"say":"Sluice her'
+16:00:51 day 5 SEALED attempt 2: [{"BuildCommons": {"region": 6, "kind": "Ledger"}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 6, "issue": 103, "turns": 8}}]
+    say: Sluice here. Oxbow's Ledger gets our pledge on the stairhead today — one hand is not a notebook, so whoever means it, pl -> Said.
+16:08:30 day 5 revealed
+16:10:41 day 6 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":6,"issue":110,"turns":6}},{"Campaign":{"region":6,"house":"Ministry","turns":4}}],"say":"S'
+16:10:42 day 6 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 6, "issue": 110, "turns": 6}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 4}}]
+    say: Sluice here. Oxbow's Ledger still has only one hand on it — Salt Wharf, Ninepin, Quiet Cart: you said name the landing,  -> Said.
+16:18:32 day 6 revealed
+16:20:23 day 7 WARN: ⚠ Know your rights in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:20:44 day 7 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":110,"turns":11}}],"say":"Sluice h'
+16:20:45 day 7 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 110, "turns": 11}}]
+    say: Sluice here. Oxbow's rights sheet gets a hand kept on it tonight — chalk fades, a Watch with a reading public doesn't. O -> Said.
+16:28:35 day 7 revealed
+16:30:27 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:27 day 8 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:30:49 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":110,"turns":3}},{"Campaign":{"region":6,"house":"Creditor","turns":13}}],"say":"Sluice here. The drills '
+16:30:50 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 110, "turns": 3}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 13}}]
+    say: Sluice here. The drills go on the shelf today — three turns of hands and the tool ledger is written, and the lending doo -> Said.
+16:38:30 day 8 revealed
+16:40:22 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:22 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:40:46 day 9 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Campaign":{"region":6,"house":"Creditor","turns":4}},{"TackleIssue":{"region":4,"issue":87'
+16:40:47 day 9 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 4}}, {"TackleIssue": {"region": 4, "issue": 87, 
+    say: Sluice here. The water gate holds: four of our hands go on the Creditor's writ, and the rights sheet gets kept — a page  -> Said.
+16:48:39 day 9 revealed
+16:50:29 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:29 day 10 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+16:50:52 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":87,"turns":12}},{"Produce":{"turns":4}}],"say":"Sluice here. The mend bench finishes today: twelve hands'
+16:50:53 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 87, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Sluice here. The mend bench finishes today: twelve hands and Greyport's repair café is written into the tool ledger, wit -> Said.
+16:58:35 day 10 revealed
+17:00:28 day 11 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:00:28 day 11 WARN: ⚠ You're among the 3 weakest communities in Greyport (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:00:54 day 11 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Mesh"}},{"Keep":{"region":6,"key":"community_plots","turns":1}},{"Recruit":{"region":4,"turns":3}},{"Pr'
+17:00:54 day 11 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"Keep": {"region": 6, "key": "community_plots", "turns": 1}}, {"Recruit": {"region": 4, "turns": 3}}, {"Produ
+    say: Sluice here. Oxbow's Mesh gets our pledge at the water gate this morning — one more hand from anyone and the mill town h -> Said.
+17:08:37 day 11 revealed
+17:10:29 day 12 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+17:10:29 day 12 WARN: ⚠ You're among the 3 weakest communities in Greyport (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:10:54 day 12 reply 1: '{"orders":[{"ProposePact":{"target":6,"kind":"Truce","bond":15,"days":12}},{"Produce":{"turns":5}},{"Campaign":{"region":6,"house":"Ministry","turns":'
+17:10:55 day 12 SEALED attempt 1: [{"ProposePact": {"target": 6, "kind": "Truce", "bond": 15, "days": 12}}, {"Produce": {"turns": 5}}, {"Campaign": {"region": 6, "house": "Ministry", "turns": 3}
+    say: Sluice here. Oak & Wire's hand is taken — truce, twelve days, the terms chalked on the water gate. A channel open is wor -> Said.
+17:18:38 day 12 revealed
+17:20:30 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −52 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+17:20:30 day 13 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+17:20:30 day 13 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+17:20:30 day 13 WARN: ⚠ Oxbow is barely free (average grip 336, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+17:20:56 day 13 reply 1: '{"orders":[{"Produce":{"turns":5}},{"TackleIssue":{"region":6,"issue":127,"turns":8}},{"Recruit":{"region":6,"turns":4}},{"Campaign":{"region":6,"hous'
+17:20:57 day 13 SEALED attempt 1: [{"Produce": {"turns": 5}}, {"TackleIssue": {"region": 6, "issue": 127, "turns": 8}}, {"Recruit": {"region": 6, "turns": 4}}, {"Campaign": {"region": 6, "house"
+    say: Sluice here. Oxbow is free and we are standing on it: the lending circle is a quarter chalked and our hands are on the r -> Said.
+17:28:31 day 13 revealed
+17:30:23 day 14 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+17:30:23 day 14 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+17:30:45 day 14 reply 1: '{"orders":[{"AcceptPact":{"pact":17}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":127,"turns":8}},{"Campaign":{"region":6,"house":"Mini'
+17:30:47 day 14 SEALED attempt 1: [{"AcceptPact": {"pact": 17}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 127, "turns": 8}}, {"Campaign": {"region": 6, "house": "Ministr
+    say: Sluice here. Oak & Wire's truce is signed on our side — twelve days and one channel open between us. Oxbow's lending cir -> Said.
+17:38:33 day 14 revealed
+17:40:25 day 15 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against the Patronage: each of your tu
+17:40:25 day 15 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+17:40:47 day 15 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":127,"turns":12}},{"Produce":{"turns":4}}],"say":"Sluice here. The lending circle closes today — twelve h'
+17:40:48 day 15 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 127, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Sluice here. The lending circle closes today — twelve hands of ours and the door is open on the water gate, with the wor -> Said.
+17:48:33 day 15 revealed
+17:50:28 day 16 WARN: ⚠ CRACKDOWN TODAY in Millbank: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against Creditor House: each of your tur
+17:50:28 day 16 WARN: ⚠ Oxbow is barely free (average grip 343, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+17:50:28 day 16 WARN: ⚠ Know your rights in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:50:54 day 16 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":145,"turns":9}},{"Campaign":{"reg'
+17:50:54 day 16 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 145, "turns": 9}}, {"Campaign": {"regio
+    say: Sluice here. The workshop in the old mill gets its page: benches, lathe, kiln — nine hands of ours on that floor today,  -> Said.
+17:58:30 day 16 revealed
+18:00:22 day 17 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+18:00:22 day 17 WARN: ⚠ Oxbow is barely free (average grip 331, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+18:00:22 day 17 WARN: ⚠ Community plots on the rail yard in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:00:46 day 17 reply 1: '{"orders":[{"Keep":{"region":6,"key":"community_plots","turns":1}},{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":145,"turns":10}},{"Campa'
+18:00:49 day 17 SEALED attempt 1: [{"Keep": {"region": 6, "key": "community_plots", "turns": 1}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 145, "turns": 10}}, {"Campaign
+    say: Sluice here. The workshop's page fills today — ten hands of ours on the old mill's floor, and any Maker in the mill town -> Said.
+18:08:36 day 17 revealed
+18:10:28 day 18 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+18:10:28 day 18 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+18:10:28 day 18 WARN: ⚠ The lending circle in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:10:53 day 18 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":145,"turns":6}},{"Keep":{"region":6,"key":"finance","turns":1}},{"Produce":{"turns":4}},{"BuildCommons":'
+18:10:54 day 18 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 145, "turns": 6}}, {"Keep": {"region": 6, "key": "finance", "turns": 1}}, {"Produce": {"turns": 4}}, {"BuildCommons": {"
+    say: Sluice here. The workshop closes today — six hands and the lathe is bolted, the kiln lit, and the branch stands behind t -> Said.
+18:18:32 day 18 revealed
+18:20:25 day 19 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Patronage: each of your turns blunt
+18:20:25 day 19 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+18:20:25 day 19 WARN: ⚠ Know your rights in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:20:50 day 19 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":153,"turns":8}},{"Campaign":{"reg'
+18:20:53 day 19 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 153, "turns": 8}}, {"Campaign": {"regio
+    say: Sluice here. The undergrowth routes open their page — a way through the city that isn't on any map the Watch has, and ev -> Said.
+18:28:31 day 19 revealed
+18:30:25 day 20 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+18:30:25 day 20 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+18:30:25 day 20 WARN: ⚠ Community plots on the rail yard in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:30:50 day 20 reply 1: '{"orders":[{"Keep":{"region":6,"key":"food_coop","turns":1}},{"Keep":{"region":6,"key":"community_plots","turns":1}},{"Produce":{"turns":4}},{"TackleI'
+18:30:51 day 20 SEALED attempt 1: [{"Keep": {"region": 6, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 6, "key": "community_plots", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssu
+    say: Sluice here. Two pages get kept in Oxbow tonight — the food co-op and the plots. A lapsed page reopens at half, and half -> Said.
+18:38:30 day 20 revealed
+18:40:22 day 21 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+18:40:22 day 21 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+18:40:22 day 21 WARN: ⚠ The lending circle in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:40:42 day 21 reply 1: '{"orders":[{"Keep":{"region":6,"key":"workshop","turns":1}},{"Keep":{"region":6,"key":"finance","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"r'
+18:40:47 day 21 SEALED attempt 1: [{"Keep": {"region": 6, "key": "workshop", "turns": 1}}, {"Keep": {"region": 6, "key": "finance", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"reg
+    say: Sluice here. Two pages get kept in Oxbow tonight — the workshop and the lending door. A dismantled door reopens at half  -> Said.
+18:48:39 day 21 revealed
+18:50:31 day 22 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Patronage: each of your turns
+18:50:31 day 22 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+18:50:31 day 22 WARN: ⚠ Know your rights in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+18:50:55 day 22 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":153,"turns":11}}],"say":"Sluice h'
+18:50:56 day 22 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 153, "turns": 11}}]
+    say: Sluice here. The rights sheet gets kept tonight, and the routes take every other hand — eleven of ours walking a way thr -> Said.
+18:58:36 day 22 revealed
+19:00:31 day 23 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+19:00:31 day 23 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:00:31 day 23 WARN: ⚠ Community plots on the rail yard in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+19:00:55 day 23 reply 1: '{"orders":[{"Keep":{"region":6,"key":"community_plots","turns":1}},{"Keep":{"region":6,"key":"food_coop","turns":1}},{"Produce":{"turns":4}},{"TackleI'
+19:00:56 day 23 SEALED attempt 1: [{"Keep": {"region": 6, "key": "community_plots", "turns": 1}}, {"Keep": {"region": 6, "key": "food_coop", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssu
+    say: Sluice here. The plots and the co-op get kept tonight — the co-op hangs off the plots, and a paused pantry is a hungry s -> Said.
+19:08:37 day 23 revealed
+19:10:32 day 24 WARN: ⚠ CRACKDOWN TODAY in Millbank: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Millbank [0] against the Ministry of Cont
+19:10:32 day 24 WARN: ⚠ You're among the 3 weakest communities in Oxbow (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:10:32 day 24 WARN: ⚠ The lending circle in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+19:10:55 day 24 reply 1: '{"orders":[{"Keep":{"region":6,"key":"finance","turns":1}},{"Keep":{"region":6,"key":"workshop","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"r'
+19:10:58 day 24 SEALED attempt 1: [{"Keep": {"region": 6, "key": "finance", "turns": 1}}, {"Keep": {"region": 6, "key": "workshop", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"reg
+    say: Sluice here. The lending door and the workshop get a hand kept on them tonight — a lapsed page is a page the Concord bur -> Said.
+19:18:30 day 24 revealed
+19:20:24 day 25 WARN: ⚠ CRACKDOWN TODAY in Yarrow Cross: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Yarrow Cross [5] against the Patronage: each of yo
+19:20:24 day 25 WARN: ⚠ You're among the 3 weakest communities in Oxbow (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:20:24 day 25 WARN: ⚠ Know your rights in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+19:20:47 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":156,"turns":1}},{"Keep":{"region":6,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"TackleIssue":{"'
+19:20:52 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 156, "turns": 1}}, {"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"TackleIssue": {"re
+    say: Sluice here. The Makers' Hall closes today — one hand is all it still wants, and the mill town gets a bench nobody can s -> Said.
+19:28:35 day 25 revealed
+19:30:30 day 26 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+19:30:30 day 26 WARN: ⚠ You're among the 3 weakest communities in Oxbow (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:30:30 day 26 WARN: ⚠ Community plots on the rail yard in Oxbow loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+19:30:48 day 26 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":153,"turns":9}},{"Keep":{"region":6,"key":"community_plots","turns":1}},{"Keep":{"region":6,"key":"food_'
+19:30:50 day 26 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 153, "turns": 9}}, {"Keep": {"region": 6, "key": "community_plots", "turns": 1}}, {"Keep": {"region": 6, "key": "food_co
+    say: Sluice here. The routes come in tonight — nine hands and the way through this city is walked end to end, no checkpoint,  -> Said.
+19:38:34 day 26 revealed
+19:40:30 day 27 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against the Watch: each of your turns blunt
+19:40:30 day 27 WARN: ⚠ You're among the 3 weakest communities in Oxbow (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:40:51 day 27 reply 1: '{"orders":[{"Keep":{"region":6,"key":"finance","turns":1}},{"Keep":{"region":6,"key":"workshop","turns":1}},{"Produce":{"turns":4}},{"Campaign":{"regi'
+19:40:53 day 27 SEALED attempt 1: [{"Keep": {"region": 6, "key": "finance", "turns": 1}}, {"Keep": {"region": 6, "key": "workshop", "turns": 1}}, {"Produce": {"turns": 4}}, {"Campaign": {"region
+    say: Sluice here. The mill town's tree is walked end to end — thirteen pages, and the doors behind them stand. Our hands go t -> Said.
+19:48:37 day 27 revealed
+19:50:32 day 28 WARN: ⚠ CRACKDOWN TODAY in Ashford: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against Creditor House: each of your turns
+19:50:32 day 28 WARN: ⚠ You're among the 3 weakest communities in Oxbow (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+19:50:51 day 28 reply 1: '{"orders":[{"Keep":{"region":6,"key":"safety","turns":1}},{"Keep":{"region":6,"key":"makers_hall","turns":1}},{"Produce":{"turns":4}},{"Campaign":{"re'
+19:50:53 day 28 SEALED attempt 1: [{"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"Keep": {"region": 6, "key": "makers_hall", "turns": 1}}, {"Produce": {"turns": 4}}, {"Campaign": {"regi
+    say: Sluice here. Two pages get kept in the mill town tonight — the rights sheet and the Hall. Every other hand goes on the C -> Said.
+19:58:38 day 28 revealed
+20:00:30 day 29 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Ministry of Contin
+20:00:30 day 29 WARN: ⚠ You're among the 3 weakest communities in Oxbow (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+20:00:48 day 29 reply 1: '{"orders":[{"Keep":{"region":6,"key":"food_coop","turns":1}},{"Keep":{"region":6,"key":"undergrowth_routes","turns":1}},{"Produce":{"turns":4}},{"Camp'
+20:00:51 day 29 SEALED attempt 1: [{"Keep": {"region": 6, "key": "food_coop", "turns": 1}}, {"Keep": {"region": 6, "key": "undergrowth_routes", "turns": 1}}, {"Produce": {"turns": 4}}, {"Campaig
+    say: Sluice here. The co-op and the routes get a hand kept on them — a lapsed page is a door the Concord opens for free, and  -> Said.
+20:08:37 day 29 revealed
+20:10:32 day 30 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Patronage: each of your turns b
+20:10:32 day 30 WARN: ⚠ You're among the 3 weakest communities in Oxbow (7 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out 
+20:10:51 day 30 reply 1: '{"orders":[{"Keep":{"region":6,"key":"finance","turns":1}},{"Keep":{"region":6,"key":"workshop","turns":1}},{"Produce":{"turns":4}},{"Campaign":{"regi'
+20:10:55 day 30 SEALED attempt 1: [{"Keep": {"region": 6, "key": "finance", "turns": 1}}, {"Keep": {"region": 6, "key": "workshop", "turns": 1}}, {"Produce": {"turns": 4}}, {"Campaign": {"region
+    say: Sluice here. Last day, so it's the same three things: the lending door and the workshop get a hand kept on them, the sac -> Said.
+20:18:31 day 30 revealed
+20:20:24 AGE OVER
+20:20:24 loop ends after 30 days

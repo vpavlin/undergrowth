@@ -1,0 +1,420 @@
+
+## Day 1
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+reasoning: Day 1 is a dead day for the regime: every one of the 31 communities is PROTECTED (exposure 100, untouchable), so all watch lists would be wasted, and no region has an average grip below 450 (lowest is Vetch Hill at 627) so every crackdown proposal would simply be ignored — and the Concord only gets one crackdown a day, so proposing worthless targets risks burning legitimacy for nothing. Nothing is unkept yet, so there is nothing to dismantle. All four houses seal an empty, quiet plan and keep 1000 legitimacy intact; the real fight starts when communities lose protection and grip starts eroding, at which point we want crackdowns on genuinely free regions and arrests on the highest-exposure players — Vetch Hill (627) and Oxbow (609) are the weak links to watch.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 1000.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 2
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+reasoning: Still no valid targets: all 31 communities remain PROTECTED, so every watch list this day is wasted arrows, and no region's average grip is under 450 (lowest is Vetch Hill 619) so all crackdown proposals would be discarded. Day-1 issues were just solved, so nothing yet qualifies as unkept for a dismantle (and we should not burn 20 legitimacy or a 3-day house cooldown early anyway). Note their play: tier-1 perks are spreading fast (Mesh in Inkwell, Envoys/Growers pairs across Bellstone, Yarrow Cross, Wickhaven) and they are already campaigning at the Watch specifically — Oxbow 609→562, Ashford 788→741, Saltmarsh 685→638 — so our grip is the weakest of the four houses. Plan: bank resources this day, then strike as soon as protection lapses — arrests on the highest-exposure players (Oak & Wire 160, Commune 15 160, Commune 23 160, and the quartet at 154) and hold crackdowns for the first region to drop below 450, likely Vetch Hill or Oxbow.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 996.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 3
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+reasoning: Raids and crackdowns are still both impossible — every community is PROTECTED and no region is under 450 average grip (Vetch Hill 611, Oxbow 630 are the closest, Oxbow's Watch grip already down to 477), so empty watches and null proposals are the only legal play. The real move is the first dismantle: I take Ashford's tier-1 'Door-knocking on Ferry Lane' (network) with the Ministry seat, because Ashford is where they campaign at the Watch hardest (Commune 15, 722→675, and The Quiet Mill sharing the branch) and network is the node their Mesh-and-Ledger 'commons' line hangs off elsewhere — reopening it at half progress deletes a perk and pauses whatever depends on it. Ministry burns its 3-day cooldown now; Watch, Creditor and Patronage stay clean so we can cut a second branch on day 4 and a third on day 5, and I keep the crackdown vote free for the first region that actually falls under 450.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 992.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 4
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 988.
+reasoning: Protection still blankets every community, so watch lists would still be spent arrows, and no region has fallen under the 450 average yet (closest are Vetch Hill 583 and Oxbow 609 — Oxbow's Watch grip is already down to 430 and its Creditor grip 456), so a crackdown proposal today would still be discarded and I keep the daily crackdown in the bank for the first true break. The dismantle moves to Oxbow's tier-1 'Door-knocking on Ferry Lane' (network), carried by the Patronage seat since Ministry is on cooldown from yesterday's Ashford cut: Oxbow is where Oak & Wire campaigns at the Watch every single day (609→562→477→430, the worst bleed in the world) and network is the coordination node behind repeated campaigns and the Mesh line — reopening it at half progress deletes its perk and pauses its dependents in our weakest, most-contested region. Watch, Creditor and Ministry sit with empty plans and full legitimacy; the crackdown vote and two fresh house cooldowns are held back for the day a region actually breaks.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 988.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 988.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 988.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 988.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 5
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+reasoning: Every community is still PROTECTED so no raid can land — the Watch seat spends its turn on the only dismantle with a live perk on the board: Inkwell's tier-2 'Know your rights' (safety), the rights-sheet line Salt Wharf is chalking on every stairwell while a Ledger now stands in the mill town; reopening it at half progress strips the perk and pauses its dependents before the branch reaches a capstone. Patronage and Ministry remain on cooldown from the Ashford and Oxbow cuts. No crackdown again: Oxbow's average grip is down to 512 (Watch 306, Creditor 337 — both already under the line individually) but the 450 average gate still isn't met, so a proposal would be discarded; I expect Oxbow to break it tomorrow and that is where the crackdown goes the moment it does — +400 into the region Oak & Wire has been hammering at the Watch every day (609→512). Creditor stays clean as the tie-winning first proposer.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 982.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 6
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 976.
+reasoning: Oxbow's average is 453 — three points above the crackdown gate, so today's proposal would still be thrown away; I expect it under 450 tomorrow and then the crackdown goes in there, ideally proposed by Creditor (grip 256) so the +400 lands on the house they are not currently campaigning against (their daily campaigns go at the Watch, 268→220, and the Ballast openly called for hitting the Patronage). Every community remains PROTECTED, so no watch list has any value yet. Creditor takes today's dismantle on Oxbow's tier-2 'Know your rights' (safety, live perk) — the rights-sheet node the Sluice and Ballast are building on and the branch that most likely caps out in the one region that is actually slipping (Oxbow: 711→512→453); reopening it at half progress kills the perk and pauses what depends on it. Watch, Patronage and Ministry stay empty and on cooldown, legitimacy 976.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 976.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 976.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 976.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 976.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 7
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 969.
+reasoning: Oxbow finally broke the gate — average 425 (Creditor 213, Watch 171) — so today's crackdown goes in there, and I put it on Creditor alone so Creditor wins the tie and the +400 lands on the house they are not campaigning: their daily campaign is aimed at the Watch in Oxbow (220→171), so a Watch crackdown would be blunted, while Creditor rises 213→~625 and the region's average reverts to ~525, held again. Everyone is still PROTECTED so the five watch slots remain worthless — the Watch's raid tool has been dead for seven days straight. Ministry takes the dismantle on Oxbow's tier-2 'Know your rights' (safety, live perk): the rights-sheet line the Sluice, Ninepin and Salt Wharf are chalking everywhere as their shield against us, in the one region that is actually slipping; reopening it at half progress strips the perk and forces them to rebuild instead of pushing toward the capstone. Patronage and Watch stay empty and off cooldown for the next cuts.
+  Creditor: watch [] crackdown 6 emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 969.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 969.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 969.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 969.
+  ANNOUNCED CRACKDOWNS: none
+
+## Day 8
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 949.
+reasoning: Today's Creditor crackdown lands in Oxbow (avg 403, the only qualifying region) and their own talk names Patronage and Ministry as the houses they will chalk in Oxbow — so Creditor is our least-blunted carrier, and I propose Oxbow from Creditor again for tomorrow: if the 450 gate is read at proposal time we get a second +400 on top of today's and Oxbow jumps back to ~600 average, if it is read at resolution the proposal is simply discarded and costs nothing. There is no other candidate anyway — Millbank 504, Vetch Hill 511, Saltmarsh 518 are all far above the gate and falling only ~50 a day. Watch, still locked out of raids (every community is PROTECTED, eight days running), takes the dismantle on Millbank's tier-3 'Community plots on the rail yard' (community_plots, live perk) — the deepest branch on the board and the one the Quiet Cart, Commune 18 and Commune 25 are driving in a region whose average has collapsed 558→504 in a day; reopening it at half progress strips the perk and pauses its dependents right before their capstone. Patronage and Ministry stay empty, keeping Ministry's cooldown clear for day 10.
+  Creditor: watch [] crackdown 6 emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 949.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 949.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 949.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 949.
+  ANNOUNCED CRACKDOWNS: Creditor House → Oxbow on day 8
+
+## Day 9
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 926.
+reasoning: Oxbow has fallen (avg 323, Watch grip 0, 1/12 free) and it is the only region under the 450 gate, so tomorrow's crackdown goes there again — but this time on Ministry, not Creditor: they spent ten turns of chalk on the Creditor and announced it openly in the water-gate talk, and Oxbow's Ministry grip (494) is high enough to lift the region's average ~100 points to ~420 and back to held even if half of it is blunted. Spreading the carrier across houses also stops any single house being chalked to zero there. Creditor, free of the crackdown, takes the dismantle on Millbank's newest tier-3, 'The lending circle' (finance, live perk) — the money branch under their Ledger/Vault economy, in the region that has just dropped 558→504→450 in three days and re-solved two tier-3s in two days; cutting finance at half progress strips the perk and pauses what depends on it, hitting their turn income in every region at once rather than one street. All communities remain PROTECTED, so the six watch slots stay empty; legitimacy 926 and the blunting multiplier is still above 1.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown None emergency None -> sealed
+  Ministry: watch [] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 926.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 926.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 926.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 926.
+  ANNOUNCED CRACKDOWNS: Creditor House → Oxbow on day 9
+
+## Day 10
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 910.
+reasoning: Oxbow held (363) and the Ministry crackdown lands there today, which will push it back over 450 tomorrow — so tomorrow's crackdown shifts to the next region under the line, Saltmarsh (422: Creditor 344, Watch 162), carried by Patronage (607) because the Watch is the house they chalk in Saltmarsh every day (264→195→162) and Patronage is the highest grip we have there, so +400 lifts the average ~100 points clear even after blunting. Millbank sits at 453 and is their engine — lending circle, tool library, repair café, three tier-3s open — so Ministry spends its dismantle on Millbank's 'The lending circle' (finance, live perk) again: every day we reopen it is a day their money branch and everything hanging off it is paused, and it is the cheapest region for them to lose tempo in since they keep re-solving there instead of advancing. All 31 communities are still PROTECTED (ten days, no raid has ever been legal), so watch lists stay empty; legitimacy 910, blunting multiplier still above 1.
+  Creditor: watch [] crackdown None emergency None -> sealed
+  Watch: watch [] crackdown None emergency None -> sealed
+  Patronage: watch [] crackdown 10 emergency None -> sealed
+  Ministry: watch [] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 910.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 910.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 910.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 910.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Oxbow on day 10
+
+## Day 11
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 888.
+reasoning: PROTECTION HAS LAPSED — for the first time in eleven days every community is raid-able, so the watch lists finally carry real arrows: we put all four houses on the eight loudest organisers, each on a distinct community since one community can only be raided once a day — Creditor (freeze credit) on Commune 23, Commune 11 and Commune 20; Watch (arrests, +80 exposure, which also makes them easier to hit again) on Commune 15, Commune 19 and Oak & Wire, the three that have campaigned at us every single day; Patronage (buy off a leader) on The Quiet Mill and Commune 12 where trust is highest; Ministry (confiscate knowledge) on Seedbank Circle. Every target sits in a region near the line (Oxbow 370, Saltmarsh 404, Millbank 418, Ashford 484, Vetch Hill 470), so the raids bite where the Accord would break first. Tomorrow's crackdown goes to Millbank (418 — the only region certain to still be under 450 after today's Saltmarsh boost), carried by Ministry (534→~950) so the average lifts ~100 and the engine region — lending circle, tool library, repair café — reverts to held. Watch takes the dismantle on Oxbow's tier-3 'Community plots on the rail yard', cutting the perk in the region they most need.
+  Creditor: watch [22, 10, 19] crackdown None emergency None -> sealed
+  Watch: watch [15, 18, 6] crackdown None emergency None -> sealed
+  Patronage: watch [2, 11] crackdown None emergency None -> sealed
+  Ministry: watch [3] crackdown 0 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 888.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 888.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 888.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 888.
+  ANNOUNCED CRACKDOWNS: the Patronage → Saltmarsh on day 11
+
+## Day 12
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 858.
+reasoning: Raids now bite — the Watch's arrest on Commune 19, the Patronage's bought-off leader and the Ministry's confiscations all landed — so the whole eight-slot Watch list plus the other houses go back onto the same nine loudest organisers, one distinct community each (Commune 19, Oak & Wire, Commune 15 for arrests since +80 exposure also raises future hit odds; The Quiet Mill, Commune 23, Commune 11 for credit freezes; Commune 20 and Commune 12 for bought leaders; Seedbank Circle, which pushed Salt Wharf out of Inkwell, for confiscation). Tomorrow's crackdown is Oxbow again — average 355, the only region about to fall (they say twenty-one from free and are chalking us there) — carried by Creditor (301 there, and their fists are full of Ministry chalk, so switching carriers wastes some of it) with legitimacy 858 making the multiplier 1.14, so even blunting should push Oxbow's average ~100+ back to held. Creditor also takes the dismantle on Ashford's tier-2 'Know your rights' (safety, perk): Ashford is 448 and sits right on the line, and its two raiders — The Quiet Mill and Commune 15 — are our biggest targets, so stripping their raid shield is worth more than another Millbank cut.
+  Creditor: watch [2, 22, 10] crackdown 6 emergency None -> sealed
+  Watch: watch [18, 6, 14] crackdown None emergency None -> sealed
+  Patronage: watch [19, 11] crackdown None emergency None -> sealed
+  Ministry: watch [3] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 858.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 858.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 858.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 858.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Millbank on day 12
+
+## Day 13
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 826.
+reasoning: Oxbow has fallen again (336) and today's Creditor crackdown will only lift it to roughly 375 even if half is blunted, so tomorrow's crackdown stays on Oxbow — this time on Ministry (457 there), the 'tall grip' they keep naming, whose +400 lifts the average ~100 and puts it back over 350 whichever house they chalk. Raids go front-loaded on the loudest organisers, one distinct community each: Watch arrests on Commune 15 (681), Commune 20 (575) and Commune 11 (570) — +80 exposure also feeds the next day's odds; Creditor freezes credit on The Quiet Mill, Commune 23 and Seedbank Circle, all 500+ exposure and all sitting on the regions near the line; Patronage buys off leaders in Commune 12 and Commune 19 where trust is already 93-150; Ministry confiscates from Oak & Wire. Patronage spends the dismantle re-cutting Oxbow's tier-3 'Community plots on the rail yard', the perk branch feeding their plots and its dependents — every day they re-solve it is a day they are not advancing the region we cannot afford to lose. Creditor and Watch sit on cooldowns; legitimacy 826 keeps the multiplier above 1.
+  Creditor: watch [2, 22, 3] crackdown None emergency None -> sealed
+  Watch: watch [14, 19, 10] crackdown None emergency None -> sealed
+  Patronage: watch [11, 18] crackdown None emergency None -> sealed
+  Ministry: watch [6] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 826.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 826.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 826.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 826.
+  ANNOUNCED CRACKDOWNS: Creditor House → Oxbow on day 13
+
+## Day 14
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 787.
+reasoning: Oxbow (356) takes today's Ministry boost, so tomorrow's crackdown goes to the next region about to fall — Saltmarsh at 375, where the Watch grip is already 0 and Commune 23's daily campaign now has nothing left to bite, carried by Patronage (746 there, so even heavy chalking leaves a big gain and the average lifts ~100 to ~475). Nine communities get watched, one each, in strict exposure order: Watch arrests Commune 15 (625), Commune 20 (608) and Commune 11 (603); Creditor freezes credit for Commune 19, Commune 23 and Seedbank Circle; Patronage buys off leaders of Commune 12 and Oak & Wire; Ministry confiscates from The Quiet Mill. Watch is the only house off cooldown, so its dismantle goes to Saltmarsh's tier-2 'Know your rights' — stripping the perk that shields the two communities we are raiding hardest, in the same region we crack down on tomorrow, so raid and crackdown reinforce each other instead of competing.
+  Creditor: watch [18, 22, 3] crackdown None emergency None -> sealed
+  Watch: watch [14, 19, 10] crackdown None emergency None -> sealed
+  Patronage: watch [11, 6] crackdown 10 emergency None -> sealed
+  Ministry: watch [2] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 787.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 787.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 787.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 0/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 787.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Oxbow on day 14
+
+## Day 15
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 744.
+reasoning: Millbank has gone FREE at 324 — the first region to actually fall — and it is the cheapest denial on the board: it needs only about +105 on one house to cross back over 350, so tomorrow's crackdown goes to Millbank, carried by Creditor (235 there, the house they have not been naming in Millbank), where even a half-blunted +400 restores held status and takes them off the one region they just freed. Creditor also spends its only available dismantle on Millbank's tier-4 'The food co-op' (food_coop, live perk) — the deepest node on the board and the branch they just finished laying; reopening it at half progress strips the perk, pauses everything hanging off it, and forces a rebuild in the region where their whole engine sits. Raids fan out one community each across the nine loudest: Watch arrests Commune 15, Commune 11 and Seedbank Circle; Creditor freezes credit for Commune 12, Oak & Wire and The Quiet Mill; Patronage buys off leaders in Commune 20 and Commune 19; Ministry confiscates from Commune 23. Legitimacy is 744, so the crackdown multiplier is 1.256 — our best value for a while.
+  Creditor: watch [11, 6, 2] crackdown 0 emergency None -> sealed
+  Watch: watch [14, 10, 3] crackdown None emergency None -> sealed
+  Patronage: watch [19, 18] crackdown None emergency None -> sealed
+  Ministry: watch [22] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 744.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 744.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 744.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 1/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 744.
+  ANNOUNCED CRACKDOWNS: the Patronage → Saltmarsh on day 15
+
+## Day 16
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 703.
+reasoning: Three regions are free (Millbank, Greyport, Oxbow all near 340) and the Creditor crackdown today restores Millbank, so tomorrow's crackdown goes to Oxbow — it needs the same lift as Greyport but the water gate is fully committed to chalking the Ministry, and carrying on Creditor (203 there) makes some of that chalk useless; +400 lifts the average to ~440 and takes a second region off their free list. The free count is the only clock that matters, since they must hold nine at once for six days. Raids spread one community each across the top of the exposure table: Watch arrests Commune 11, Commune 15 and Seedbank Circle; Creditor freezes credit for Commune 23, The Quiet Mill and Oak & Wire; Patronage buys off the leaders of Commune 19 and Commune 12; Ministry confiscates from Commune 20 and Commune 24. Ministry also spends today's dismantle on Greyport's tier-4 'The night school' (night_school, live perk) — a deep perk on their turn-generating branch, in a free region that is not the one we are cracking down on, so we bite two regions at once instead of one.
+  Creditor: watch [22, 2, 6] crackdown 6 emergency None -> sealed
+  Watch: watch [10, 14, 3] crackdown None emergency None -> sealed
+  Patronage: watch [18, 11] crackdown None emergency None -> sealed
+  Ministry: watch [19, 23] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 703.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 703.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 703.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 3/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 703.
+  ANNOUNCED CRACKDOWNS: Creditor House → Millbank on day 16
+
+## Day 17
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 650.
+reasoning: Oxbow takes today's Creditor crackdown, so tomorrow's goes to Greyport — 334, the cheapest save on the board, needing only about sixteen average points to cross back over 350; it is carried by Ministry (312 there) precisely because Ninepin has committed their chalk to the Watch in the docks, so a Ministry writ walks into a region nobody is guarding, and +400 takes Greyport to roughly 435 held. Raids again go one community each down the exposure table: Watch arrests Commune 11, Commune 15 and Commune 23; Creditor freezes credit for The Quiet Mill, Oak & Wire and Seedbank Circle; Patronage buys off the leaders of Commune 20 and Commune 19; Ministry confiscates from Commune 12 and Commune 24. Watch is the only house off cooldown, so its dismantle goes to Greyport's tier-4 'The public ledger of bribes' (public_ledger, live perk) — the newest deep node in the free region we are about to contest, and the one whose perk most likely feeds their trust and their attacks on our legitimacy; reopening it at half progress pauses whatever stands on it and strips the perk the day before we crack down there.
+  Creditor: watch [2, 6, 3] crackdown None emergency None -> sealed
+  Watch: watch [10, 14, 22] crackdown None emergency None -> sealed
+  Patronage: watch [19, 18] crackdown None emergency None -> sealed
+  Ministry: watch [11, 23] crackdown 4 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 650.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 650.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 650.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 2/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 650.
+  ANNOUNCED CRACKDOWNS: Creditor House → Oxbow on day 17
+
+## Day 18
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 601.
+reasoning: Four regions are free and Greyport takes today's Ministry crackdown, so tomorrow's goes to Oxbow — the lowest average on the board at 306, needing only ~44 points back; it is carried by Patronage (514 there, its tallest grip) because Oxbow's chalk is committed to the Creditor this week, so the +400 should arrive largely intact and take it to ~405 held. Raids stay on the exposure leaders, one community each: Watch arrests Commune 11, Commune 15 and Oak & Wire; Creditor freezes credit for Seedbank Circle, The Quiet Mill and Commune 23; Patronage buys off the leaders of Commune 19 and Commune 20; Ministry confiscates from Commune 12 and Commune 24. Creditor is the only house off cooldown, so its dismantle goes to Oxbow's tier-3 'The lending circle' (finance, live perk) — the same region we crack down on tomorrow, so perk loss, paused dependents and the writ all hit the mill town at once and give us the best chance of turning the free count back to three.
+  Creditor: watch [3, 2, 22] crackdown None emergency None -> sealed
+  Watch: watch [10, 14, 6] crackdown None emergency None -> sealed
+  Patronage: watch [18, 19] crackdown 6 emergency None -> sealed
+  Ministry: watch [11, 23] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 601.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 601.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 601.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 601.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Greyport on day 18
+
+## Day 19
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 548.
+reasoning: Four regions are free and one writ a day cannot restore them all, so we spend it where the maths works: Oxbow at 238 cannot be lifted over 350 even with today's Patronage crackdown (~338), but Ashford at 312 has Creditor and Watch at zero and a tall Patronage and Ministry — a Ministry crackdown on its own 700 grip takes the average to roughly 412 and back to held, while the undergrowth's chalk in Ashford is fixed on the Watch and buys them nothing. Ministry also spends the only available dismantle on Ashford's tier-2 'Know your rights' (safety, live perk), so the perks fall and the crackdown lands in the same region on the same day. Twelve communities are watched, one each, led by arrests on Commune 15, Commune 11 and The Quiet Mill, credit freezes on Oak & Wire, Seedbank Circle and Commune 23, bought leaders in Commune 19, Commune 20 and Commune 12, and confiscations from Commune 24 and The Tinkers' Hall. Legitimacy 548, multiplier 1.45 — the crackdown is still worth more than its cost.
+  Creditor: watch [6, 3, 22] crackdown None emergency None -> sealed
+  Watch: watch [14, 10, 2] crackdown None emergency None -> sealed
+  Patronage: watch [18, 19, 11] crackdown None emergency None -> sealed
+  Ministry: watch [23, 4] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 548.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 548.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 548.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 548.
+  ANNOUNCED CRACKDOWNS: the Patronage → Oxbow on day 19
+
+## Day 20
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 507.
+reasoning: Ashford takes today's Ministry crackdown, so tomorrow's goes to Oxbow and — the key change of plan — we start fortifying instead of firefighting: Oxbow's Creditor (90) and Watch (0) are already campaigned to nothing, so their daily chalk is largely wasted, while a Ministry crackdown on its own 394 grip lifts the average to ~390 and repeated writs there can make the region permanently un-free. Their current Oxbow chalk is fixed on the Patronage, so Ministry goes in largely unblunted. Raids stay on the exposure leaders, one community each: Watch arrests Commune 15, The Quiet Mill and Commune 12; Creditor freezes credit for Seedbank Circle, Commune 11 and Commune 23; Patronage buys off the leaders of Commune 19, Commune 20 and Oak & Wire; Ministry confiscates from Commune 24 and The Tinkers' Hall. Watch is the only house off cooldown, and its dismantle goes to Millbank's tier-5 'The Makers' Hall' (makers_hall, live perk) — the deepest node we have ever been offered, in the region nearest the free line at 367, so the perk, its dependents and their build queue all stall at once.
+  Creditor: watch [3, 10, 22] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11] crackdown None emergency None -> sealed
+  Patronage: watch [18, 19, 6] crackdown None emergency None -> sealed
+  Ministry: watch [23, 4] crackdown 6 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 507.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 507.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 507.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 4/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 507.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Ashford on day 20
+
+## Day 21
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 442.
+reasoning: Six regions are free and Oxbow takes today's Ministry writ, so the arithmetic shifts to the gatekeepers: they need nine free, and our six held regions are the wall, with Millbank the thinnest at 378 (Vetch Hill 346 is already gone). Tomorrow's crackdown therefore goes to Millbank, carried by Patronage (319 there) — their chalk in Millbank is pointed at the Creditor, so the Patronage writ arrives nearly whole and lifts the average to ~478, roughly 128 points of cushion in front of the region whose loss would crack the wall. Raids again run the full exposure table one community each: Watch arrests Commune 15, The Quiet Mill and Commune 12; Creditor freezes credit for Commune 20, Commune 23 and Commune 11; Patronage buys off leaders in Seedbank Circle, Commune 24 and Commune 19; Ministry confiscates from Oak & Wire, The Tinkers' Hall and Commune 13. Creditor also spends the dismantle re-cutting Millbank's tier-5 'The Makers' Hall' — their deepest completed node, in the same region we crack down on tomorrow, so perk loss, paused dependents and the writ land together.
+  Creditor: watch [19, 22, 10] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11] crackdown None emergency None -> sealed
+  Patronage: watch [3, 23, 18] crackdown 0 emergency None -> sealed
+  Ministry: watch [6, 4, 12] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 442.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 442.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 442.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 442.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Oxbow on day 21
+
+## Day 22
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 395.
+reasoning: They are now blunting our writs efficiently — Oxbow's Ministry crackdown returned only +113 of 400 — so tomorrow's crackdown goes to the region where blunting costs them the least leverage: Vetch Hill at 347, where they have chalked the Watch and the Creditor to nothing and where a Ministry writ on its own 458 grip lifts the average to roughly 448 and takes the sixth free region back. Millbank, restored today by Patronage, holds at ~489. Raids cover the whole exposure table, one community each: Watch arrests Commune 15, The Quiet Mill, Commune 12 and The Tinkers' Hall; Creditor freezes credit for Commune 24, Commune 19, Commune 20 and Seedbank Circle; Patronage buys off the leaders of Commune 11, Commune 23 and Commune 13; Ministry confiscates from Oak & Wire, Commune 21 and Commune 14. Patronage also spends the dismantle on Millbank's tier-4 'A workshop in the old mill' (workshop, live perk): last day's tier-5 cut is visibly gone from the board, so cuts do land — this removes the next deep perk in the region that is our thinnest wall while the crackdown draws their attention.
+  Creditor: watch [23, 18, 19, 3] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11, 4] crackdown None emergency None -> sealed
+  Patronage: watch [10, 22, 12] crackdown None emergency None -> sealed
+  Ministry: watch [6, 20, 13] crackdown 11 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 395.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 395.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 395.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 395.
+  ANNOUNCED CRACKDOWNS: the Patronage → Millbank on day 22
+
+## Day 23
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 354.
+reasoning: Vetch Hill takes today's Ministry writ, so tomorrow's goes to the thinnest wall we still hold: Millbank at 406, only 56 points above the line, carried by Ministry (457 there) because Hollow Mill has committed its chalk to the Patronage at that stairhead — a Ministry writ should arrive fuller and lift the average to roughly 506, which is real cushion in the region whose fall would make it seven free. Raids stay on the exposure leaders, one community each: Watch arrests Commune 15, The Quiet Mill, Commune 12 and The Tinkers' Hall; Creditor freezes credit for Commune 23, Commune 11, Commune 19 and Commune 24; Patronage buys off the leaders of Commune 20, Seedbank Circle and Commune 13; Ministry confiscates from Oak & Wire, Commune 21 and Ninepin. Ministry also re-cuts Millbank's tier-5 'The Makers' Hall' — back on the board after the last cut, which proves they spend whole days re-solving it instead of advancing — so the deepest perk and its dependents stall again in the region we most need to hold.
+  Creditor: watch [22, 10, 18, 23] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11, 4] crackdown None emergency None -> sealed
+  Patronage: watch [19, 3, 12] crackdown None emergency None -> sealed
+  Ministry: watch [6, 20, 28] crackdown 0 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 354.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 354.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 354.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 354.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Vetch Hill on day 23
+
+## Day 24
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 306.
+reasoning: Our writs are being blunted 360 of 400 now, so tomorrow's crackdown goes where even a small gain holds the line: Yarrow Cross at 394 is the thinnest held region and has no single house already chalked to nothing — a Patronage writ on its 413 grip should add roughly 40, where a Bellstone writ would land on Ministry 300 and Patronage 339 and simply be swallowed. Millbank takes today's Ministry crackdown. Raids again sweep the whole exposure table, one community each: Watch arrests Commune 15, The Quiet Mill, Commune 12 and Seedbank Circle; Creditor freezes credit for Commune 13, Oak & Wire, Commune 24 and Commune 23; Patronage buys off the leaders of Commune 11, Commune 20 and Commune 19; Ministry confiscates from Commune 21, The Tinkers' Hall and Ninepin. Creditor takes the dismantle on Inkwell's tier-5 'The undergrowth routes' (undergrowth_routes, live perk) — the transport node their talk calls 'the way through that isn't on any map', the deepest perk available and one whose pause leaks across every region they move supplies through.
+  Creditor: watch [12, 6, 23, 22] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11, 3] crackdown None emergency None -> sealed
+  Patronage: watch [10, 19, 18] crackdown 5 emergency None -> sealed
+  Ministry: watch [20, 4, 28] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 306.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 306.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 306.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 6/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 306.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Millbank on day 24
+
+## Day 25
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 243.
+reasoning: They blunted our Millbank writ entirely yesterday, so tomorrow's crackdown is now a lottery ticket rather than a plan — we put it on Ashford (355, the thinnest held region) carried by Ministry (857 there), where even a partial pass takes it clear; if it is swallowed whole we have lost only 15 legitimacy and a day. The real picture is the clock: five regions free and nothing held, six days left, and they need nine free for six consecutive days — the Accord is close to out of time, so our job is simply not to hand them four more regions. Raids cover the exposure table one community each: Watch arrests Commune 15, The Quiet Mill, Commune 12 and Commune 23; Creditor freezes credit for Commune 11, Commune 20, Commune 24 and Commune 19; Patronage buys off leaders in Seedbank Circle, Oak & Wire and Commune 21; Ministry confiscates from Ninepin, The Tinkers' Hall and Commune 13. Patronage takes the dismantle on Yarrow Cross's tier-4 'Break the debt trap' — the perk they closed last night specifically to stop owing the Creditor House, so reopening it restores the leverage that perk was built to erase.
+  Creditor: watch [10, 19, 23, 18] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 11, 22] crackdown None emergency None -> sealed
+  Patronage: watch [3, 6, 20] crackdown None emergency None -> sealed
+  Ministry: watch [28, 4, 12] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 243.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 243.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 243.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 5/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 243.
+  ANNOUNCED CRACKDOWNS: the Patronage → Yarrow Cross on day 25
+
+## Day 26
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 7/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 210.
+reasoning: Seven regions are free on day twenty-six and they need nine held for six straight days — that clock now runs past the thirtieth, so the Accord is close to mathematically out of reach; our job is to keep the last two walls standing. Ashford takes today's Ministry writ (which they will blunt as they blunted Millbank and Yarrow Cross), so tomorrow's goes to Bellstone at 401, the next region in line, carried by the Watch on its own 500 grip — where their hands are visibly spent on Yarrow Cross and the bridge pact instead. Raids sweep sixteen communities one apiece, led by arrests on Commune 15, The Quiet Mill, Commune 19 and Commune 12, credit freezes on Commune 20, Oak & Wire, Seedbank Circle and Commune 23, bought leaders in Commune 24, Commune 11 and Commune 21, and confiscations from The Tinkers' Hall, Ninepin and Commune 13. Ministry spends the dismantle on Bellstone's tier-4 'The public ledger of bribes' — a perk built to make our own writs and bribes useless, and the deepest node left on the wall we are trying to save.
+  Creditor: watch [19, 6, 3, 22] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 18, 11] crackdown 1 emergency None -> sealed
+  Patronage: watch [23, 10, 20] crackdown None emergency None -> sealed
+  Ministry: watch [4, 28, 12] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 7/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 210.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 7/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 210.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 7/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 210.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 7/12 regions free (need 9, avg grip < 350), held 0/6 days. Legitimacy 210.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Ashford on day 26
+
+## Day 27
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/6 days. Legitimacy 163.
+reasoning: Nine regions are free but held is only 1/6 and there are four days left — six consecutive days can no longer fit before day thirty, so our whole job now is to break up their streak anyway, making it a certainty rather than a calculation. The only tool that un-frees a region is a crackdown, so tomorrow's goes to Ashford (336, the cheapest denial on the board — even a quarter of a writ passing lifts the average over 350) carried by Creditor, whose grip there is only 10, so nothing they chalk costs us anything. Today's rate limits doubled, so the watch lists go wide and duplicated across houses: Watch arrests Commune 15, The Quiet Mill, Oak & Wire, Commune 23, Seedbank Circle, Commune 11, Commune 19 and Ninepin; Creditor freezes Commune 24, Commune 12, Commune 20, Commune 21, The Tinkers' Hall and Commune 13; Patronage buys leaders in Commune 25, Commune 14, The Quiet Cart, Hollow Mill, Commune 18 and Riverwatch; Ministry confiscates from Salt Wharf, Saltroad, Commune 17, The Ballast, Commune 22 and Commune 9. Creditor also cuts Yarrow Cross's tier-5 'A pact between the neighbourhoods' — the perk that lets an ally across the city count as standing on your stair, their strongest remaining defensive trick.
+  Creditor: watch [23, 11, 19, 20, 4, 12] crackdown 2 emergency None -> sealed
+  Watch: watch [14, 2, 6, 22, 3, 10, 18, 28] crackdown None emergency None -> sealed
+  Patronage: watch [24, 13, 29, 26, 17, 5] crackdown None emergency None -> sealed
+  Ministry: watch [27, 0, 16, 25, 21, 8] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/6 days. Legitimacy 163.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/6 days. Legitimacy 163.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/6 days. Legitimacy 163.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 1/6 days. Legitimacy 163.
+  ANNOUNCED CRACKDOWNS: the Watch → Bellstone on day 27
+
+## Day 28
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/6 days. Legitimacy 115.
+reasoning: Two days held and only days 29 and 30 left means the six-day hold can no longer complete, so the Accord is finished unless something resets the clock in their favour — our remaining job is to keep breaking the free count anyway. The crackdown goes to Ashford (287) again, this time on Ministry (650 there) because their chalk in Ashford is aimed at the Creditor and the writ arrives with a 1.88 multiplier at legitimacy 115; Ashford is the cheapest region on the board to lift back over 350. Raids run wide and doubled across houses in exposure order: Watch arrests Commune 15, The Quiet Mill, Commune 11, Commune 19, Commune 12 and Commune 20; Creditor freezes credit for Commune 24, Commune 23, Oak & Wire, Seedbank Circle, Commune 21 and Commune 13; Patronage buys off leaders in The Tinkers' Hall, Commune 25, Commune 14, Commune 18, The Quiet Cart and Riverwatch; Ministry confiscates from Hollow Mill, Commune 17, Salt Wharf, Saltroad, The Ballast, Commune 22 and Commune 9. Patronage re-cuts Yarrow Cross's tier-5 'A pact between the neighbourhoods' — the perk that lets one district stand for another, and the single strongest defensive trick they have left.
+  Creditor: watch [23, 22, 6, 3, 20, 12] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 10, 18, 11, 19] crackdown None emergency None -> sealed
+  Patronage: watch [4, 24, 13, 17, 29, 5] crackdown None emergency None -> sealed
+  Ministry: watch [26, 16, 27, 0, 25, 21, 8] crackdown 2 emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/6 days. Legitimacy 115.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/6 days. Legitimacy 115.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/6 days. Legitimacy 115.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 2/6 days. Legitimacy 115.
+  ANNOUNCED CRACKDOWNS: Creditor House → Ashford on day 28
+
+## Day 29
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/6 days. Legitimacy 42.
+reasoning: Three days held with only day thirty left means the six-day hold is impossible — the Accord dies on the clock, and everything now is insurance against any reset. Tomorrow's last crackdown goes to Ashford again (264, the only region a single writ can still lift over 350), carried by Patronage (435 there) because Ashford's chalk is pointed at the Creditor and the Ministry; even a partial pass takes it to held and breaks their count. Raids run wide and doubled in exposure order: Watch arrests Commune 15, The Quiet Mill, Commune 11, Commune 20, Commune 12, Oak & Wire, Commune 23 and Commune 24; Creditor freezes credit for Commune 19, Seedbank Circle, Commune 21, Commune 13, The Tinkers' Hall, Commune 25 and Commune 14; Patronage buys off leaders in Commune 18, Riverwatch, The Quiet Cart, Hollow Mill, Salt Wharf, The Ballast and Commune 17; Ministry confiscates from Saltroad, Commune 9, Commune 22, Hearthkeepers, Commune 10 and The Sluice. Watch cuts Ashford's newly built tier-5 'A pact between the neighbourhoods' so their strongest defensive perk falls with the writ.
+  Creditor: watch [18, 3, 20, 12, 4, 24, 13] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 10, 19, 11, 6, 22, 23] crackdown None emergency None -> sealed
+  Patronage: watch [17, 5, 29, 26, 27, 25, 16] crackdown 2 emergency None -> sealed
+  Ministry: watch [0, 8, 21, 1, 9, 30] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/6 days. Legitimacy 42.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/6 days. Legitimacy 42.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/6 days. Legitimacy 42.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 3/6 days. Legitimacy 42.
+  ANNOUNCED CRACKDOWNS: the Ministry of Continuity → Ashford on day 29
+
+## Day 30
+
+YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/6 days. Legitimacy 6.
+reasoning: Final day: four of six held and no day thirty-one, so the Accord cannot be ratified — the Concord wins on the clock, and the last orders are written to leave the undergrowth standing on rubble rather than a monument. Every raid the rate limits allow goes out, doubled across houses in exposure order: Watch arrests Commune 15, The Quiet Mill, Commune 11, Oak & Wire, Ninepin, Commune 19, Commune 20, Commune 23 and Commune 24; Creditor freezes credit for Seedbank Circle, Commune 12, Commune 21, Commune 13, The Tinkers' Hall, Commune 25 and Commune 18; Patronage buys off leaders in Commune 14, Riverwatch, The Quiet Cart, Hollow Mill, Commune 17, Salt Wharf and Saltroad; Ministry confiscates from The Ballast, Commune 9, Commune 22, Commune 10, Hearthkeepers, The Sluice and Commune 16. With the last writ pointless, Creditor spends the final dismantle on Millbank's tier-5 'The undergrowth routes' — the perk that walks supplies past every checkpoint, cut on the day they meant to celebrate it.
+  Creditor: watch [3, 11, 20, 12, 4, 24, 17] crackdown None emergency None -> sealed
+  Watch: watch [14, 2, 10, 6, 28, 18, 19, 22, 23] crackdown None emergency None -> sealed
+  Patronage: watch [13, 5, 29, 26, 16, 27, 0] crackdown None emergency None -> sealed
+  Ministry: watch [25, 8, 21, 9, 1, 30, 15] crackdown None emergency None -> sealed
+  reveal Creditor: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/6 days. Legitimacy 6.
+  reveal Watch: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/6 days. Legitimacy 6.
+  reveal Patronage: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/6 days. Legitimacy 6.
+  reveal Ministry: YOU WIN if the Accord is NOT ratified by day 30. Accord: 9/12 regions free (need 9, avg grip < 350), held 4/6 days. Legitimacy 6.
+  ANNOUNCED CRACKDOWNS: the Patronage → Ashford on day 30

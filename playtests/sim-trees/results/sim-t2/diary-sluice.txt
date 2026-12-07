@@ -1,0 +1,182 @@
+15:23:07 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"Recruit":{"region":0,"turns":3}},{"TackleIssue":{"region":6,"issue":62,"turns":9}}],"say":"The Sluice is on Ferry'
+15:23:07 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"Recruit": {"region": 0, "turns": 3}}, {"TackleIssue": {"region": 6, "issue": 62, "turns": 9}}]
+    say: The Sluice is on Ferry Lane in Driftwick — every door, every evening, until the port talks to itself. If you hold a hand -> Said.
+15:28:33 day 1 revealed
+15:30:45 day 2 reply 1: '{"orders":[{"BuildCommons":{"region":0,"kind":"Mesh"}},{"Produce":{"turns":3}},{"TackleIssue":{"region":0,"issue":84,"turns":10}}],"say":"Lanternside '
+15:30:45 day 2 SEALED attempt 1: [{"BuildCommons": {"region": 0, "kind": "Mesh"}}, {"Produce": {"turns": 3}}, {"TackleIssue": {"region": 0, "issue": 84, "turns": 10}}]
+    say: Lanternside gets its second Mesh pledge from the Sluice today — two gates that talk beat one street that drowns. And the -> Said.
+15:38:32 day 2 WARN: ⚠ The Quiet Cart mentioned you at the table — open TALK (7).
+15:38:32 day 2 revealed
+15:40:46 day 3 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":62,"turns":11}},{"TackleIssue":{"region":0,"issue":92,"turns":2}}],"say":"Driftw'
+15:40:46 day 3 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 62, "turns": 11}}, {"TackleIssue": {"region": 0, "issue": 92, "turns": 2}}]
+    say: Driftwick's Ferry Lane gets its last doors knocked today — the Sluice finishes what it started. Port neighbours, that st -> Said.
+15:48:34 day 3 revealed
+15:50:48 day 4 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":92,"turns":14}}],"say":"Lanternside\'s maps are half-drawn by the Sluice — gates '
+15:50:49 day 4 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 92, "turns": 14}}]
+    say: Lanternside's maps are half-drawn by the Sluice — gates that know where the checkpoints move let water slip past them. T -> Said.
+15:58:37 day 4 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:58:37 day 4 revealed
+16:00:52 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":92,"turns":6}},{"BuildCommons":{"region":0,"kind":"Ledger"}},{"Produce":{"turns":7}}],"say":"The Ledger '
+16:00:52 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 92, "turns": 6}}, {"BuildCommons": {"region": 0, "kind": "Ledger"}}, {"Produce": {"turns": 7}}]
+    say: The Ledger goes down in Lanternside this week — a slate that survives a shut bank, and nobody's credit frozen by the fir -> Said.
+16:08:31 day 5 revealed
+16:10:54 day 6 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":107,"turns":14}}],"say":"Lanternside\'s Ledger sits at one pledge — one hand more'
+16:10:54 day 6 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 107, "turns": 14}}]
+    say: Lanternside's Ledger sits at one pledge — one hand more and the sick fund opens. Paper over fists, and it outlives a rai -> Said.
+16:18:34 day 6 revealed
+16:20:49 day 7 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":0,"issue":107,"turns":14}}],"say":"Lanternside\'s courier stands at 161 of 380 — Saltroad a'
+16:20:49 day 7 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 0, "issue": 107, "turns": 14}}]
+    say: Lanternside's courier stands at 161 of 380 — Saltroad and Commune 25 are carrying it with me and it finishes this week i -> Said.
+16:28:29 day 7 revealed
+16:30:20 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:30 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":107,"turns":8}},{"Recruit":{"region":6,"turns":4}},{"Produce":{"turns":2}},{"TackleIssue":{"region":6,"i'
+16:30:32 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 107, "turns": 8}}, {"Recruit": {"region": 6, "turns": 4}}, {"Produce": {"turns": 2}}, {"TackleIssue": {"region": 6, "iss
+    say: Lanternside's courier finishes this week — parcels move without meeting a checkpoint, and the gates forget nothing. Drif -> Said.
+16:38:34 day 8 revealed
+16:40:26 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:26 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:40:26 day 9 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (12 eaten a day). One PRODUCE turn gives 5 supplies. TRADE: your 53 credit buys 106 supplies (one turn). Starving members leave.
+16:40:59 day 9 reply 1: '{"orders":[{"Trade":{"credit":53}},{"TackleIssue":{"region":6,"issue":113,"turns":12}},{"Recruit":{"region":6,"turns":3}}],"say":"Bellstone\'s crackdow'
+16:40:59 day 9 SEALED attempt 1: [{"Trade": {"credit": 53}}, {"TackleIssue": {"region": 6, "issue": 113, "turns": 12}}, {"Recruit": {"region": 6, "turns": 3}}]
+    say: Bellstone's crackdown wants every hand the table can spare — a couple of turns each and it is blunted; I say it plainly  -> Said.
+16:48:30 day 9 revealed
+16:50:21 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:21 day 10 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:50:51 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":99,"turns":16}}],"say":"A levy on movement is the one thing I will not pay. Bellstone, put your hands wh'
+16:50:51 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 99, "turns": 16}}]
+    say: A levy on movement is the one thing I will not pay. Bellstone, put your hands where I put my word — mine are already hol -> Said.
+16:58:33 day 10 revealed
+17:00:24 day 11 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+17:00:24 day 11 WARN: ⚠ You're among the 3 weakest communities in Lanternside (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:00:24 day 11 WARN: ⚠ The back-alley courier in Lanternside loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:00:54 day 11 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":99,"turns":4}},{"Keep":{"region":0,"key":"back_alley_courier","turns":1}},{"Recruit":{"region":6,"turns"'
+17:00:54 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 99, "turns": 4}}, {"Keep": {"region": 0, "key": "back_alley_courier", "turns": 1}}, {"Recruit": {"region": 6, "turns": 1
+    say: Lanternside's courier is kept — the gates that forget stay forgotten and the parcels keep moving. Wickhaven's four hundr -> Said.
+17:08:37 day 11 revealed
+17:10:28 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −62 in Lanternside (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus 
+17:10:28 day 12 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+17:11:06 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"TackleIssue":{"region":6,"issue":114,"turns":10}}],"say":"Driftwick\'s night shift gets its warm meal this week — '
+17:11:07 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"TackleIssue": {"region": 6, "issue": 114, "turns": 10}}]
+    say: Driftwick's night shift gets its warm meal this week — a port where the late shift eats doesn't need a gatekeeper. Quarr -> Said.
+17:18:29 day 12 revealed
+17:20:21 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+17:20:30 day 13 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":6,"issue":114,"turns":12}}],"say":"Driftwick\'s pot goes on tonight — the night shift eats '
+17:20:34 day 13 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 6, "issue": 114, "turns": 12}}]
+    say: Driftwick's pot goes on tonight — the night shift eats warm, or the boots eat us, and I know which I'd rather feed. Quar -> Said.
+17:28:30 day 13 revealed
+17:30:21 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+17:30:58 day 14 reply 1: '{"orders":[{"Produce":{"turns":10}},{"Keep":{"region":6,"key":"safety","turns":1}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"Driftwick\'s col'
+17:30:58 day 14 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"Keep": {"region": 6, "key": "safety", "turns": 1}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: Driftwick's column is balanced — the port paid no boots today and won't pay them tomorrow either. The Sluice is putting  -> Said.
+17:38:32 day 14 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+17:38:32 day 14 revealed
+17:40:24 day 15 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Ministry of Co
+17:40:24 day 15 WARN: ⚠ You're among the 3 weakest communities in Driftwick (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:40:50 day 15 reply 1: '{"orders":[{"BuildCommons":{"region":6,"kind":"Mesh"}},{"Produce":{"turns":7}}],"say":"Driftwick\'s Mesh goes up today — the gates will talk to each ot'
+17:40:50 day 15 SEALED attempt 1: [{"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"Produce": {"turns": 7}}]
+    say: Driftwick's Mesh goes up today — the gates will talk to each other whatever the boots do. Bellstone, the Ministry's four -> Said.
+17:48:35 day 15 revealed
+17:50:30 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+17:50:30 day 16 WARN: ⚠ You're among the 3 weakest communities in Driftwick (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:50:52 day 16 reply 1: '{"orders":[{"TackleIssue":{"region":6,"issue":140,"turns":24}}],"say":"Driftwick\'s courier takes its route this week — parcels move between the wareho'
+17:50:53 day 16 SEALED attempt 1: [{"TackleIssue": {"region": 6, "issue": 140, "turns": 24}}]
+    say: Driftwick's courier takes its route this week — parcels move between the warehouses and never meet a checkpoint, and the -> Said.
+17:58:39 day 16 revealed
+18:00:28 day 17 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:00:28 day 17 WARN: ⚠ You're among the 3 weakest communities in Driftwick (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:00:28 day 17 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (27 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 61 credit buys 122 supplies (one turn). Starving members leave.
+18:00:58 day 17 reply 1: '{"orders":[{"Trade":{"credit":40}},{"BuildCommons":{"region":6,"kind":"Ledger"}},{"BuildCommons":{"region":6,"kind":"Ledger"}},{"TackleIssue":{"region'
+18:00:59 day 17 SEALED attempt 1: [{"Trade": {"credit": 40}}, {"BuildCommons": {"region": 6, "kind": "Ledger"}}, {"BuildCommons": {"region": 6, "kind": "Ledger"}}, {"TackleIssue": {"region": 6, 
+    say: Driftwick gets its Ledger this week — a slate that survives a shut bank, and a raid that freezes nothing. My spare hands -> Said.
+18:08:34 day 17 revealed
+18:10:29 day 18 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:10:29 day 18 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:10:54 day 18 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":133,"turns":13}}],"say":"Weather like this, the Sluice gets quieter and works. D'
+18:10:56 day 18 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 133, "turns": 13}}]
+    say: Weather like this, the Sluice gets quieter and works. Driftwick's Ledger is down and the courier runs — the Patronage's  -> Said.
+18:18:33 day 18 revealed
+18:20:27 day 19 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:20:27 day 19 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:20:27 day 19 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (27 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 10 credit buys 30 supplies (one turn). Starving members leave.
+18:20:51 day 19 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":6,"issue":133,"turns":13}}],"say":"Grain comes in today and the dock union\'s table gets it'
+18:20:53 day 19 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 6, "issue": 133, "turns": 13}}]
+    say: Grain comes in today and the dock union's table gets its last voices — every crew, every shift, one voice, and no boot a -> Said.
+18:28:31 day 19 revealed
+18:30:23 day 20 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+18:30:23 day 20 WARN: ⚠ You're among the 3 weakest communities in Driftwick (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:30:23 day 20 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 19 credit buys 57 supplies (one turn). Starving members leave.
+18:30:58 day 20 reply 1: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"Driftwick\'s Vault'
+18:30:59 day 20 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: Driftwick's Vault goes down this week — seed that a shut bank can't eat and paper a Ministry stamp can't seize. Grain in -> Said.
+18:38:37 day 20 revealed
+18:40:31 day 21 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+18:40:31 day 21 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:40:31 day 21 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 31 credit buys 93 supplies (one turn). Starving members leave.
+18:40:55 day 21 reply 1: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}},{"BuildCommons":{"region"'
+18:40:56 day 21 refused attempt 1: ug-sim: NOTHING WAS SEALED — These orders cost 19 turns but you have 16. Fix the orders and run `tf orders` again.
+18:41:02 day 21 reply 2: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"Commune 14 tried '
+18:41:03 day 21 SEALED attempt 2: [{"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: Commune 14 tried Driftwick's gates this week and found them shut — that is what a Mesh is for. The Ledger, the Vault and -> Said.
+18:48:30 day 21 revealed
+18:50:22 day 22 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:50:22 day 22 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:50:22 day 22 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 43 credit buys 129 supplies (one turn). Starving members leave.
+18:50:44 day 22 reply 1: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"The Patronage wan'
+18:50:49 day 22 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: The Patronage wants four hundred written into Driftwick's column. The port has a Mesh, a Ledger, a Vault and a full loft -> Said.
+18:58:29 day 22 revealed
+19:00:21 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:00:21 day 23 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:00:21 day 23 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 55 credit buys 165 supplies (one turn). Starving members leave.
+19:00:29 day 23 reply 1: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"Boots always go w'
+19:00:33 day 23 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: Boots always go where the water runs — Cinder Lane's column wants hands, and mine stay on Driftwick's gates this week. A -> Said.
+19:08:38 day 23 revealed
+19:10:29 day 24 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+19:10:29 day 24 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:10:29 day 24 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 67 credit buys 201 supplies (one turn). Starving members leave.
+19:10:56 day 24 reply 1: '{"orders":[{"Produce":{"turns":11}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"TackleIssue":{"region":6,"issue":154,"turns":2}}],"say":"Half the d'
+19:10:58 day 24 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"TackleIssue": {"region": 6, "issue": 154, "turns": 2}}]
+    say: Half the docks owed the Creditor House; the port is buying its own debts back, together, and the water runs cleaner for  -> Said.
+19:18:39 day 24 revealed
+19:20:32 day 25 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+19:20:32 day 25 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:20:32 day 25 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 92 credit buys 276 supplies (one turn). Starving members leave.
+19:20:55 day 25 reply 1: '{"orders":[{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"say":"Driftwick\'s gates'
+19:20:56 day 25 SEALED attempt 1: [{"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: Driftwick's gates have paid no levy and its loft is deep. Two more coats on the Mesh and the Vault, grain in the loft, w -> Said.
+19:28:38 day 25 revealed
+19:30:28 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:30:28 day 26 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:30:28 day 26 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 104 credit buys 312 supplies (one turn). Starving members leave.
+19:30:49 day 26 reply 1: '{"orders":[{"Produce":{"turns":9}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}},{"TackleIssue":{"region":6'
+19:30:51 day 26 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}, {"TackleIssue": {"region": 6, "is
+    say: Driftwick's counting rooms go quiet one week at a time. Grain in the loft, another coat on the Mesh and the Vault, and t -> Said.
+19:38:33 day 26 revealed
+19:40:29 day 27 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:40:29 day 27 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 113 credit buys 339 supplies (one turn). Starving members leave.
+19:40:29 day 27 WARN: ⚠ Driftwick is barely free (average grip 331, freed below 350): grip creeps back every day and every contest there raises it. A campaign or an issue there keeps it free.
+19:40:50 day 27 reply 1: '{"orders":[{"Produce":{"turns":6}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"TackleIssue":{"region":6,"issue":156,"turns":7}}],"say":"The port\'s '
+19:40:52 day 27 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"TackleIssue": {"region": 6, "issue": 156, "turns": 7}}]
+    say: The port's money stays in the port. The buyback keeps filling in Driftwick, the loft stays deep, and the gates get anoth -> Said.
+19:48:36 day 27 revealed
+19:50:30 day 28 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:50:30 day 28 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 122 credit buys 366 supplies (one turn). Starving members leave.
+19:51:05 day 28 reply 1: '{"orders":[{"Trade":{"credit":100}},{"Produce":{"turns":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"Aid":{"target":18,"supplies":340,"credit":'
+19:51:05 day 28 SEALED attempt 1: [{"Trade": {"credit": 100}}, {"Produce": {"turns": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"Aid": {"target": 18, "supplies": 340, "credit": 0, 
+    say: The loft is deeper than the boots think, so some of it goes quietly to a neighbour who stood at the gates. Water is for  -> Said.
+19:58:38 day 28 revealed
+20:00:29 day 29 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+20:00:29 day 29 WARN: ⚠ Food lasts about 2 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 47 credit buys 141 supplies (one turn). Starving members leave.
+20:00:51 day 29 reply 1: '{"orders":[{"Produce":{"turns":11}},{"Trade":{"credit":70}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"Aid":{"target":18,"supplies":270,"credit":0'
+20:00:53 day 29 SEALED attempt 1: [{"Produce": {"turns": 11}}, {"Trade": {"credit": 70}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"Aid": {"target": 18, "supplies": 270, "credit": 0, "
+    say: Last of the season, so the loft gets counted and shared out — grain to the neighbour who kept the gate with me, and anot -> Said.
+20:08:37 day 29 revealed
+20:10:29 day 30 WARN: ⚠ You're among the 3 weakest communities in Driftwick (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+20:10:29 day 30 WARN: ⚠ Food lasts about 1 day(s) even with today's orders (28 eaten a day). One PRODUCE turn gives 6 supplies. TRADE: your 3 credit buys 9 supplies (one turn). Starving members leave.
+20:10:51 day 30 reply 1: '{"orders":[{"Produce":{"turns":9}},{"Trade":{"credit":10}},{"BuildCommons":{"region":6,"kind":"Vault"}},{"BuildCommons":{"region":6,"kind":"Mesh"}}],"'
+20:10:54 day 30 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"Trade": {"credit": 10}}, {"BuildCommons": {"region": 6, "kind": "Vault"}}, {"BuildCommons": {"region": 6, "kind": "Mesh"}}]
+    say: The season's water is settled: a Mesh that talks, a Ledger that doesn't freeze, a Vault that keeps the seed. Driftwick p -> Said.
+20:18:39 day 30 revealed
+20:20:27 AGE OVER
+20:20:27 loop ends after 30 days

@@ -1,0 +1,192 @@
+15:21:17 day 1 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":5,"issue":58,"turns":10}},{"Recruit":{"region":9,"turns":3}}],"say":"Two streets, one pot.'
+15:21:17 day 1 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 5, "issue": 58, "turns": 10}}, {"Recruit": {"region": 9, "turns": 3}}]
+    say: Two streets, one pot. We're counting doors — and Quarry End looks hungry first. -> Said.
+15:28:33 day 1 revealed
+15:30:49 day 2 reply 1: '{"orders":[{"Produce":{"turns":4}},{"TackleIssue":{"region":9,"issue":74,"turns":10}},{"Recruit":{"region":9,"turns":2}},{"Keep":{"region":5,"key":"ne'
+15:30:49 day 2 SEALED attempt 1: [{"Produce": {"turns": 4}}, {"TackleIssue": {"region": 9, "issue": 74, "turns": 10}}, {"Recruit": {"region": 9, "turns": 2}}, {"Keep": {"region": 5, "key": "net
+    say: Salt Wharf takes Cinder Lane, the Sluice wants Ferry Lane — fine. We'll carry the pot over to Ironbridge and see who's h -> Said.
+15:38:36 day 2 revealed
+15:40:52 day 3 reply 1: '{"orders":[{"Produce":{"turns":2}},{"TackleIssue":{"region":5,"issue":56,"turns":15}}],"say":"Bowls over to Ironbridge this week — the mill road eats '
+15:40:53 day 3 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"TackleIssue": {"region": 5, "issue": 56, "turns": 15}}]
+    say: Bowls over to Ironbridge this week — the mill road eats first. Quarry End, keep a pot warm, we're counting who's home. -> Said.
+15:48:30 day 3 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:48:30 day 3 revealed
+15:50:21 day 4 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (11 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 54 credit buys 108 supplies (one turn). Starving members leave.
+15:50:43 day 4 reply 1: '{"orders":[{"Trade":{"credit":54}},{"TackleIssue":{"region":9,"issue":72,"turns":15}},{"Produce":{"turns":1}}],"say":"Salt Wharf keeps a good truce — '
+15:50:44 day 4 SEALED attempt 1: [{"Trade": {"credit": 54}}, {"TackleIssue": {"region": 9, "issue": 72, "turns": 15}}, {"Produce": {"turns": 1}}]
+    say: Salt Wharf keeps a good truce — noted. We're still on the mill road at Ironbridge; the rest of the counting is our own b -> Said.
+15:58:33 day 4 revealed
+16:01:02 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":97,"turns":13}},{"Produce":{"turns":4}}],"say":"A ledger\'s coming where the water runs — paper over fist'
+16:01:02 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 97, "turns": 13}}, {"Produce": {"turns": 4}}]
+    say: A ledger's coming where the water runs — paper over fists, and it outlives a raid. Ironbridge's mill road still eats fir -> Said.
+16:08:31 day 5 revealed
+16:10:50 day 6 reply 1: '{"orders":[{"BuildCommons":{"region":5,"kind":"Ledger"}}],"say":"The slate goes down where the water runs — write your name and no raid freezes you. I'
+16:10:50 day 6 SEALED attempt 1: [{"BuildCommons": {"region": 5, "kind": "Ledger"}}]
+    say: The slate goes down where the water runs — write your name and no raid freezes you. Ironbridge still gets the first bowl -> Said.
+16:18:30 day 6 revealed
+16:20:41 day 7 reply 1: '{"orders":[{"BuildCommons":{"region":5,"kind":"Ledger"}},{"TackleIssue":{"region":5,"issue":98,"turns":25}}],"say":"Second hand on the slate and Still'
+16:20:43 day 7 SEALED attempt 1: [{"BuildCommons": {"region": 5, "kind": "Ledger"}}, {"TackleIssue": {"region": 5, "issue": 98, "turns": 25}}]
+    say: Second hand on the slate and Stillwater's sick fund opens — paper over fists, and every name on it eats. Ironbridge and  -> Said.
+16:28:33 day 7 revealed
+16:30:24 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:51 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":89,"turns":19}},{"Produce":{"turns":1}}],"say":"Stillwater\'s checkpoints get their last marks today — th'
+16:30:51 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 89, "turns": 19}}, {"Produce": {"turns": 1}}]
+    say: Stillwater's checkpoints get their last marks today — the gates that forget are the gates you walk through. Quarry End a -> Said.
+16:38:32 day 8 revealed
+16:40:24 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:24 day 9 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:40:24 day 9 WARN: ⚠ Map the checkpoints in Upwell loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+16:41:06 day 9 reply 1: '{"orders":[{"Keep":{"region":9,"key":"safety","turns":1}},{"TackleIssue":{"region":9,"issue":106,"turns":16}}],"say":"Creditor House means to put four'
+16:41:06 day 9 SEALED attempt 1: [{"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 106, "turns": 16}}]
+    say: Creditor House means to put four hundred boots on Bellstone's neck — blunt it, every hand that can. Our own pots go wher -> Said.
+16:48:37 day 9 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:48:37 day 9 revealed
+16:50:27 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:27 day 10 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+16:50:55 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":106,"turns":15}},{"Produce":{"turns":2}}],"say":"The Cart\'s hands go to Bellstone — four hundred boots m'
+16:50:56 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 106, "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: The Cart's hands go to Bellstone — four hundred boots meet more than four hundred hands, and let the Creditor write that -> Said.
+16:58:37 day 10 revealed
+17:00:28 day 11 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against Creditor House: each of your 
+17:00:28 day 11 WARN: ⚠ You're among the 3 weakest communities in Upwell (3 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull out
+17:00:28 day 11 WARN: ⚠ Map the checkpoints in Stillwater loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:01:05 day 11 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"TackleIssue":{"region":9,"issue":127,"turns":14}},{"Produce":{"turns":2}}],"say":"Wickhave'
+17:01:06 day 11 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"TackleIssue": {"region": 9, "issue": 127, "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Wickhaven's four hundred is a debt, not a wall — every spare hand against the Creditor, blunt it. The Cart keeps quiet t -> Said.
+17:08:38 day 11 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+17:08:38 day 11 revealed
+17:10:29 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −34 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+17:10:29 day 12 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+17:10:29 day 12 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:10:29 day 12 WARN: ⚠ Map the checkpoints in Upwell loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+17:11:03 day 12 reply 1: '{"orders":[{"Keep":{"region":9,"key":"safety","turns":1}},{"BuildCommons":{"region":5,"kind":"Ledger"}},{"Recruit":{"region":5,"turns":4}}],"say":"Qua'
+17:11:04 day 12 SEALED attempt 1: [{"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"BuildCommons": {"region": 5, "kind": "Ledger"}}, {"Recruit": {"region": 5, "turns": 4}}]
+    say: Quarry End, refuse the Creditor's four hundred — hands, not banners. The Cart's closing the second page of its ledger th -> Said.
+17:18:36 day 12 revealed
+17:20:27 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −42 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+17:20:27 day 13 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+17:20:27 day 13 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:20:27 day 13 WARN: ⚠ Food lasts about 1 day(s) even with today's orders (18 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 16 credit buys 48 supplies (one turn). Starving members leave.
+17:20:55 day 13 reply 1: '{"orders":[{"Trade":{"credit":16}},{"TackleIssue":{"region":5,"issue":131,"turns":22}},{"Recruit":{"region":5,"turns":3}}],"say":"Quarry End, refuse t'
+17:20:56 day 13 SEALED attempt 1: [{"Trade": {"credit": 16}}, {"TackleIssue": {"region": 5, "issue": 131, "turns": 22}}, {"Recruit": {"region": 5, "turns": 3}}]
+    say: Quarry End, refuse the Patronage's four hundred — boots don't get a vote in your column. The Cart's book is one line fro -> Said.
+17:28:39 day 13 revealed
+17:30:28 day 14 WARN: ⚠ Yesterday you were pushed back 1 time(s): −19 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+17:30:28 day 14 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+17:30:28 day 14 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:30:28 day 14 WARN: ⚠ Your 68 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+17:31:11 day 14 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"Produce":{"turns":4}},{"Campaign":{"region":5,"house":"Creditor","turns":12}}],"say":"A de'
+17:31:12 day 14 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 12}}]
+    say: A debt is not a wall. Put your hands where the boots actually land — Quarry End, Driftwick — and let the columns fall wh -> Said.
+17:38:35 day 14 revealed
+17:40:26 day 15 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Ministry of Co
+17:40:26 day 15 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:40:26 day 15 WARN: ⚠ Your 68 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+17:41:00 day 15 reply 1: '{"orders":[{"Trade":{"credit":18}},{"TackleIssue":{"region":5,"issue":132,"turns":16}}],"say":"Who paid whom, posted on the square every Friday — that'
+17:41:01 day 15 SEALED attempt 1: [{"Trade": {"credit": 18}}, {"TackleIssue": {"region": 5, "issue": 132, "turns": 16}}]
+    say: Who paid whom, posted on the square every Friday — that's the page Stillwater needs next. Archivists, bring your ink and -> Said.
+17:48:35 day 15 revealed
+17:50:27 day 16 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+17:50:27 day 16 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:50:27 day 16 WARN: ⚠ Your 68 people eat 22 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+17:51:00 day 16 reply 1: '{"orders":[{"Keep":{"region":5,"key":"finance","turns":1}},{"TackleIssue":{"region":5,"issue":132,"turns":16}}],"say":"The Patronage means to bury a f'
+17:51:00 day 16 SEALED attempt 1: [{"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 132, "turns": 16}}]
+    say: The Patronage means to bury a free street under four hundred grip — every hand on that column, and the ledger still goes -> Said.
+17:58:35 day 16 revealed
+18:00:27 day 17 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:00:27 day 17 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:01:01 day 17 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"Keep":{"region":5,"key":"night_school","turns":1}},{"TackleIssue":{"region":5,"issue":132,'
+18:01:01 day 17 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"Keep": {"region": 5, "key": "night_school", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 132, "
+    say: Stillwater's column wants hands — the boots don't get a vote. And Friday the bribes go up on the square with the ink sti -> Said.
+18:08:37 day 17 revealed
+18:10:28 day 18 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:10:28 day 18 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:10:28 day 18 WARN: ⚠ Your 73 people eat 24 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:10:58 day 18 reply 1: '{"orders":[{"Produce":{"turns":8}},{"TackleIssue":{"region":5,"issue":145,"turns":9}}],"say":"A full granary counts louder than any boot. When the Car'
+18:10:58 day 18 SEALED attempt 1: [{"Produce": {"turns": 8}}, {"TackleIssue": {"region": 5, "issue": 145, "turns": 9}}]
+    say: A full granary counts louder than any boot. When the Cart's grain is in, the Ministry's stamps come out into the dayligh -> Said.
+18:18:35 day 18 revealed
+18:20:28 day 19 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+18:20:28 day 19 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:20:28 day 19 WARN: ⚠ Your 73 people eat 24 supplies a day — about 6 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:20:57 day 19 reply 1: '{"orders":[{"Trade":{"credit":36}},{"Keep":{"region":5,"key":"finance","turns":1}},{"TackleIssue":{"region":5,"issue":145,"turns":15}}],"say":"The Min'
+18:20:57 day 19 SEALED attempt 1: [{"Trade": {"credit": 36}}, {"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"TackleIssue": {"region": 5, "issue": 145, "turns": 15}}]
+    say: The Ministry's files won't open themselves — Archivists, bring ink and hands. The Cart's hauling the biggest stack to th -> Said.
+18:28:35 day 19 revealed
+18:30:27 day 20 WARN: ⚠ CRACKDOWN TODAY in Stillwater: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Stillwater [5] against the Patronage: each of your t
+18:30:27 day 20 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:31:01 day 20 reply 1: '{"orders":[{"Keep":{"region":5,"key":"night_school","turns":1}},{"Keep":{"region":5,"key":"public_ledger","turns":1}},{"TackleIssue":{"region":5,"issu'
+18:31:02 day 20 SEALED attempt 1: [{"Keep": {"region": 5, "key": "night_school", "turns": 1}}, {"Keep": {"region": 5, "key": "public_ledger", "turns": 1}}, {"TackleIssue": {"region": 5, "issue":
+    say: Stamps in daylight by Friday — the Ministry's lists, every paid bribe named on the square. Archivists, one last push; th -> Said.
+18:38:39 day 20 revealed
+18:40:29 day 21 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+18:40:29 day 21 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:40:29 day 21 WARN: ⚠ Your 78 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:41:18 day 21 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"Produce":{"turns":6}},{"Campaign":{"region":2,"house":"Creditor","turns":10}}],"say":"Cred'
+18:41:19 day 21 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"Produce": {"turns": 6}}, {"Campaign": {"region": 2, "house": "Creditor", "turns": 10}}]
+    say: Creditor's boots in Bellstone meet hands that know the column — a free street is cheaper to keep than to win twice. The  -> Said.
+18:48:37 day 21 revealed
+18:50:30 day 22 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:50:30 day 22 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:50:30 day 22 WARN: ⚠ Your 78 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+18:51:07 day 22 reply 1: '{"orders":[{"Keep":{"region":5,"key":"finance","turns":1}},{"BuildCommons":{"region":9,"kind":"Ledger"}},{"TackleIssue":{"region":9,"issue":150,"turns'
+18:51:08 day 22 SEALED attempt 1: [{"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"BuildCommons": {"region": 9, "kind": "Ledger"}}, {"TackleIssue": {"region": 9, "issue": 150, "turns": 
+    say: A second slate goes down before the week's out — a page that pays the room when a hand is sick and a shift runs short. F -> Said.
+18:58:36 day 22 revealed
+19:00:30 day 23 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:00:30 day 23 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:00:30 day 23 WARN: ⚠ Your 78 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:01:00 day 23 reply 1: '{"orders":[{"Trade":{"credit":18}},{"TackleIssue":{"region":9,"issue":150,"turns":16}}],"say":"The pact\'s nearly written — two districts, one page, wi'
+19:01:01 day 23 SEALED attempt 1: [{"Trade": {"credit": 18}}, {"TackleIssue": {"region": 9, "issue": 150, "turns": 16}}]
+    say: The pact's nearly written — two districts, one page, witnessed on both banks. Hands to the bridge this week; when that s -> Said.
+19:08:30 day 23 revealed
+19:10:22 day 24 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+19:10:22 day 24 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:10:41 day 24 reply 1: '{"orders":[{"Produce":{"turns":7}},{"BuildCommons":{"region":9,"kind":"Ledger"}}],"say":"A second slate in the port — the page that pays the room when'
+19:10:47 day 24 SEALED attempt 1: [{"Produce": {"turns": 7}}, {"BuildCommons": {"region": 9, "kind": "Ledger"}}]
+    say: A second slate in the port — the page that pays the room when a hand is sick and a shift runs short. One more name on it -> Said.
+19:18:30 day 24 revealed
+19:20:22 day 25 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+19:20:22 day 25 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:20:22 day 25 WARN: ⚠ Your 80 people eat 26 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:20:45 day 25 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":157,"turns":22}},{"Keep":{"region":5,"key":"finance","turns":1}},{"Produce":{"turns":1}}],"say":"The por'
+19:20:50 day 25 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 157, "turns": 22}}, {"Keep": {"region": 5, "key": "finance", "turns": 1}}, {"Produce": {"turns": 1}}]
+    say: The port's sick fund opens this week — a week's room paid, no landlord's claim on a bad back. Put your names in while th -> Said.
+19:28:32 day 25 revealed
+19:30:27 day 26 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against Creditor House: each of yo
+19:30:27 day 26 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:30:27 day 26 WARN: ⚠ Your 85 people eat 28 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:30:49 day 26 reply 1: '{"orders":[{"Trade":{"credit":27}},{"TackleIssue":{"region":9,"issue":159,"turns":16}}],"say":"Half the docks owe the Creditor House — so the port buy'
+19:30:50 day 26 SEALED attempt 1: [{"Trade": {"credit": 27}}, {"TackleIssue": {"region": 9, "issue": 159, "turns": 16}}]
+    say: Half the docks owe the Creditor House — so the port buys its own debts back, together. Hands to the buyback: a debt we o -> Said.
+19:38:33 day 26 revealed
+19:40:28 day 27 WARN: ⚠ Yesterday you were pushed back 1 time(s): −90 in Upwell (Commune 10). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the i
+19:40:28 day 27 WARN: ⚠ You're among the 3 weakest communities in Stillwater (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:40:28 day 27 WARN: ⚠ Your 89 people eat 29 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:40:28 day 27 WARN: ⚠ The night school in Stillwater has lost its perk — KEEP it (1 turn) or the Concord can dismantle it.
+19:40:54 day 27 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":160,"turns":17}}],"say":"The port\'s own money, held by the port — the counting rooms go quiet one week a'
+19:40:55 day 27 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 160, "turns": 17}}]
+    say: The port's own money, held by the port — the counting rooms go quiet one week at a time. Hands to the mutual fund; every -> Said.
+19:48:37 day 27 revealed
+19:50:32 day 28 WARN: ⚠ You're among the 3 weakest communities in Stillwater (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:50:32 day 28 WARN: ⚠ Your 89 people eat 29 supplies a day — about 8 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+19:50:32 day 28 WARN: ⚠ The sick fund in Stillwater loses its perk tomorrow — KEEP it (1 turn) or the Concord can dismantle it.
+19:50:56 day 28 reply 1: '{"orders":[{"TackleIssue":{"region":9,"issue":160,"turns":16}},{"Keep":{"region":5,"key":"finance","turns":1}}],"say":"The port\'s own money, and it st'
+19:50:57 day 28 SEALED attempt 1: [{"TackleIssue": {"region": 9, "issue": 160, "turns": 16}}, {"Keep": {"region": 5, "key": "finance", "turns": 1}}]
+    say: The port's own money, and it stays in the port — this is the last page of it. When the mutual fund stands, no counting r -> Said.
+19:58:39 day 28 revealed
+20:00:31 day 29 WARN: ⚠ You're among the 3 weakest communities in Stillwater (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+20:00:31 day 29 WARN: ⚠ Your 94 people eat 31 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+20:00:31 day 29 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (31 eaten a day). One PRODUCE turn gives 5 supplies. Starving members leave.
+20:00:56 day 29 reply 1: '{"orders":[{"Keep":{"region":5,"key":"safety","turns":1}},{"Keep":{"region":5,"key":"night_school","turns":1}},{"Keep":{"region":5,"key":"public_ledge'
+20:00:56 day 29 SEALED attempt 1: [{"Keep": {"region": 5, "key": "safety", "turns": 1}}, {"Keep": {"region": 5, "key": "night_school", "turns": 1}}, {"Keep": {"region": 5, "key": "public_ledger"
+    say: Stillwater stands with a dozen pages written and one left to open — the books, the files, the ledger of bribes, all of i -> Said.
+20:08:39 day 29 revealed
+20:10:31 day 30 WARN: ⚠ You're among the 3 weakest communities in Stillwater (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+20:10:31 day 30 WARN: ⚠ Your 94 people eat 31 supplies a day — about 7 of your 17 daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that o
+20:10:56 day 30 reply 1: '{"orders":[{"Keep":{"region":9,"key":"safety","turns":1}},{"Keep":{"region":9,"key":"finance","turns":1}},{"Keep":{"region":9,"key":"break_debt_trap",'
+20:10:57 day 30 SEALED attempt 1: [{"Keep": {"region": 9, "key": "safety", "turns": 1}}, {"Keep": {"region": 9, "key": "finance", "turns": 1}}, {"Keep": {"region": 9, "key": "break_debt_trap", "
+    say: Thirty days, two free streets, and a tree left standing — the sick fund, the mutual fund, the ledger of bribes, the chec -> Said.
+20:18:31 day 30 revealed
+20:20:23 AGE OVER
+20:20:23 loop ends after 30 days

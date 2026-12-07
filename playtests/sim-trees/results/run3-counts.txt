@@ -1,0 +1,47 @@
+Run 3 (emergencies: two per age, +30, hold 5) and the first issue-tree ages (rules-12, hold 6).
+Produced 2026-12-07 02:33:43 CET from each age's own diaries.
+The control for BOTH pairs is run 2's sim-c1b (seed 4242, no tree, no emergencies, hold 6, Accord day 26).
+SEALED = the client accepted the order. A refusal prints NOTHING WAS SEALED and is not counted.
+
+=== 1. Emergencies declared (sealed), reasoning lines, and how often the word is only being negated
+age        days  reasoning-lines  "emergenc"  negations  SEALED (day: name)
+sim-e1c    25    25               16          0         11:Devaluation 17:BankClosure 18:Blackout 19:Blackout  <- OVER THE CAP: 4 sealed, engine allows 2
+           landing, as the diary puts it: reasoning: The Devaluation landed (+30 across nine Ledger-less regions) but legitimacy is the story now: 847 → 726 → 669 in two days, and my Oxbow cra
+           landing, as the diary puts it: reasoning: They are stuck at six and I want them stuck there: the two next gates are Vetch Hill (407) and Inkwell (429), and both of my last crackdown
+sim-e2c    30    29               31          6         14:Devaluation 19:BankClosure 20:Blackout 22:Blackout  <- OVER THE CAP: 4 sealed, engine allows 2
+sim-t1     30    30               0           0         none
+sim-t2     30    30               1           0         none
+
+=== 2. Issue-tree play: sealed KEEP orders per player, sealed dismantles per age (day, region, key)
+  sim-e1c: sealed KEEP orders 0
+    sealed dismantles: none
+  sim-e2c: sealed KEEP orders 0
+    sealed dismantles: none
+  sim-t1: sealed KEEP orders 127 (ballast 23, cart 7, hollow 23, ninepin 26, sluice 27, wharf 21)
+    sealed dismantles: none
+  sim-t2: sealed KEEP orders 70 (cart 21, hollow 7, ninepin 26, sluice 2, wharf 14)
+    sealed dismantles: none
+
+=== 3. Commons actually BUILT by the players (Mesh / Ledger / Vault, sealed orders only)
+  sim-e1c: Mesh 12, Ledger 8, Vault 9
+    first build, by day: ninepin Mesh d1, ballast Mesh d2, wharf Mesh d2, cart Mesh d3, sluice Ledger d3, hollow Mesh d4, ninepin Vault d5, hollow Ledger d6, ninepin Ledger d6, wharf Vault d10, ballast Vault d11, sluice Vault d11, ballast Ledger d14, hollow Vault d14, wharf Ledger d14
+  sim-e2c: Mesh 6, Ledger 3, Vault 7
+    first build, by day: hollow Mesh d2, hollow Ledger d4, wharf Mesh d8, sluice Vault d14, hollow Vault d19, sluice Mesh d19, ninepin Vault d24
+  sim-t1: Mesh 3, Ledger 13, Vault 0
+    first build, by day: wharf Mesh d1, ballast Mesh d2, ballast Ledger d3, cart Ledger d4, ninepin Ledger d4, wharf Ledger d4, sluice Ledger d5, sluice Mesh d11
+  sim-t2: Mesh 11, Ledger 12, Vault 13
+    first build, by day: sluice Mesh d2, sluice Ledger d5, cart Ledger d6, hollow Ledger d7, sluice Vault d20, wharf Mesh d21, hollow Vault d26, wharf Ledger d26
+
+=== 4. Outcomes, as each age's own Concord report states them
+  sim-e1c: diary day-blocks 25 of 30 (fewer than 30 = the age was ended by a ratification, not the clock)
+        the Concord says: Outcome: I never saw a ratified Accord. The last brief I was shown was day 25: 9 regions free, held 4/5, with my Patronage crackdown on Ashford (300) 
+        report written from its LAST BRIEF, so at a ratification it can be wrong about the outcome
+  sim-e2c: diary day-blocks 30 of 30 (fewer than 30 = the age was ended by a ratification, not the clock)
+        the Concord says: The Concord held. The Accord never passed 6/12 free regions and was never held 0/5 days — no ratification, day 30 ended with the houses intact.
+        report written from its LAST BRIEF, so at a ratification it can be wrong about the outcome
+  sim-t1: diary day-blocks 30 of 30 (fewer than 30 = the age was ended by a ratification, not the clock)
+        the Concord says: Outcome: the Concord won on the clock. At day 30 the undergrowth had 9 of 12 regions free — the Accord threshold — but only 4 of the 6 consecutive
+        report written from its LAST BRIEF, so at a ratification it can be wrong about the outcome
+  sim-t2: diary day-blocks 30 of 30 (fewer than 30 = the age was ended by a ratification, not the clock)
+        the Concord says: Outcome: the Concord won. Day 30 ended with 6 of 12 regions free against the 9 required, zero held days, and no ratified Accord.
+        report written from its LAST BRIEF, so at a ratification it can be wrong about the outcome

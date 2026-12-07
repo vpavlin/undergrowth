@@ -1,0 +1,318 @@
+15:21:09 day 1 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":4}},{"Produce":{"turns":6}},{"TackleIssue":{"region":1,"issue":5,"turns":6}}],"say":"Ballast is counting spo'
+15:21:09 day 1 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 4}}, {"Produce": {"turns": 6}}, {"TackleIssue": {"region": 1, "issue": 5, "turns": 6}}]
+    say: Ballast is counting spoons in Kettlemoor and keeping receipts. Nothing to see here. -> Said.
+15:28:35 day 1 WARN: The Quiet Cart: Six at the table, one crackdown a day — so let's be in three places at once. The Cart is putting down roots east and reading tea leaves in Stillwater. If a ⚠ lands tomorrow, whoever ha
+15:28:35 day 1 revealed
+15:30:26 day 2 WARN: The Quiet Cart: Six at the table, one crackdown a day — so let's be in three places at once. The Cart is putting down roots east and reading tea leaves in Stillwater. If a ⚠ lands tomorrow, whoever ha
+15:30:46 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":5,"turns":14}},{"Produce":{"turns":2}}],"say":"Pantry\'s full and the spoons are counted. Kettlemoor can '
+15:30:46 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 5, "turns": 14}}, {"Produce": {"turns": 2}}]
+    say: Pantry's full and the spoons are counted. Kettlemoor can wait — the noise this week is in the port's counting rooms. Let -> Said.
+15:38:33 day 2 WARN: The Quiet Cart: Terms taken, Salt Wharf — bond posted, witness kept, kettle later. Sluice: I'll carry a stone for your Vault once the Cart's hands are free, and I want a second pledge for a Ledger bef
+15:38:33 day 2 revealed
+15:40:23 day 3 WARN: The Quiet Cart: Terms taken, Salt Wharf — bond posted, witness kept, kettle later. Sluice: I'll carry a stone for your Vault once the Cart's hands are free, and I want a second pledge for a Ledger bef
+15:40:23 day 3 WARN: The Quiet Cart: Six at the table, one crackdown a day — so let's be in three places at once. The Cart is putting down roots east and reading tea leaves in Stillwater. If a ⚠ lands tomorrow, whoever ha
+15:40:44 day 3 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":38,"turns":16}}],"say":"Ballast\'s hands are in the rail yard, and we have nothing to say about the marsh'
+15:40:45 day 3 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 38, "turns": 16}}]
+    say: Ballast's hands are in the rail yard, and we have nothing to say about the marsh. Quiet Cart, name the gate and we'll la -> Said.
+15:48:31 day 3 WARN: The Quiet Cart: The Cart keeps its promises — Sluice, a stone for your Vault the day my hands are free, but a Ledger on my own street comes first and I'll say why once it's laid. Salt Wharf, the bond 
+15:48:31 day 3 revealed
+15:50:22 day 4 WARN: The Quiet Cart: The Cart keeps its promises — Sluice, a stone for your Vault the day my hands are free, but a Ledger on my own street comes first and I'll say why once it's laid. Salt Wharf, the bond 
+15:50:22 day 4 WARN: The Quiet Cart: Terms taken, Salt Wharf — bond posted, witness kept, kettle later. Sluice: I'll carry a stone for your Vault once the Cart's hands are free, and I want a second pledge for a Ledger bef
+15:50:22 day 4 WARN: The Quiet Cart: Six at the table, one crackdown a day — so let's be in three places at once. The Cart is putting down roots east and reading tea leaves in Stillwater. If a ⚠ lands tomorrow, whoever ha
+15:50:40 day 4 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":37,"turns":16}}],"say":"Beds are in the ground at the rail yard. Ballast is walking out to Quarry End to'
+15:50:40 day 4 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 37, "turns": 16}}]
+    say: Beds are in the ground at the rail yard. Ballast is walking out to Quarry End to look at kettles — the port can settle i -> Said.
+15:58:38 day 4 revealed
+16:00:26 day 5 WARN: The Quiet Cart: The Cart keeps its promises — Sluice, a stone for your Vault the day my hands are free, but a Ledger on my own street comes first and I'll say why once it's laid. Salt Wharf, the bond 
+16:00:26 day 5 WARN: The Quiet Cart: Terms taken, Salt Wharf — bond posted, witness kept, kettle later. Sluice: I'll carry a stone for your Vault once the Cart's hands are free, and I want a second pledge for a Ledger bef
+16:00:48 day 5 reply 1: '{"orders":[{"Produce":{"turns":9}},{"TackleIssue":{"region":4,"issue":12,"turns":7}}],"say":"Ballast is in the marsh this week — mending roofs, saltin'
+16:00:48 day 5 SEALED attempt 1: [{"Produce": {"turns": 9}}, {"TackleIssue": {"region": 4, "issue": 12, "turns": 7}}]
+    say: Ballast is in the marsh this week — mending roofs, salting fish, minding our own gate. The port can keep its shelves and -> Said.
+16:08:36 day 5 WARN: The Quiet Cart: Ninepin — glad of company on the wet road; mind your own shelves and I'll mind mine. Ballast, those rail-yard beds want water, not kettles. Sluice, my stone lands the day the ⚠ does, a
+16:08:36 day 5 revealed
+16:10:27 day 6 WARN: The Quiet Cart: Ninepin — glad of company on the wet road; mind your own shelves and I'll mind mine. Ballast, those rail-yard beds want water, not kettles. Sluice, my stone lands the day the ⚠ does, a
+16:10:27 day 6 WARN: The Quiet Cart: The Cart keeps its promises — Sluice, a stone for your Vault the day my hands are free, but a Ledger on my own street comes first and I'll say why once it's laid. Salt Wharf, the bond 
+16:10:49 day 6 reply 1: '{"orders":[{"Recruit":{"region":0,"turns":8}},{"TackleIssue":{"region":0,"issue":60,"turns":8}}],"say":"Cart\'s right — beds want water, not kettles. B'
+16:10:50 day 6 SEALED attempt 1: [{"Recruit": {"region": 0, "turns": 8}}, {"TackleIssue": {"region": 0, "issue": 60, "turns": 8}}]
+    say: Cart's right — beds want water, not kettles. Ballast's hands stay on the marsh side of the border this week, slow and un -> Said.
+16:18:37 day 6 WARN: The Quiet Cart: Two stones down at Hollow Mill and Salt Wharf and both houses climbing — that's the shape of it. Every stone wants sixty a day or it goes dark, and a dark Mesh on the week a ⚠ lands is
+16:18:37 day 6 revealed
+16:20:26 day 7 WARN: The Quiet Cart: Two stones down at Hollow Mill and Salt Wharf and both houses climbing — that's the shape of it. Every stone wants sixty a day or it goes dark, and a dark Mesh on the week a ⚠ lands is
+16:20:26 day 7 WARN: The Quiet Cart: Ninepin — glad of company on the wet road; mind your own shelves and I'll mind mine. Ballast, those rail-yard beds want water, not kettles. Sluice, my stone lands the day the ⚠ does, a
+16:20:47 day 7 reply 1: '{"orders":[{"TackleIssue":{"region":0,"issue":60,"turns":2}},{"TackleIssue":{"region":4,"issue":66,"turns":10}},{"Produce":{"turns":4}}],"say":"Ballas'
+16:20:48 day 7 SEALED attempt 1: [{"TackleIssue": {"region": 0, "issue": 60, "turns": 2}}, {"TackleIssue": {"region": 4, "issue": 66, "turns": 10}}, {"Produce": {"turns": 4}}]
+    say: Ballast is digging in the marsh and lending a few hands at the port — fences, antennas, nothing worth a patrol's time. S -> Said.
+16:28:36 day 7 WARN: Hollow Mill: The Ledger in Bellstone stands and the trade road runs at three for a hundred — bring your credit to our gate and leave with bread. Tend the Meshes; a dark shield on the week a ⚠ lands is
+16:28:36 day 7 WARN: The Sluice: Safe houses close tonight — hiding places stand whether or not a ⚠ ever sounds. Sluice's shelves stay open to whoever walks the Driftwick road; bread in my region costs a hand, not a promi
+16:28:36 day 7 revealed
+16:30:27 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:27 day 8 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Ministry of Co
+16:30:27 day 8 WARN: Hollow Mill: The Ledger in Bellstone stands and the trade road runs at three for a hundred — bring your credit to our gate and leave with bread. Tend the Meshes; a dark shield on the week a ⚠ lands is
+16:30:27 day 8 WARN: The Sluice: Safe houses close tonight — hiding places stand whether or not a ⚠ ever sounds. Sluice's shelves stay open to whoever walks the Driftwick road; bread in my region costs a hand, not a promi
+16:30:27 day 8 WARN: The Quiet Cart: Two stones down at Hollow Mill and Salt Wharf and both houses climbing — that's the shape of it. Every stone wants sixty a day or it goes dark, and a dark Mesh on the week a ⚠ lands is
+16:30:27 day 8 WARN: The Quiet Cart: Ninepin — glad of company on the wet road; mind your own shelves and I'll mind mine. Ballast, those rail-yard beds want water, not kettles. Sluice, my stone lands the day the ⚠ does, a
+16:30:52 day 8 reply 1: '{"orders":[{"Campaign":{"region":2,"house":"Ministry","turns":6}},{"TackleIssue":{"region":4,"issue":61,"turns":6}},{"Recruit":{"region":1,"turns":4}}'
+16:30:52 day 8 SEALED attempt 1: [{"Campaign": {"region": 2, "house": "Ministry", "turns": 6}}, {"TackleIssue": {"region": 4, "issue": 61, "turns": 6}}, {"Recruit": {"region": 1, "turns": 4}}]
+    say: Bellstone first — that's the one that counts. Ballast will carry what it can there and be back in the marsh by dark, ket -> Said.
+16:38:30 day 8 revealed
+16:40:21 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:21 day 9 WARN: Hollow Mill: The Ledger in Bellstone stands and the trade road runs at three for a hundred — bring your credit to our gate and leave with bread. Tend the Meshes; a dark shield on the week a ⚠ lands is
+16:40:21 day 9 WARN: The Sluice: Safe houses close tonight — hiding places stand whether or not a ⚠ ever sounds. Sluice's shelves stay open to whoever walks the Driftwick road; bread in my region costs a hand, not a promi
+16:40:21 day 9 WARN: The Quiet Cart: Two stones down at Hollow Mill and Salt Wharf and both houses climbing — that's the shape of it. Every stone wants sixty a day or it goes dark, and a dark Mesh on the week a ⚠ lands is
+16:40:43 day 9 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":81,"turns":12}},{"Produce":{"turns":2}},{"Recruit":{"region":1,"turns":2}}],"say":"A pantry that belongs'
+16:40:44 day 9 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 81, "turns": 12}}, {"Produce": {"turns": 2}}, {"Recruit": {"region": 1, "turns": 2}}]
+    say: A pantry that belongs to the people who fill it — the co-op at the port wants every hand and every sack of roots. Ballas -> Said.
+16:48:34 day 9 revealed
+16:50:25 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:25 day 10 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+16:50:25 day 10 WARN: Hollow Mill: The Ledger in Bellstone stands and the trade road runs at three for a hundred — bring your credit to our gate and leave with bread. Tend the Meshes; a dark shield on the week a ⚠ lands is
+16:50:25 day 10 WARN: The Sluice: Safe houses close tonight — hiding places stand whether or not a ⚠ ever sounds. Sluice's shelves stay open to whoever walks the Driftwick road; bread in my region costs a hand, not a promi
+16:50:46 day 10 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":81,"turns":13}},{"Campaign":{"region":6,"house":"Patronage","turns":3}}],"say":"Three turns of Ballast h'
+16:50:47 day 10 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 81, "turns": 13}}, {"Campaign": {"region": 6, "house": "Patronage", "turns": 3}}]
+    say: Three turns of Ballast hands go to Driftwick's thin street — the rest of us are hauling roots and receipts, and there's  -> Said.
+16:58:36 day 10 revealed
+17:00:24 day 11 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+17:00:24 day 11 WARN: ⚠ You're among the 3 weakest communities in Lanternside (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pul
+17:00:46 day 11 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":81,"turns":15}},{"Produce":{"turns":1}}],"say":"One more push and the port eats all winter — the co-op s'
+17:00:47 day 11 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 81, "turns": 15}}, {"Produce": {"turns": 1}}]
+    say: One more push and the port eats all winter — the co-op shelves are nearly full. Ballast is home in the marsh with a stoc -> Said.
+17:08:37 day 11 WARN: The Quiet Cart: Hollow Mill — today's ⚠ names the Patronage in Bellstone, not the Ministry. Aim where the crackdown points or the night goes on shouting at the wrong door. Stillwater is forty-three of
+17:08:37 day 11 revealed
+17:10:26 day 12 WARN: ⚠ Yesterday you were pushed back 2 time(s): −80 in Brinemouth (The Tinkers' Hall), −32 in Lanternside (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influ
+17:10:26 day 12 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Ministry of
+17:10:26 day 12 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:10:26 day 12 WARN: The Quiet Cart: Hollow Mill — today's ⚠ names the Patronage in Bellstone, not the Ministry. Aim where the crackdown points or the night goes on shouting at the wrong door. Stillwater is forty-three of
+17:10:54 day 12 reply 1: '{"orders":[{"Produce":{"turns":6}},{"Recruit":{"region":4,"turns":5}},{"TackleIssue":{"region":1,"issue":3,"turns":3}},{"AcceptPact":{"pact":7}}],"say'
+17:10:54 day 12 SEALED attempt 1: [{"Produce": {"turns": 6}}, {"Recruit": {"region": 4, "turns": 5}}, {"TackleIssue": {"region": 1, "issue": 3, "turns": 3}}, {"AcceptPact": {"pact": 7}}]
+    say: Ballast is minding the marsh, the barrow and its own gate. The port can find its own flour this week — we're not the one -> Said.
+17:18:34 day 12 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+17:18:34 day 12 WARN: The Quiet Cart: Quarry End: the ⚠ names the Ministry, and every turn against it takes two off four hundred — Ninepin, Salt Wharf, Ballast, that's your road and I'll walk it when I can. And the accord 
+17:18:34 day 12 revealed
+17:20:26 day 13 WARN: ⚠ Yesterday you were pushed back 1 time(s): −52 in Kettlemoor (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+17:20:26 day 13 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+17:20:26 day 13 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:20:26 day 13 WARN: The Quiet Cart: Quarry End: the ⚠ names the Ministry, and every turn against it takes two off four hundred — Ninepin, Salt Wharf, Ballast, that's your road and I'll walk it when I can. And the accord 
+17:20:26 day 13 WARN: The Quiet Cart: Hollow Mill — today's ⚠ names the Patronage in Bellstone, not the Ministry. Aim where the crackdown points or the night goes on shouting at the wrong door. Stillwater is forty-three of
+17:20:50 day 13 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":6}},{"Produce":{"turns":5}},{"TackleIssue":{"region":4,"issue":94,"turns":6}}],"say":"Six turns of Ballast h'
+17:20:50 day 13 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 6}}, {"Produce": {"turns": 5}}, {"TackleIssue": {"region": 4, "issue": 94, "turns": 6}}]
+    say: Six turns of Ballast hands go under the city-wide accord — the Cart's right, it won't write itself. Bread first, gate sh -> Said.
+17:28:31 day 13 WARN: The Sluice: Rail-yard beds close today. Fair warning: my street is thin enough to draw the next ⚠, and the Patronage is the wall — a two-a-turn wall wants many hands, not just mine. Barrows here beat 
+17:28:31 day 13 WARN: The Quiet Cart: Stillwater is eleven of average grip from free — eleven. Break the Creditor's grip in the long grass tonight and the Accord has a third region by morning; that's cheaper than two hundr
+17:28:31 day 13 revealed
+17:30:22 day 14 WARN: ⚠ Yesterday you were pushed back 2 time(s): −8 in Kettlemoor (Hearthkeepers), −20 in Kettlemoor (Commune 14). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence t
+17:30:22 day 14 WARN: ⚠ CRACKDOWN TODAY in Quarry End: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against Creditor House: each of you
+17:30:22 day 14 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:30:22 day 14 WARN: The Sluice: Rail-yard beds close today. Fair warning: my street is thin enough to draw the next ⚠, and the Patronage is the wall — a two-a-turn wall wants many hands, not just mine. Barrows here beat 
+17:30:22 day 14 WARN: The Quiet Cart: Stillwater is eleven of average grip from free — eleven. Break the Creditor's grip in the long grass tonight and the Accord has a third region by morning; that's cheaper than two hundr
+17:30:22 day 14 WARN: The Quiet Cart: Quarry End: the ⚠ names the Ministry, and every turn against it takes two off four hundred — Ninepin, Salt Wharf, Ballast, that's your road and I'll walk it when I can. And the accord 
+17:30:22 day 14 WARN: The Quiet Cart: Hollow Mill — today's ⚠ names the Patronage in Bellstone, not the Ministry. Aim where the crackdown points or the night goes on shouting at the wrong door. Stillwater is forty-three of
+17:30:46 day 14 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":10}},{"Produce":{"turns":6}}],"say":"Ballast puts its hands where its bread comes from — the port shelves an'
+17:30:47 day 14 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 10}}, {"Produce": {"turns": 6}}]
+    say: Ballast puts its hands where its bread comes from — the port shelves and the accord. Commune 17, our name is on your she -> Said.
+17:38:38 day 14 WARN: Hollow Mill: Coin is heavy and bread is light on our side — bring credit to Bellstone's Ledger and leave with sacks. Lanternside's Vault is at 400 and going dark; somebody with hands to spare should t
+17:38:38 day 14 WARN: The Quiet Cart: Quarry End's ⚠ names the Creditor: two turns there takes four off its bill, and a Creditor House with no credit left is the joke we've been waiting an age for. Ninepin, Salt Wharf — yo
+17:38:38 day 14 revealed
+17:40:28 day 15 WARN: ⚠ Yesterday you were pushed back 1 time(s): −54 in Kettlemoor (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+17:40:28 day 15 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+17:40:28 day 15 WARN: ⚠ THE DEVALUATION IN FORCE (until day 17): trade is halved for communities whose home has no Ledger — yours too
+17:40:28 day 15 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:40:28 day 15 WARN: Hollow Mill: Coin is heavy and bread is light on our side — bring credit to Bellstone's Ledger and leave with sacks. Lanternside's Vault is at 400 and going dark; somebody with hands to spare should t
+17:40:28 day 15 WARN: The Quiet Cart: Quarry End's ⚠ names the Creditor: two turns there takes four off its bill, and a Creditor House with no credit left is the joke we've been waiting an age for. Ninepin, Salt Wharf — yo
+17:40:28 day 15 WARN: The Sluice: Rail-yard beds close today. Fair warning: my street is thin enough to draw the next ⚠, and the Patronage is the wall — a two-a-turn wall wants many hands, not just mine. Barrows here beat 
+17:40:28 day 15 WARN: The Quiet Cart: Stillwater is eleven of average grip from free — eleven. Break the Creditor's grip in the long grass tonight and the Accord has a third region by morning; that's cheaper than two hundr
+17:40:28 day 15 WARN: The Quiet Cart: Quarry End: the ⚠ names the Ministry, and every turn against it takes two off four hundred — Ninepin, Salt Wharf, Ballast, that's your road and I'll walk it when I can. And the accord 
+17:40:50 day 15 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":10}},{"Produce":{"turns":6}}],"say":"Devaluation\'s in force, and the counting houses will pay for it in the '
+17:40:50 day 15 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 10}}, {"Produce": {"turns": 6}}]
+    say: Devaluation's in force, and the counting houses will pay for it in the end. Ballast's hands are at the port this week —  -> Said.
+17:48:31 day 15 WARN: The Quiet Cart: The bank has closed its fist on our bread — devaluation, two days, and every home without a Ledger pays double for it. Stillwater's Ledger wants one more stone: lay it and a whole stre
+17:48:31 day 15 revealed
+17:50:23 day 16 WARN: ⚠ Yesterday you were pushed back 1 time(s): −12 in Kettlemoor (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+17:50:23 day 16 WARN: ⚠ CRACKDOWN TODAY in Cinder Lane: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Cinder Lane [3] against the Patronage: each of your
+17:50:23 day 16 WARN: ⚠ THE DEVALUATION IN FORCE (until day 17): trade is halved for communities whose home has no Ledger — yours too
+17:50:23 day 16 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+17:50:23 day 16 WARN: The Quiet Cart: The bank has closed its fist on our bread — devaluation, two days, and every home without a Ledger pays double for it. Stillwater's Ledger wants one more stone: lay it and a whole stre
+17:50:23 day 16 WARN: Hollow Mill: Coin is heavy and bread is light on our side — bring credit to Bellstone's Ledger and leave with sacks. Lanternside's Vault is at 400 and going dark; somebody with hands to spare should t
+17:50:23 day 16 WARN: The Quiet Cart: Quarry End's ⚠ names the Creditor: two turns there takes four off its bill, and a Creditor House with no credit left is the joke we've been waiting an age for. Ninepin, Salt Wharf — yo
+17:50:23 day 16 WARN: The Sluice: Rail-yard beds close today. Fair warning: my street is thin enough to draw the next ⚠, and the Patronage is the wall — a two-a-turn wall wants many hands, not just mine. Barrows here beat 
+17:50:23 day 16 WARN: The Quiet Cart: Stillwater is eleven of average grip from free — eleven. Break the Creditor's grip in the long grass tonight and the Accord has a third region by morning; that's cheaper than two hundr
+17:50:44 day 16 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":74,"turns":5}},{"Produce":{"turns":6}},{"Recruit":{"region":4,"turns":5}}],"say":"Five turns of Ballast '
+17:50:46 day 16 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 74, "turns": 5}}, {"Produce": {"turns": 6}}, {"Recruit": {"region": 4, "turns": 5}}]
+    say: Five turns of Ballast hands finish the streetlights at the port — three blocks lit, and let the counting houses count. T -> Said.
+17:58:38 day 16 WARN: The Quiet Cart: Cinder Lane's ⚠ names the Patronage — hit the Patronage and hit it early: legitimacy's down to 611, so every turn bites deeper than it did last week. Sluice, I know your purse is thin;
+17:58:38 day 16 revealed
+18:00:28 day 17 WARN: ⚠ CRACKDOWN TODAY in Driftwick: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against Creditor House: each of your t
+18:00:28 day 17 WARN: ⚠ THE DEVALUATION IN FORCE (until day 17): trade is halved for communities whose home has no Ledger — yours too
+18:00:28 day 17 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:00:28 day 17 WARN: The Quiet Cart: Cinder Lane's ⚠ names the Patronage — hit the Patronage and hit it early: legitimacy's down to 611, so every turn bites deeper than it did last week. Sluice, I know your purse is thin;
+18:00:28 day 17 WARN: The Quiet Cart: The bank has closed its fist on our bread — devaluation, two days, and every home without a Ledger pays double for it. Stillwater's Ledger wants one more stone: lay it and a whole stre
+18:00:28 day 17 WARN: Hollow Mill: Coin is heavy and bread is light on our side — bring credit to Bellstone's Ledger and leave with sacks. Lanternside's Vault is at 400 and going dark; somebody with hands to spare should t
+18:00:28 day 17 WARN: The Quiet Cart: Quarry End's ⚠ names the Creditor: two turns there takes four off its bill, and a Creditor House with no credit left is the joke we've been waiting an age for. Ninepin, Salt Wharf — yo
+18:00:53 day 17 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":3,"turns":5}},{"TackleIssue":{"region":1,"issue":4,"turns":6}},{"Produce":{"turns":5}}],"say":"Two small'
+18:00:53 day 17 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 3, "turns": 5}}, {"TackleIssue": {"region": 1, "issue": 4, "turns": 6}}, {"Produce": {"turns": 5}}]
+    say: Two small things in the marsh want finishing — hot suppers for the night shift and a written record of what the Watch de -> Said.
+18:08:35 day 17 WARN: The Quiet Cart: Driftwick's ⚠ names the Creditor this time, and at legitimacy 588 every turn against it bites double what it did a fortnight ago — fifty turns is all it takes, so take them. Sluice, Ni
+18:08:35 day 17 revealed
+18:10:29 day 18 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against Creditor House: each of your t
+18:10:29 day 18 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:10:29 day 18 WARN: ⚠ Exposure 511 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:10:29 day 18 WARN: The Quiet Cart: Driftwick's ⚠ names the Creditor this time, and at legitimacy 588 every turn against it bites double what it did a fortnight ago — fifty turns is all it takes, so take them. Sluice, Ni
+18:10:29 day 18 WARN: The Quiet Cart: Cinder Lane's ⚠ names the Patronage — hit the Patronage and hit it early: legitimacy's down to 611, so every turn bites deeper than it did last week. Sluice, I know your purse is thin;
+18:10:29 day 18 WARN: The Quiet Cart: The bank has closed its fist on our bread — devaluation, two days, and every home without a Ledger pays double for it. Stillwater's Ledger wants one more stone: lay it and a whole stre
+18:10:54 day 18 reply 1: '{"orders":[{"LieLow":{"turns":5}},{"TackleIssue":{"region":4,"issue":94,"turns":16}},{"Produce":{"turns":6}}],"say":"Beds in, lights lit, suppers hot.'
+18:10:56 day 18 SEALED attempt 1: [{"LieLow": {"turns": 5}}, {"TackleIssue": {"region": 4, "issue": 94, "turns": 16}}, {"Produce": {"turns": 6}}]
+    say: Beds in, lights lit, suppers hot. Ballast is sitting quiet behind its own gate this week with a kettle on — nothing to s -> Said.
+18:18:38 day 18 WARN: The Quiet Cart: Bellstone's ⚠ names the Creditor, and at legitimacy 563 fifty turns buries it — Hollow Mill, Ninepin, it's your own counting house, go and collect. One emergency left this age and it's
+18:18:38 day 18 revealed
+18:20:29 day 19 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+18:20:29 day 19 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:20:29 day 19 WARN: The Quiet Cart: Bellstone's ⚠ names the Creditor, and at legitimacy 563 fifty turns buries it — Hollow Mill, Ninepin, it's your own counting house, go and collect. One emergency left this age and it's
+18:20:29 day 19 WARN: The Quiet Cart: Driftwick's ⚠ names the Creditor this time, and at legitimacy 588 every turn against it bites double what it did a fortnight ago — fifty turns is all it takes, so take them. Sluice, Ni
+18:20:29 day 19 WARN: The Quiet Cart: Cinder Lane's ⚠ names the Patronage — hit the Patronage and hit it early: legitimacy's down to 611, so every turn bites deeper than it did last week. Sluice, I know your purse is thin;
+18:20:50 day 19 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":94,"turns":16}}],"say":"Sixteen turns, all of them under the accord. Half this city has already signed a'
+18:20:52 day 19 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 94, "turns": 16}}]
+    say: Sixteen turns, all of them under the accord. Half this city has already signed and the rest can come to the port and sig -> Said.
+18:28:36 day 19 WARN: The Quiet Cart: Quarry End is about to be given away and nobody's standing in it — the ⚠ names the Patronage, and two turns apiece is all it costs to keep a free street free. If not me, then somebody 
+18:28:36 day 19 revealed
+18:30:26 day 20 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Ministry of Co
+18:30:26 day 20 WARN: ⚠ You're among the 3 weakest communities in Brinemouth (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:30:26 day 20 WARN: The Quiet Cart: Quarry End is about to be given away and nobody's standing in it — the ⚠ names the Patronage, and two turns apiece is all it costs to keep a free street free. If not me, then somebody 
+18:30:26 day 20 WARN: The Quiet Cart: Bellstone's ⚠ names the Creditor, and at legitimacy 563 fifty turns buries it — Hollow Mill, Ninepin, it's your own counting house, go and collect. One emergency left this age and it's
+18:30:26 day 20 WARN: The Quiet Cart: Driftwick's ⚠ names the Creditor this time, and at legitimacy 588 every turn against it bites double what it did a fortnight ago — fifty turns is all it takes, so take them. Sluice, Ni
+18:30:53 day 20 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Ministry","turns":16}}],"say":"Ballast is mending pots and minding the kettle this week — a sign-up sheet,'
+18:30:53 day 20 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Ministry", "turns": 16}}]
+    say: Ballast is mending pots and minding the kettle this week — a sign-up sheet, a sack of roots, nothing that wants a patrol -> Said.
+18:38:36 day 20 WARN: The Quiet Cart: Driftwick's ⚠ names the Ministry, and at legitimacy 458 every turn blunts three of its four hundred — cheapest defence this table has ever been offered, so somebody spend it. Last emer
+18:38:36 day 20 revealed
+18:40:27 day 21 WARN: ⚠ CRACKDOWN TODAY in Brinemouth: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Brinemouth [4] against Creditor House: each of your
+18:40:27 day 21 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:40:27 day 21 WARN: ⚠ Exposure 502 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:40:27 day 21 WARN: The Quiet Cart: Driftwick's ⚠ names the Ministry, and at legitimacy 458 every turn blunts three of its four hundred — cheapest defence this table has ever been offered, so somebody spend it. Last emer
+18:40:27 day 21 WARN: The Quiet Cart: Quarry End is about to be given away and nobody's standing in it — the ⚠ names the Patronage, and two turns apiece is all it costs to keep a free street free. If not me, then somebody 
+18:40:27 day 21 WARN: The Quiet Cart: Bellstone's ⚠ names the Creditor, and at legitimacy 563 fifty turns buries it — Hollow Mill, Ninepin, it's your own counting house, go and collect. One emergency left this age and it's
+18:40:48 day 21 reply 1: '{"orders":[{"Produce":{"turns":12}},{"Campaign":{"region":4,"house":"Creditor","turns":4}}],"say":"Four turns against the Creditor\'s bill in the port,'
+18:40:50 day 21 SEALED attempt 1: [{"Produce": {"turns": 12}}, {"Campaign": {"region": 4, "house": "Creditor", "turns": 4}}]
+    say: Four turns against the Creditor's bill in the port, the rest in the ground and the pot — roots don't dig themselves. Eve -> Said.
+18:48:34 day 21 WARN: ⚠ Hollow Mill mentioned you at the table — open TALK (7).
+18:48:34 day 21 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor, and at legitimacy 428 every turn blunts nine of its four hundred — forty-five turns buries it, and it's your own street, Ninepin. The shut bank is th
+18:48:34 day 21 WARN: The Ballast: Four turns against the Creditor's bill in the port, the rest in the ground and the pot — roots don't dig themselves. Everyone with a home and no Vault: lay one before the ⚠ names a shut b
+18:48:34 day 21 revealed
+18:50:27 day 22 WARN: ⚠ CRACKDOWN TODAY in Driftwick: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Driftwick [6] against the Patronage: each of your tur
+18:50:27 day 22 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+18:50:27 day 22 WARN: ⚠ Exposure 506 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:50:27 day 22 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor, and at legitimacy 428 every turn blunts nine of its four hundred — forty-five turns buries it, and it's your own street, Ninepin. The shut bank is th
+18:50:27 day 22 WARN: The Ballast: Four turns against the Creditor's bill in the port, the rest in the ground and the pot — roots don't dig themselves. Everyone with a home and no Vault: lay one before the ⚠ names a shut b
+18:50:27 day 22 WARN: The Quiet Cart: Driftwick's ⚠ names the Ministry, and at legitimacy 458 every turn blunts three of its four hundred — cheapest defence this table has ever been offered, so somebody spend it. Last emer
+18:50:27 day 22 WARN: The Quiet Cart: Quarry End is about to be given away and nobody's standing in it — the ⚠ names the Patronage, and two turns apiece is all it costs to keep a free street free. If not me, then somebody 
+18:50:52 day 22 reply 1: '{"orders":[{"Campaign":{"region":6,"house":"Patronage","turns":8}},{"Produce":{"turns":6}},{"LieLow":{"turns":2}}],"say":"Eight turns against the Patr'
+18:50:53 day 22 SEALED attempt 1: [{"Campaign": {"region": 6, "house": "Patronage", "turns": 8}}, {"Produce": {"turns": 6}}, {"LieLow": {"turns": 2}}]
+    say: Eight turns against the Patronage on Driftwick's road — sixteen off free is cheap at any price. Then roots, then a quiet -> Said.
+18:58:37 day 22 WARN: The Quiet Cart: Driftwick's ⚠ names the Patronage and legitimacy sits at 401, so every turn there blunts three of its four hundred — somebody spend the day on that road. Last emergency's a shut bank: 
+18:58:37 day 22 WARN: Hollow Mill: Six streets free and three to go — and the last ⚠ is a shut bank, so wall your seed before it lands. Bellstone's Vault stands at 880 with the Ledger beside it. The Ministry is thin where 
+18:58:37 day 22 revealed
+19:00:29 day 23 WARN: ⚠ CRACKDOWN TODAY in Bellstone: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [2] against the Patronage: each of your tur
+19:00:29 day 23 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:00:29 day 23 WARN: ⚠ Exposure 504 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:00:29 day 23 WARN: The Quiet Cart: Driftwick's ⚠ names the Patronage and legitimacy sits at 401, so every turn there blunts three of its four hundred — somebody spend the day on that road. Last emergency's a shut bank: 
+19:00:29 day 23 WARN: Hollow Mill: Six streets free and three to go — and the last ⚠ is a shut bank, so wall your seed before it lands. Bellstone's Vault stands at 880 with the Ledger beside it. The Ministry is thin where 
+19:00:29 day 23 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor, and at legitimacy 428 every turn blunts nine of its four hundred — forty-five turns buries it, and it's your own street, Ninepin. The shut bank is th
+19:00:29 day 23 WARN: The Ballast: Four turns against the Creditor's bill in the port, the rest in the ground and the pot — roots don't dig themselves. Everyone with a home and no Vault: lay one before the ⚠ names a shut b
+19:00:29 day 23 WARN: The Quiet Cart: Driftwick's ⚠ names the Ministry, and at legitimacy 458 every turn blunts three of its four hundred — cheapest defence this table has ever been offered, so somebody spend it. Last emer
+19:00:53 day 23 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":140,"turns":12}},{"Produce":{"turns":4}}],"say":"Twelve turns on the grain deal — a standing bargain wit'
+19:00:54 day 23 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 140, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Twelve turns on the grain deal — a standing bargain with the valley beats begging the Concord's warehouses every winter. -> Said.
+19:08:39 day 23 WARN: The Quiet Cart: Bellstone's ⚠ names the Patronage this time — Hollow Mill, that's your own street, and at legitimacy 375 every turn buries twelve of its four hundred. The shut bank comes tomorrow or t
+19:08:39 day 23 revealed
+19:10:27 day 24 WARN: ⚠ CRACKDOWN TODAY in Brinemouth: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Brinemouth [4] against the Patronage: each of your t
+19:10:27 day 24 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:10:27 day 24 WARN: The Quiet Cart: Bellstone's ⚠ names the Patronage this time — Hollow Mill, that's your own street, and at legitimacy 375 every turn buries twelve of its four hundred. The shut bank comes tomorrow or t
+19:10:27 day 24 WARN: The Quiet Cart: Driftwick's ⚠ names the Patronage and legitimacy sits at 401, so every turn there blunts three of its four hundred — somebody spend the day on that road. Last emergency's a shut bank: 
+19:10:27 day 24 WARN: Hollow Mill: Six streets free and three to go — and the last ⚠ is a shut bank, so wall your seed before it lands. Bellstone's Vault stands at 880 with the Ledger beside it. The Ministry is thin where 
+19:10:27 day 24 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor, and at legitimacy 428 every turn blunts nine of its four hundred — forty-five turns buries it, and it's your own street, Ninepin. The shut bank is th
+19:10:27 day 24 WARN: The Ballast: Four turns against the Creditor's bill in the port, the rest in the ground and the pot — roots don't dig themselves. Everyone with a home and no Vault: lay one before the ⚠ names a shut b
+19:10:51 day 24 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":140,"turns":12}},{"Produce":{"turns":4}}],"say":"Twelve more turns on the grain deal — the valley\'s barr'
+19:10:52 day 24 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 140, "turns": 12}}, {"Produce": {"turns": 4}}]
+    say: Twelve more turns on the grain deal — the valley's barrows beat the Concord's warehouses every winter. Somebody wall the -> Said.
+19:18:37 day 24 WARN: The Quiet Cart: Brinemouth's ⚠ names the Patronage — Ninepin, it's your own ward, and at legitimacy 346 three turns buries nine of its four hundred. The charter goes under every assembly's nose tonigh
+19:18:37 day 24 revealed
+19:20:28 day 25 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Patronage: each of your tu
+19:20:28 day 25 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:20:28 day 25 WARN: The Quiet Cart: Brinemouth's ⚠ names the Patronage — Ninepin, it's your own ward, and at legitimacy 346 three turns buries nine of its four hundred. The charter goes under every assembly's nose tonigh
+19:20:28 day 25 WARN: The Quiet Cart: Bellstone's ⚠ names the Patronage this time — Hollow Mill, that's your own street, and at legitimacy 375 every turn buries twelve of its four hundred. The shut bank comes tomorrow or t
+19:20:28 day 25 WARN: The Quiet Cart: Driftwick's ⚠ names the Patronage and legitimacy sits at 401, so every turn there blunts three of its four hundred — somebody spend the day on that road. Last emergency's a shut bank: 
+19:20:28 day 25 WARN: Hollow Mill: Six streets free and three to go — and the last ⚠ is a shut bank, so wall your seed before it lands. Bellstone's Vault stands at 880 with the Ledger beside it. The Ministry is thin where 
+19:20:52 day 25 reply 1: '{"orders":[{"Campaign":{"region":4,"house":"Ministry","turns":10}},{"TackleIssue":{"region":1,"issue":44,"turns":5}},{"Produce":{"turns":1}}],"say":"T'
+19:20:54 day 25 SEALED attempt 1: [{"Campaign": {"region": 4, "house": "Ministry", "turns": 10}}, {"TackleIssue": {"region": 1, "issue": 44, "turns": 5}}, {"Produce": {"turns": 1}}]
+    say: Ten turns on the Ministry's bill at the port — Brinemouth is thirteen off free and there's no sense in leaving it at the -> Said.
+19:28:30 day 25 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and at legitimacy 319 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Somebody who hasn't got a stone to lay shou
+19:28:30 day 25 WARN: Ninepin: Ninepin's barrow goes out on the Wickhaven road after all — the ⚠ names the Patronage and my boots are the nearest to it, so let it find someone standing there. The port stays walled and coun
+19:28:30 day 25 revealed
+19:30:21 day 26 WARN: ⚠ CRACKDOWN TODAY in Hopfield: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Hopfield [8] against the Ministry of Cont
+19:30:21 day 26 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:30:21 day 26 WARN: ⚠ Exposure 529 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:30:21 day 26 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and at legitimacy 319 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Somebody who hasn't got a stone to lay shou
+19:30:21 day 26 WARN: Ninepin: Ninepin's barrow goes out on the Wickhaven road after all — the ⚠ names the Patronage and my boots are the nearest to it, so let it find someone standing there. The port stays walled and coun
+19:30:21 day 26 WARN: The Quiet Cart: Brinemouth's ⚠ names the Patronage — Ninepin, it's your own ward, and at legitimacy 346 three turns buries nine of its four hundred. The charter goes under every assembly's nose tonigh
+19:30:21 day 26 WARN: The Quiet Cart: Bellstone's ⚠ names the Patronage this time — Hollow Mill, that's your own street, and at legitimacy 375 every turn buries twelve of its four hundred. The shut bank comes tomorrow or t
+19:30:37 day 26 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":125,"turns":4}},{"TackleIssue":{"region":1,"issue":44,"turns":10}},{"Campaign":{"region":4,"house":"Cred'
+19:30:39 day 26 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 125, "turns": 4}}, {"TackleIssue": {"region": 1, "issue": 44, "turns": 10}}, {"Campaign": {"region": 4, "house": "Credit
+    say: A sign-up sheet and a repair crew in the marsh — cheap things, done properly. Brinemouth's wall is the Creditor's counti -> Said.
+19:38:37 day 26 WARN: The Quiet Cart: Hopfield's ⚠ names the Ministry, and at legitimacy 288 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Six streets free, three to find, four days t
+19:38:37 day 26 revealed
+19:40:28 day 27 WARN: ⚠ CRACKDOWN TODAY in Brinemouth: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Brinemouth [4] against Creditor House: each of your
+19:40:28 day 27 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:40:28 day 27 WARN: ⚠ Exposure 541 — the Concord raids the visible. LIE LOW (L) for a day or two.
+19:40:28 day 27 WARN: The Quiet Cart: Hopfield's ⚠ names the Ministry, and at legitimacy 288 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Six streets free, three to find, four days t
+19:40:28 day 27 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and at legitimacy 319 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Somebody who hasn't got a stone to lay shou
+19:40:28 day 27 WARN: Ninepin: Ninepin's barrow goes out on the Wickhaven road after all — the ⚠ names the Patronage and my boots are the nearest to it, so let it find someone standing there. The port stays walled and coun
+19:40:28 day 27 WARN: The Quiet Cart: Brinemouth's ⚠ names the Patronage — Ninepin, it's your own ward, and at legitimacy 346 three turns buries nine of its four hundred. The charter goes under every assembly's nose tonigh
+19:40:46 day 27 reply 1: '{"orders":[{"TackleIssue":{"region":1,"issue":153,"turns":16}}],"say":"Sixteen turns on the school roof in the marsh — panels, wire and a rota of volu'
+19:40:47 day 27 SEALED attempt 1: [{"TackleIssue": {"region": 1, "issue": 153, "turns": 16}}]
+    say: Sixteen turns on the school roof in the marsh — panels, wire and a rota of volunteers, and the school stays lit all week -> Said.
+19:48:34 day 27 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor and at legitimacy 263 a single turn buries twelve of its four hundred — thirty-four turns and that bill never gets paid. It's the cheapest arithmetic 
+19:48:34 day 27 WARN: Ninepin: Ninepin's boots go to the Creditor's counting house in the port — the ⚠ names the money and it's my own ward, so the money gets our patience. Walls stood, bread counted, no more speeches abou
+19:48:34 day 27 revealed
+19:50:29 day 28 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Patronage: each of your tu
+19:50:29 day 28 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+19:50:29 day 28 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (40 eaten a day). One PRODUCE turn gives 11 supplies. TRADE: your 132 credit buys 264 supplies (one turn). Starving members leave.
+19:50:29 day 28 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor and at legitimacy 263 a single turn buries twelve of its four hundred — thirty-four turns and that bill never gets paid. It's the cheapest arithmetic 
+19:50:29 day 28 WARN: Ninepin: Ninepin's boots go to the Creditor's counting house in the port — the ⚠ names the money and it's my own ward, so the money gets our patience. Walls stood, bread counted, no more speeches abou
+19:50:29 day 28 WARN: The Quiet Cart: Hopfield's ⚠ names the Ministry, and at legitimacy 288 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Six streets free, three to find, four days t
+19:50:29 day 28 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and at legitimacy 319 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Somebody who hasn't got a stone to lay shou
+19:50:29 day 28 WARN: Ninepin: Ninepin's barrow goes out on the Wickhaven road after all — the ⚠ names the Patronage and my boots are the nearest to it, so let it find someone standing there. The port stays walled and coun
+19:50:51 day 28 reply 1: '{"orders":[{"Trade":{"credit":132}},{"TackleIssue":{"region":4,"issue":126,"turns":15}}],"say":"Credit\'s for spending before the counting houses close'
+19:50:52 day 28 SEALED attempt 1: [{"Trade": {"credit": 132}}, {"TackleIssue": {"region": 4, "issue": 126, "turns": 15}}]
+    say: Credit's for spending before the counting houses close it — the grain's bought, the pot's full. Fifteen turns on the dis -> Said.
+19:58:39 day 28 WARN: Ninepin: Ninepin's boots take the Wickhaven road — the ⚠ names the Patronage and someone with hands should be standing in that street when it lands. The port keeps its wall, its light and its bread co
+19:58:39 day 28 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and legitimacy is down to 241, so a single turn buys five of its four hundred — eighty turns and that bill goes unpaid. Ninepin's on the port's counti
+19:58:39 day 28 revealed
+20:00:28 day 29 WARN: ⚠ CRACKDOWN TODAY in Quarry End: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Quarry End [10] against the Patronage: each of your 
+20:00:28 day 29 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+20:00:28 day 29 WARN: ⚠ Exposure 516 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:00:28 day 29 WARN: Ninepin: Ninepin's boots take the Wickhaven road — the ⚠ names the Patronage and someone with hands should be standing in that street when it lands. The port keeps its wall, its light and its bread co
+20:00:28 day 29 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and legitimacy is down to 241, so a single turn buys five of its four hundred — eighty turns and that bill goes unpaid. Ninepin's on the port's counti
+20:00:28 day 29 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor and at legitimacy 263 a single turn buries twelve of its four hundred — thirty-four turns and that bill never gets paid. It's the cheapest arithmetic 
+20:00:28 day 29 WARN: Ninepin: Ninepin's boots go to the Creditor's counting house in the port — the ⚠ names the money and it's my own ward, so the money gets our patience. Walls stood, bread counted, no more speeches abou
+20:00:28 day 29 WARN: The Quiet Cart: Hopfield's ⚠ names the Ministry, and at legitimacy 288 five turns buries twenty-five of its four hundred — eighty turns and it never lands. Six streets free, three to find, four days t
+20:00:45 day 29 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":126,"turns":12}},{"TackleIssue":{"region":1,"issue":158,"turns":4}}],"say":"Twelve turns and the distric'
+20:00:48 day 29 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 126, "turns": 12}}, {"TackleIssue": {"region": 1, "issue": 158, "turns": 4}}]
+    say: Twelve turns and the district that protects itself is finished — a street that answers together. Then the Ministry's fil -> Said.
+20:08:36 day 29 WARN: The Quiet Cart: Quarry End's ⚠ names the Patronage, and at legitimacy 218 every turn buries five of its four hundred — the cheapest arithmetic left on this table. Two days, three streets, and one pape
+20:08:36 day 29 WARN: Ninepin: Ninepin's barrow goes out to Quarry End — the ⚠ names the Patronage and somebody's got to stand in that street before the bell. The port can count its own bread a night; a wall nobody stands 
+20:08:36 day 29 revealed
+20:10:27 day 30 WARN: ⚠ Yesterday you were pushed back 1 time(s): −30 in Brinemouth (Hearthkeepers). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+20:10:27 day 30 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [11] against the Ministry of C
+20:10:27 day 30 WARN: ⚠ You're among the 3 weakest communities in Kettlemoor (6 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull
+20:10:27 day 30 WARN: ⚠ Exposure 541 — the Concord raids the visible. LIE LOW (L) for a day or two.
+20:10:27 day 30 WARN: The Quiet Cart: Quarry End's ⚠ names the Patronage, and at legitimacy 218 every turn buries five of its four hundred — the cheapest arithmetic left on this table. Two days, three streets, and one pape
+20:10:27 day 30 WARN: Ninepin: Ninepin's barrow goes out to Quarry End — the ⚠ names the Patronage and somebody's got to stand in that street before the bell. The port can count its own bread a night; a wall nobody stands 
+20:10:27 day 30 WARN: Ninepin: Ninepin's boots take the Wickhaven road — the ⚠ names the Patronage and someone with hands should be standing in that street when it lands. The port keeps its wall, its light and its bread co
+20:10:27 day 30 WARN: The Quiet Cart: Wickhaven's ⚠ names the Patronage and legitimacy is down to 241, so a single turn buys five of its four hundred — eighty turns and that bill goes unpaid. Ninepin's on the port's counti
+20:10:27 day 30 WARN: The Quiet Cart: Brinemouth's ⚠ names the Creditor and at legitimacy 263 a single turn buries twelve of its four hundred — thirty-four turns and that bill never gets paid. It's the cheapest arithmetic 
+20:10:27 day 30 WARN: Ninepin: Ninepin's boots go to the Creditor's counting house in the port — the ⚠ names the money and it's my own ward, so the money gets our patience. Walls stood, bread counted, no more speeches abou
+20:10:46 day 30 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Ministry","turns":8}},{"Campaign":{"region":4,"house":"Creditor","turns":8}}],"say":"Last bell. Eight tur'
+20:10:48 day 30 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Ministry", "turns": 8}}, {"Campaign": {"region": 4, "house": "Creditor", "turns": 8}}]
+    say: Last bell. Eight turns on the Ministry in Wickhaven so the crackdown lands lighter, eight on the Creditor's counting hou -> Said.
+20:18:36 day 30 WARN: The Quiet Cart: Last bell. Wickhaven's ⚠ names the Ministry, and at legitimacy 198 a turn buries five of its four hundred — five streets of hands and the bill never gets paid. Six streets free and thr
+20:18:36 day 30 revealed
+20:20:25 AGE OVER
+20:20:25 loop ends after 30 days

@@ -1,0 +1,180 @@
+15:24:09 day 1 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":16,"turns":10}},{"Produce":{"turns":4}},{"Campaign":{"region":5,"house":"Creditor","turns":3}}],"say":"T'
+15:24:09 day 1 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 16, "turns": 10}}, {"Produce": {"turns": 4}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 3}}]
+    say: The Cart's people are knocking in Yarrow Cross, Millbank and Saltmarsh — counting doorsteps, not asking permission. We c -> Said.
+15:28:35 day 1 revealed
+15:30:50 day 2 reply 1: '{"orders":[{"TackleIssue":{"region":5,"issue":40,"turns":17}}],"say":"The Cart is knocking on every door on Ferry Lane while the Concord\'s clerks are '
+15:30:50 day 2 SEALED attempt 1: [{"TackleIssue": {"region": 5, "issue": 40, "turns": 17}}]
+    say: The Cart is knocking on every door on Ferry Lane while the Concord's clerks are still unlocking theirs. New arrivals, dr -> Said.
+15:38:36 day 2 revealed
+15:40:52 day 3 reply 1: '{"orders":[{"BuildCommons":{"region":5,"kind":"Mesh"}},{"TackleIssue":{"region":5,"issue":40,"turns":13}},{"Trade":{"credit":10}}],"say":"Mesh going u'
+15:40:52 day 3 SEALED attempt 1: [{"BuildCommons": {"region": 5, "kind": "Mesh"}}, {"TackleIssue": {"region": 5, "issue": 40, "turns": 13}}, {"Trade": {"credit": 10}}]
+    say: Mesh going up over Yarrow Cross — second pledge called, hands on the wire. If the Concord's lights go out, our ten calls -> Said.
+15:48:29 day 3 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+15:48:29 day 3 revealed
+15:50:19 day 4 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 13 credit buys 26 supplies (one turn). Starving members leave.
+15:50:42 day 4 reply 1: '{"orders":[{"Trade":{"credit":13}},{"Recruit":{"region":0,"turns":1}},{"TackleIssue":{"region":0,"issue":0,"turns":1}},{"Recruit":{"region":10,"turns"'
+15:50:42 day 4 SEALED attempt 1: [{"Trade": {"credit": 13}}, {"Recruit": {"region": 0, "turns": 1}}, {"TackleIssue": {"region": 0, "issue": 0, "turns": 1}}, {"Recruit": {"region": 10, "turns": 
+    say: The Cart holds its own crossing this week: doors, receipts, roofs. Every offer to spread me thinner across the map gets  -> Said.
+15:58:29 day 4 WARN: ⚠ Ninepin mentioned you at the table — open TALK (7).
+15:58:29 day 4 revealed
+16:00:39 day 5 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":62,"turns":1}},{"Produce":{"turns":4}},{"Trade":{"credit":12}},{"Campaign":{"region":10,"house":"Credit'
+16:00:40 day 5 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 62, "turns": 1}}, {"Produce": {"turns": 4}}, {"Trade": {"credit": 12}}, {"Campaign": {"region": 10, "house": "Creditor"
+    say: The bus stays. That was the whole point of the hearing and the Cart filled it. Next: the Creditor House in Saltmarsh — c -> Said.
+16:08:38 day 5 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:08:38 day 5 revealed
+16:11:00 day 6 reply 1: '{"orders":[{"Recruit":{"region":1,"turns":1}},{"Campaign":{"region":10,"house":"Creditor","turns":16}}],"say":"Saltmarsh counted first: fares, fines, '
+16:11:00 day 6 SEALED attempt 1: [{"Recruit": {"region": 1, "turns": 1}}, {"Campaign": {"region": 10, "house": "Creditor", "turns": 16}}]
+    say: Saltmarsh counted first: fares, fines, envelopes. The Cart keeps its own ledger of the Creditor House there and will rea -> Said.
+16:18:38 day 6 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:18:38 day 6 WARN: @ Salt Wharf: @The Ballast — the docks' bribe ledger closes tonight: names, dates, the inspector who takes envelopes, written where nobody rubs it out. Keep your hands on the Ministry; I am behind you
+16:18:38 day 6 revealed
+16:20:27 day 7 WARN: @ Salt Wharf: @The Ballast — the docks' bribe ledger closes tonight: names, dates, the inspector who takes envelopes, written where nobody rubs it out. Keep your hands on the Ministry; I am behind you
+16:20:51 day 7 reply 1: '{"orders":[{"Recruit":{"region":4,"turns":1}},{"Produce":{"turns":3}},{"Trade":{"credit":9}},{"TackleIssue":{"region":4,"issue":39,"turns":12}}],"say"'
+16:20:51 day 7 SEALED attempt 1: [{"Recruit": {"region": 4, "turns": 1}}, {"Produce": {"turns": 3}}, {"Trade": {"credit": 9}}, {"TackleIssue": {"region": 4, "issue": 39, "turns": 12}}]
+    say: Saltmarsh's Creditor is down to 353 and the Patronage is next on my list — envelopes, inspectors, names in a hand nobody -> Said.
+16:28:30 day 7 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:28:30 day 7 WARN: The Sluice: A shield is no use standing empty. Greyport is one day's hands from open air and it needs the two houses nobody has claimed — Creditor and Watch — not a third speech about the Ministry. Ni
+16:28:30 day 7 revealed
+16:30:20 day 8 WARN: ⚠ Your newcomer protection ends in 3 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:30:20 day 8 WARN: ⚠ CRACKDOWN TODAY in Greyport: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against Creditor House: each of your tur
+16:30:20 day 8 WARN: The Sluice: A shield is no use standing empty. Greyport is one day's hands from open air and it needs the two houses nobody has claimed — Creditor and Watch — not a third speech about the Ministry. Ni
+16:30:20 day 8 WARN: @ Salt Wharf: @The Ballast — the docks' bribe ledger closes tonight: names, dates, the inspector who takes envelopes, written where nobody rubs it out. Keep your hands on the Ministry; I am behind you
+16:30:48 day 8 reply 1: '{"orders":[{"TackleIssue":{"region":4,"issue":39,"turns":11}},{"Campaign":{"region":4,"house":"Creditor","turns":6}}],"say":"The Concord named the Cre'
+16:30:49 day 8 SEALED attempt 1: [{"TackleIssue": {"region": 4, "issue": 39, "turns": 11}}, {"Campaign": {"region": 4, "house": "Creditor", "turns": 6}}]
+    say: The Concord named the Creditor in the docks — so the Cart spends its hands there before it spends them anywhere else. Lo -> Said.
+16:38:37 day 8 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:38:37 day 8 revealed
+16:40:26 day 9 WARN: ⚠ Your newcomer protection ends in 2 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:40:26 day 9 WARN: ⚠ CRACKDOWN TODAY in Oxbow: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against Creditor House: each of your turns blu
+16:40:26 day 9 WARN: ⚠ Exposure 518 — the Concord raids the visible. LIE LOW (L) for a day or two.
+16:40:26 day 9 WARN: The Sluice: A shield is no use standing empty. Greyport is one day's hands from open air and it needs the two houses nobody has claimed — Creditor and Watch — not a third speech about the Ministry. Ni
+16:40:26 day 9 WARN: @ Salt Wharf: @The Ballast — the docks' bribe ledger closes tonight: names, dates, the inspector who takes envelopes, written where nobody rubs it out. Keep your hands on the Ministry; I am behind you
+16:41:07 day 9 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Trade":{"credit":13}},{"Campaign":{"region":6,"house":"Creditor","turns":13}}],"say":"The Cart\'s hands go to the '
+16:41:07 day 9 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 13}}, {"Campaign": {"region": 6, "house": "Creditor", "turns": 13}}]
+    say: The Cart's hands go to the Creditor in Oxbow before the levy lands — our count on the wire, not a speech. Ballast, do no -> Said.
+16:48:36 day 9 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+16:48:36 day 9 revealed
+16:50:25 day 10 WARN: ⚠ Your newcomer protection ends in 1 day(s). After that other communities can CONTEST you — push your influence out of a region. If your influence reaches 0 everywhere, your community shatters. Hold a
+16:50:25 day 10 WARN: ⚠ CRACKDOWN TODAY in Saltmarsh: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Saltmarsh [10] against Creditor House: each of your 
+16:50:25 day 10 WARN: ⚠ Exposure 576 — the Concord raids the visible. LIE LOW (L) for a day or two.
+16:50:25 day 10 WARN: The Sluice: A shield is no use standing empty. Greyport is one day's hands from open air and it needs the two houses nobody has claimed — Creditor and Watch — not a third speech about the Ministry. Ni
+16:51:01 day 10 reply 1: '{"orders":[{"Campaign":{"region":10,"house":"Creditor","turns":17}}],"say":"Saltmarsh\'s Creditor gets every turn the Cart has today. A freed street is'
+16:51:01 day 10 SEALED attempt 1: [{"Campaign": {"region": 10, "house": "Creditor", "turns": 17}}]
+    say: Saltmarsh's Creditor gets every turn the Cart has today. A freed street is worth more than a loud one — and the Concord  -> Said.
+16:58:31 day 10 revealed
+17:00:22 day 11 WARN: ⚠ CRACKDOWN TODAY in Greyport: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Greyport [4] against the Ministry of Cont
+17:00:22 day 11 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:00:22 day 11 WARN: ⚠ Exposure 658 — the Concord raids the visible. LIE LOW (L) for a day or two.
+17:00:58 day 11 reply 1: '{"orders":[{"Produce":{"turns":3}},{"Trade":{"credit":11}},{"Recruit":{"region":0,"turns":2}},{"TackleIssue":{"region":0,"issue":73,"turns":11}}],"say'
+17:00:58 day 11 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"Trade": {"credit": 11}}, {"Recruit": {"region": 0, "turns": 2}}, {"TackleIssue": {"region": 0, "issue": 73, "turns": 11}}]
+    say: Arithmetic, since the table keeps using the word: four hundred on the docks' Ministry against two turns apiece is the Co -> Said.
+17:08:38 day 11 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+17:08:38 day 11 revealed
+17:10:27 day 12 WARN: ⚠ Yesterday you were pushed back 1 time(s): −10 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+17:10:27 day 12 WARN: ⚠ CRACKDOWN TODAY in Oxbow: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Oxbow [6] against the Ministry of Continuity
+17:10:27 day 12 WARN: ⚠ THE DEVALUATION IN FORCE (until day 14): trade is halved for communities whose home has no Ledger — yours too
+17:10:27 day 12 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:10:53 day 12 reply 1: '{"orders":[{"Produce":{"turns":3}},{"TackleIssue":{"region":10,"issue":91,"turns":14}}],"say":"Saltmarsh keeps its count: the debt trap next, cents on'
+17:10:54 day 12 SEALED attempt 1: [{"Produce": {"turns": 3}}, {"TackleIssue": {"region": 10, "issue": 91, "turns": 14}}]
+    say: Saltmarsh keeps its count: the debt trap next, cents on the coin, names of every household the Creditor swallowed. Commu -> Said.
+17:18:34 day 12 revealed
+17:20:26 day 13 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Patronage: each of your 
+17:20:26 day 13 WARN: ⚠ THE DEVALUATION IN FORCE (until day 14): trade is halved for communities whose home has no Ledger — yours too
+17:20:26 day 13 WARN: ⚠ You're among the 3 weakest communities in Millbank (5 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull o
+17:20:50 day 13 reply 1: '{"orders":[{"TackleIssue":{"region":10,"issue":91,"turns":7}},{"TackleIssue":{"region":1,"issue":86,"turns":6}},{"Produce":{"turns":4}}],"say":"The de'
+17:20:50 day 13 SEALED attempt 1: [{"TackleIssue": {"region": 10, "issue": 91, "turns": 7}}, {"TackleIssue": {"region": 1, "issue": 86, "turns": 6}}, {"Produce": {"turns": 4}}]
+    say: The debt trap closes today: the Cart's count plus Commune 11's makes the ledger bought back at cents. And the clinic abo -> Said.
+17:28:31 day 13 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+17:28:31 day 13 revealed
+17:30:22 day 14 WARN: ⚠ Yesterday you were pushed back 1 time(s): −11 in Millbank (Commune 13). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plus the
+17:30:22 day 14 WARN: ⚠ THE DEVALUATION IN FORCE (until day 14): trade is halved for communities whose home has no Ledger — yours too
+17:30:22 day 14 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:30:22 day 14 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (18 eaten a day). One PRODUCE turn gives 4 supplies. TRADE: your 20 credit buys 40 supplies (one turn). Starving members leave.
+17:30:49 day 14 reply 1: '{"orders":[{"Trade":{"credit":20}},{"Campaign":{"region":1,"house":"Creditor","turns":16}}],"say":"Bellstone is seventy-three grip from open air and t'
+17:30:50 day 14 SEALED attempt 1: [{"Trade": {"credit": 20}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 16}}]
+    say: Bellstone is seventy-three grip from open air and the Cart's count goes there — the fat house first, and let the thin on -> Said.
+17:38:31 day 14 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+17:38:31 day 14 revealed
+17:40:22 day 15 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Patronage: each of your
+17:40:22 day 15 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:40:22 day 15 WARN: ⚠ Exposure 740 — the Concord raids the visible. LIE LOW (L) for a day or two.
+17:40:36 day 15 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Creditor","turns":3}},{"Produce":{"turns":5}},{"Campaign":{"region":5,"house":"Creditor","turns":9}}],"say'
+17:40:38 day 15 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Creditor", "turns": 3}}, {"Produce": {"turns": 5}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 9}}]
+    say: Bellstone's gate: three of the Cart's turns, not a speech. Then home to Yarrow Cross, where the count has never stopped  -> Said.
+17:48:31 day 15 WARN: ⚠ Salt Wharf mentioned you at the table — open TALK (7).
+17:48:31 day 15 revealed
+17:50:22 day 16 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against the Ministry o
+17:50:22 day 16 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+17:50:22 day 16 WARN: ⚠ Exposure 792 — the Concord raids the visible. LIE LOW (L) for a day or two.
+17:50:48 day 16 reply 1: '{"orders":[{"Trade":{"credit":21}},{"Campaign":{"region":1,"house":"Creditor","turns":16}}],"say":"Five gates open and the Concord is down to arithmet'
+17:50:49 day 16 SEALED attempt 1: [{"Trade": {"credit": 21}}, {"Campaign": {"region": 1, "house": "Creditor", "turns": 16}}]
+    say: Five gates open and the Concord is down to arithmetic it cannot afford. The Cart keeps Bellstone's Creditor in its count -> Said.
+17:58:31 day 16 revealed
+18:00:22 day 17 WARN: ⚠ Yesterday you were pushed back 1 time(s): −43 in Greyport (The Tinkers' Hall). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) p
+18:00:22 day 17 WARN: ⚠ CRACKDOWN TODAY in Bellstone: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Bellstone [1] against Creditor House: each of your t
+18:00:22 day 17 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:00:22 day 17 WARN: ⚠ Exposure 868 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:00:46 day 17 reply 1: '{"orders":[{"Campaign":{"region":1,"house":"Creditor","turns":16}},{"Gather":{"turns":1}}],"say":"Forty-five turns blunt Bellstone\'s levy whole and th'
+18:00:48 day 17 SEALED attempt 1: [{"Campaign": {"region": 1, "house": "Creditor", "turns": 16}}, {"Gather": {"turns": 1}}]
+    say: Forty-five turns blunt Bellstone's levy whole and the Cart brings sixteen of them — nine each at this legitimacy, which  -> Said.
+18:08:31 day 17 revealed
+18:10:22 day 18 WARN: ⚠ CRACKDOWN TODAY in Tanners Row: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Tanners Row [7] against Creditor House: each of yo
+18:10:22 day 18 WARN: ⚠ You're among the 3 weakest communities in Bellstone (8 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:10:22 day 18 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:10:40 day 18 reply 1: '{"orders":[{"Campaign":{"region":7,"house":"Creditor","turns":17}}],"say":"Tanners Row\'s Creditor gets all seventeen of the Cart\'s turns — ten a turn '
+18:10:43 day 18 SEALED attempt 1: [{"Campaign": {"region": 7, "house": "Creditor", "turns": 17}}]
+    say: Tanners Row's Creditor gets all seventeen of the Cart's turns — ten a turn at this legitimacy, which is the cheapest ari -> Said.
+18:18:37 day 18 revealed
+18:20:27 day 19 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Watch adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Watch: each of your turns bl
+18:20:27 day 19 WARN: ⚠ You're among the 3 weakest communities in Bellstone (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:20:27 day 19 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:20:56 day 19 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":11,"house":"Watch","turns":7}},{"Campaign":{"region":3,"house":"Creditor","turns":8}}],"say":'
+18:20:57 day 19 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 11, "house": "Watch", "turns": 7}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 8}}]
+    say: Vetch Hill's Watch gets seven of the Cart's turns — not the hundred and thirty-four that would hold the gate, but enough -> Said.
+18:28:29 day 19 revealed
+18:30:21 day 20 WARN: ⚠ CRACKDOWN TODAY in Inkwell: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Inkwell [3] against Creditor House: each of your turns
+18:30:21 day 20 WARN: ⚠ You're among the 3 weakest communities in Bellstone (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:30:21 day 20 WARN: ⚠ Exposure 970 — the Concord raids the visible. LIE LOW (L) for a day or two.
+18:30:32 day 20 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Campaign":{"region":3,"house":"Creditor","turns":15}}],"say":"Inkwell\'s Creditor gets fifteen of the Cart\'s turns'
+18:30:36 day 20 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Campaign": {"region": 3, "house": "Creditor", "turns": 15}}]
+    say: Inkwell's Creditor gets fifteen of the Cart's turns at ten apiece — and Inkwell is the next gate, eighty-four grip from  -> Said.
+18:38:31 day 20 revealed
+18:40:23 day 21 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Ministry of
+18:40:23 day 21 WARN: ⚠ You're among the 3 weakest communities in Bellstone (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:40:23 day 21 WARN: ⚠ Morale is 374 — under 250 members start leaving. GATHER (G) restores it.
+18:40:48 day 21 reply 1: '{"orders":[{"Produce":{"turns":2}},{"Trade":{"credit":8}},{"Campaign":{"region":5,"house":"Creditor","turns":14}}],"say":"Inkwell looks like a gate fr'
+18:40:49 day 21 SEALED attempt 1: [{"Produce": {"turns": 2}}, {"Trade": {"credit": 8}}, {"Campaign": {"region": 5, "house": "Creditor", "turns": 14}}]
+    say: Inkwell looks like a gate from here — seven of them, and the Concord has legitimacy to spend on one more levy a day. So  -> Said.
+18:48:33 day 21 revealed
+18:50:25 day 22 WARN: ⚠ Yesterday you were pushed back 1 time(s): −55 in Saltmarsh (Seedbank Circle). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) pl
+18:50:25 day 22 WARN: ⚠ CRACKDOWN TODAY in Vetch Hill: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Vetch Hill [11] against the Patronage: each of your 
+18:50:25 day 22 WARN: ⚠ You're among the 3 weakest communities in Bellstone (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+18:50:25 day 22 WARN: ⚠ Morale is 269 — under 250 members start leaving. GATHER (G) restores it.
+18:51:08 day 22 reply 1: '{"orders":[{"Campaign":{"region":11,"house":"Patronage","turns":17}}],"say":"Every hand to Vetch Hill\'s Patronage — at legitimacy one-oh-one a campaig'
+18:51:09 day 22 SEALED attempt 1: [{"Campaign": {"region": 11, "house": "Patronage", "turns": 17}}]
+    say: Every hand to Vetch Hill's Patronage — at legitimacy one-oh-one a campaign turn blunts near double, so seventeen of mine -> Said.
+18:58:33 day 22 revealed
+19:00:25 day 23 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: the Ministry of Continuity adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against the Ministry of Co
+19:00:25 day 23 WARN: ⚠ You're among the 3 weakest communities in Bellstone (9 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pull 
+19:00:25 day 23 WARN: ⚠ Morale is 184 — under 250 members start leaving. GATHER (G) restores it.
+19:00:49 day 23 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Ministry","turns":15}},{"Produce":{"turns":2}}],"say":"Wickhaven\'s Ministry is the gate\'s whole hinge: at '
+19:00:51 day 23 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Ministry", "turns": 15}}, {"Produce": {"turns": 2}}]
+    say: Wickhaven's Ministry is the gate's whole hinge: at legitimacy seven every turn blunts double, so one hundred turns acros -> Said.
+19:08:36 day 23 revealed
+19:10:26 day 24 WARN: ⚠ Yesterday you were pushed back 1 time(s): −9 in Bellstone (Seedbank Circle). How a push is decided: each attacker turn brings 3–6 force; you hold with your influence there ÷ 8 (+50% for Wardens) plu
+19:10:26 day 24 WARN: ⚠ CRACKDOWN TODAY in Wickhaven: Creditor House adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Wickhaven [9] against Creditor House: each of your t
+19:10:26 day 24 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+19:10:26 day 24 WARN: ⚠ Morale is 49 — under 250 members start leaving. GATHER (G) restores it.
+19:10:54 day 24 reply 1: '{"orders":[{"Campaign":{"region":9,"house":"Creditor","turns":13}},{"Gather":{"turns":3}},{"Produce":{"turns":1}}],"say":"Wickhaven\'s Creditor is name'
+19:10:55 day 24 SEALED attempt 1: [{"Campaign": {"region": 9, "house": "Creditor", "turns": 13}}, {"Gather": {"turns": 3}}, {"Produce": {"turns": 1}}]
+    say: Wickhaven's Creditor is named and forty-five turns hold the gate — the Cart brings thirteen of them and then goes home t -> Said.
+19:18:30 day 24 revealed
+19:20:21 day 25 WARN: ⚠ CRACKDOWN TODAY in Ashford: the Patronage adds +400 grip there unless campaigns blunt it. Anyone can help, presence or not — order CAMPAIGN in Ashford [2] against the Patronage: each of your turns b
+19:20:21 day 25 WARN: ⚠ You're among the 3 weakest communities in Yarrow Cross (4 others are there): that's who raiding communities push first. Strengthen your strongest region (RECRUIT), make a pact with neighbours, or pu
+19:20:21 day 25 WARN: ⚠ Food lasts about 3 day(s) even with today's orders (9 eaten a day). One PRODUCE turn gives 3 supplies. TRADE: your 20 credit buys 60 supplies (one turn). Starving members leave.
+19:20:39 day 25 reply 1: '{"orders":[{"Trade":{"credit":20}},{"Campaign":{"region":2,"house":"Patronage","turns":16}}],"say":"Ashford\'s Patronage: two hundred blunt turns holds'
+19:20:42 day 25 SEALED attempt 1: [{"Trade": {"credit": 20}}, {"Campaign": {"region": 2, "house": "Patronage", "turns": 16}}]
+    say: Ashford's Patronage: two hundred blunt turns holds the gate and the count stands at four mornings of five — one fallen g -> Said.
+19:28:39 day 25 revealed
+19:30:26 AGE OVER
+19:30:26 loop ends after 25 days

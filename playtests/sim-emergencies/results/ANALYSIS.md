@@ -69,3 +69,21 @@ The mechanic does what it was meant to (commons matter, the endgame tightens) bu
 - **make the shield cheaper or the threat smaller:** e.g. emergencies only from day 10, so tables
   aren't forced into commons in the first days, *or* two emergencies per age instead of three.
 Keep hold 5 for now.
+
+# Run 3 (2026-12-06): two emergencies at +30, hold 5
+
+| | control sim-c1b (seed 4242) | **sim-e1c** (4242) | **sim-e2c** (9191) |
+|---|---|---|---|
+| outcome | Accord, day 26 | **Accord, day 26** | Concord holds (6 free) |
+| 9+ free from | day 21 | **day 21** | never |
+| emergencies (announced; cap 2) | — | days 11, 17 (+2 over the cap, ignored) | days 14, 19 (+2 over the cap) |
+| commons built (M/L/V) | 0/0/0 | 12/8/9 | 6/3/7 |
+
+- **On the matched seed the mechanic is now neutral:** same 9-free day, same Accord day as the
+  control, while the table still built commons (the behaviour we wanted). Both Concords held their
+  emergencies for days 11–22 instead of the opening.
+- **Seed 9191 has lost every time** (e2, e2b, e2c, and the tree age t2), and it has **no control**:
+  it may simply be a harder map. A 9191 control is needed before reading anything from it.
+- The Concords kept proposing past the cap; the house brief now says when the budget is spent.
+
+**Recommendation:** keep 2 × +30 with hold 5. Run a seed-9191 control to settle the map question.
