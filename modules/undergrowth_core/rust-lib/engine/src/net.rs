@@ -2258,6 +2258,11 @@ impl<L: WorldLog> Net<L> {
                 "sealed_current": sealed_ok,
                 "seal_when_open": self.state.seal_when_open,
                 "players": players,
+                // Players who joined and wait for the next day boundary: they can talk already,
+                // and get private messages (their Join carries their encryption key).
+                "joining_players": f.joining.iter().filter(|k| **k != me_key).map(|k| json!({
+                    "key": k, "name": f.join_names.get(k).cloned().unwrap_or_default(), "private_ok": f.encs.contains_key(k),
+                })).collect::<Vec<_>>(),
                 "keepers_on": keepers_on,
                 "reveal_services": age.reveal_services.iter().map(|svc| json!({
                     "name": svc.name, "key": svc.key, "keeper": self.state.keepers.contains(&svc.key),

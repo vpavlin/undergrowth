@@ -374,6 +374,8 @@ Rectangle {
     property int regionSel: 0
     // rules-12: the region screen shows the issue tree instead of the open issues; the selected node.
     property bool showTree: false
+    // SPORE was dragged by the player: keep it where it was put.
+    property bool sporeMoved: false
     property string treeSel: ""
     property int issueSel: 0
     property int orderSel: 0
@@ -2201,14 +2203,42 @@ Rectangle {
                                 spacing: 10
                                 TextField {
                                     id: talkInput
+                                    // @-mentions: typing "@" lists the people in this conversation (up/down, Enter/Tab, click).
+                                    onTextChanged: root.updateMention()
+                                    onCursorPositionChanged: root.updateMention()
+                                    Keys.onUpPressed: function (e) { if (root.mentionHits.length) { root.mentionSel = (root.mentionSel + root.mentionHits.length - 1) % root.mentionHits.length; e.accepted = true } else e.accepted = false }
+                                    Keys.onDownPressed: function (e) { if (root.mentionHits.length) { root.mentionSel = (root.mentionSel + 1) % root.mentionHits.length; e.accepted = true } else e.accepted = false }
+                                    Keys.onTabPressed: function (e) { if (root.mentionHits.length) { root.pickMention(root.mentionHits[root.mentionSel]); e.accepted = true } else e.accepted = false }
                                     cursorDelegate: Rectangle { width: 2; color: root.talkGroup.length ? pal.violet : pal.amber; visible: talkInput.activeFocus }
                                     Layout.fillWidth: true
                                     placeholderText: root.talkGroup.length ? "message the group…" : "say something to the table… (@Name to call someone)"
                                     color: pal.text; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
                                     background: Rectangle { color: pal.panel2; border.color: talkInput.activeFocus ? (root.talkGroup.length ? pal.violet : pal.amber) : pal.faint; border.width: 1 }
                                     maximumLength: 500
-                                    Keys.onReturnPressed: root.sayIt()
-                                    Keys.onEscapePressed: root.forceActiveFocus()
+                                    Keys.onReturnPressed: { if (root.mentionHits.length) root.pickMention(root.mentionHits[root.mentionSel]); else root.sayIt() }
+                                    Keys.onEscapePressed: { if (root.mentionHits.length) root.mentionHits = []; else root.forceActiveFocus() }
+                                    // The suggestions, just above the field.
+                                    Rectangle {
+                                        visible: root.mentionHits.length > 0
+                                        x: 0; y: -height - 4; z: 20
+                                        width: Math.min(360, talkInput.width); height: mentionCol.implicitHeight + 8
+                                        color: pal.panel2; border.color: pal.cyan; border.width: 1
+                                        Column {
+                                            id: mentionCol
+                                            x: 4; y: 4; width: parent.width - 8
+                                            Repeater {
+                                                model: root.mentionHits
+                                                delegate: Rectangle {
+                                                    required property var modelData
+                                                    required property int index
+                                                    width: mentionCol.width; height: 24
+                                                    color: index === root.mentionSel ? Qt.rgba(0, 0.9, 1, 0.15) : "transparent"
+                                                    T { x: 6; anchors.verticalCenter: parent.verticalCenter; text: "@" + modelData; color: index === root.mentionSel ? pal.cyan : pal.text; font.pixelSize: 13 }
+                                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.pickMention(modelData) }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                                 T { visible: talkInput.length > 400; text: talkInput.length + "/500"; color: talkInput.length >= 500 ? pal.red : pal.dim; font.pixelSize: 11 }
                                 Btn { label: root.inFlight === "net_say" ? "SENDING…" : root.talkGroup.length ? "SEND 🔒" : "SAY"; c: root.talkGroup.length ? pal.violet : pal.amber; enabledBtn: root.inFlight !== "net_say"; onHit: root.sayIt() }
@@ -2373,7 +2403,11 @@ Rectangle {
     // ---- talk: groups and conversations
     property var talkGroup: []
     property string convSel: "table"
-    function nameOfKey(k) { var ps = snap.net ? snap.net.players : []; for (var i = 0; i < ps.length; i++) if (ps[i].key === k) return ps[i].name; return "?" }
+    function nameOfKey(k) {
+        var ps = snap.net ? snap.net.players : []; for (var i = 0; i < ps.length; i++) if (ps[i].key === k) return ps[i].name
+        var js = snap.net && snap.net.joining_players ? snap.net.joining_players : []; for (var j = 0; j < js.length; j++) if (js[j].key === k) return js[j].name + " (joining)"
+        return "?"
+    }
     function groupNames(keys) { return keys.map(nameOfKey).join(", ") }
     function toggleRecipient(k) {
         var g = root.talkGroup.slice(); var i = g.indexOf(k)
@@ -2383,6 +2417,9 @@ Rectangle {
     // with a big table: the chosen recipients plus up to 8 matches for what you typed
     function recipientChoices(q) {
         var ps = snap.net ? snap.net.players.filter(function (p) { return !p.me && p.can_keep }) : []
+        // Players still waiting to enter can be written to privately too.
+        if (snap.net && snap.net.joining_players)
+            ps = ps.concat(snap.net.joining_players.filter(function (p) { return p.private_ok }).map(function (p) { return { key: p.key, name: p.name + " (joining)", can_keep: true } }))
         if (ps.length <= 10) return ps
         q = (q || "").trim().toLowerCase()
         var chosen = ps.filter(function (p) { return root.talkGroup.indexOf(p.key) >= 0 })
@@ -2468,6 +2505,34 @@ Rectangle {
         ;(v.regions || []).forEach(function (r) { if (r.present && out.indexOf(r.name) < 0) out.push(r.name) })
         return out
     }
+    property var mentionHits: []
+    property int mentionSel: 0
+    // Who can be @-mentioned here: the group's members in a group, everyone at the table otherwise.
+    function mentionPeople() {
+        if (root.talkGroup.length) return root.talkGroup.map(root.nameOfKey).filter(function (n) { return n !== "?" }).map(function (n) { return n.replace(/ \(joining\)$/, "") })
+        var ps = snap.net ? snap.net.players.filter(function (p) { return !p.me }).map(function (p) { return p.name }) : []
+        var js = snap.net && snap.net.joining_players ? snap.net.joining_players.map(function (p) { return p.name }) : []
+        return ps.concat(js)
+    }
+    function updateMention() {
+        var before = talkInput.text.substring(0, talkInput.cursorPosition)
+        var m = before.match(/(^|\s)@([^@\n]{0,24})$/)
+        if (!m) { if (root.mentionHits.length) root.mentionHits = []; return }
+        var q = m[2].toLowerCase()
+        var hits = root.mentionPeople().filter(function (n) { var l = n.toLowerCase(); return q === "" || l.indexOf(q) === 0 || l.indexOf(" " + q) >= 0 }).slice(0, 8)
+        root.mentionHits = hits
+        if (root.mentionSel >= hits.length) root.mentionSel = 0
+    }
+    function pickMention(name) {
+        var pos = talkInput.cursorPosition, t = talkInput.text
+        var at = t.lastIndexOf("@", pos - 1)
+        if (at < 0) return
+        var ins = "@" + name + " "
+        talkInput.text = t.substring(0, at) + ins + t.substring(pos)
+        talkInput.cursorPosition = at + ins.length
+        root.mentionHits = []; root.mentionSel = 0
+        talkInput.forceActiveFocus()
+    }
     function mention(name) {
         var w = name.split(/[^A-Za-z0-9]+/).filter(function (x) { return x.length >= 3 && x.toLowerCase() !== "the" })
         talkInput.text = (talkInput.text ? talkInput.text + " " : "") + "@" + (w.length ? w[0] : name) + " "
@@ -2548,10 +2613,15 @@ Rectangle {
         visible: !!v && root.sporeItems.length > 0
         width: 470
         height: bubble.height + 96
-        anchors.right: parent.right
-        anchors.bottom: parent.bottom
+        // Drag SPORE anywhere; it stays there. Until moved it sits bottom-right (on TALK above the composer).
+        anchors.right: root.sporeMoved ? undefined : parent.right
+        anchors.bottom: root.sporeMoved ? undefined : parent.bottom
         anchors.rightMargin: 20
-        anchors.bottomMargin: 58
+        anchors.bottomMargin: root.page === 7 ? 110 : 58
+        DragHandler {
+            target: spore
+            onActiveChanged: if (active) root.sporeMoved = true
+        }
         Rectangle {
             id: bubble
             visible: !root.sporeHidden
