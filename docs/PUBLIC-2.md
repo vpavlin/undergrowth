@@ -10,14 +10,14 @@ is ratified: everyone wins, and the top contributors write it.
 
 | | Prague (CET) | UTC |
 |---|---|---|
-| **Starts** | **Sunday 6 Dec, 21:00** | 20:00 |
-| **Ends** | Friday 11 Dec, 21:00 (or earlier if the Accord wins) | 20:00 |
-| **A new game day starts at** | 21:00 · 01:00 · 05:00 · 09:00 · 13:00 · 17:00 | 20 · 00 · 04 · 08 · 12 · 16 |
+| **Starts** | **Monday 7 Dec, 09:00** | 08:00 |
+| **Ends** | Saturday 12 Dec, 09:00 (or earlier if the Accord wins) | 08:00 |
+| **A new game day starts at** | 09:00 · 13:00 · 17:00 · 21:00 · 01:00 · 05:00 | 08 · 12 · 16 · 20 · 00 · 04 |
 
 30 game days of **4 hours** each. Every day you have **3½ hours** to give orders, then a
 30-minute reveal.
 
-**You don't have to be there at the start.** Join on Monday, or Tuesday, whenever you can. You're
+**You don't have to be there at the start.** Join today, tomorrow, whenever you can. You're
 **protected for your first 10 game days** (about 40 hours) wherever you start.
 
 ## How much time does it take?
@@ -31,7 +31,7 @@ maybe chat with your allies. That's enough to play well.
   time-locked and open on their own. You never need to be online at a particular minute.
 - Orders don't carry over to the next day. The ↺ REPEAT button copies yesterday's in one click.
 
-With the 21:00 start, a normal night (23:00–07:00) costs you about one game day: seal before bed,
+With days starting at 21:00 and 01:00, a normal night (23:00–07:00) costs you about one game day: seal before bed,
 wake up into a new one.
 
 ## What you need
@@ -47,7 +47,7 @@ wake up into a new one.
    FLIGHT**, press **OPEN**, name your community, pick one or two focuses, enter your code,
    **JOIN**.
 
-No time before Sunday? Start a **practice world** against bots from the start page to learn the
+No time yet? Start a **practice world** against bots from the start page to learn the
 ropes in ten minutes.
 
 ## Your first days (the short version)
