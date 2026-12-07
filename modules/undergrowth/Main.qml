@@ -2048,9 +2048,9 @@ Rectangle {
                             }
                             Btn {
                                 visible: !!snap.net && snap.net.private_talk
-                                label: root.composing ? "CANCEL NEW CONVERSATION" : "+ NEW PRIVATE CONVERSATION"
+                                label: root.composing ? (root.editFrom !== "" ? "CANCEL EDITING MEMBERS" : "CANCEL NEW CONVERSATION") : "+ NEW PRIVATE CONVERSATION"
                                 c: pal.violet
-                                onHit: { root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = ""; groupNameField.text = "" }
+                                onHit: { var back = root.editFrom; root.editFrom = ""; root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = ""; groupNameField.text = ""; if (!root.composing && back !== "") root.reopenConv(back) }
                             }
                             ListView {
                                 Layout.fillWidth: true
@@ -2092,6 +2092,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         title: root.talkQuery !== "" ? "SEARCH · " + root.shownTalk().length + " message(s) matching “" + root.talkQuery + "”"
+                               : root.composing && root.editFrom !== "" ? "EDIT MEMBERS · " + (root.talkGroup.length ? root.groupNames(root.talkGroup) : "pick who's in it")
                                : root.composing && root.talkGroup.length === 0 ? "NEW PRIVATE CONVERSATION · pick who's in it"
                                : root.convSel === "mentions" ? "@ MENTIONS OF YOU · from every conversation (click one to open it)"
                                : root.currentConv() === "table" ? "# TABLE · public"
@@ -2105,6 +2106,8 @@ Rectangle {
                                 Layout.fillWidth: true; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
                                 text: root.currentConv() === "table" && !root.composing
                                       ? "Everyone at the table reads this" + (v && v.talk_exposure > 0 ? " — and so does the Watch: +" + v.talk_exposure + " exposure per message (up to " + v.talk_exposure_cap + " a day). Plot in private." : ".") + " Write @Name to call someone."
+                                      : root.composing && root.editFrom !== ""
+                                      ? "🔒 Messages are sealed for exactly the people in a conversation, so a group with new members continues as a new conversation (its name comes along). Pick who's in it, then send the first message. New members don't see earlier messages; the old conversation stays in your list."
                                       : "🔒 Only the people in this conversation read it during the age. Everything opens with the archive when the age ends."
                             }
                             // naming: a new group's shared name, or your own name for this one
@@ -2127,6 +2130,8 @@ Rectangle {
                                 visible: !root.composing && root.talkQuery === "" && root.currentConv() !== "table" && root.convSel !== "mentions"
                                 spacing: 10
                                 Btn { visible: !root.renaming; label: "✎ RENAME FOR ME"; c: pal.violet; onHit: { root.renaming = true; renameField.text = root.localTitle(root.currentConv()) || root.sharedTitle(root.currentConv()); renameField.forceActiveFocus() } }
+                                Btn { visible: !root.renaming && !!snap.net && snap.net.private_talk; label: "👥 EDIT MEMBERS"; c: pal.violet
+                                      onHit: { var from = root.currentConv(); var keep = root.talkGroup.slice(); root.composing = true; root.convSel = ""; root.talkGroup = keep; root.editFrom = from; talkSearch.text = ""; groupNameField.text = root.sharedTitle(from) || root.localTitle(from) } }
                                 Btn { visible: !root.renaming; label: "✎ RENAME FOR EVERYONE"; c: pal.dim
                                       onHit: { talkInput.text = "[#" + (root.sharedTitle(root.currentConv()) || "new name") + "] renamed the group"; talkInput.forceActiveFocus() } }
                                 TextField {
@@ -2477,9 +2482,12 @@ Rectangle {
         if (c.conv === "mentions") return "@ MENTIONS OF YOU" + (c.count ? " (" + c.count + ")" : "")
         if (c.conv === "table") return "# TABLE"
         var mine = localTitle(c.conv), shared = sharedTitle(c.conv)
-        if (mine) return "🔒 " + mine + (shared && shared !== mine ? "  ·  " + shared : "")
-        if (shared) return "🔒 " + shared
-        return "🔒 " + membersLabel(c.people)
+        var t = mine ? mine + (shared && shared !== mine ? "  ·  " + shared : "") : shared
+        if (!t) return "🔒 " + membersLabel(c.people)
+        // Two groups with one name (members were changed): tell them apart by size.
+        var cs = root.conversations(), dup = false
+        for (var i = 0; i < cs.length; i++) if (cs[i].conv !== c.conv && cs[i].conv !== "table" && cs[i].conv !== "mentions" && (localTitle(cs[i].conv) || sharedTitle(cs[i].conv)) === (mine || shared)) dup = true
+        return "🔒 " + t + (dup ? "  (" + ((c.people || []).length + 1) + ")" : "")
     }
     property bool renaming: false
     function renameConv(name) {
@@ -2493,7 +2501,7 @@ Rectangle {
         return ks.map(function (k) { return k.substring(0, 8) }).join("+")
     }
     function currentConv() { return root.convSel !== "" ? root.convSel : (root.talkGroup.length ? root.convIdFor(root.talkGroup) : "table") }
-    function openConv(c) { root.composing = false; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; if (c.conv !== "mentions") Qt.callLater(function () { talkInput.forceActiveFocus() }) }
+    function openConv(c) { root.composing = false; root.editFrom = ""; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; if (c.conv !== "mentions") Qt.callLater(function () { talkInput.forceActiveFocus() }) }
     // The open conversation, oldest first (or search results across all of them).
     function threadMessages() {
         var said = snap.said || []
@@ -2549,9 +2557,21 @@ Rectangle {
         talkInput.text = (talkInput.text ? talkInput.text + " " : "") + "@" + (w.length ? w[0] : name) + " "
         talkInput.forceActiveFocus()
     }
+    property string editFrom: ""   // the conversation whose members are being changed (empty: not editing)
+    function reopenConv(conv) {
+        var cs = root.conversations ? root.conversations() : []
+        for (var i = 0; i < cs.length; i++) if (cs[i].conv === conv) { root.openConv(cs[i]); return }
+        root.convSel = "table"
+    }
     function sayIt() {
         var t = talkInput.text.trim(); if (!t) return
         var g = root.talkGroup
+        if (root.composing && g.length === 0) { say("Pick at least one person for this conversation (or cancel to talk at the table).", pal.amber); return }
+        if (root.composing && root.editFrom !== "") {
+            var mine = root.localTitle(root.editFrom), to = root.convIdFor(g)
+            if (mine && to !== root.editFrom) callVia("net_name_conv", [JSON.stringify({ conv: to, name: mine })], function () {})
+            root.editFrom = ""
+        }
         if (root.composing && g.length && groupNameField.text.trim() !== "") t = "[#" + groupNameField.text.trim().substring(0, 40) + "] " + t
         root.composing = false
         act("net_say", [JSON.stringify({ to: g.length ? g : null, text: t })], g.length ? "Sent privately to " + groupNames(g) + "." : "Said.")
