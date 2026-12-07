@@ -87,3 +87,22 @@ Keep hold 5 for now.
 - The Concords kept proposing past the cap; the house brief now says when the budget is spent.
 
 **Recommendation:** keep 2 × +30 with hold 5. Run a seed-9191 control to settle the map question.
+
+# The seed-9191 control (sim-c2, 2026-12-07)
+
+| seed 9191 | free regions at the end | held | 9+ free from |
+|---|---|---|---|
+| **c2 — control, no mechanics** | **9/12** | 4/6 (Concord holds, on the clock) | day 27 |
+| e2b — emergencies 3 × +60, hold 5 | 6/12 | 0/5 | never |
+| e2c — emergencies 2 × +30, hold 5 | 6/12 | 0/5 | never |
+| t2 — issue tree, hold 6 | 6/12 | 0/6 | never |
+
+- 9191 is a harder map (even the control just missed), **and** on it every new mechanic cost the
+  undergrowth three regions, although those tables built more commons than the control.
+- On 4242, 2 × +30 matched its control exactly. So the emergencies' cost **depends on the map**:
+  neutral on one, decisive on the other. One age per cell: run-to-run noise is still unmeasured
+  (4242's two controls ratified on days 29 and 26).
+
+**Updated recommendation:** keep emergencies and trees **out of public ages** for now. Before
+deciding their numbers, measure the noise: repeat one cell (e.g. c2 and e2c on 9191) twice more.
+If the 9 → 6 gap holds, weaken emergencies further (+20, from day 10) and lighten the tree gates.
