@@ -38,6 +38,9 @@ pub struct TreeRules {
     pub maintain_turns: i64,
     #[serde(default)]
     pub dismantle: DismantleRules,
+    /// v3: most extra daily turns perks can give one community.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub max_extra_turns: i64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -74,6 +77,9 @@ pub struct SlotOption {
     pub title: String,
     #[serde(default)]
     pub story: String,
+    /// v3: the option's own perk (added to the slot's).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub perk: Option<Perk>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -139,6 +145,17 @@ pub struct Effects {
     pub alliance_presence: bool,
     #[serde(default)]
     pub build_cost_pct: i64,
+    /// v3 (rules-14, ADR-0044): extra daily turns ("free time") — top: for the contributors;
+    /// region: for communities whose home is here. Capped by `TreeRules::max_extra_turns`.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub turns: i64,
+    /// v3: issue progress in this region, % (a phone tree makes every later job here faster).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub progress_pct: i64,
+}
+
+fn is_zero(v: &i64) -> bool {
+    *v == 0
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -223,6 +240,32 @@ pub fn region_type(tree: &IssueTree, seed: u64, i: usize) -> String {
 }
 
 /// The nodes of a region of type `kind`, in a fixed order (layer, tier, key).
+/// A slot's perk plus its drawn option's own (v3).
+fn merge(a: Option<&Perk>, b: Option<&Perk>) -> Option<Perk> {
+    match (a, b) {
+        (None, None) => None,
+        (Some(x), None) | (None, Some(x)) => Some(x.clone()),
+        (Some(x), Some(y)) => {
+            let side = |p: &Option<Effects>, q: &Option<Effects>| -> Option<Effects> {
+                match (p, q) {
+                    (None, None) => None,
+                    (Some(e), None) | (None, Some(e)) => Some(e.clone()),
+                    (Some(e), Some(f)) => {
+                        let mut sum = e.clone();
+                        let mut camp = BTreeMap::new();
+                        add(&mut sum, f, &mut camp);
+                        if sum.campaign.is_none() {
+                            sum.campaign = f.campaign.clone();
+                        }
+                        Some(sum)
+                    }
+                }
+            };
+            Some(Perk { region: side(&x.region, &y.region), top: side(&x.top, &y.top) })
+        }
+    }
+}
+
 pub fn nodes(tree: &IssueTree, seed: u64, kind: &str) -> Vec<Resolved> {
     let mut out = Vec::new();
     for s in &tree.common {
@@ -236,7 +279,7 @@ pub fn nodes(tree: &IssueTree, seed: u64, kind: &str) -> Vec<Resolved> {
             story: o.story.clone(),
             requires: s.requires.clone(),
             needs_commons: s.needs_commons.clone(),
-            perk: s.perk.clone(),
+            perk: merge(s.perk.as_ref(), o.perk.as_ref()),
             capstone: false,
             layer: Layer::Common,
             slot_info: format!("{} · {} of {}", s.slot, i + 1, s.options.len()),
@@ -368,6 +411,9 @@ fn add(sum: &mut Effects, e: &Effects, camp: &mut BTreeMap<House, i64>) {
     sum.produce_supplies += e.produce_supplies;
     sum.produce_knowledge += e.produce_knowledge;
     sum.upkeep_pct += e.upkeep_pct;
+    sum.build_cost_pct += e.build_cost_pct;
+    sum.turns += e.turns;
+    sum.progress_pct += e.progress_pct;
     if let Some(c) = &e.campaign {
         *camp.entry(c.house).or_insert(0) += c.pct;
     }
@@ -387,6 +433,18 @@ pub fn region_effects(w: &World, ri: usize) -> (Effects, BTreeMap<House, i64>) {
         }
     }
     (sum, camp)
+}
+
+/// v3 (ADR-0044): extra daily turns from active perks — the community's own (top) plus its home
+/// region's — capped by the tree's `max_extra_turns`. Zero without a tree or in older trees.
+pub fn extra_turns(w: &World, cid: CommunityId) -> i64 {
+    let Some(tree) = w.config.issue_tree.as_ref() else { return 0 };
+    if tree.version < 3 {
+        return 0;
+    }
+    let Some(c) = w.communities.get(&cid) else { return 0 };
+    let t = top_effects(w, cid).turns + region_effects(w, c.home as usize).0.turns;
+    t.clamp(0, tree.rules.max_extra_turns.max(0))
 }
 
 /// A community's personal perks: the `top` part of active perks it helped solve, everywhere.
@@ -472,10 +530,12 @@ pub fn perk_text(p: &Perk) -> Vec<String> {
         if e.produce_knowledge != 0 { v.push(format!("{:+} knowledge per PRODUCE turn", e.produce_knowledge)); }
         if e.upkeep_pct != 0 { v.push(format!("food upkeep {:+}%", e.upkeep_pct)); }
         if e.alliance_presence { v.push("allies count as present (not active yet)".into()); }
-        if e.build_cost_pct != 0 { v.push(format!("commons cost {:+}% (not active yet)", e.build_cost_pct)); }
+        if e.build_cost_pct != 0 { v.push(format!("commons pledges cost {:+}%", e.build_cost_pct)); }
+        if e.turns != 0 { v.push(format!("{:+} turn(s) a day", e.turns)); }
+        if e.progress_pct != 0 { v.push(format!("issue progress here {:+}%", e.progress_pct)); }
         if !v.is_empty() { out.push(format!("{who}: {}", v.join(", "))); }
     };
-    if let Some(e) = &p.region { f(e, "everyone here"); }
+    if let Some(e) = &p.region { f(e, if e.turns != 0 || e.upkeep_pct != 0 || e.produce_supplies != 0 || e.produce_credit != 0 || e.produce_knowledge != 0 { "everyone who lives here" } else { "everyone here" }); }
     if let Some(e) = &p.top { f(e, "its top contributors"); }
     out
 }

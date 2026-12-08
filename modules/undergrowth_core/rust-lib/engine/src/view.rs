@@ -132,12 +132,22 @@ pub fn player_view(w: &World, me: CommunityId) -> Value {
 }
 
 /// The full view for community `me`, describing issues with `catalog`.
+/// rules-14: what one commons pledge costs in a region (a workshop there makes it cheaper; v3 trees).
+fn pledge_cost(w: &World, ri: usize) -> Value {
+    let pct = match w.config.issue_tree.as_ref() {
+        Some(t) if t.version >= 3 => crate::tree::region_effects(w, ri).0.build_cost_pct,
+        _ => 0,
+    };
+    let sc = |v: i64| v * (100 + pct).max(0) / 100;
+    json!({"supplies": sc(BUILD_COST.supplies), "credit": sc(BUILD_COST.credit), "knowledge": sc(BUILD_COST.knowledge)})
+}
+
 pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Catalog) -> Value {
     let cfg = &w.config;
     let Some(c) = w.communities.get(&me) else {
         return json!({ "ok": false, "error": format!("no community with id {me}") });
     };
-    let allowance = daily_allowance(cfg, c);
+    let allowance = daily_allowance(cfg, c) + crate::tree::extra_turns(w, me);
     let upkeep = c.res.people / cfg.upkeep_divisor.max(1);
     let days_food = if upkeep > 0 { c.res.supplies / upkeep } else { 99 };
     let (ys, yc, yk) = produce_yield(c);
@@ -184,6 +194,8 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                 "borders": w.borders(r.id),
                 "pos": cfg.map.get(r.id as usize),
                 "can_recruit": w.can_recruit(me, r.id),
+                // rules-14: what one commons pledge costs here (a workshop makes it cheaper).
+                "pledge_cost": pledge_cost(w, r.id as usize),
                 // People one RECRUIT turn brings here (RULES: 2, ×2 Organisers, × how reachable
                 // the region is: low compliance and low Concord legitimacy help).
                 // ×10, so the view can show one decimal (one turn often brings less than a person).
@@ -382,7 +394,7 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
     // Growth that outruns food: feeding everyone eats the turns that hold influence.
     let per_turn = produce_yield(c).0.max(1);
     let feed_turns = (upkeep + per_turn - 1) / per_turn;
-    let allowance = daily_allowance(cfg, c);
+    let allowance = daily_allowance(cfg, c) + crate::tree::extra_turns(w, me);
     if c.res.people >= 60 && feed_turns * 3 >= allowance {
         out.push((1, "warn", format!(
             "Your {} people eat {upkeep} supplies a day — about {feed_turns} of your {allowance} daily turns of PRODUCE just to feed them, and every recruit raises food and exposure. Grow only where you need influence; communities that outgrow their food lose the turns that keep them alive.",
@@ -607,8 +619,8 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
 
     if spent < c.turns && !pending.is_empty() {
         let left = c.turns - spent;
-        let cap = daily_allowance(cfg, c) * cfg.bank_multiplier;
-        if c.turns + daily_allowance(cfg, c) - spent > cap {
+        let cap = (daily_allowance(cfg, c) + crate::tree::extra_turns(w, me)) * cfg.bank_multiplier;
+        if c.turns + daily_allowance(cfg, c) + crate::tree::extra_turns(w, me) - spent > cap {
             out.push((
                 3,
                 "tip",

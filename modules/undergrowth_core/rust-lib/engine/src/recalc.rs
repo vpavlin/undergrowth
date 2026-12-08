@@ -499,8 +499,14 @@ fn produce(w: &mut World, orders: &Orders) {
     for (cid, o) in each(orders) {
         let Order::Produce { turns } = *o else { continue };
         let top = crate::tree::top_effects(w, cid);
+        // rules-14: a home region's production perks (a seed swap, a well pump) for everyone living there.
+        let home = crate::tree::region_effects(w, w.communities[&cid].home as usize).0;
         let c = w.communities.get_mut(&cid).unwrap();
-        let (mut s, mut cr, mut k) = (3 + top.produce_supplies, 1 + top.produce_credit, 1 + top.produce_knowledge);
+        let (mut s, mut cr, mut k) = (
+            3 + top.produce_supplies + home.produce_supplies,
+            1 + top.produce_credit + home.produce_credit,
+            1 + top.produce_knowledge + home.produce_knowledge,
+        );
         if c.has(Focus::Growers) {
             s += 3;
         }
@@ -659,6 +665,7 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
         };
         let kp = w.config.knowledge_progress;
         let blackout = hit_by(w, Emergency::Blackout, region as usize);
+        let progress_pct = crate::tree::region_effects(w, region as usize).0.progress_pct;
         let c = w.communities.get_mut(&cid).unwrap();
         let r = &mut w.regions[region as usize];
         let Some(i) = r.issues.iter_mut().find(|i| i.id == issue) else {
@@ -671,6 +678,7 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
         let k = knowledge.clamp(0, c.res.knowledge);
         c.res.knowledge -= k;
         p += k * kp;
+        p = p * (100 + progress_pct).max(0) / 100;
         if blackout {
             p /= 2;
         }
@@ -750,8 +758,14 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
     for (cid, o) in each(orders) {
         match *o {
             Order::BuildCommons { region, kind } => {
+                // rules-14: a workshop in the region makes pledges cheaper (v3 trees only).
+                let pct = match w.config.issue_tree.as_ref() {
+                    Some(t) if t.version >= 3 => crate::tree::region_effects(w, region as usize).0.build_cost_pct,
+                    _ => 0,
+                };
+                let scale = |v: i64| v * (100 + pct).max(0) / 100;
+                let cost = &Resources { supplies: scale(BUILD_COST.supplies), credit: scale(BUILD_COST.credit), knowledge: scale(BUILD_COST.knowledge), ..BUILD_COST };
                 let c = w.communities.get_mut(&cid).unwrap();
-                let cost = &BUILD_COST;
                 if c.res.supplies < cost.supplies || c.res.credit < cost.credit || c.res.knowledge < cost.knowledge {
                     ev.push(format!("{} could not afford to pledge toward a {:?}.", c.name, kind));
                     continue;
@@ -1604,8 +1618,10 @@ fn refill_issues(w: &mut World, completed: Vec<(usize, i64)>, rng: &mut Rng) {
 
 fn refill_turns(w: &mut World) {
     let cfg = w.config.clone();
+    // rules-14 (ADR-0044): free time from solved issues.
+    let extra: BTreeMap<CommunityId, i64> = w.communities.keys().map(|&id| (id, crate::tree::extra_turns(w, id))).collect();
     for c in w.communities.values_mut().filter(|c| !c.shattered) {
-        let a = daily_allowance(&cfg, c);
+        let a = daily_allowance(&cfg, c) + extra.get(&c.id).copied().unwrap_or(0);
         c.turns = (c.turns + a).min(a * cfg.bank_multiplier);
     }
 }

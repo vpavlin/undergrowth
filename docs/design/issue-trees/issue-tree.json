@@ -1,6 +1,6 @@
 {
-  "version": 2,
-  "about": "Undergrowth issue tree, v0.2 draft (ADR-0042). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
+  "version": 3,
+  "about": "Undergrowth issue tree, v3 (ADR-0042, ADR-0044: every issue moves a number). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
   "rules": {
     "tier_gates": {
       "3": [
@@ -22,7 +22,8 @@
         "capstone_in_freed_region"
       ]
     },
-    "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires)."
+    "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires).",
+    "max_extra_turns": 4
   },
   "common": [
     {
@@ -33,19 +34,34 @@
           "key": "rent_pot",
           "need": "Mutualists",
           "title": "The rent pot",
-          "story": "Someone always comes up short at month's end. A shared pot, no interest."
+          "story": "Someone always comes up short at month's end. A shared pot, no interest.",
+          "perk": {
+            "top": {
+              "turns": 1
+            }
+          }
         },
         {
           "key": "savings_jar",
           "need": "Mutualists",
           "title": "The savings jar",
-          "story": "Coins in a jar on the landing; a notebook says whose."
+          "story": "Coins in a jar on the landing; a notebook says whose.",
+          "perk": {
+            "top": {
+              "produce_credit": 1
+            }
+          }
         },
         {
           "key": "payday_table",
           "need": "Envoys",
           "title": "Payday at one table",
-          "story": "On payday the street eats together and settles what it owes."
+          "story": "On payday the street eats together and settles what it owes.",
+          "perk": {
+            "top": {
+              "trade_pct": 20
+            }
+          }
         }
       ]
     },
@@ -57,19 +73,34 @@
           "key": "seed_swap",
           "need": "Growers",
           "title": "Seed swap on the corner",
-          "story": "A table, a tin of seeds, a sign. The first thing that's ours."
+          "story": "A table, a tin of seeds, a sign. The first thing that's ours.",
+          "perk": {
+            "region": {
+              "produce_supplies": 1
+            }
+          }
         },
         {
           "key": "rain_barrels",
           "need": "Growers",
           "title": "Rain barrels for the stairwells",
-          "story": "Water for the window boxes, caught on the roof."
+          "story": "Water for the window boxes, caught on the roof.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -10
+            }
+          }
         },
         {
           "key": "street_kitchen",
           "need": "Growers",
           "title": "A kitchen on the street",
-          "story": "One big pot on Fridays; bring a bowl."
+          "story": "One big pot on Fridays; bring a bowl.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -10
+            }
+          }
         }
       ]
     },
@@ -81,19 +112,34 @@
           "key": "phone_tree",
           "need": "Weavers",
           "title": "A phone tree for emergencies",
-          "story": "When the Watch comes, ten calls reach a hundred people in five minutes."
+          "story": "When the Watch comes, ten calls reach a hundred people in five minutes.",
+          "perk": {
+            "region": {
+              "progress_pct": 10
+            }
+          }
         },
         {
           "key": "quiet_messages",
           "need": "Weavers",
           "title": "Messages the Watch can't read",
-          "story": "Notes passed by hand, in a code the children made up."
+          "story": "Notes passed by hand, in a code the children made up.",
+          "perk": {
+            "region": {
+              "raid_pct": -10
+            }
+          }
         },
         {
           "key": "door_knocking",
           "need": "Organisers",
           "title": "Door-knocking on Ferry Lane",
-          "story": "Every door, every evening, until everyone has been asked."
+          "story": "Every door, every evening, until everyone has been asked.",
+          "perk": {
+            "region": {
+              "recruit_pct": 20
+            }
+          }
         }
       ]
     },
@@ -105,19 +151,34 @@
           "key": "tea_next_street",
           "need": "Envoys",
           "title": "Tea with the next street",
-          "story": "Two blocks that haven't spoken in years, over a land dispute nobody remembers."
+          "story": "Two blocks that haven't spoken in years, over a land dispute nobody remembers.",
+          "perk": {
+            "region": {
+              "progress_pct": 10
+            }
+          }
         },
         {
           "key": "new_arrivals",
           "need": "Organisers",
           "title": "Welcome the new arrivals",
-          "story": "A bed, a meal, and a name to ask for."
+          "story": "A bed, a meal, and a name to ask for.",
+          "perk": {
+            "region": {
+              "recruit_pct": 20
+            }
+          }
         },
         {
           "key": "walk_home",
           "need": "Wardens",
           "title": "Walk each other home",
-          "story": "Nobody walks alone after dark."
+          "story": "Nobody walks alone after dark.",
+          "perk": {
+            "region": {
+              "raid_pct": -10
+            }
+          }
         }
       ]
     },
@@ -132,19 +193,34 @@
           "key": "repair_cafe",
           "need": "Makers",
           "title": "Saturday repair café",
-          "story": "Bring what's broken. Leave with it fixed and a neighbour's name."
+          "story": "Bring what's broken. Leave with it fixed and a neighbour's name.",
+          "perk": {
+            "top": {
+              "turns": 1
+            }
+          }
         },
         {
           "key": "leaking_roofs",
           "need": "Makers",
           "title": "Patch the leaking roofs",
-          "story": "Tar, ladders and a list of who's dripping."
+          "story": "Tar, ladders and a list of who's dripping.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -10
+            }
+          }
         },
         {
           "key": "well_pump",
           "need": "Growers",
           "title": "Fix the pump on Well Street",
-          "story": "The old pump still works if someone knows how."
+          "story": "The old pump still works if someone knows how.",
+          "perk": {
+            "region": {
+              "produce_supplies": 1
+            }
+          }
         }
       ]
     },
@@ -164,19 +240,34 @@
           "key": "know_your_rights",
           "need": "Wardens",
           "title": "Know your rights",
-          "story": "Raids work because people don't know what the Watch may and may not do."
+          "story": "Raids work because people don't know what the Watch may and may not do.",
+          "perk": {
+            "region": {
+              "grip_recovery_pct": -10
+            }
+          }
         },
         {
           "key": "map_checkpoints",
           "need": "Wardens",
           "title": "Map the checkpoints",
-          "story": "Where they stand, when they change, which alleys they forget."
+          "story": "Where they stand, when they change, which alleys they forget.",
+          "perk": {
+            "region": {
+              "progress_pct": 10
+            }
+          }
         },
         {
           "key": "hidden_storerooms",
           "need": "Wardens",
           "title": "Hidden storerooms",
-          "story": "Behind the boiler, under the stairs: what they can't find, they can't take."
+          "story": "Behind the boiler, under the stairs: what they can't find, they can't take.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -5
+            }
+          }
         }
       ]
     },
@@ -200,13 +291,23 @@
           "key": "lending_circle",
           "need": "Mutualists",
           "title": "The lending circle",
-          "story": "Small loans, written down in the open, repaid to each other."
+          "story": "Small loans, written down in the open, repaid to each other.",
+          "perk": {
+            "top": {
+              "turns": 1
+            }
+          }
         },
         {
           "key": "sick_fund",
           "need": "Mutualists",
           "title": "The sick fund",
-          "story": "A week off without losing the room."
+          "story": "A week off without losing the room.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -10
+            }
+          }
         }
       ]
     }
@@ -224,7 +325,12 @@
           "requires": [
             "money"
           ],
-          "story": "Workers coming off the late shift eat nothing warm. Cook once, feed twenty."
+          "story": "Workers coming off the late shift eat nothing warm. Cook once, feed twenty.",
+          "perk": {
+            "region": {
+              "upkeep_pct": -15
+            }
+          }
         },
         {
           "key": "back_alley_courier",
@@ -316,7 +422,12 @@
           "requires": [
             "welcome"
           ],
-          "story": "One stamp, one signature, one friend behind the counter."
+          "story": "One stamp, one signature, one friend behind the counter.",
+          "perk": {
+            "region": {
+              "grip_recovery_pct": -15
+            }
+          }
         },
         {
           "key": "write_down_raids",
@@ -326,7 +437,12 @@
           "requires": [
             "safety"
           ],
-          "story": "Dates, names, badge numbers. A raid on paper is a raid on trial."
+          "story": "Dates, names, badge numbers. A raid on paper is a raid on trial.",
+          "perk": {
+            "region": {
+              "raid_pct": -15
+            }
+          }
         },
         {
           "key": "public_ledger",
@@ -419,7 +535,15 @@
           "requires": [
             "making"
           ],
-          "story": "Nobody needs to own a drill. Lend one, keep a ledger, teach how to use it."
+          "story": "Nobody needs to own a drill. Lend one, keep a ledger, teach how to use it.",
+          "perk": {
+            "top": {
+              "turns": 1
+            },
+            "region": {
+              "build_cost_pct": -15
+            }
+          }
         },
         {
           "key": "workshop",
@@ -496,7 +620,8 @@
       ],
       "perk": {
         "region": {
-          "alliance_presence": true
+          "turns": 1,
+          "progress_pct": 10
         }
       },
       "story": "Two districts, one written pact, witnessed on both sides of the bridge."

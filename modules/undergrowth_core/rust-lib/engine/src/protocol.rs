@@ -45,13 +45,15 @@ pub struct NpcInfo {
 /// rules-12 (ADR-0042): issue trees (an age may carry its issue catalogue; issues open by
 /// dependencies, commons and tier gates; perks with upkeep; the Concord can dismantle).
 /// rules-13: joins made before a day's order window opens enter that day (Config::join_until_orders).
-pub const RULES_VERSION: &str = "rules-13";
+/// rules-14 (ADR-0044): issue tree v3 — every issue moves a number: free time (+turns), home
+/// production and food, faster progress, cheaper pledges (only trees with version ≥ 3).
+pub const RULES_VERSION: &str = "rules-14";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 13;
+pub const SUPPORTED_RULES: u32 = 14;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

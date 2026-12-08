@@ -279,11 +279,13 @@ Rectangle {
         return true
     }
     // Commons pledges: what one costs, how many are already queued today, and what's missing for `extra` more.
-    function pledgeCostText() { var c = v && v.costs ? v.costs.build : null; return c ? c.supplies + " supplies, " + c.credit + " credit, " + c.knowledge + " knowledge" : "" }
+    // rules-14: a region can make pledges cheaper (a workshop); older cores only send the global price.
+    function pledgeCost() { var r = selRegion(); return r && r.pledge_cost ? r.pledge_cost : (v && v.costs ? v.costs.build : null) }
+    function pledgeCostText() { var c = root.pledgeCost(); return c ? c.supplies + " supplies, " + c.credit + " credit, " + c.knowledge + " knowledge" : "" }
     function pendingPledges() { var n = 0, p = root.pending || []; for (var i = 0; i < p.length; i++) if (p[i].BuildCommons) n++; return n }
     function pledgeShort(extra) {
         if (!v || !v.costs) return ""
-        var c = v.costs.build, n = root.pendingPledges() + extra, r = v.me.res, miss = []
+        var c = root.pledgeCost(), n = root.pendingPledges() + extra, r = v.me.res, miss = []
         if (r.supplies < c.supplies * n) miss.push((c.supplies * n - r.supplies) + " more supplies")
         if (r.credit < c.credit * n) miss.push((c.credit * n - r.credit) + " more credit")
         if (r.knowledge < c.knowledge * n) miss.push((c.knowledge * n - r.knowledge) + " more knowledge")

@@ -117,3 +117,95 @@ fn a_kept_issue_cannot_be_dismantled() {
     day(&mut w, vec![]);
     assert!(w.regions[0].solved.contains_key("food"), "kept yesterday: protected");
 }
+
+// ---- rules-14 (ADR-0044): every issue moves a number.
+
+#[test]
+fn every_issue_in_the_v3_tree_has_an_effect() {
+    let t = tree::builtin();
+    assert!(t.version >= 3);
+    for s in &t.common {
+        for o in &s.options {
+            assert!(s.perk.is_some() || o.perk.is_some(), "common option {} has no effect", o.key);
+        }
+    }
+    for ty in t.types.values() {
+        for n in &ty.issues {
+            assert!(n.perk.is_some(), "{} has no effect", n.key);
+        }
+    }
+    for k in &t.keystones {
+        assert!(k.perk.is_some(), "keystone {} has no effect", k.key);
+    }
+}
+
+#[test]
+fn a_v2_tree_serialises_as_before_so_old_world_ids_stay() {
+    // The rules-12 tree as it shipped: parse and re-serialise; the new fields must not appear.
+    let v2: serde_json::Value = serde_json::from_str(include_str!("fixtures/issue-tree-v2.json")).unwrap();
+    let parsed: tree::IssueTree = serde_json::from_value(v2.clone()).unwrap();
+    let again = serde_json::to_value(&parsed).unwrap();
+    let s = again.to_string();
+    for f in ["\"turns\"", "\"progress_pct\"", "\"max_extra_turns\""] {
+        assert!(!s.contains(f), "{f} leaked into a v2 tree's serialisation");
+    }
+    assert!(!again["common"][0]["options"][0].as_object().unwrap().contains_key("perk"), "options gained a perk field");
+}
+
+/// Solve whatever common slot `slot` drew in region `ri`, with community 0 as the top contributor.
+fn solve_slot(w: &mut World, ri: usize, slot: &str) {
+    finish(w, ri, slot);
+    day(w, vec![]);
+    assert!(w.regions[ri].solved.contains_key(slot), "{slot} solved");
+}
+
+#[test]
+fn free_time_perks_add_daily_turns_up_to_the_cap() {
+    let mut w = world();
+    let base = ug_engine::setup::daily_allowance(&w.config, &w.communities[&0]);
+    assert_eq!(tree::extra_turns(&w, 0), 0);
+    // Give every slot option a +1 turn top perk for this test, then solve the tier-1 slots.
+    let mut t = w.config.issue_tree.clone().unwrap();
+    for s in t.common.iter_mut() {
+        s.perk = Some(tree::Perk { region: None, top: Some(tree::Effects { turns: 1, ..Default::default() }) });
+        for o in s.options.iter_mut() { o.perk = None; }
+    }
+    t.rules.max_extra_turns = 3;
+    w.config.issue_tree = Some(t);
+    for k in ["money", "food", "network", "welcome"] {
+        solve_slot(&mut w, 0, k);
+    }
+    assert_eq!(tree::extra_turns(&w, 0), 3, "four +1 perks, capped at 3");
+    assert_eq!(tree::extra_turns(&w, 1), 0, "B didn't work on them");
+    w.communities.get_mut(&0).unwrap().turns = 0;
+    day(&mut w, vec![]);
+    assert_eq!(w.communities[&0].turns, base + 3, "the next day's refill includes the free time");
+}
+
+#[test]
+fn home_region_perks_feed_and_speed_everyone_living_there() {
+    let mut w = world();
+    let mut t = w.config.issue_tree.clone().unwrap();
+    for s in t.common.iter_mut() {
+        for o in s.options.iter_mut() { o.perk = None; }
+        s.perk = None;
+    }
+    let food = t.common.iter_mut().find(|s| s.slot == "food").unwrap();
+    food.perk = Some(tree::Perk { region: Some(tree::Effects { produce_supplies: 2, upkeep_pct: -50, progress_pct: 100, ..Default::default() }), top: None });
+    w.config.issue_tree = Some(t);
+    solve_slot(&mut w, 1, "food"); // B's home
+    // Production: B (home 1) gets +2 supplies per PRODUCE turn; A (home 0) doesn't.
+    let (a0, b0) = (w.communities[&0].res.supplies, w.communities[&1].res.supplies);
+    let (ae, be) = (w.communities[&0].res.people / w.config.upkeep_divisor, w.communities[&1].res.people / w.config.upkeep_divisor);
+    day(&mut w, vec![(0, vec![Order::Produce { turns: 1 }]), (1, vec![Order::Produce { turns: 1 }])]);
+    let gain_a = w.communities[&0].res.supplies - a0 + ae;
+    let gain_b = w.communities[&1].res.supplies - b0 + be / 2;
+    assert!(gain_b > gain_a, "B produced more at home ({gain_b} vs {gain_a})");
+    // Progress: an issue in region 1 moves twice as fast.
+    let iid = w.regions[1].issues[0].id;
+    let before = w.regions[1].issues[0].progress;
+    day(&mut w, vec![(1, vec![Order::TackleIssue { region: 1, issue: iid, turns: 1, knowledge: 0 }])]);
+    let i = w.regions[1].issues.iter().find(|i| i.id == iid).map(|i| i.progress).unwrap_or(0);
+    let plain = 1 + w.communities[&1].res.people.min(200) / 10;
+    assert!(i - before >= plain * 2 - 1, "progress doubled: {} vs plain {plain}", i - before);
+}

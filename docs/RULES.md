@@ -513,6 +513,12 @@ and the brief's TREE lines show it):
   lapses. A house of the Concord can **dismantle** a solved issue nobody kept for 2 days: it
   reopens at half its progress, its perk is gone, what depended on it pauses (once a day for the
   Concord, every 3 days per house, 20 legitimacy; never a capstone in a freed region).
+- **Tree v3 (rules-14): every issue moves a number.** Every issue has an effect, small for the
+  first steps. New ones: **free time** (+1 turn a day for its top contributors, or for everyone
+  living in the region; at most +4 a day from all perks), **home production** (+1 supplies or
+  credit per PRODUCE turn for everyone living there), **food** (people living there eat less),
+  **momentum** (issue progress in the region +10%) and **cheaper pledges** (a tool library). The
+  ISSUE TREE tab shows each issue's effect in words.
 
 ## 16. Rules versions
 
@@ -531,6 +537,8 @@ Each shared world records the rules version it was published for.
 | rules-9 | from age 13 | Concord seats: AI or human players run the houses |
 | rules-11 | 2026-12-05 | the Concord's states of emergency (blackout, devaluation, bank closure), ages with `--emergencies` (hold 5) |
 | rules-12 | 2026-12-06 | issue trees (§15b), ages with `--issue-tree` |
+| rules-13 | 2026-12-07 | a join before a day's order window opens enters that day |
+| rules-14 | 2026-12-08 | issue tree v3: every issue moves a number; free time, home production and food (§15b) |
 | rules-10 | after age 13 | one Concord crackdown a day, only on (nearly) free regions, costing legitimacy; the Concord's seats vote when it wins |
 
 Today's app applies each rule to ages published for that version or later (the age's settings

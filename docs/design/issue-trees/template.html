@@ -114,6 +114,13 @@ async function draw(seed) {   // one option per slot, like an age would
   for (const s of T.common) out[s.slot] = s.options[fnv(seed + s.slot) % s.options.length];
   return out;
 }
+// v3: a slot's perk plus its drawn option's own.
+function mergePerk(a, b) {
+  if (!a) return b; if (!b) return a;
+  const side = (x, y) => { if (!x) return y; if (!y) return x; const o = { ...x };
+    for (const [k, v] of Object.entries(y)) o[k] = typeof v === "number" && typeof o[k] === "number" ? o[k] + v : v; return o; };
+  return { region: side(a.region, b.region), top: side(a.top, b.top) };
+}
 function perkWords(p) {
   if (!p) return [];
   const w = [];
@@ -128,8 +135,11 @@ function perkWords(p) {
       k === "produce_knowledge" ? `<span class="num">+${v}</span> knowledge per PRODUCE turn` :
       k === "alliance_presence" ? `allies count as present here (work each other's issues)` :
       k === "build_cost_pct" ? `building commons costs <span class="num">${v}%</span>` :
-      k === "upkeep_pct" ? `food upkeep <span class="num">${v}%</span>` : `${k}: ${JSON.stringify(v)}`;
-    w.push((who ? who + ": " : "everyone in the region: ") + t); } };
+      k === "upkeep_pct" ? `people eat <span class="num">${v}%</span> food` :
+      k === "turns" ? `<span class="num">+${v}</span> turn${v === 1 ? "" : "s"} a day (free time)` :
+      k === "progress_pct" ? `issue progress in the region <span class="num">+${v}%</span>` : `${k}: ${JSON.stringify(v)}`;
+    const home = ["turns", "upkeep_pct", "produce_supplies", "produce_credit", "produce_knowledge"].includes(k);
+    w.push((who ? who + ": " : home ? "everyone living here: " : "everyone in the region: ") + t); } };
   if (p.region) f(p.region, ""); if (p.top) f(p.top, "the top contributors");
   return w;
 }
@@ -138,7 +148,7 @@ async function render() {
   const ty = T.types[typeKey];
   const nodes = [];
   for (const s of T.common) { const o = drawn[s.slot];
-    nodes.push({ ...o, key: s.slot, optKey: o.key, tier: s.tier, requires: s.requires || [], needs_commons: s.needs_commons || [], perk: s.perk, layer: "common", slot: s }); }
+    nodes.push({ ...o, key: s.slot, optKey: o.key, tier: s.tier, requires: s.requires || [], needs_commons: s.needs_commons || [], perk: mergePerk(s.perk, o.perk), layer: "common", slot: s }); }
   for (const i of ty.issues) nodes.push({ ...i, requires: i.requires || [], needs_commons: i.needs_commons || [], layer: "reg" });
   for (const k of T.keystones.filter(k => k.in === typeKey)) nodes.push({ ...k, requires: k.requires || [], needs_commons: k.needs_commons || [], layer: "key" });
   const byKey = Object.fromEntries(nodes.map(n => [n.key, n]));
@@ -228,7 +238,7 @@ function detail(n, byKey, ty) {
   for (const w of perkWords(n.perk)) h += `<li>★ ${w}</li>`;
   if (n.perk) h += `<li class="hint">the perk needs upkeep (see the rules below) and the Concord can dismantle it if you don't</li>`;
   h += `</ul>`;
-  if (n.slot) h += `<h3>This slot's options</h3><p class="hint">each age draws one; change the seed to see another</p><ul>${n.slot.options.map(o => `<li${o.key === n.optKey ? " style='color:var(--green)'" : ""}>${o.title} <span class="hint">· ${o.need}</span>${o.key === n.optKey ? " ← this age" : ""}</li>`).join("")}</ul>`;
+  if (n.slot) h += `<h3>This slot's options</h3><p class="hint">each age draws one; change the seed to see another</p><ul>${n.slot.options.map(o => `<li${o.key === n.optKey ? " style='color:var(--green)'" : ""}>${o.title} <span class="hint">· ${o.need}</span>${o.key === n.optKey ? " ← this age" : ""}${perkWords(o.perk).length ? `<br><span class="hint">${perkWords(o.perk).join("; ")}</span>` : ""}</li>`).join("")}</ul>`;
   h += `<h3>Rules of the tree</h3>${rules}`;
   d.innerHTML = h;
   d.querySelectorAll(".chip[data-k]").forEach(c => c.onclick = () => { if (byKey[c.dataset.k]) { selKey = c.dataset.k; render(); } });
@@ -259,7 +269,7 @@ function allList() {
   for (const s of T.common) {
     h += `<details><summary>T${s.tier} · slot <b>${s.slot}</b>: ${s.options.map(o => o.title).join(" | ")}</summary><div class="body">`;
     h += item({ ...s, need: "depends on the option", story: "" }, "common");
-    for (const o of s.options) h += `<p>• <b>${o.title}</b> <span class="tag">(${o.need})</span> — <i>${o.story}</i></p>`;
+    for (const o of s.options) h += `<p>• <b>${o.title}</b> <span class="tag">(${o.need})</span> — <i>${o.story}</i>${perkWords(o.perk).length ? `<br><span class="hint">${perkWords(o.perk).join("; ")}</span>` : ""}</p>`;
     h += `</div></details>`;
   }
   h += `</div></details>`;

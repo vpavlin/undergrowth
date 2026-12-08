@@ -2756,7 +2756,7 @@ mod tests {
             900,
         )
         .unwrap();
-        assert_eq!(age.rules_level(), crate::protocol::SUPPORTED_RULES, "new ages use the newest rules level (rules-13: joins until the order window)");
+        assert_eq!(age.rules_level(), crate::protocol::SUPPORTED_RULES, "new ages use the newest rules level");
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mk = |id: Identity| {
             let log = TestLog {

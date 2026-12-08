@@ -2,3 +2,7 @@
 /playtests/*/world*
 /playtests/*/orders/
 /playtests/*/lock
+
+# local ug-hub runs from the repo root
+/invites.json
+/invites.lock
