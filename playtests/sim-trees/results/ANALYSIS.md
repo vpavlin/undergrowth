@@ -31,3 +31,26 @@ no emergencies; control: run 2's `sim-c1b` (seed 4242, no tree, Accord on day 26
 - Seed 9191 needs a control (see the emergencies analysis).
 - Harness notes: dismantle was wired in from day 4 (no targets existed earlier); three Concord
   reports were regenerated from their diaries after a credit error (marked in each file).
+
+# Tree v3 (rules-14, ADR-0044), three AI ages per arm (2026-12-08)
+
+pi5/jimmy, seed 4242, 30 × 10-min days, hold 6, 6 deepseek players + the AI Concord. Data:
+notes/undergrowth/sim-t3a|t3b|t3c|c1c|c1d and sim-t3-counts.txt.
+
+| | free at the end / held | outcome |
+|---|---|---|
+| control c1b (rules-10) · c1c · c1d | Accord day 26 · 9/12 5/6 · 11/12 5/6 | **3 of 3 Accord** |
+| tree v3 t3a · t3b · t3c | 8/12 0/6 · 9/12 2/6 · 7/12 0/6 | **0 of 3** |
+
+- Tree issues solved per age 130/130/133: T1 48 · T2 24 · T3 29–30 · T4 18–19 · T5 10–12 (more
+  capstones than under v2). KEEPs sealed 184/198/273; DISMANTLEs 0 (now 0 in five tree ages).
+- **Free time barely reached the players** (+0 almost everywhere): briefs showed "perk LAPSED:
+  Keep it" a dozen times a day. Keeping every perk every 4 days was a treadmill.
+- **The bots predicted this** (playtests/sim-trees/bots): v3 ≈ 7.0 free vs control 8.2 (here ≈ 8.0
+  vs ≈ 9.7 — the AI tables are stronger, same gap of ~1.5 regions), and the same tier profile
+  (bots on v2: 48/24/32/18/9). The cause the bots found — KEEP upkeep eats the growth — is the one
+  the AI tables show. So the bot sweeps can be trusted for direction and rough size.
+- Already changed: **tree v4** (only services need tending, 2 pooled turns per region every 4
+  days); bots: v4 ≈ control on both maps. Next: three AI ages of v4 to confirm.
+- Dismantle: unused in five ages. Price it down (10 legitimacy, 2-day cooldown) or drop it; v4
+  makes a neglected region the target, which may be enough reason to use it — watch in the v4 run.
