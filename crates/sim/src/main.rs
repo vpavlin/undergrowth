@@ -28,6 +28,7 @@
 //!   --json            run: print final world state as JSON
 
 use ug_engine::bots;
+mod smart;
 mod drand_http;
 mod step;
 mod tf;
@@ -240,7 +241,11 @@ fn summary(w: &World) -> String {
 
 fn play(w: &mut World, o: &Opts, mut on_day: impl FnMut(&World, &DayReport)) {
     while w.outcome.is_none() {
-        let orders = bots::all_orders(w, o.raiders);
+        let mut orders = bots::all_orders(w, o.raiders);
+        // --age: the stand-in players play the tree-aware player bot (smart.rs).
+        for c in w.communities.values().filter(|c| c.name.starts_with("Player ") && !c.shattered) {
+            orders.insert(c.id, smart::orders(w, c));
+        }
         let report = recalculate(w, &orders);
         on_day(w, &report);
     }
@@ -289,6 +294,9 @@ fn batch(o: &Opts) {
     let mut by_style: BTreeMap<String, (i64, i64, i64)> = BTreeMap::new();
     let mut score_rank: BTreeMap<String, (i64, i64)> = BTreeMap::new();
     let (mut sealed, mut kept, mut broken) = (0, 0, 0);
+    let mut free_end = 0i64;
+    let mut pl = (0i64, 0i64, 0i64); // people, extra turns, count
+    let mut tiers: BTreeMap<i64, i64> = BTreeMap::new();
     let mut caught = 0;
     for seed in o.seed..o.seed + o.runs {
         let mut w = make_world(o, seed);
@@ -309,6 +317,23 @@ fn batch(o: &Opts) {
                     broken += 1
                 }
                 _ => {}
+            }
+        }
+        // Free regions at the end; stand-in players' size, free time and the tree's tiers.
+        let thr = w.config.accord_grip_threshold;
+        free_end += w.regions.iter().filter(|r| r.avg_grip() < thr).count() as i64;
+        for c in w.communities.values().filter(|c| c.name.starts_with("Player ")) {
+            pl.0 += c.res.people;
+            pl.1 += ug_engine::tree::extra_turns(&w, c.id);
+            pl.2 += 1;
+        }
+        if let Some(tr) = w.config.issue_tree.as_ref() {
+            for r in &w.regions {
+                for n in ug_engine::tree::nodes(tr, w.config.seed, &r.kind) {
+                    if r.solved.contains_key(&n.key) {
+                        *tiers.entry(n.tier).or_insert(0) += 1;
+                    }
+                }
             }
         }
         for c in w.communities.values() {
@@ -342,6 +367,13 @@ fn batch(o: &Opts) {
         );
     }
     println!("shattered / world {:.2}", shattered_total as f64 / n);
+    println!("free regions at the end (avg) {:.1}", free_end as f64 / n);
+    if pl.2 > 0 {
+        println!("players (smart bots)  people {:.0}  extra turns {:.1}", pl.0 as f64 / pl.2 as f64, pl.1 as f64 / pl.2 as f64);
+    }
+    if !tiers.is_empty() {
+        println!("tree issues solved / world  {}", tiers.iter().map(|(t, k)| format!("T{t} {:.1}", *k as f64 / n)).collect::<Vec<_>>().join("  "));
+    }
     println!(
         "pacts / world     sealed {:.1}  kept {:.1}  broken {:.1}",
         sealed as f64 / n,
