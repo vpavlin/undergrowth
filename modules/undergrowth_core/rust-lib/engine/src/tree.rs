@@ -41,6 +41,10 @@ pub struct TreeRules {
     /// v3: most extra daily turns perks can give one community.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub max_extra_turns: i64,
+    /// v4: turns (from anyone present, pooled) that tend a region's services for
+    /// `maintain_every_days`. 0 = the v2/v3 rule (KEEP each issue).
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub tend_turns: i64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
@@ -117,6 +121,10 @@ pub struct Perk {
     pub region: Option<Effects>,
     #[serde(default)]
     pub top: Option<Effects>,
+    /// v4: a service (free time, food, production) — it needs the region tended to keep working.
+    /// Other perks, once solved, work for good.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub service: bool,
 }
 
 /// What a perk changes. All in percent or per turn; summed over active perks.
@@ -261,7 +269,7 @@ fn merge(a: Option<&Perk>, b: Option<&Perk>) -> Option<Perk> {
                     }
                 }
             };
-            Some(Perk { region: side(&x.region, &y.region), top: side(&x.top, &y.top) })
+            Some(Perk { region: side(&x.region, &y.region), top: side(&x.top, &y.top), service: x.service || y.service })
         }
     }
 }
@@ -402,6 +410,45 @@ pub fn active(w: &World, s: &Solved) -> bool {
     every == 0 || w.day < s.kept + every
 }
 
+/// v4: the tree tends regions (pooled turns) instead of keeping each issue.
+pub fn tending(tree: &IssueTree) -> bool {
+    tree.rules.tend_turns > 0
+}
+
+/// The last day a solved issue counts as looked after: its own KEEP or solve day, or (v4) the
+/// region's tending.
+pub fn kept_day(tree: &IssueTree, r: &Region, s: &Solved) -> u32 {
+    if tending(tree) { s.kept.max(r.tended) } else { s.kept }
+}
+
+/// Whether a solved node's perk works today. v4: only services lapse, when the region goes
+/// untended; v2/v3: every perk lapses unless kept.
+pub fn node_active(w: &World, r: &Region, n: &Resolved, s: &Solved) -> bool {
+    let Some(tree) = w.config.issue_tree.as_ref() else { return true };
+    if tending(tree) {
+        let service = n.perk.as_ref().is_some_and(|p| p.service);
+        let every = tree.rules.maintain_every_days;
+        !service || every == 0 || w.day < kept_day(tree, r, s) + every
+    } else {
+        active(w, s)
+    }
+}
+
+/// v4: days until the region's services lapse (0 = lapsed), if it has any solved.
+pub fn services_due(w: &World, ri: usize) -> Option<u32> {
+    let tree = w.config.issue_tree.as_ref()?;
+    if !tending(tree) {
+        return None;
+    }
+    let r = &w.regions[ri];
+    let every = tree.rules.maintain_every_days;
+    nodes(tree, w.config.seed, &r.kind)
+        .iter()
+        .filter(|n| n.perk.as_ref().is_some_and(|p| p.service))
+        .filter_map(|n| r.solved.get(&n.key).map(|s| (kept_day(tree, r, s) + every).saturating_sub(w.day)))
+        .min()
+}
+
 fn add(sum: &mut Effects, e: &Effects, camp: &mut BTreeMap<House, i64>) {
     sum.raid_pct += e.raid_pct;
     sum.recruit_pct += e.recruit_pct;
@@ -427,7 +474,7 @@ pub fn region_effects(w: &World, ri: usize) -> (Effects, BTreeMap<House, i64>) {
     let r = &w.regions[ri];
     for n in nodes(tree, w.config.seed, &r.kind) {
         if let (Some(s), Some(e)) = (r.solved.get(&n.key), n.perk.as_ref().and_then(|p| p.region.as_ref())) {
-            if active(w, s) {
+            if node_active(w, r, &n, s) {
                 add(&mut sum, e, &mut camp);
             }
         }
@@ -455,7 +502,7 @@ pub fn top_effects(w: &World, cid: CommunityId) -> Effects {
     for r in &w.regions {
         for n in nodes(tree, w.config.seed, &r.kind) {
             if let (Some(s), Some(e)) = (r.solved.get(&n.key), n.perk.as_ref().and_then(|p| p.top.as_ref())) {
-                if s.top.contains(&cid) && active(w, s) {
+                if s.top.contains(&cid) && node_active(w, r, &n, s) {
                     add(&mut sum, e, &mut camp);
                 }
             }
@@ -490,7 +537,7 @@ pub fn dismantles(w: &mut World, ev: &mut Vec<String>) {
             continue;
         }
         let Some(s) = w.regions[ri].solved.get(&t.key).cloned() else { continue };
-        if day < s.kept + d.protected_if_maintained_within_days {
+        if day < kept_day(&tree, &w.regions[ri], &s) + d.protected_if_maintained_within_days {
             continue;
         }
         let all = nodes(&tree, w.config.seed, &w.regions[ri].kind);
@@ -575,8 +622,11 @@ pub fn region_view(w: &World, ri: usize) -> serde_json::Value {
                 "solved_day": solved.map(|s| s.day + 1),
                 "top": solved.map(|s| s.top.iter().map(name).collect::<Vec<_>>()),
                 "kept_day": solved.map(|s| s.kept + 1),
-                "perk_active": solved.filter(|_| n.perk.is_some()).map(|s| active(w, s)),
-                "lapses_in": solved.filter(|_| every > 0 && n.perk.is_some()).map(|s| (s.kept + every).saturating_sub(w.day)),
+                "perk_active": solved.filter(|_| n.perk.is_some()).map(|s| node_active(w, r, n, s)),
+                "service": n.perk.as_ref().is_some_and(|p| p.service),
+                "lapses_in": solved
+                    .filter(|_| every > 0 && n.perk.is_some() && (!tending(tree) || n.perk.as_ref().is_some_and(|p| p.service)))
+                    .map(|s| (kept_day(tree, r, s) + every).saturating_sub(w.day)),
             })
         })
         .collect();
@@ -587,5 +637,7 @@ pub fn region_view(w: &World, ri: usize) -> serde_json::Value {
         "nodes": list,
         "maintain_every_days": every,
         "tier_gates": tree.rules.tier_gates,
+        // v4: tending the region's services (pooled turns from anyone present).
+        "tend": if tending(tree) { json!({ "turns": tree.rules.tend_turns, "pool": r.tend_pool, "due_in": services_due(w, ri) }) } else { serde_json::Value::Null },
     })
 }

@@ -377,6 +377,7 @@ Rectangle {
         case "BreakPact": return "BREAK pact #" + b.pact
         case "Scout": return "SCOUT " + commName(b.target)
         case "Inform": return "INFORM on " + commName(b.target) + " (secret)"
+        case "Keep": return b.key ? "KEEP " + b.key + " in " + regionName(b.region) : "TEND " + regionName(b.region) + "'s services"
         }
         return k
     }
@@ -1656,6 +1657,18 @@ Rectangle {
                                     }
                                     T { anchors.verticalCenter: parent.verticalCenter; visible: !root.showTree || !(selRegion() && selRegion().tree); text: "←→ select · [T] +1 turn"; color: pal.dim; font.pixelSize: 12 }
                                 }
+                                // Tree v4: the region's services run while it's tended — pooled turns from anyone present.
+                                Row {
+                                    spacing: 10
+                                    property var td: selRegion() && selRegion().tree ? selRegion().tree.tend : null
+                                    visible: !!td && td.due_in !== null && td.due_in !== undefined
+                                    T { anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 12
+                                        color: parent.td && parent.td.due_in <= 1 ? pal.amber : pal.green
+                                        text: !parent.td ? "" : "SERVICES (free time, food, production) " + (parent.td.due_in === 0 ? "have STOPPED" : parent.td.due_in === 1 ? "stop TOMORROW" : "run " + parent.td.due_in + " more days") + " · tended " + parent.td.pool + "/" + parent.td.turns + " turns (anyone here can add)" }
+                                    Btn { label: "TEND +1"; c: pal.green
+                                          enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
+                                          onHit: root.addOrder({ Keep: { region: selRegion().id, key: "", turns: 1 } }, "+1 Tend " + selRegion().name) }
+                                }
                                 // rules-12: the region's issue tree — what's solved, open, locked, and what it waits for.
                                 Item {
                                     id: treeMap
@@ -1738,10 +1751,10 @@ Rectangle {
                                                 return t }
                                         }
                                         T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12; color: pal.amber; visible: !!parent.parent.n && (parent.parent.n.perk || []).length > 0
-                                            text: parent.parent.n ? "★ " + (parent.parent.n.perk || []).join("\n★ ") + (treeMap.tr.maintain_every_days ? "\n(the perk needs a KEEP at least every " + treeMap.tr.maintain_every_days + " days; unkept, the Concord can dismantle it)" : "") : "" }
+                                            text: parent.parent.n ? "★ " + (parent.parent.n.perk || []).join("\n★ ") + (treeMap.tr.tend ? (parent.parent.n.service ? "\n(a SERVICE: it keeps working while the region is tended — " + treeMap.tr.tend.turns + " turns from anyone every " + treeMap.tr.maintain_every_days + " days)" : "\n(works for good once solved)") : treeMap.tr.maintain_every_days ? "\n(the perk needs a KEEP at least every " + treeMap.tr.maintain_every_days + " days; unkept, the Concord can dismantle it)" : "") : "" }
                                         T { width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12; color: pal.green; visible: !!parent.parent.n && parent.parent.n.status === "solved"
                                             text: { var n = parent.parent.n; if (!n || n.status !== "solved") return ""
-                                                return "Solved on day " + n.solved_day + " by " + (n.top || []).join(", ") + " · last kept day " + n.kept_day + (n.lapses_in !== null && n.lapses_in !== undefined ? " · perk " + (n.perk_active ? "active, lapses in " + n.lapses_in + " day(s)" : "LAPSED") : "") }
+                                                return "Solved on day " + n.solved_day + " by " + (n.top || []).join(", ") + (treeMap.tr.tend ? "" : " · last kept day " + n.kept_day) + (n.lapses_in !== null && n.lapses_in !== undefined ? " · perk " + (n.perk_active ? "active, lapses in " + n.lapses_in + " day(s)" : "LAPSED") : "") }
                                         }
                                         Row {
                                             spacing: 10
@@ -1749,7 +1762,7 @@ Rectangle {
                                                 label: "TACKLE +1"; c: pal.amber
                                                 enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
                                                 onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: parent.parent.parent.n.issue_id, turns: 1, knowledge: 0 } }, "+1 Tackle " + parent.parent.parent.n.title) }
-                                            Btn { visible: !!parent.parent.parent.n && parent.parent.parent.n.status === "solved"
+                                            Btn { visible: !!parent.parent.parent.n && parent.parent.parent.n.status === "solved" && !treeMap.tr.tend
                                                 label: "KEEP +1"; c: pal.green
                                                 enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
                                                 onHit: root.addOrder({ Keep: { region: selRegion().id, key: parent.parent.parent.n.key, turns: 1 } }, "Keep " + parent.parent.parent.n.title) }

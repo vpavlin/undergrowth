@@ -76,12 +76,35 @@ pub fn orders(w: &World, c: &Community) -> Vec<Order> {
     if let Some(tr) = cfg.issue_tree.as_ref() {
         let every = tr.rules.maintain_every_days;
         let kturns = tr.rules.maintain_turns.max(1);
+        // v4: tend a region whose services stop soon — the strongest player there does it
+        // (as if the table had agreed who puts the turns in).
+        if tree::tending(tr) {
+            for &rid in &here {
+                let r = &w.regions[rid as usize];
+                if let Some(d) = tree::services_due(w, rid as usize).filter(|&d| d <= 1) {
+                    let _ = d;
+                    let me_first = w
+                        .communities
+                        .values()
+                        .filter(|o| o.name.starts_with("Player ") && !o.shattered && r.influence_of(o.id) > 0)
+                        .max_by_key(|o| (r.influence_of(o.id), o.id))
+                        .is_some_and(|o| o.id == c.id);
+                    let need = tr.rules.tend_turns - r.tend_pool;
+                    if me_first && need > 0 {
+                        spend(Order::Keep { region: rid, key: String::new(), turns: need }, &mut t);
+                    }
+                }
+            }
+        }
         for &rid in &here {
             let r = &w.regions[rid as usize];
             let nodes = tree::nodes(tr, cfg.seed, &r.kind);
             for n in &nodes {
                 node_value.insert((rid, n.key.clone()), perk_value(&n.perk));
                 if let Some(s) = r.solved.get(&n.key) {
+                    if tree::tending(tr) {
+                        continue;
+                    }
                     let mine = s.top.contains(&c.id) || n.perk.as_ref().is_some_and(|p| p.region.is_some());
                     if every > 0 && mine && n.perk.is_some() && w.day + 1 >= s.kept + every {
                         spend(Order::Keep { region: rid, key: n.key.clone(), turns: kturns }, &mut t);

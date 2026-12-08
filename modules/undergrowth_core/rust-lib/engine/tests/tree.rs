@@ -22,6 +22,13 @@ fn finish(w: &mut World, ri: usize, key: &str) {
     i.contributions.insert(0, i.required);
 }
 
+/// The v2/v3 rule (KEEP each solved issue) instead of v4's tending.
+fn per_issue_keep(w: &mut World) {
+    let mut t = w.config.issue_tree.clone().unwrap();
+    t.rules.tend_turns = 0;
+    w.config.issue_tree = Some(t);
+}
+
 fn open(w: &World, ri: usize) -> Vec<String> {
     let mut v: Vec<String> = w.regions[ri].issues.iter().map(|i| i.key.clone()).collect();
     v.sort();
@@ -69,6 +76,7 @@ fn requirements_and_the_tier_gate_open_issues_in_order() {
 #[test]
 fn perks_need_upkeep_and_keep_renews_them() {
     let mut w = world();
+    per_issue_keep(&mut w);
     finish(&mut w, 0, "network");
     day(&mut w, vec![]);
     finish(&mut w, 0, "safety");
@@ -110,6 +118,7 @@ fn the_concord_can_dismantle_a_neglected_issue_and_dependents_pause() {
 #[test]
 fn a_kept_issue_cannot_be_dismantled() {
     let mut w = world();
+    per_issue_keep(&mut w);
     finish(&mut w, 0, "food");
     day(&mut w, vec![]);
     day(&mut w, vec![(0, vec![Order::Keep { region: 0, key: "food".into(), turns: 1 }])]);
@@ -146,7 +155,7 @@ fn a_v2_tree_serialises_as_before_so_old_world_ids_stay() {
     let parsed: tree::IssueTree = serde_json::from_value(v2.clone()).unwrap();
     let again = serde_json::to_value(&parsed).unwrap();
     let s = again.to_string();
-    for f in ["\"turns\"", "\"progress_pct\"", "\"max_extra_turns\""] {
+    for f in ["\"turns\"", "\"progress_pct\"", "\"max_extra_turns\"", "\"service\"", "\"tend_turns\""] {
         assert!(!s.contains(f), "{f} leaked into a v2 tree's serialisation");
     }
     assert!(!again["common"][0]["options"][0].as_object().unwrap().contains_key("perk"), "options gained a perk field");
@@ -167,7 +176,7 @@ fn free_time_perks_add_daily_turns_up_to_the_cap() {
     // Give every slot option a +1 turn top perk for this test, then solve the tier-1 slots.
     let mut t = w.config.issue_tree.clone().unwrap();
     for s in t.common.iter_mut() {
-        s.perk = Some(tree::Perk { region: None, top: Some(tree::Effects { turns: 1, ..Default::default() }) });
+        s.perk = Some(tree::Perk { region: None, top: Some(tree::Effects { turns: 1, ..Default::default() }), ..Default::default() });
         for o in s.options.iter_mut() { o.perk = None; }
     }
     t.rules.max_extra_turns = 3;
@@ -191,7 +200,7 @@ fn home_region_perks_feed_and_speed_everyone_living_there() {
         s.perk = None;
     }
     let food = t.common.iter_mut().find(|s| s.slot == "food").unwrap();
-    food.perk = Some(tree::Perk { region: Some(tree::Effects { produce_supplies: 2, upkeep_pct: -50, progress_pct: 100, ..Default::default() }), top: None });
+    food.perk = Some(tree::Perk { region: Some(tree::Effects { produce_supplies: 2, upkeep_pct: -50, progress_pct: 100, ..Default::default() }), top: None, ..Default::default() });
     w.config.issue_tree = Some(t);
     solve_slot(&mut w, 1, "food"); // B's home
     // Production: B (home 1) gets +2 supplies per PRODUCE turn; A (home 0) doesn't.
@@ -208,4 +217,46 @@ fn home_region_perks_feed_and_speed_everyone_living_there() {
     let i = w.regions[1].issues.iter().find(|i| i.id == iid).map(|i| i.progress).unwrap_or(0);
     let plain = 1 + w.communities[&1].res.people.min(200) / 10;
     assert!(i - before >= plain * 2 - 1, "progress doubled: {} vs plain {plain}", i - before);
+}
+
+// ---- tree v4: only services need tending, per region, pooled from anyone.
+
+#[test]
+fn only_services_lapse_and_two_players_can_share_the_tending() {
+    let mut w = world();
+    let t = w.config.issue_tree.clone().unwrap();
+    assert!(tree::tending(&t) && t.rules.tend_turns == 2);
+    let every = t.rules.maintain_every_days;
+    // Region 0: make "network" a non-service perk and "food" a service.
+    let mut t = t;
+    for s in t.common.iter_mut() {
+        for o in s.options.iter_mut() { o.perk = None; }
+        s.perk = match s.slot.as_str() {
+            "network" => Some(tree::Perk { region: Some(tree::Effects { raid_pct: -10, ..Default::default() }), ..Default::default() }),
+            "food" => Some(tree::Perk { region: Some(tree::Effects { upkeep_pct: -10, ..Default::default() }), service: true, ..Default::default() }),
+            _ => None,
+        };
+    }
+    w.config.issue_tree = Some(t);
+    solve_slot(&mut w, 0, "network");
+    solve_slot(&mut w, 0, "food");
+    for _ in 0..every + 1 {
+        day(&mut w, vec![]);
+    }
+    let (e, _) = tree::region_effects(&w, 0);
+    assert_eq!(e.raid_pct, -10, "a non-service perk works for good");
+    assert_eq!(e.upkeep_pct, 0, "an untended service has stopped");
+    assert_eq!(tree::services_due(&w, 0), Some(0));
+    // A and B each put one turn in (both need presence in region 0).
+    w.regions[0].influence.insert(1, 50);
+    let keep = |r| Order::Keep { region: r, key: String::new(), turns: 1 };
+    day(&mut w, vec![(0, vec![keep(0)]), (1, vec![keep(0)])]);
+    assert_eq!(w.regions[0].tend_pool, 0, "the pool filled and reset");
+    assert_eq!(tree::region_effects(&w, 0).0.upkeep_pct, -10, "two turns from two players tend the region");
+    assert!(tree::services_due(&w, 0).unwrap() >= every - 1);
+    // One turn alone doesn't (yet): it waits in the pool.
+    for _ in 0..every { day(&mut w, vec![]); }
+    day(&mut w, vec![(0, vec![keep(0)])]);
+    assert_eq!(w.regions[0].tend_pool, 1);
+    assert_eq!(tree::region_effects(&w, 0).0.upkeep_pct, 0);
 }

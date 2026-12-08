@@ -519,6 +519,10 @@ and the brief's TREE lines show it):
   credit per PRODUCE turn for everyone living there), **food** (people living there eat less),
   **momentum** (issue progress in the region +10%) and **cheaper pledges** (a tool library). The
   ISSUE TREE tab shows each issue's effect in words.
+- **Services need tending (tree v4).** Issues that give free time, food or production are
+  **services**: they keep working while their region is **tended** — 2 turns in total from
+  anyone present every 4 days (TEND, the turns pool; agree who puts them in). Every other effect
+  works for good once solved. A region tended in the last 2 days can't be dismantled.
 
 ## 16. Rules versions
 

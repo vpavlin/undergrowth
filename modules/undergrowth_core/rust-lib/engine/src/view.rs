@@ -663,7 +663,18 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
         }
     }
     // rules-12: solved tree issues where I'm present whose perk lapses tomorrow (or did): keep them.
-    if let Some(tree) = cfg.issue_tree.as_ref() {
+    // v4: services lapse per region unless the region is tended (pooled turns from anyone).
+    if let Some(tree) = cfg.issue_tree.as_ref().filter(|t| crate::tree::tending(t)) {
+        for (ri, r) in w.regions.iter().enumerate().filter(|(_, r)| r.influence_of(me) > 0) {
+            if let Some(d) = crate::tree::services_due(w, ri).filter(|&d| d <= 1) {
+                out.push((3, "warn", format!(
+                    "{}'s services (free time, food, production) {} — TEND it: {} turns in total from anyone there ({} so far). Agree who puts them in.",
+                    r.name, if d == 0 { "have stopped" } else { "stop tomorrow" }, tree.rules.tend_turns, r.tend_pool
+                )));
+            }
+        }
+    }
+    if let Some(tree) = cfg.issue_tree.as_ref().filter(|t| !crate::tree::tending(t)) {
         let every = tree.rules.maintain_every_days;
         if every > 0 {
             for (ri, r) in w.regions.iter().enumerate().filter(|(_, r)| r.influence_of(me) > 0) {

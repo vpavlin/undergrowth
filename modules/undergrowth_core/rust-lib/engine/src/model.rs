@@ -185,6 +185,19 @@ pub struct Region {
     /// rules-12: progress of tree issues whose requirements broke. Omitted when none.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub paused: BTreeMap<String, crate::tree::Paused>,
+    /// Tree v4 (ADR-0044 §6): the last day the region's services were tended, and the turns put
+    /// into tending since. Omitted when zero.
+    #[serde(default, skip_serializing_if = "is_zero_u32")]
+    pub tended: u32,
+    #[serde(default, skip_serializing_if = "is_zero_i64")]
+    pub tend_pool: i64,
+}
+
+fn is_zero_u32(v: &u32) -> bool {
+    *v == 0
+}
+fn is_zero_i64(v: &i64) -> bool {
+    *v == 0
 }
 
 /// rules-9: a house's crackdown announced for `day`.

@@ -1,6 +1,6 @@
 {
-  "version": 3,
-  "about": "Undergrowth issue tree, v3 (ADR-0042, ADR-0044: every issue moves a number). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
+  "version": 4,
+  "about": "Undergrowth issue tree, v4 (ADR-0042, ADR-0044: every issue moves a number; only services need tending). The common layer is SLOTS: each age draws one option per slot from its seed (public from day 1); regional issues and keystones depend on slots, so any draw keeps the tree valid. Each region type adds its own layer; tier gates (rules.tier_gates) make higher tiers wait for the common layer; each type has one keystone that also needs a bordering region of another type. requires: slot or issue keys solved in this region (key@neighbour = in a bordering region). needs_commons: built and standing here. perk.region: everyone in the region; perk.top: the top contributors of that solve. Perks need upkeep (rules.maintain_every_days); the Concord can dismantle solved issues that weren't maintained recently (rules.dismantle).",
   "rules": {
     "tier_gates": {
       "3": [
@@ -23,7 +23,9 @@
       ]
     },
     "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires).",
-    "max_extra_turns": 4
+    "max_extra_turns": 4,
+    "tend_turns": 2,
+    "tend_note": "Services (perks with free time, food or production) keep working while their region is tended: tend_turns turns in total, from anyone present (KEEP orders pool), every maintain_every_days days. Other perks work for good once solved."
   },
   "common": [
     {
@@ -38,7 +40,8 @@
           "perk": {
             "top": {
               "turns": 1
-            }
+            },
+            "service": true
           }
         },
         {
@@ -49,7 +52,8 @@
           "perk": {
             "top": {
               "produce_credit": 1
-            }
+            },
+            "service": true
           }
         },
         {
@@ -77,7 +81,8 @@
           "perk": {
             "region": {
               "produce_supplies": 1
-            }
+            },
+            "service": true
           }
         },
         {
@@ -88,7 +93,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -10
-            }
+            },
+            "service": true
           }
         },
         {
@@ -99,7 +105,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -10
-            }
+            },
+            "service": true
           }
         }
       ]
@@ -197,7 +204,8 @@
           "perk": {
             "top": {
               "turns": 1
-            }
+            },
+            "service": true
           }
         },
         {
@@ -208,7 +216,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -10
-            }
+            },
+            "service": true
           }
         },
         {
@@ -219,7 +228,8 @@
           "perk": {
             "region": {
               "produce_supplies": 1
-            }
+            },
+            "service": true
           }
         }
       ]
@@ -266,7 +276,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -5
-            }
+            },
+            "service": true
           }
         }
       ]
@@ -295,7 +306,8 @@
           "perk": {
             "top": {
               "turns": 1
-            }
+            },
+            "service": true
           }
         },
         {
@@ -306,7 +318,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -10
-            }
+            },
+            "service": true
           }
         }
       ]
@@ -329,7 +342,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -15
-            }
+            },
+            "service": true
           }
         },
         {
@@ -404,7 +418,8 @@
             },
             "top": {
               "produce_credit": 1
-            }
+            },
+            "service": true
           },
           "story": "The port's money, held by the port. The counting rooms go quiet."
         }
@@ -478,7 +493,8 @@
           "perk": {
             "top": {
               "produce_knowledge": 1
-            }
+            },
+            "service": true
           },
           "story": "Reading, accounts, law and repair, taught after work by whoever knows it."
         },
@@ -523,7 +539,8 @@
           "perk": {
             "top": {
               "produce_supplies": 1
-            }
+            },
+            "service": true
           },
           "story": "The rail yard has been empty for years. The soil is fine."
         },
@@ -542,7 +559,8 @@
             },
             "region": {
               "build_cost_pct": -15
-            }
+            },
+            "service": true
           }
         },
         {
@@ -576,7 +594,8 @@
           "perk": {
             "region": {
               "upkeep_pct": -15
-            }
+            },
+            "service": true
           },
           "story": "Bought together, priced fair, open to anyone who works a shift."
         },
@@ -600,7 +619,8 @@
             },
             "top": {
               "produce_supplies": 1
-            }
+            },
+            "service": true
           },
           "story": "Everything the town needs, made in the town. The Concord sells nothing here."
         }
@@ -622,7 +642,8 @@
         "region": {
           "turns": 1,
           "progress_pct": 10
-        }
+        },
+        "service": true
       },
       "story": "Two districts, one written pact, witnessed on both sides of the bridge."
     },

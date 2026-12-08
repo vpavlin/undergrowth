@@ -141,6 +141,7 @@ function perkWords(p) {
     const home = ["turns", "upkeep_pct", "produce_supplies", "produce_credit", "produce_knowledge"].includes(k);
     w.push((who ? who + ": " : home ? "everyone living here: " : "everyone in the region: ") + t); } };
   if (p.region) f(p.region, ""); if (p.top) f(p.top, "the top contributors");
+  if (p.service) w.push(`<span class="num">SERVICE</span>: works while the region is tended (${(T.rules.tend_turns || 2)} turns from anyone every ${T.rules.maintain_every_days} days)`);
   return w;
 }
 async function render() {

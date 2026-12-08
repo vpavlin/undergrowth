@@ -1,6 +1,6 @@
 # ADR-0044: Every issue moves a number (issue tree v3: free time, food, production, progress)
 
-- **Status:** Accepted by the owner (2026-12-08); implemented as rules-14; balance untested
+- **Status:** Accepted by the owner (2026-12-08); implemented as rules-14 (tree v4); bot-tested, AI ages pending
 - **Date:** 2026-12-08
 - **Context from:** the owner (2026-12-08): "turns are the time you're allowed to spend… as you
   progress you should be able to keep progressing"; "issues that actually lower people
@@ -49,11 +49,22 @@ any effect; the whole common layer (what everyone solves first) changed nothing 
    | keystone | the pact between quarters | +1 turn (home), progress +10% (was: "allies count as present", never applied) |
 
    All other regional issues and keystones keep their v2 perks.
-4. **Holding it:** perks keep needing KEEP (ADR-0042), and the Concord's dismantle now takes real
-   time and food away from people, which should make it a move worth its price.
-5. **Rules level:** rules-14. An age carries its tree in its config, so older ages keep the tree
+4. **Holding it:** see 5 (tree v4).
+5. **Only services need tending, per region, shared** (owner, 2026-12-08; tree v4). Issues
+   whose perk gives free time, food or production are **services** (`perk.service`; 19 of 40
+   perks). They keep working while their **region is tended**: `rules.tend_turns` (2) turns in
+   total from anyone present, every `maintain_every_days` (4) days. KEEP orders in a region pool
+   (the issue key doesn't matter); when the pool is full every service there is renewed. Every
+   other perk works for good once solved. A region tended in the last 2 days can't be dismantled;
+   a neglected one can. The view and the brief show "services run N more days · tended k/2" and a
+   TEND +1 button. Why: in v3 every perk needed its own KEEP every 4 days; the player bots spent so
+   many turns on it that they grew to 145 people instead of 203 (bot sweeps, cc9237e). With v4
+   (300 bot ages per arm): 4242 17% Accord / 8.0 free regions (control 17% / 8.2), 9191 9% / 8.0
+   (control 11% / 7.9), and the players grow to ~230 people: the compounding without a change to
+   base turns.
+6. **Rules level:** rules-14. An age carries its tree in its config, so older ages keep the tree
    they were published with; the new fields are left out when zero, so their world ids don't
-   change. New effects act only in trees with `version ≥ 3`. Verified: every recorded root
+   change. New effects act only in trees with `version ≥ 3`; tending only where `tend_turns > 0` (v4). Verified: every recorded root
    (ages 2, 10, 11, 15, sim-e1, sim-c1b, Public 1) and the two rules-12 tree ages (sim-t1,
    sim-t2) fold to the same root as before.
 

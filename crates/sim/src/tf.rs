@@ -858,7 +858,16 @@ fn render(snap: &Value, rules: Option<&ug_engine::Config>, all: bool, short: boo
                         if perk.is_empty() { String::new() } else { format!(" · ★ {}", perk.join("; ")) }
                     ));
                 }
-                if !solved.is_empty() {
+                if t["tend"].is_object() {
+                    let due = t["tend"]["due_in"].as_u64();
+                    if let Some(d) = due {
+                        line(format!(
+                            "      SERVICES (free time, food, production) {} · tending: {}/{} turns pooled · TEND: {{\"Keep\":{{\"region\":{},\"key\":\"\",\"turns\":1}}}} — anyone present can add; {} turns in total renew every service here for {} days; other perks work for good",
+                            match d { 0 => "STOPPED: tend now".to_string(), 1 => "stop tomorrow".to_string(), d => format!("run {d} more days") },
+                            t["tend"]["pool"], t["tend"]["turns"], r["id"], t["tend"]["turns"], t["maintain_every_days"]
+                        ));
+                    }
+                } else if !solved.is_empty() {
                     line(format!("      keep a solved one: {{\"Keep\":{{\"region\":{},\"key\":\"KEY\",\"turns\":{}}}}} — perks lapse after {} days unkept, and the Concord can dismantle unkept ones", r["id"], 1, t["maintain_every_days"]));
                 }
             }

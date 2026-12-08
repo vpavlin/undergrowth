@@ -58,7 +58,7 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     recruit(world, &accepted);
     let completed = issues(world, &accepted, &mut ev);
     commons(world, &accepted, &mut ev);
-    keep(world, &accepted);
+    keep(world, &accepted, &mut ev);
     let defence = campaigns(world, &accepted, &mut ev);
     conflict(world, &accepted, &mut rng, &mut ev);
     intel(world, &accepted, &mut rng, &mut ev, &mut private, &mut secrets);
@@ -143,7 +143,9 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
             if !region_ok(region) {
                 return reject(w, cid, o, "no such region");
             }
-            if !w.regions[region as usize].solved.contains_key(key) {
+            // v4: KEEP tends the whole region (the key doesn't matter); v2/v3: one solved issue.
+            let tend = w.config.issue_tree.as_ref().is_some_and(crate::tree::tending);
+            if !tend && !w.regions[region as usize].solved.contains_key(key) {
                 return reject(w, cid, o, "nothing solved by that name to keep there");
             }
             if !present(region) {
@@ -743,13 +745,27 @@ fn issues(w: &mut World, orders: &Orders, ev: &mut Vec<String>) -> Vec<(usize, i
 }
 
 /// rules-12: KEEP a solved tree issue: its perk stays active and it can't be dismantled for a while.
-fn keep(w: &mut World, orders: &Orders) {
+fn keep(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
     let day = w.day;
+    // v4 (ADR-0044 §6): turns from anyone present pool per region; a full pool tends every
+    // service there for `maintain_every_days`.
+    let need = w.config.issue_tree.as_ref().map_or(0, |t| t.rules.tend_turns);
     for (_, o) in each(orders) {
-        if let Order::Keep { region, ref key, .. } = *o {
-            if let Some(s) = w.regions.get_mut(region as usize).and_then(|r| r.solved.get_mut(key)) {
+        if let Order::Keep { region, ref key, turns } = *o {
+            if need > 0 {
+                if let Some(r) = w.regions.get_mut(region as usize) {
+                    r.tend_pool += turns;
+                }
+            } else if let Some(s) = w.regions.get_mut(region as usize).and_then(|r| r.solved.get_mut(key)) {
                 s.kept = day;
             }
+        }
+    }
+    if need > 0 {
+        for r in w.regions.iter_mut().filter(|r| r.tend_pool >= need) {
+            r.tended = day;
+            r.tend_pool = 0;
+            ev.push(format!("{}'s services were tended: they keep running for another stretch.", r.name));
         }
     }
 }

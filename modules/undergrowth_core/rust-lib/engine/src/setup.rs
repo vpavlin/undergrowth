@@ -92,6 +92,8 @@ impl World {
                     kind: config.issue_tree.as_ref().map(|t| crate::tree::region_type(t, config.seed, i)).unwrap_or_default(),
                     solved: BTreeMap::new(),
                     paused: BTreeMap::new(),
+                    tended: 0,
+                    tend_pool: 0,
                 }
             })
             .collect();
