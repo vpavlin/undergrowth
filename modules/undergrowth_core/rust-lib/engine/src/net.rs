@@ -2083,13 +2083,23 @@ impl<L: WorldLog> Net<L> {
         } else {
             "visitor"
         };
+        // Days each player sealed orders for (public: every commit is in the log).
+        let mut sealed_days: BTreeMap<&str, std::collections::BTreeSet<u32>> = BTreeMap::new();
+        for l in log.iter() {
+            if let Body::Commit { day, .. } = &l.entry.body {
+                sealed_days.entry(l.entry.key.as_str()).or_default().insert(*day);
+            }
+        }
         let mut players: Vec<Value> = f
             .players
             .iter()
             .map(|(k, id)| {
+                let days = sealed_days.get(k.as_str());
                 json!({
                     "id": id, "name": f.world.communities[id].name, "fingerprint": fingerprint(k), "key": k,
                     "sealed": sealed.contains(k), "me": *k == me_key,
+                    "sealed_days": days.map_or(0, |d| d.len()),
+                    "last_sealed_day": days.and_then(|d| d.iter().max()).map(|d| d + 1),
                     // reveal window only: "revealed", "waiting" (sealed, not yet revealed), "none" (didn't seal)
                     "reveal": if matches!(phase, Some(Phase::Reveal { day }) if day > 0) && !over {
                         json!(match revealing.get(k) { Some(true) => "revealed", Some(false) => "waiting", None => "none" })

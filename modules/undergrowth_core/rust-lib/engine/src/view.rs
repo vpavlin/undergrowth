@@ -256,6 +256,10 @@ pub fn player_view_with(w: &World, me: CommunityId, catalog: &crate::content::Ca
                 v["trust"] = json!(round10(o.res.trust));
             }
             v["morale_word"] = json!(morale_word(o.morale));
+            // Where they are (public on every region's page): regions with their influence, strongest first.
+            let mut at: Vec<(i64, &str)> = w.regions.iter().filter_map(|r| { let i = r.influence_of(o.id); (i > 0).then_some((i, r.name.as_str())) }).collect();
+            at.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(b.1)));
+            v["where"] = json!(at.iter().map(|(i, n)| json!({"region": n, "influence": i})).collect::<Vec<_>>());
             v
         })
         .collect();

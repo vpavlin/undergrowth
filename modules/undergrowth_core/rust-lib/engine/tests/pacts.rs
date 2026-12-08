@@ -155,3 +155,15 @@ fn cannot_double_up_pacts() {
     );
     assert!(rep.private.iter().any(|(_, m)| m.contains("already exists")));
 }
+
+#[test]
+fn the_order_check_warns_about_bonds_you_cannot_post() {
+    let mut w = world();
+    w.communities.get_mut(&0).unwrap().res.credit = 20;
+    let offer = |t| Order::ProposePact { target: t, kind: PactKind::Alliance, bond: 15, days: 15 };
+    assert!(preview(&w, 0, &[offer(1)]).is_empty(), "one bond of 15 fits in 20 credit");
+    let msgs = preview(&w, 0, &[offer(1), offer(2)]);
+    assert_eq!(msgs.len(), 1, "the second bond can't be posted: {msgs:?}");
+    assert!(msgs[0].contains("could not post the 15 credit bond"), "{msgs:?}");
+    assert_eq!(w.communities[&0].res.credit, 20, "the check changes nothing");
+}

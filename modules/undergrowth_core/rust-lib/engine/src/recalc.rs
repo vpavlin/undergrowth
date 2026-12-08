@@ -104,8 +104,28 @@ pub fn seal(secrets: &[String]) -> String {
 pub fn preview(world: &World, cid: CommunityId, orders: &[Order]) -> Vec<String> {
     let mut w = world.clone();
     let mut msgs = Vec::new();
-    validate(&mut w, &Orders::from([(cid, orders.to_vec())]), &mut msgs);
-    msgs.into_iter().map(|(_, m)| m).collect()
+    let mine = Orders::from([(cid, orders.to_vec())]);
+    validate(&mut w, &mine, &mut msgs);
+    let mut out: Vec<String> = msgs.into_iter().map(|(_, m)| m).collect();
+    // Then play the day on a copy with only these orders: what can't be paid for when the day
+    // resolves (bonds, pledges, aid) shows up now, worded as the Chronicle would say it.
+    if !orders.is_empty() && world.outcome.is_none() {
+        let mut w = world.clone();
+        let rep = recalculate(&mut w, &mine);
+        let me = name(world, cid);
+        let failed = |m: &str| m.contains("could not") || m.contains("couldn't");
+        for m in rep.private.into_iter().filter(|(c, m)| *c == cid && failed(m)).map(|(_, m)| m) {
+            if !out.contains(&m) && !m.contains(" was void: ") {
+                out.push(m);
+            }
+        }
+        for e in rep.events.into_iter().filter(|e| e.starts_with(&me) && failed(e)) {
+            if !out.contains(&e) {
+                out.push(e);
+            }
+        }
+    }
+    out
 }
 
 fn name(w: &World, c: CommunityId) -> String {

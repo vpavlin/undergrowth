@@ -247,6 +247,7 @@ Rectangle {
         if (root.busy) { say(root.inFlight ? root.networkActions[root.inFlight] || "Working…" : "Still working on the last action…", pal.amber); return }
         root.busy = true
         if (root.networkActions[method]) { root.inFlight = method; say(root.networkActions[method], pal.dim) }
+        var checkBefore = method === "set_orders" ? (snap.check || []).slice() : null
         callVia(method, args, function (raw) {
             root.busy = false
             root.inFlight = ""
@@ -254,6 +255,11 @@ Rectangle {
             if (!o) { say("No answer from the game core — is undergrowth_core loaded?", pal.red); return }
             if (o.ok === false) { say(o.error || "That didn't work.", pal.red); return }
             root.applySnap(o)
+            // The core plays today on a copy with your orders: say at once if something new won't work.
+            if (checkBefore) {
+                var fresh = (snap.check || []).filter(function (c) { return checkBefore.indexOf(c) < 0 })
+                if (fresh.length) { say("⚠ Won't work as it stands: " + root.plainCheck(fresh[0]) + "  (ORDERS [3])", pal.amber); return }
+            }
             if (o.notice) say(o.notice, pal.green)
             else if (okMsg) say(okMsg, pal.green)
         })
@@ -311,6 +317,13 @@ Rectangle {
             if (t && t.issue === issue) { t.knowledge = (t.knowledge || 0) + k; pushOrders(list, "+" + k + " knowledge into issue #" + issue + " (+" + k + " progress)"); return }
         }
         addOrder({ TackleIssue: { region: region, issue: issue, turns: 1, knowledge: k } }, "+1 Tackle #" + issue + " with " + k + " knowledge")
+    }
+    // An order-check line in plain words: "X's order ProposePact { … } was void: why." → "Offer … : why."
+    function plainCheck(m) {
+        var r = /^.*?'s order (.*) was void: (.*)$/.exec(String(m))
+        if (!r) return m
+        var kind = r[1].split(" ")[0]
+        return kind.replace(/([a-z])([A-Z])/g, "$1 $2").toUpperCase() + ": " + r[2]
     }
     function pushOrders(list, msg) { act("set_orders", [JSON.stringify(list)], msg) }
     // Add turns to an order (merging with an existing one of the same kind/target).
@@ -1874,9 +1887,10 @@ Rectangle {
                                 }
                             }
                             Item { width: 1; height: 8 }
+                            T { visible: (snap.check || []).length > 0; text: "WON'T WORK AS IT STANDS (checked against today's world):"; color: pal.red; font.pixelSize: 12; font.bold: true }
                             Repeater {
                                 model: snap.check || []
-                                delegate: T { required property string modelData; text: "⚠ " + modelData; color: pal.red; width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12 }
+                                delegate: T { required property string modelData; text: "⚠ " + root.plainCheck(modelData); color: pal.red; width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 12 }
                             }
 
                         }
@@ -2046,6 +2060,16 @@ Rectangle {
                             spacing: 9
                             visible: !!selComm()
                             T { text: selComm() ? selComm().focus.join(" · ") + (selComm().exact ? "" : "  (rough view)") : ""; color: pal.dim; font.pixelSize: 12 }
+                            T { width: 300; wrapMode: Text.WordWrap; font.pixelSize: 12; color: pal.text
+                                text: { var c = selComm(); if (!c) return ""; var at = c.where || []
+                                    return at.length ? "PRESENT IN: " + at.slice(0, 6).map(function (x) { return x.region + " " + x.influence }).join(" · ") + (at.length > 6 ? " · +" + (at.length - 6) : "") : "PRESENT IN: nowhere (shattered or not in yet)" } }
+                            T { width: 300; wrapMode: Text.WordWrap; font.pixelSize: 12
+                                property var np: selComm() ? root.netPlayer(selComm().id) : null
+                                visible: !!selComm() && root.isNet
+                                color: !np ? pal.dim : (np.last_sealed_day && v && v.day - np.last_sealed_day <= 1 ? pal.green : pal.amber)
+                                text: !selComm() ? "" : !np ? "A bot community: it plays by fixed rules and can't read messages or accept offers it didn't plan."
+                                      : !np.last_sealed_day ? "A player · hasn't sealed any orders yet."
+                                      : "A player · sealed orders on " + np.sealed_days + " of " + (v ? v.day : 1) + " days so far · last on day " + np.last_sealed_day + (v && v.day - np.last_sealed_day > 1 ? "  — quiet lately: offers to them may lapse" : "") }
                             T { text: selComm() && selComm().exact ? "trust " + selComm().trust + " · morale " + selComm().morale + " · exposure " + selComm().exposure : (selComm() ? "≈" + selComm().people + " people · ≈" + selComm().trust + " trust · morale " + selComm().morale_word : ""); font.pixelSize: 12 }
                             Rule { width: 300; c: pal.cyan }
                             T { text: "FRIENDSHIP"; color: pal.cyan; font.pixelSize: 12; font.letterSpacing: 2 }
