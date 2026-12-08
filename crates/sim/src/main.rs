@@ -22,7 +22,8 @@
 //!   --communities N   number of communities                      [12]
 //!   --regions N       number of regions                          [6]
 //!   --raiders P       permille chance a bot is a raider          [150]
-//!   --set key=value   override a Config value (repeatable)
+//!   --set key=value   override a Config value (repeatable); key=@FILE reads the value from a file
+//!   --age FILE        start from a published age.json (settings, map, bots) [+ --age-players N, 6]
 //!   --quiet           run: only print daily summary lines
 //!   --json            run: print final world state as JSON
 
@@ -85,6 +86,10 @@ struct Opts {
     text: Option<String>,
     day: Option<u32>,
     timeout: u64,
+    /// --age FILE: start from a published age.json (its settings, regions and bots), plus
+    /// `age_players` extra bot communities standing in for the players.
+    age: Option<std::path::PathBuf>,
+    age_players: usize,
 }
 
 fn parse() -> (String, Opts) {
@@ -108,6 +113,8 @@ fn parse() -> (String, Opts) {
         text: None,
         day: None,
         timeout: 90,
+        age: None,
+        age_players: 6,
     };
     while let Some(a) = args.next() {
         let mut val = || args.next().unwrap_or_else(|| die(&format!("{a} needs a value")));
@@ -124,6 +131,8 @@ fn parse() -> (String, Opts) {
                 o.set.push((k.into(), v.into()));
             }
             "--world" => o.world = Some(val().into()),
+            "--age" => o.age = Some(val().into()),
+            "--age-players" => o.age_players = num::<usize>(&val()),
             "--players" => o.players = val().split(',').filter(|s| !s.is_empty()).map(num).collect(),
             "--as" => o.as_id = Some(num(&val())),
             "--orders" => o.orders = Some(val()),
@@ -167,22 +176,42 @@ fn die(msg: &str) -> ! {
 }
 
 fn make_world(o: &Opts, seed: u64) -> World {
-    let mut config = serde_json::to_value(Config {
-        seed,
-        max_days: o.days,
-        ..Config::default()
-    })
-    .unwrap();
+    let age: Option<ug_engine::protocol::AgeConfig> = o.age.as_ref().map(|f| {
+        let t = std::fs::read_to_string(f).unwrap_or_else(|e| die(&format!("{}: {e}", f.display())));
+        serde_json::from_str(&t).unwrap_or_else(|e| die(&format!("{}: {e}", f.display())))
+    });
+    let mut config = match &age {
+        Some(a) => {
+            let mut v = serde_json::to_value(&a.config).unwrap();
+            v["seed"] = seed.into();
+            v
+        }
+        None => serde_json::to_value(Config { seed, max_days: o.days, ..Config::default() }).unwrap(),
+    };
     for (k, v) in &o.set {
         // Optional keys are omitted from JSON when off, so they may be absent here.
-        const OPTIONAL: [&str; 10] = ["distinct_needs", "table_density_pm", "table_days", "contest_cap", "contest_take_pct", "crackdown_grip", "crackdown_from_pm", "talk_exposure", "talk_exposure_cap", "player_author_seats"];
+        const OPTIONAL: [&str; 17] = ["distinct_needs", "table_density_pm", "table_days", "contest_cap", "contest_take_pct", "crackdown_grip", "crackdown_from_pm", "talk_exposure", "talk_exposure_cap", "player_author_seats", "issue_tree", "join_until_orders", "emergency_grip", "emergency_days", "emergency_legitimacy", "emergency_loss_pct", "emergency_max"];
         if config.get(k).is_none() && !OPTIONAL.contains(&k.as_str()) {
             die(&format!("unknown config key {k}"));
         }
-        let v: serde_json::Value = serde_json::from_str(v).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
+        // key=@file reads the value from a file (e.g. --set issue_tree=@content/issue-tree.json).
+        let text = match v.strip_prefix('@') {
+            Some(f) => std::fs::read_to_string(f).unwrap_or_else(|e| die(&format!("{f}: {e}"))),
+            None => v.clone(),
+        };
+        let v: serde_json::Value = serde_json::from_str(&text).unwrap_or_else(|_| die(&format!("bad value for {k}: {v}")));
         config[k.as_str()] = v;
     }
     let config: Config = serde_json::from_value(config).unwrap();
+    if let Some(mut a) = age {
+        a.config = config;
+        let mut w = a.base_world();
+        for i in 0..o.age_players {
+            let name = format!("Player {}", i + 1);
+            w.add_community(&name, vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 7) % 8]]);
+        }
+        return w;
+    }
     let regions = REGION_NAMES[..o.regions].iter().map(|s| s.to_string()).collect();
     let specs = (0..o.communities)
         .map(|i| CommunitySpec {
