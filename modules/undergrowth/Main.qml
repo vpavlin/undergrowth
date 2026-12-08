@@ -278,6 +278,18 @@ Rectangle {
         for (var f in x) { if (f === "turns" || f === "credit" || f === "knowledge" || f === "supplies") continue; if (JSON.stringify(x[f]) !== JSON.stringify(y[f])) return false }
         return true
     }
+    // Commons pledges: what one costs, how many are already queued today, and what's missing for `extra` more.
+    function pledgeCostText() { var c = v && v.costs ? v.costs.build : null; return c ? c.supplies + " supplies, " + c.credit + " credit, " + c.knowledge + " knowledge" : "" }
+    function pendingPledges() { var n = 0, p = root.pending || []; for (var i = 0; i < p.length; i++) if (p[i].BuildCommons) n++; return n }
+    function pledgeShort(extra) {
+        if (!v || !v.costs) return ""
+        var c = v.costs.build, n = root.pendingPledges() + extra, r = v.me.res, miss = []
+        if (r.supplies < c.supplies * n) miss.push((c.supplies * n - r.supplies) + " more supplies")
+        if (r.credit < c.credit * n) miss.push((c.credit * n - r.credit) + " more credit")
+        if (r.knowledge < c.knowledge * n) miss.push((c.knowledge * n - r.knowledge) + " more knowledge")
+        if (!miss.length) return ""
+        return (n > 1 ? n + " pledges need " : "a pledge needs ") + miss.join(", ") + " than you have" + (r.knowledge < c.knowledge * n ? " (knowledge comes from PRODUCE: " + ((v.me.yield && v.me.yield.knowledge) || 0) + "k per turn for you; Archivists and Makers make more, or an ally can send it with AID)" : "") + "."
+    }
     function turnsLeft() { return v ? v.me.turns - (snap.pending_turns || 0) : 0 }
     // Knowledge not yet promised to an issue today.
     function knowledgeLeft() {
@@ -1614,14 +1626,26 @@ Rectangle {
                                             label: (cm && cm.built ? "MAINTAIN " : "BUILD ") + modelData.toUpperCase() + (cm ? (cm.built ? " ♥" + cm.health : " " + cm.pledges + "/" + cm.needed) : "")
                                             c: cm && cm.built ? pal.green : pal.violet
                                             enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
-                                            onHit: cm && cm.built ? root.addOrder({ Maintain: { region: selRegion().id, kind: modelData, turns: 1 } }, "+1 Maintain " + modelData) : root.addOrder({ BuildCommons: { region: selRegion().id, kind: modelData } }, "Pledge to a " + modelData)
+                                            onHit: {
+                                                if (cm && cm.built) { root.addOrder({ Maintain: { region: selRegion().id, kind: modelData, turns: 1 } }, "+1 Maintain " + modelData); return }
+                                                var lack = root.pledgeShort(1)
+                                                if (lack) { root.say("Can't pledge to a " + modelData + ": " + lack, pal.amber); return }
+                                                root.addOrder({ BuildCommons: { region: selRegion().id, kind: modelData } }, "Pledge to a " + modelData + " (−" + root.pledgeCostText() + ")")
+                                            }
                                         }
                                     }
+                                }
+                                T {
+                                    visible: !!v && !!v.costs && !!selRegion() && selRegion().present
+                                    width: parent.width; wrapMode: Text.WordWrap; font.pixelSize: 11
+                                    color: root.pledgeShort(1) ? pal.amber : pal.dim
+                                    text: !v || !v.costs ? "" : "A pledge to a Mesh / Vault / Ledger costs " + root.pledgeCostText() + " (each pledge pays it; " + v.costs.commons_pledges + " pledges build one). You have " + v.me.res.supplies + "s " + v.me.res.credit + "c " + v.me.res.knowledge + "k" + (root.pendingPledges() ? ", " + root.pendingPledges() + " pledge(s) already in today's orders" : "") + "." + (root.pledgeShort(1) ? "  ⚠ " + root.pledgeShort(1) : "")
                                 }
                                 Rule { width: parent.width; c: pal.amber }
                                 Row {
                                     spacing: 10
-                                    Btn { label: "LOCAL ISSUES"; c: !root.showTree || !(selRegion() && selRegion().tree) ? pal.amber : pal.dim; onHit: root.showTree = false }
+                                    T { visible: !(selRegion() && selRegion().tree); text: "LOCAL ISSUES"; color: pal.amber; font.bold: true; font.letterSpacing: 2; anchors.verticalCenter: parent.verticalCenter }
+                                    Btn { visible: !!selRegion() && !!selRegion().tree; label: "LOCAL ISSUES"; c: !root.showTree ? pal.amber : pal.dim; onHit: root.showTree = false }
                                     Btn {
                                         visible: !!selRegion() && !!selRegion().tree
                                         label: "ISSUE TREE · " + (selRegion() && selRegion().tree ? selRegion().tree.label : "")

@@ -9,6 +9,10 @@ fail=0
 for f in "$root"/modules/*/Main.qml "$root"/modules/*/*.qml; do
   [ -f "$f" ] || continue
   if ! "$Q" "$f" >/dev/null 2>/tmp/check-qml.err; then echo "✗ $f"; cat /tmp/check-qml.err; fail=1; fi
+  # qmlformat accepts names the QML engine refuses at load time (0.9.9 dev: `var short` blanked the view).
+  if grep -nE '\b(var|let|const|function)[[:space:]]+(short|int|long|float|double|char|byte|boolean|final|native|goto|abstract|synchronized|throws|transient|volatile|enum|class|package|private|protected|public|interface|implements|static)\b' "$f"; then
+    echo "✗ $f: reserved word used as a name (above)"; fail=1
+  fi
 done
 [ $fail = 0 ] && echo "QML parses: ok"
 exit $fail
