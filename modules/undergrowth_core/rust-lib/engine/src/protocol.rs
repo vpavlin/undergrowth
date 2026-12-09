@@ -793,32 +793,35 @@ pub fn opened_orders(age: &AgeConfig, log: &[Logged], key: &str, day: u32) -> Op
             _ => None,
         })
         .collect();
-    let mut beacons: BTreeMap<u64, Vec<(String, String)>> = BTreeMap::new();
+    let mut beacons: BTreeMap<u64, Vec<(String, String, u64)>> = BTreeMap::new();
     if let Some(c) = age.drand_chain.as_ref() {
         for l in log {
             if let Body::Beacon { round, sig } = &l.entry.body {
                 if beacons.get(round).is_none() && c.verifies(*round, sig) {
-                    beacons.insert(*round, vec![(l.entry.key.clone(), sig.clone())]);
+                    beacons.insert(*round, vec![(l.entry.key.clone(), sig.clone(), l.slot)]);
                 }
             }
         }
     }
-    open_sealed(&Sealed { cipher, digest, keepers: Vec::new(), tl }, &reveals, &beacons, age.drand_chain.as_ref())
+    open_sealed(&Sealed { cipher, digest, keepers: Vec::new(), tl }, &reveals, &beacons, age.drand_chain.as_ref(), age.fold_slot(day))
 }
 
 /// A seal's orders: from a posted reveal, else (rules-15) from the round's beacons.
 fn open_sealed(
     sealed: &Sealed,
     candidates: &[String],
-    beacons: &BTreeMap<u64, Vec<(String, String)>>,
+    beacons: &BTreeMap<u64, Vec<(String, String, u64)>>,
     chain: Option<&DrandChain>,
+    deadline: u64,
 ) -> Option<Vec<Order>> {
     if let Some(o) = candidates.iter().find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k)) {
         return Some(o);
     }
     let (Some(chain), Some(tl)) = (chain, sealed.tl.as_deref()) else { return None };
     let round = tl_round(tl)?;
-    beacons.get(&round)?.iter().find_map(|(_, sig)| {
+    // Only a beacon that was in the log by the day's deadline (the end of its reveal window)
+    // counts: a late one must not change a day every client has already folded.
+    beacons.get(&round)?.iter().filter(|(_, _, slot)| *slot < deadline).find_map(|(_, sig, _)| {
         let key = tl_open(tl, &chain.hash, sig)?;
         open_orders(&sealed.cipher, &sealed.digest, &key)
     })
@@ -855,7 +858,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let mut bundles: Vec<BundleNote> = Vec::new();
     let mut votes: Vec<(u64, String, BTreeMap<String, i64>)> = Vec::new();
     // rules-15: drand signatures per round, one per poster (first wins), at most MAX_BEACONS_PER_ROUND.
-    let mut beacons: BTreeMap<u64, Vec<(String, String)>> = BTreeMap::new();
+    let mut beacons: BTreeMap<u64, Vec<(String, String, u64)>> = BTreeMap::new();
     let chain = age.drand_chain.as_ref();
 
     for (i, l) in log.iter().enumerate() {
@@ -965,7 +968,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 // Verified against the chain's key, so one per round is enough.
                 let v = beacons.entry(*round).or_default();
                 if v.is_empty() {
-                    v.push((e.key.clone(), sig.clone()));
+                    v.push((e.key.clone(), sig.clone(), l.slot));
                 }
                 true
             }
@@ -1033,7 +1036,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             };
             let candidates = reveals.get(&(day, key.clone()));
             let tried = candidates.map(|c| if keepers_on { &c[..] } else { &c[..c.len().min(1)] });
-            match open_sealed(sealed, tried.unwrap_or_default(), &beacons, chain) {
+            match open_sealed(sealed, tried.unwrap_or_default(), &beacons, chain, age.fold_slot(day)) {
                 Some(o) => {
                     orders.insert(id, o);
                 }
@@ -1062,7 +1065,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             for seat in &age.concord_seats {
                 let Some(sealed) = commits.get(&(day, seat.key.clone())) else { continue };
                 let candidates = reveals.get(&(day, seat.key.clone())).cloned().unwrap_or_default();
-                let Some(o) = open_sealed(sealed, &candidates, &beacons, chain) else { continue };
+                let Some(o) = open_sealed(sealed, &candidates, &beacons, chain, age.fold_slot(day)) else { continue };
                 for order in o {
                     if let Order::HousePlan { house, watch, crackdown, emergency, dismantle } = order {
                         if house == seat.house {

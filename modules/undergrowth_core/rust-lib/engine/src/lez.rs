@@ -8,7 +8,7 @@
 //!  "age": "<optional fallback: path or URL of age.json>", "sequencer": "http://…", "indexer": "http://…",
 //!  "program": "<program account id>", "selector": "d9f48616778ae6a5",
 //!  "wallet_bin": "/path/to/wallet", "wallet_home": "/path/to/wallet/home",
-//!  "cache": "/path/to/a/cache/dir"}
+//!  "r0vm": "/path/to/r0vm", "cache": "/path/to/a/cache/dir"}
 //! ```
 //! The age config is found on LEZ: an `AgeRef { cid }` entry (signed for this world id) names a
 //! Logos Storage CID; the file is accepted only if its sha256 is the world id. `age` is a fallback.
@@ -116,7 +116,11 @@ impl LezLog {
     fn call(&self, msg_hex: &str, age: &AgeConfig) -> Result<String, String> {
         let account = std::env::var("LEZ_ACCOUNT").map_err(|_| "set LEZ_ACCOUNT to your funded LEZ account (label or Public/…)".to_string())?;
         let home = self.s("wallet_home")?;
-        let out = std::process::Command::new(self.s("wallet_bin")?)
+        let mut cmd = std::process::Command::new(self.s("wallet_bin")?);
+        if let Some(r0) = self.cfg["r0vm"].as_str() {
+            cmd.env("RISC0_SERVER_PATH", r0).env("RISC0_DEV_MODE", "1");
+        }
+        let out = cmd
             .env("LEE_WALLET_HOME_DIR", &home)
             .env("NSSA_WALLET_HOME_DIR", &home)
             .env("LEE_WALLET_PASSWORD", std::env::var("LEE_WALLET_PASSWORD").unwrap_or_default())
@@ -148,8 +152,9 @@ impl LezLog {
     }
 
     fn last_block(&self) -> Result<u64, String> {
-        let r = self.rpc(&self.s("indexer")?, "getLastBlockId", json!([]))?;
-        r.as_u64().or_else(|| r["block_id"].as_u64()).ok_or_else(|| format!("LEZ getLastBlockId: {r}"))
+        // The indexer's finalized tip: getEvents may not ask beyond it.
+        let r = self.rpc(&self.s("indexer")?, "getLastFinalizedBlockId", json!([]))?;
+        r.as_u64().ok_or_else(|| format!("LEZ getLastFinalizedBlockId: {r}"))
     }
 
     /// A block's timestamp in seconds (the slot), cached.
