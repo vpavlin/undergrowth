@@ -55,7 +55,14 @@ notes/undergrowth/sim-t3a|t3b|t3c|c1c|c1d and sim-t3-counts.txt.
 - Dismantle: unused in five ages. Price it down (10 legitimacy, 2-day cooldown) or drop it; v4
   makes a neglected region the target, which may be enough reason to use it — watch in the v4 run.
 
-# Tree v4 (services tended per region), three AI ages (2026-12-08/09)
+# Tree v4 (services tended per region), three AI ages (2026-12-08/09) — VOID
+
+**Void (found 2026-12-09):** from about day 10 every player in t4a/b/c sealed the harness's
+fallback order `Produce 4` each day — the model calls were failing (quota). `ug-sim tf turns`
+shows 1,100–1,200 player turns per age (controls and v3: 2,300–3,100) and 100% PRODUCE in the
+second half; players banked 54 turns, some shattered. The numbers below describe bots and
+fallbacks, not AI tables. Rerun needed. (The table is kept for the record.)
+
 
 Same settings as t3 (seed 4242, hold 6, 6 deepseek players + AI Concord, dismantle from day 4).
 Data: notes/undergrowth/sim-t4a|t4b|t4c and sim-t4-counts.txt.

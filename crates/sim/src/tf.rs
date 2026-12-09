@@ -388,6 +388,67 @@ pub fn main(args: Vec<String>) {
             println!("You keep the seals of: {}", or_none(names(&snap["net"]["wards"])));
             println!("Keepers take effect from your next seal. Run brief/wait in the reveal window so your client reveals for your wards.");
         }
+        "turns" => {
+            // Replay an age and add up where the players' turns went, by purpose, by issue tier,
+            // and by how close the region was to being freed (avg grip before the day). Read-only.
+            let log = open_source(a.need("world"));
+            let age = log.age().unwrap_or_else(|e| die(&e));
+            let entries = log.read().unwrap_or_else(|e| die(&e));
+            let now = log.now_slot().unwrap_or_else(|e| die(&e));
+            let last = fold(&age, &entries, now);
+            let thr = last.world.config.accord_grip_threshold;
+            let band = |g: i64| if g < thr { "freed" } else if g < thr + 100 { "near(<+100)" } else if g < thr + 250 { "mid(<+250)" } else { "far" };
+            let mut cat: BTreeMap<String, i64> = BTreeMap::new();
+            let mut halves: [BTreeMap<String, i64>; 2] = [BTreeMap::new(), BTreeMap::new()];
+            let mut free_by_day: Vec<usize> = Vec::new();
+            let days = last.world.day;
+            for d in 0..days {
+                let before = if d == 0 { age.base_world() } else { fold(&age, &entries, age.fold_slot(d - 1)).world };
+                free_by_day.push(before.regions.iter().filter(|r| r.avg_grip() < thr).count());
+                for key in last.players.keys() {
+                    let commit = entries.iter().rev().find_map(|l| match &l.entry.body {
+                        Body::Commit { day, cipher, digest, .. } if *day == d && &l.entry.key == key => Some((cipher.clone(), digest.clone())),
+                        _ => None,
+                    });
+                    let Some(orders) = commit.and_then(|(c, dg)| {
+                        entries.iter().find_map(|l| match &l.entry.body {
+                            Body::Reveal { day, key: k, .. } if *day == d => ug_engine::protocol::open_orders(&c, &dg, k),
+                            _ => None,
+                        })
+                    }) else { continue };
+                    for o in &orders {
+                        let t = o.turn_cost();
+                        let label = match o {
+                            Order::TackleIssue { region, issue, .. } => {
+                                let r = before.regions.get(*region as usize);
+                                let tier = r.and_then(|r| r.issues.iter().find(|i| i.id == *issue)).map(|i| i.tier).unwrap_or(0);
+                                format!("tackle T{tier} · {}", r.map_or("?", |r| band(r.avg_grip())))
+                            }
+                            Order::Campaign { region, .. } => format!("campaign · {}", before.regions.get(*region as usize).map_or("?", |r| band(r.avg_grip()))),
+                            Order::Recruit { .. } => "recruit".into(),
+                            Order::Produce { .. } | Order::Gather { .. } | Order::Trade { .. } => "produce/gather/trade".into(),
+                            Order::Keep { key, .. } if key.is_empty() => "tend".into(),
+                            Order::Keep { .. } => "keep (per issue)".into(),
+                            Order::BuildCommons { .. } | Order::Maintain { .. } => "commons".into(),
+                            Order::LieLow { .. } => "lie low".into(),
+                            _ => "other".into(),
+                        };
+                        *cat.entry(label.clone()).or_insert(0) += t;
+                        *halves[if d < days / 2 { 0 } else { 1 }].entry(label).or_insert(0) += t;
+                    }
+                }
+            }
+            let total: i64 = cat.values().sum::<i64>().max(1);
+            println!("{} · {} days · players' turns {total}", age.name, days);
+            println!("free regions before each day: {:?}", free_by_day);
+            let h0: i64 = halves[0].values().sum::<i64>().max(1);
+            let h1: i64 = halves[1].values().sum::<i64>().max(1);
+            println!("{:<34} {:>6} {:>6}   1st half  2nd half", "where the turns went", "turns", "share");
+            for (k, v) in &cat {
+                println!("{:<34} {:>6} {:>5.1}%   {:>6.1}%  {:>6.1}%", k, v, *v as f64 * 100.0 / total as f64,
+                    *halves[0].get(k).unwrap_or(&0) as f64 * 100.0 / h0 as f64, *halves[1].get(k).unwrap_or(&0) as f64 * 100.0 / h1 as f64);
+            }
+        }
         "inspect" => {
             // Replay a world day by day and show one community: what it sealed and revealed,
             // its turns and key resources after each day. Read-only; needs no key.
