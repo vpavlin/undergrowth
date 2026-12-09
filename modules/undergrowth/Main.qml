@@ -1805,6 +1805,11 @@ Rectangle {
                                                     text: "details ›"; color: pal.cyan; font.pixelSize: 12; font.underline: idMa.containsMouse
                                                     MouseArea { id: idMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("ISSUE #" + modelData.id, root.issueDetails(modelData)) }
                                                 }
+                                                T {
+                                                    visible: root.isNet
+                                                    text: "💬 I'm on it ›"; color: pal.violet; font.pixelSize: 12; font.underline: shMa.containsMouse
+                                                    MouseArea { id: shMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.shareIssue(selRegion().id, modelData.id) }
+                                                }
                                             }
                                             Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 }
                                                   T { visible: parent.parent.parent.ordered > 0; text: "▶ in today's orders: " + parent.parent.parent.ordered + " turn(s)"; color: pal.cyan; font.pixelSize: 12; font.bold: true } }
@@ -1818,11 +1823,7 @@ Rectangle {
                                                 enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
                                                 onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + modelData.id)
                                             }
-                                            Btn {
-                                                width: 150; visible: root.isNet
-                                                label: "💬 SAY I'M ON IT"; c: pal.dim
-                                                onHit: root.shareIssue(selRegion().id, modelData.id)
-                                            }
+
                                             // Knowledge: each point adds +1 progress on top of your turns (Archivists make lots of it).
                                             Btn {
                                                 width: 150
@@ -2219,7 +2220,7 @@ Rectangle {
                                             text: root.convLabel(modelData)
                                             color: modelData.conv === "mentions" ? pal.magenta : modelData.conv === "table" ? pal.amber : pal.violet }
                                         T { width: parent.width; elide: Text.ElideRight; font.pixelSize: 11; color: pal.dim
-                                            text: modelData.last ? modelData.last.from + ": " + root.bodyOf(modelData.last.text) : "" }
+                                            text: modelData.last ? modelData.last.from + ": " + root.plainLinks(root.bodyOf(modelData.last.text)) : "" }
                                     }
                                     Rectangle {
                                         visible: modelData.unread > 0
@@ -2674,6 +2675,8 @@ Rectangle {
         var cs = root.conversations()
         for (var i = 0; i < cs.length; i++) if (cs[i].conv === "r:" + rid) { root.openConv(cs[i]); return }
     }
+    // Issue links as plain words (list previews, notifications).
+    function plainLinks(t) { return String(t).replace(/\[\[issue:(\d+):(\d+)\]\]/g, function (all, r, i) { return "🔧 " + root.issueLabel(parseInt(r), parseInt(i)) }) }
     function richText(t, private_) {
         var esc = String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
         esc = esc.replace(/\[\[issue:(\d+):(\d+)\]\]/g, function (all, r, i) { return "<a href=\"issue:" + r + ":" + i + "\"><font color='#ffb300'>🔧 " + root.issueLabel(parseInt(r), parseInt(i)).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</font></a>" })
