@@ -42,6 +42,11 @@ pub trait Timelock: Send {
         let key = random_secret();
         self.seal(&hex::encode(key), round).ok().map(|tl| (key, tl))
     }
+    /// rules-15: the round's signature (hex), if this source has it. Default: none (the caller
+    /// asks drand's HTTP API).
+    fn signature(&self, _round: u64) -> Result<Option<String>, String> {
+        Ok(None)
+    }
     /// Start preparing a pair for `round` in the background (no-op by default).
     fn prepare(&self, _round: u64) {}
 }
@@ -1420,6 +1425,18 @@ impl<L: WorldLog> Net<L> {
             },
             _ => (random_secret(), None),
         };
+        // rules-15: a seal only opens through its timelock — never send one without it.
+        let (key, tl) = match (&tl, age.drand_chain.is_some(), &self.timelock) {
+            (None, true, Some(t)) => {
+                let k = random_secret();
+                match t.round_for(age.day_start(day + 1)).and_then(|r| t.seal(&hex::encode(k), r)) {
+                    Ok(tl) => (k, Some(tl)),
+                    Err(e) => return Err(format!("Can't timelock this seal yet (drand: {e}). Try SEAL again in a few seconds.")),
+                }
+            }
+            (None, true, None) => return Err("This age opens seals by drand timelock, and the timelock (drand) isn't available here. Install/enable drand and try again.".into()),
+            _ => (key, tl),
+        };
         let (cipher, digest) = seal_orders(&self.state.pending, &key);
         let keepers = if age.rules_level() >= 2 {
             let (enc, me) = (self.enc(&age), self.identity.public_key());
@@ -1691,6 +1708,19 @@ impl<L: WorldLog> Net<L> {
             return Ok(None);
         };
         let log = self.known_log()?;
+        // rules-15 (ADR-0047): the fold opens seals from the round's beacon — post it if nobody has
+        // (staggered, so usually one player does); no reveals, no keeper duty.
+        if let Some(chain) = age.drand_chain.clone() {
+            let _ = self.post_beacon(&age, &log, target, now, &chain);
+            if self.state.revealed.contains(&target) {
+                return Ok(None);
+            }
+            self.state.revealed.push(target);
+            self.state.revealed.retain(|d| d + 3 > target);
+            self.state.pending.clear();
+            self.state.sealed = None;
+            return Ok(Some(target));
+        }
         if age.rules_level() >= 2 {
             self.keep_seals(&age, &log, target)?;
         }
@@ -1778,6 +1808,41 @@ impl<L: WorldLog> Net<L> {
     /// rules-5 (ADR-0034): reveal other players' timelocked seals of `day` that nobody has
     /// revealed yet. Each client waits a third of the reveal window plus a stagger derived from
     /// (its key, the owner), so owners and keepers go first and few duplicates appear.
+    /// rules-15: post the drand signature for the round(s) `day`'s seals are timelocked to, unless
+    /// someone already has. Waits a stagger (by key and round) into the reveal window first.
+    pub fn post_beacon(&mut self, age: &AgeConfig, log: &[Logged], day: u32, now: u64, chain: &crate::protocol::DrandChain) -> Result<usize, String> {
+        let me = self.identity.public_key();
+        let start = age.day_start(day + 1);
+        let third = (age.reveal_slots / 3).max(1);
+        let rounds: std::collections::BTreeSet<u64> = log
+            .iter()
+            .filter_map(|l| match &l.entry.body {
+                Body::Commit { day: d, tl: Some(tl), .. } if *d == day && age.phase(l.slot) == Some(Phase::Orders { day }) => tl_round(tl),
+                _ => None,
+            })
+            .collect();
+        let mut posted = 0;
+        for round in rounds {
+            if log.iter().any(|l| matches!(&l.entry.body, Body::Beacon { round: r, sig } if *r == round && chain.verifies(round, sig))) {
+                continue;
+            }
+            let stagger = u64::from_str_radix(&hex::encode(sha2::Sha256::digest(format!("{me}{round}").as_bytes()))[..8], 16).unwrap_or(0) % third;
+            if now < start + stagger {
+                continue;
+            }
+            let sig = match self.timelock.as_ref().and_then(|t| t.signature(round).ok().flatten()) {
+                Some(s) => s,
+                None => match drand_signature(&chain.hash, round).filter(|s| chain.verifies(round, s)) {
+                    Some(s) => s,
+                    None => continue, // not out yet, or unreachable: next poll
+                },
+            };
+            self.post(&self.sign(age, Body::Beacon { round, sig }))?;
+            posted += 1;
+        }
+        Ok(posted)
+    }
+
     pub fn reveal_timelocked(&mut self, age: &AgeConfig, log: &[Logged], day: u32, now: u64) -> Result<usize, String> {
         let Some(t) = self.timelock.as_ref() else { return Ok(0) };
         let wid = age.world_id();
@@ -2016,8 +2081,9 @@ impl<L: WorldLog> Net<L> {
                         }
                     }
                 }
+                let beacon_out = age.drand_chain.is_some() && beacon_for_day(&age, &log, target);
                 for (owner, (cipher, digest)) in commits {
-                    let opened = log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner: o }
+                    let opened = beacon_out || log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner: o }
                         if *d == target && o.as_deref().unwrap_or(&l.entry.key) == owner && open_orders(&cipher, &digest, key).is_some()));
                     revealing.insert(owner, opened);
                 }
@@ -2202,7 +2268,7 @@ impl<L: WorldLog> Net<L> {
                         "You sealed NOTHING for day {} — your turns were banked, nothing happened. If `orders` refused your orders, the reason was in its output.",
                         day + 1));
                 }
-                if let Some((cipher, digest)) = mine {
+                if let Some((cipher, digest)) = mine.filter(|_| age.drand_chain.is_none()) {
                     let opened = log.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day: d, key, owner }
                         if *d == day && owner.as_deref().unwrap_or(&l.entry.key) == me_key && open_orders(&cipher, &digest, key).is_some()));
                     if !opened {
@@ -2577,8 +2643,13 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
         min_players: spec["min_players"].as_u64().unwrap_or(0).min(64) as usize,
         delay: 0,
         concord_seats,
+        // rules-15 (ADR-0047): seals open from the day's drand beacon; `"beacon": false` keeps reveals.
+        drand_chain: if spec["beacon"].as_bool().unwrap_or(true) { Some(crate::protocol::DrandChain::quicknet()) } else { None },
     })
 }
+
+/// drand quicknet's chain hash (3 s rounds; what seals are timelocked to, ADR-0034).
+pub const QUICKNET: &str = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971";
 
 #[cfg(test)]
 mod tests {
@@ -2630,7 +2701,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 12, "start_at": 1000}),
+            &json!({"beacon": false, "name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 12, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2669,7 +2740,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2692,7 +2763,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "name": "t", "npcs": 2, "days": 5, "seed": 3, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2749,7 +2820,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}),
+            &json!({"beacon": false, "days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2794,7 +2865,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("ug-net-expire-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
-        let age = age_from_spec(&json!({"days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}), 900).unwrap();
+        let age = age_from_spec(&json!({"beacon": false, "days": 5, "seed": 1, "day_secs": 120, "reveal_secs": 20, "start_at": 1000}), 900).unwrap();
         DirLog::new(&dir).publish_age(&age).unwrap();
         let mut n = Net::open(TestLog { dir: dir.clone(), clock: clock.clone() }, Identity::new(), "x").unwrap();
         n.join("Away", vec![Focus::Growers]).unwrap();
@@ -2816,7 +2887,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"days": 5, "seed": 2, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "days": 5, "seed": 2, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2924,7 +2995,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"days": 5, "seed": 4, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "days": 5, "seed": 4, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -2986,7 +3057,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"days": 2, "seed": 5, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "days": 2, "seed": 5, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -3075,7 +3146,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
         let clock = Arc::new(AtomicU64::new(900));
         let age = age_from_spec(
-            &json!({"days": 5, "seed": 6, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
+            &json!({"beacon": false, "days": 5, "seed": 6, "day_secs": 60, "reveal_secs": 10, "start_at": 1000}),
             900,
         )
         .unwrap();
@@ -3144,7 +3215,7 @@ mod tests {
             "enc": enc_public_hex(&service_enc_key(&service_id.secret_bytes())),
         }]);
         let age = age_from_spec(
-            &json!({"days": 5, "seed": 8, "day_secs": 60, "reveal_secs": 10, "start_at": 1000, "reveal_services": svc}),
+            &json!({"beacon": false, "days": 5, "seed": 8, "day_secs": 60, "reveal_secs": 10, "start_at": 1000, "reveal_services": svc}),
             900,
         )
         .unwrap();
@@ -3211,3 +3282,35 @@ mod conv_tag_tests {
         assert_eq!(split_conv_tag("plain"), (None, "plain".into()));
     }
 }
+
+/// rules-15: is a beacon posted for a round `day`'s seals are timelocked to?
+fn beacon_for_day(age: &AgeConfig, log: &[Logged], day: u32) -> bool {
+    let rounds: std::collections::BTreeSet<u64> = log
+        .iter()
+        .filter_map(|l| match &l.entry.body {
+            Body::Commit { day: d, tl: Some(tl), .. } if *d == day && age.phase(l.slot) == Some(Phase::Orders { day }) => tl_round(tl),
+            _ => None,
+        })
+        .collect();
+    !rounds.is_empty() && rounds.iter().all(|r| log.iter().any(|l| matches!(&l.entry.body, Body::Beacon { round, .. } if round == r)))
+}
+
+/// A drand round's signature (hex) from drand's public HTTP API (mirrors in turn); None if the
+/// round isn't out yet or no mirror answers.
+pub fn drand_signature(chain: &str, round: u64) -> Option<String> {
+    for base in ["https://api.drand.sh", "https://api2.drand.sh", "https://api3.drand.sh", "https://drand.cloudflare.com"] {
+        let url = format!("{base}/{chain}/public/{round}");
+        let r = ureq::get(&url).timeout(std::time::Duration::from_secs(5)).call();
+        if let Ok(resp) = r {
+            if let Ok(v) = resp.into_json::<Value>() {
+                if v["round"].as_u64() == Some(round) {
+                    if let Some(s) = v["signature"].as_str() {
+                        return Some(s.to_string());
+                    }
+                }
+            }
+        }
+    }
+    None
+}
+

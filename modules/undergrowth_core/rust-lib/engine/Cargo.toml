@@ -12,6 +12,8 @@ sha2 = "0.10"
 ed25519-dalek = "2"
 chacha20poly1305 = "0.10"
 hex = "0.4"
+tlock_age = { version = "0.0.10", features = ["armor"] }
+drand-verify = "0.6.2"
 getrandom = "0.2"
 ureq = { version = "2", default-features = false, features = ["json", "tls"] }
 httpdate = "1"

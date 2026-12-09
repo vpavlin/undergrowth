@@ -47,13 +47,15 @@ pub struct NpcInfo {
 /// rules-13: joins made before a day's order window opens enter that day (Config::join_until_orders).
 /// rules-14 (ADR-0044): issue tree v3 — every issue moves a number: free time (+turns), home
 /// production and food, faster progress, cheaper pledges (only trees with version ≥ 3).
-pub const RULES_VERSION: &str = "rules-14";
+/// rules-15 (ADR-0047): seals open from a posted drand beacon (`Beacon`, `AgeConfig::drand_chain`):
+/// one entry per player per day; reveals optional.
+pub const RULES_VERSION: &str = "rules-15";
 
 /// Most keepers one commit may name.
 pub const MAX_KEEPERS: usize = 5;
 
 /// Highest rules level this client folds correctly.
-pub const SUPPORTED_RULES: u32 = 14;
+pub const SUPPORTED_RULES: u32 = 15;
 
 /// The published definition of an age. Its hash is the world id.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -95,6 +97,10 @@ pub struct AgeConfig {
     /// (or whose seat doesn't reveal a plan) keeps the bot rules.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub concord_seats: Vec<ConcordSeat>,
+    /// rules-15 (ADR-0047): the drand chain seals are timelocked to. Set: the fold opens seals
+    /// with `Beacon` entries itself (each checked against the chain's public key); reveals optional.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub drand_chain: Option<DrandChain>,
 }
 
 /// rules-9: who plays a Concord house.
@@ -309,6 +315,10 @@ pub enum Body {
     /// rules-2: a player's enc secret for this age, published when the age ends —
     /// it opens their private talk with the archive (ADR-0016, ADR-0026).
     Disclose { enc: String },
+    /// rules-15 (ADR-0047): the drand signature for `round` (hex). With it the fold opens every
+    /// seal timelocked to that round — no reveals needed. Anyone may post it; a wrong signature
+    /// simply opens nothing (it is the round's IBE key), so the fold tries each poster's once.
+    Beacon { round: u64, sig: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -726,6 +736,89 @@ struct Sealed {
     cipher: String,
     digest: String,
     keepers: Vec<String>,
+    tl: Option<String>,
+}
+
+/// rules-15: a drand chain (bls-unchained-g1-rfc9380, e.g. quicknet): its hash and public key (hex).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct DrandChain {
+    pub hash: String,
+    pub public_key: String,
+}
+
+impl DrandChain {
+    pub fn quicknet() -> Self {
+        DrandChain {
+            hash: "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971".into(),
+            public_key: "83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a".into(),
+        }
+    }
+    /// Is `sig_hex` this chain's signature for `round`? (A wrong one must never reach tlock:
+    /// it panics on a bad key instead of failing.)
+    pub fn verifies(&self, round: u64, sig_hex: &str) -> bool {
+        use drand_verify::{G2PubkeyRfc, Pubkey};
+        let (Ok(pk), Ok(sig)) = (hex::decode(&self.public_key), hex::decode(sig_hex)) else { return false };
+        let Ok(pk) = <[u8; 96]>::try_from(pk.as_slice()) else { return false };
+        let Ok(pk) = G2PubkeyRfc::from_fixed(pk) else { return false };
+        pk.verify(round, b"", &sig).unwrap_or(false)
+    }
+}
+
+/// The round a timelocked key is sealed to (from its tlock/age header).
+pub fn tl_round(tl: &str) -> Option<u64> {
+    tlock_age::decrypt_header(tl.as_bytes()).ok().map(|h| h.round())
+}
+
+/// Open a timelocked key with a round's signature (both hex chain hash and signature).
+pub fn tl_open(tl: &str, chain_hex: &str, sig_hex: &str) -> Option<String> {
+    let mut out = Vec::new();
+    tlock_age::decrypt(&mut out, tl.as_bytes(), &hex::decode(chain_hex).ok()?, &hex::decode(sig_hex).ok()?).ok()?;
+    Some(String::from_utf8(out).ok()?.trim().to_string())
+}
+
+/// For tools that replay a log: `key`'s orders for `day` (its last seal), opened by a reveal or,
+/// in rules-15 ages, by a verified beacon. Not used by the fold (which has its own bookkeeping).
+pub fn opened_orders(age: &AgeConfig, log: &[Logged], key: &str, day: u32) -> Option<Vec<Order>> {
+    let (cipher, digest, tl) = log.iter().rev().find_map(|l| match &l.entry.body {
+        Body::Commit { day: d, cipher, digest, tl, .. } if *d == day && l.entry.key == key => Some((cipher.clone(), digest.clone(), tl.clone())),
+        _ => None,
+    })?;
+    let reveals: Vec<String> = log
+        .iter()
+        .filter_map(|l| match &l.entry.body {
+            Body::Reveal { day: d, key: k, owner } if *d == day && owner.as_deref().unwrap_or(&l.entry.key) == key => Some(k.clone()),
+            _ => None,
+        })
+        .collect();
+    let mut beacons: BTreeMap<u64, Vec<(String, String)>> = BTreeMap::new();
+    if let Some(c) = age.drand_chain.as_ref() {
+        for l in log {
+            if let Body::Beacon { round, sig } = &l.entry.body {
+                if beacons.get(round).is_none() && c.verifies(*round, sig) {
+                    beacons.insert(*round, vec![(l.entry.key.clone(), sig.clone())]);
+                }
+            }
+        }
+    }
+    open_sealed(&Sealed { cipher, digest, keepers: Vec::new(), tl }, &reveals, &beacons, age.drand_chain.as_ref())
+}
+
+/// A seal's orders: from a posted reveal, else (rules-15) from the round's beacons.
+fn open_sealed(
+    sealed: &Sealed,
+    candidates: &[String],
+    beacons: &BTreeMap<u64, Vec<(String, String)>>,
+    chain: Option<&DrandChain>,
+) -> Option<Vec<Order>> {
+    if let Some(o) = candidates.iter().find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k)) {
+        return Some(o);
+    }
+    let (Some(chain), Some(tl)) = (chain, sealed.tl.as_deref()) else { return None };
+    let round = tl_round(tl)?;
+    beacons.get(&round)?.iter().find_map(|(_, sig)| {
+        let key = tl_open(tl, &chain.hash, sig)?;
+        open_orders(&sealed.cipher, &sealed.digest, &key)
+    })
 }
 
 /// Fold the log up to `now_slot`. Deterministic: the same age config, log and
@@ -758,6 +851,9 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
     let mut disclosures: Vec<(String, String)> = Vec::new();
     let mut bundles: Vec<BundleNote> = Vec::new();
     let mut votes: Vec<(u64, String, BTreeMap<String, i64>)> = Vec::new();
+    // rules-15: drand signatures per round, one per poster (first wins), at most MAX_BEACONS_PER_ROUND.
+    let mut beacons: BTreeMap<u64, Vec<(String, String)>> = BTreeMap::new();
+    let chain = age.drand_chain.as_ref();
 
     for (i, l) in log.iter().enumerate() {
         let e = &l.entry;
@@ -795,7 +891,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                     cipher,
                     digest,
                     keepers,
-                    ..
+                    tl,
                 },
                 Some(Phase::Orders { day: d }),
             ) if *day == d => {
@@ -803,6 +899,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                     cipher: cipher.clone(),
                     digest: digest.clone(),
                     keepers: keepers.iter().map(|k| k.keeper.clone()).collect(),
+                    tl: tl.clone(),
                 };
                 commits.insert((*day, e.key.clone()), sealed);
                 true
@@ -859,6 +956,14 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 _,
             ) if cid.len() <= 200 && root.len() == 64 && earlier.len() <= *day as usize => {
                 bundles.extend(bundle_notes(*day, cid, root, earlier, &e.key));
+                true
+            }
+            (Body::Beacon { round, sig }, _) if sig.len() <= 256 && chain.is_some_and(|c| c.verifies(*round, sig)) => {
+                // Verified against the chain's key, so one per round is enough.
+                let v = beacons.entry(*round).or_default();
+                if v.is_empty() {
+                    v.push((e.key.clone(), sig.clone()));
+                }
                 true
             }
             (Body::Disclose { enc }, _) => {
@@ -924,11 +1029,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
             };
             let candidates = reveals.get(&(day, key.clone()));
             let tried = candidates.map(|c| if keepers_on { &c[..] } else { &c[..c.len().min(1)] });
-            match tried
-                .unwrap_or_default()
-                .iter()
-                .find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k))
-            {
+            match open_sealed(sealed, tried.unwrap_or_default(), &beacons, chain) {
                 Some(o) => {
                     orders.insert(id, o);
                 }
@@ -956,8 +1057,8 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
         if age.rules_level() >= 9 {
             for seat in &age.concord_seats {
                 let Some(sealed) = commits.get(&(day, seat.key.clone())) else { continue };
-                let Some(candidates) = reveals.get(&(day, seat.key.clone())) else { continue };
-                let Some(o) = candidates.iter().find_map(|k| open_orders(&sealed.cipher, &sealed.digest, k)) else { continue };
+                let candidates = reveals.get(&(day, seat.key.clone())).cloned().unwrap_or_default();
+                let Some(o) = open_sealed(sealed, &candidates, &beacons, chain) else { continue };
                 for order in o {
                     if let Order::HousePlan { house, watch, crackdown, emergency, dismantle } = order {
                         if house == seat.house {
@@ -1076,6 +1177,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Whisper { .. } | Body::Disclose { .. } => true,
         Body::Bundle { .. } => false,
         Body::Vote { .. } => false,
+        Body::Beacon { .. } => false,
     }
 }
 
@@ -1159,6 +1261,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Disclose { .. } => "Disclose",
         Body::Bundle { .. } => "Bundle",
         Body::Vote { .. } => "Vote",
+        Body::Beacon { .. } => "Beacon",
     }
 }
 
@@ -1191,6 +1294,7 @@ mod tests {
             min_players: 0,
             delay: 0,
             concord_seats: vec![],
+            drand_chain: None,
         }
     }
 

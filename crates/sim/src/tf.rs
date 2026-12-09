@@ -408,16 +408,7 @@ pub fn main(args: Vec<String>) {
                 let before = if d == 0 { age.base_world() } else { fold(&age, &entries, age.fold_slot(d - 1)).world };
                 free_by_day.push(before.regions.iter().filter(|r| r.avg_grip() < thr).count());
                 for key in last.players.keys() {
-                    let commit = entries.iter().rev().find_map(|l| match &l.entry.body {
-                        Body::Commit { day, cipher, digest, .. } if *day == d && &l.entry.key == key => Some((cipher.clone(), digest.clone())),
-                        _ => None,
-                    });
-                    let Some(orders) = commit.and_then(|(c, dg)| {
-                        entries.iter().find_map(|l| match &l.entry.body {
-                            Body::Reveal { day, key: k, .. } if *day == d => ug_engine::protocol::open_orders(&c, &dg, k),
-                            _ => None,
-                        })
-                    }) else { continue };
+                    let Some(orders) = ug_engine::protocol::opened_orders(&age, &entries, key, d) else { continue };
                     for o in &orders {
                         let t = o.turn_cost();
                         let label = match o {
@@ -495,20 +486,9 @@ pub fn main(args: Vec<String>) {
                     .iter()
                     .filter(|l| l.entry.key == key && matches!(&l.entry.body, Body::Commit { day, .. } if *day == d))
                     .count();
-                let revealed = entries.iter().any(|l| matches!(&l.entry.body, Body::Reveal { day, owner, .. } if *day == d && owner.as_deref().unwrap_or(&l.entry.key) == key));
-                // The orders that counted: the last commit of the day, opened with its revealed key.
-                let commit = entries.iter().rev().find_map(|l| match &l.entry.body {
-                    Body::Commit {
-                        day, cipher, digest, ..
-                    } if *day == d && l.entry.key == key => Some((cipher.clone(), digest.clone())),
-                    _ => None,
-                });
-                let orders = commit.and_then(|(c, dg)| {
-                    entries.iter().find_map(|l| match &l.entry.body {
-                        Body::Reveal { day, key: k, .. } if *day == d => ug_engine::protocol::open_orders(&c, &dg, k),
-                        _ => None,
-                    })
-                });
+                // The orders that counted: the last commit of the day, opened by a reveal or (rules-15) the beacon.
+                let orders = ug_engine::protocol::opened_orders(&age, &entries, &key, d);
+                let revealed = orders.is_some();
                 if let Some(o) = &orders {
                     let cost: i64 = o.iter().map(|x| x.turn_cost()).sum();
                     println!(

@@ -543,6 +543,7 @@ Each shared world records the rules version it was published for.
 | rules-12 | 2026-12-06 | issue trees (§15b), ages with `--issue-tree` |
 | rules-13 | 2026-12-07 | a join before a day's order window opens enters that day |
 | rules-14 | 2026-12-08 | issue tree v3: every issue moves a number; free time, home production and food (§15b) |
+| rules-15 | 2026-12-09 | seals open from the day's drand beacon: no reveals needed, one entry per player per day (ADR-0047) |
 | rules-10 | after age 13 | one Concord crackdown a day, only on (nearly) free regions, costing legitimacy; the Concord's seats vote when it wins |
 
 Today's app applies each rule to ages published for that version or later (the age's settings
