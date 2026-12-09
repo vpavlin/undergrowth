@@ -83,3 +83,24 @@ Data: notes/undergrowth/sim-t4a|t4b|t4c and sim-t4-counts.txt.
   timing. The bot batch should report the 9-free day too.
 - Note on reports: Concord reports regenerated from diaries can misstate the ending; outcomes come
   from the final brief only (pi5's fix).
+
+# Tree v4 rerun, played by the models (sim-t4a2/b2/c2, 2026-12-09) — valid, 0 fallbacks
+
+| seed 4242 | free at end / held | 9 regions free from day | 2nd half: campaigns in freed regions · tier 4–5 work | TEND turns |
+|---|---|---|---|---|
+| control c1b · c1c · c1d | — · 9/12 5/6 · 11/12 5/6 (3/3 Accord) | 22 · 24 · 25 | 27% · 22% · 39% · 14% · 28% · 4% | — |
+| tree v3 t3a · t3b · t3c | 8 · 9 · 7 (0/3) | never · 29 · never | 9% · 28% · 14% · 23% · 21% · 35% | — |
+| **tree v4 t4a2 · t4b2 · t4c2** | **10 · 10 · 10**, held 5 · 2 · 4 (0/3) | **25 · 29 · 27** | 28% · 16% · 18% · 28% · 30% · 23% | 124 · 171 · 111 |
+
+(`ug-sim tf turns`; "9 free from day" counts regions free before the day.)
+
+- **v4 fixed the size, not the timing.** Every v4 age ends with 10 of 12 free (v3: 8/9/7), so the
+  tree no longer costs regions. But nine arrive 3–4 days later than in the controls (25–29 vs
+  22–25), and with a 6-day hold that misses the clock — t4a2 by one day (held 5/6).
+- **Why later:** tables still put a quarter to a third of the second half into tier 4–5 and spend
+  less defending freed regions (16–18% in t4b2/t4c2 vs 22–39% in controls). The capstone climb
+  still competes with the hold. TEND is used heavily and works (all services ran; no treadmill).
+- DISMANTLE: 0 again (six tree ages). Bot sweeps did not see the timing gap (bots don't climb).
+- **Options:** (a) hold 5 in tree ages (cheapest; emergencies already use hold 5); (b) capstones
+  anchor their region (no grip recovery there), so the climb helps the hold; (c) advice in the
+  brief/SPORE near the end ("defend the freed regions"). Decision pending (owner).
