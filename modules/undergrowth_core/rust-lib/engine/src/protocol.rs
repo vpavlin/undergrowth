@@ -319,6 +319,9 @@ pub enum Body {
     /// seal timelocked to that round — no reveals needed. Anyone may post it; a wrong signature
     /// simply opens nothing (it is the round's IBE key), so the fold tries each poster's once.
     Beacon { round: u64, sig: String },
+    /// Where the age config is stored (a Logos Storage CID). Clients that know only the world id
+    /// fetch it and accept it only if sha256(age.json) == world id. Not part of the fold.
+    AgeRef { cid: String },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -966,6 +969,7 @@ pub fn fold(age: &AgeConfig, log: &[Logged], now_slot: u64) -> Fold {
                 }
                 true
             }
+            (Body::AgeRef { cid }, _) if cid.len() <= 200 => true,
             (Body::Disclose { enc }, _) => {
                 disclosures.push((e.key.clone(), enc.clone()));
                 true
@@ -1177,7 +1181,7 @@ fn uses_rules_2(b: &Body) -> bool {
         Body::Whisper { .. } | Body::Disclose { .. } => true,
         Body::Bundle { .. } => false,
         Body::Vote { .. } => false,
-        Body::Beacon { .. } => false,
+        Body::Beacon { .. } | Body::AgeRef { .. } => false,
     }
 }
 
@@ -1262,6 +1266,7 @@ fn kind(b: &Body) -> &'static str {
         Body::Bundle { .. } => "Bundle",
         Body::Vote { .. } => "Vote",
         Body::Beacon { .. } => "Beacon",
+        Body::AgeRef { .. } => "AgeRef",
     }
 }
 

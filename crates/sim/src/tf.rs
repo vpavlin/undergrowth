@@ -449,6 +449,18 @@ pub fn main(args: Vec<String>) {
             let log = ug_engine::lez::LezLog::open(path).unwrap_or_else(|e| die(&e));
             let tx = log.create_age().unwrap_or_else(|e| die(&e));
             println!("Age created on LEZ (tx {tx}).");
+            // The age config on Logos Storage, its CID announced on LEZ (signed for this world):
+            // clients that know only the world id find, fetch and check it. --id signs the AgeRef.
+            if let (Some(file), Some(id)) = (a.get("age"), a.get("id")) {
+                use ug_engine::net::WorldLog;
+                let bytes = std::fs::read(file).unwrap_or_else(|e| die(&format!("{file}: {e}")));
+                let age = log.age().unwrap_or_else(|e| die(&e));
+                let cid = log.upload_age(&bytes).unwrap_or_else(|e| die(&e));
+                let me = read_identity(&PathBuf::from(id));
+                let e = ug_engine::protocol::sign(&age.world_id(), Body::AgeRef { cid: cid.clone() }, &me.secret_bytes());
+                log.append(&e).unwrap_or_else(|e| die(&e));
+                println!("age.json on Logos Storage as {cid}; AgeRef posted on LEZ.");
+            }
         }
         "inspect" => {
             // Replay a world day by day and show one community: what it sealed and revealed,

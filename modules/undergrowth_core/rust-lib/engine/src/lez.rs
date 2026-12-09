@@ -4,12 +4,15 @@
 //!
 //! A `lez:` source names a JSON file:
 //! ```json
-//! {"age": "<path or URL of age.json>", "sequencer": "http://…", "indexer": "http://…",
+//! {"world": "<world id>", "storage": "http://<Logos Storage REST base>",
+//!  "age": "<optional fallback: path or URL of age.json>", "sequencer": "http://…", "indexer": "http://…",
 //!  "program": "<program account id>", "selector": "d9f48616778ae6a5",
 //!  "wallet_bin": "/path/to/wallet", "wallet_home": "/path/to/wallet/home",
 //!  "cache": "/path/to/a/cache/dir"}
 //! ```
-//! and the publishing account comes from `LEZ_ACCOUNT` (a wallet label or `Public/…` id), so each
+//! The age config is found on LEZ: an `AgeRef { cid }` entry (signed for this world id) names a
+//! Logos Storage CID; the file is accepted only if its sha256 is the world id. `age` is a fallback.
+//! The publishing account comes from `LEZ_ACCOUNT` (a wallet label or `Public/…` id), so each
 //! player process can use its own funded account with the same world file.
 //!
 //! Reading tolerates a node that stalls or replays blocks: events are keyed by transaction hash,
@@ -199,12 +202,73 @@ impl LezLog {
     }
 }
 
+impl LezLog {
+    fn world(&self) -> Option<String> {
+        self.cfg["world"].as_str().map(String::from)
+    }
+
+    /// Accept an age config only if it hashes to the world id.
+    fn checked(&self, bytes: &[u8]) -> Option<AgeConfig> {
+        let a: AgeConfig = serde_json::from_slice(bytes).ok()?;
+        (Some(a.world_id()) == self.world()).then_some(a)
+    }
+
+    fn age_cache_file(&self) -> Option<std::path::PathBuf> {
+        Some(std::path::Path::new(self.cfg["cache"].as_str()?).join(format!("age-{}.json", self.world()?)))
+    }
+
+    fn age_from_cache(&self) -> Option<AgeConfig> {
+        self.checked(&std::fs::read(self.age_cache_file()?).ok()?)
+    }
+
+    /// Find AgeRef entries signed for this world, fetch each CID, keep the first that checks out.
+    fn age_from_storage(&self) -> Result<AgeConfig, String> {
+        let world = self.world().ok_or("lez world file: missing \"world\"")?;
+        let base = self.s("storage")?;
+        for l in self.read()? {
+            let Body::AgeRef { cid } = &l.entry.body else { continue };
+            if !crate::protocol::verify(&world, &l.entry) {
+                continue;
+            }
+            let Ok(r) = ureq::get(&format!("{base}/api/storage/v1/data/{cid}/network/stream")).timeout(std::time::Duration::from_secs(60)).call() else { continue };
+            let mut bytes = Vec::new();
+            if std::io::Read::read_to_end(&mut std::io::Read::take(r.into_reader(), 4 << 20), &mut bytes).is_err() {
+                continue;
+            }
+            if let Some(a) = self.checked(&bytes) {
+                if let Some(f) = self.age_cache_file() {
+                    let _ = std::fs::create_dir_all(f.parent().unwrap());
+                    let _ = std::fs::write(f, &bytes);
+                }
+                return Ok(a);
+            }
+        }
+        Err("no AgeRef on LEZ points at an age config with this world id".into())
+    }
+
+    /// Upload the age config to Logos Storage (the creator, once); its CID.
+    pub fn upload_age(&self, bytes: &[u8]) -> Result<String, String> {
+        let base = self.s("storage")?;
+        let r = ureq::post(&format!("{base}/api/storage/v1/data"))
+            .set("Content-Type", "application/json")
+            .set("Content-Disposition", "attachment; filename=\"age.json\"")
+            .send_bytes(bytes)
+            .map_err(|e| format!("Logos Storage upload: {e}"))?;
+        Ok(r.into_string().map_err(|e| e.to_string())?.trim().to_string())
+    }
+}
+
 impl WorldLog for LezLog {
     fn age(&self) -> Result<AgeConfig, String> {
         if let Some(a) = self.age.lock().unwrap().clone() {
             return Ok(a);
         }
-        let src = self.s("age")?;
+        // 1. A cached copy, 2. the CID announced on LEZ, 3. the fallback path/URL.
+        if let Some(a) = self.age_from_cache().or_else(|| self.age_from_storage().ok()) {
+            *self.age.lock().unwrap() = Some(a.clone());
+            return Ok(a);
+        }
+        let src = self.s("age").map_err(|_| "the age config isn't on LEZ/Storage yet (no AgeRef) and no fallback \"age\" is set".to_string())?;
         let text = if src.starts_with("http://") || src.starts_with("https://") {
             ureq::get(&src).call().map_err(|e| format!("{src}: {e}"))?.into_string().map_err(|e| e.to_string())?
         } else {
