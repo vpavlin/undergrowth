@@ -54,3 +54,25 @@ notes/undergrowth/sim-t3a|t3b|t3c|c1c|c1d and sim-t3-counts.txt.
   days); bots: v4 ≈ control on both maps. Next: three AI ages of v4 to confirm.
 - Dismantle: unused in five ages. Price it down (10 legitimacy, 2-day cooldown) or drop it; v4
   makes a neglected region the target, which may be enough reason to use it — watch in the v4 run.
+
+# Tree v4 (services tended per region), three AI ages (2026-12-08/09)
+
+Same settings as t3 (seed 4242, hold 6, 6 deepseek players + AI Concord, dismantle from day 4).
+Data: notes/undergrowth/sim-t4a|t4b|t4c and sim-t4-counts.txt.
+
+| seed 4242 | free at the end / held | Accord |
+|---|---|---|
+| control c1b · c1c · c1d | — · 9/12 5/6 · 11/12 5/6 | 3 of 3 |
+| tree v3 t3a · t3b · t3c | 8 · 9 · 7 / held 0 · 2 · 0 | 0 of 3 |
+| **tree v4 t4a · t4b · t4c** | **10 · 9 · 11** / held 1 · 4 · 3 | 0 of 3 |
+
+- **v4 removed the treadmill:** free regions 10.0 on average (v3 8.0), at or above the controls'.
+  TEND turns sealed 27 / 35 / 25 (every player tends; ~1 turn per player every 6–7 days); keyed
+  KEEPs 19 / 24 / 15 (left over from habit or the brief; harmless). DISMANTLE: 0 again (six ages).
+- **But the Accord still didn't come:** the tables got to nine late (t4b by day 27) and ran out
+  of clock for the 6-day hold; the Concord's legitimacy was spent (0 and 2 in t4b/t4c). The
+  tree's remaining cost is *timing*, not size: the capstone climb ends late.
+- Bots called v4 ≈ control in free regions (8.0 vs 8.2); the AI ages agree on that, and add the
+  timing. The bot batch should report the 9-free day too.
+- Note on reports: Concord reports regenerated from diaries can misstate the ending; outcomes come
+  from the final brief only (pi5's fix).
