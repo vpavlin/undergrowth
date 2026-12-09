@@ -295,12 +295,24 @@ fn batch(o: &Opts) {
     let mut score_rank: BTreeMap<String, (i64, i64)> = BTreeMap::new();
     let (mut sealed, mut kept, mut broken) = (0, 0, 0);
     let mut free_end = 0i64;
+    let mut enough_day: Vec<u32> = Vec::new();
     let mut pl = (0i64, 0i64, 0i64); // people, extra turns, count
     let mut tiers: BTreeMap<i64, i64> = BTreeMap::new();
     let mut caught = 0;
     for seed in o.seed..o.seed + o.runs {
         let mut w = make_world(o, seed);
-        play(&mut w, o, |_, _| {});
+        // The first day enough regions were free for the Accord (the hold then has to follow).
+        let need = (w.regions.len() as i64 * w.config.accord_region_share + 999) / 1000;
+        let mut first: Option<u32> = None;
+        play(&mut w, o, |w, rep| {
+            let thr = w.config.accord_grip_threshold;
+            if first.is_none() && w.regions.iter().filter(|r| r.avg_grip() < thr).count() as i64 >= need {
+                first = Some(rep.day + 1);
+            }
+        });
+        if let Some(d) = first {
+            enough_day.push(d);
+        }
         if let Some(Outcome::Accord { day }) = w.outcome {
             accords.push(day);
         }
@@ -368,6 +380,12 @@ fn batch(o: &Opts) {
     }
     println!("shattered / world {:.2}", shattered_total as f64 / n);
     println!("free regions at the end (avg) {:.1}", free_end as f64 / n);
+    enough_day.sort();
+    println!(
+        "enough regions free (for the Accord) reached in {:.0}% of worlds{}",
+        enough_day.len() as f64 * 100.0 / n,
+        if enough_day.is_empty() { String::new() } else { format!(", first on day: median {} (25% by {})", enough_day[enough_day.len() / 2], enough_day[enough_day.len() / 4]) }
+    );
     if pl.2 > 0 {
         println!("players (smart bots)  people {:.0}  extra turns {:.1}", pl.0 as f64 / pl.2 as f64, pl.1 as f64 / pl.2 as f64);
     }

@@ -310,7 +310,9 @@ pub fn main(args: Vec<String>) {
                         .collect()
                 })
                 .unwrap_or_default();
-            net.say(to, a.need("text")).unwrap_or_else(|e| die(&e));
+            // --region ID: the region's channel (everyone with presence there); --group ID: a lasting group.
+            let region = a.get("region").map(|r| r.parse::<u32>().unwrap_or_else(|_| die("--region needs a region id")));
+            net.say_in(to, a.get("group"), region, a.need("text")).unwrap_or_else(|e| die(&e));
             println!("Said.");
         }
         "orders" => {

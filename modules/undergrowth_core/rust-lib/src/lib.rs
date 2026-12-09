@@ -588,7 +588,9 @@ impl UndergrowthCoreModule for Core {
             serde_json::Value::Array(ks) => ks.iter().filter_map(|k| k.as_str().map(String::from)).collect(),
             _ => Vec::new(),
         };
-        match n.say(to, v["text"].as_str().unwrap_or("")) {
+        // "group": a lasting group's id; "region": a region's channel (ADR: chat that matches the game).
+        let region = v["region"].as_u64().map(|r| r as u32);
+        match n.say_in(to, v["group"].as_str(), region, v["text"].as_str().unwrap_or("")) {
             Ok(()) => self.publish(),
             Err(e) => err(e),
         }

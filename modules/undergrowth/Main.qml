@@ -1633,6 +1633,7 @@ Rectangle {
                                 }
                                 Row {
                                     spacing: 8
+                                    Btn { visible: root.isNet && !!selRegion() && selRegion().present; label: "💬 TALK HERE"; c: pal.cyan; onHit: root.talkInRegion(selRegion().id) }
                                     Btn { label: selRegion() && selRegion().can_recruit === false ? "RECRUIT — not next to you" : "RECRUIT +1"; hint: "R"; c: pal.green; enabledBtn: !!v && !v.outcome && !(selRegion() && selRegion().can_recruit === false); onHit: root.addOrder({ Recruit: { region: selRegion().id, turns: 1 } }, "+1 Recruit in " + selRegion().name) }
                                     Repeater {
                                         model: ["Mesh", "Vault", "Ledger"]
@@ -1816,6 +1817,11 @@ Rectangle {
                                                 label: "TACKLE +1"; c: pal.amber
                                                 enabledBtn: !!v && !v.outcome && !!selRegion() && selRegion().present
                                                 onHit: root.addOrder({ TackleIssue: { region: selRegion().id, issue: modelData.id, turns: 1, knowledge: 0 } }, "+1 Tackle #" + modelData.id)
+                                            }
+                                            Btn {
+                                                width: 150; visible: root.isNet
+                                                label: "💬 SAY I'M ON IT"; c: pal.dim
+                                                onHit: root.shareIssue(selRegion().id, modelData.id)
                                             }
                                             // Knowledge: each point adds +1 progress on top of your turns (Archivists make lots of it).
                                             Btn {
@@ -2193,7 +2199,7 @@ Rectangle {
                                 visible: !!snap.net && snap.net.private_talk
                                 label: root.composing ? (root.editFrom !== "" ? "CANCEL EDITING MEMBERS" : "CANCEL NEW CONVERSATION") : "+ NEW PRIVATE CONVERSATION"
                                 c: pal.violet
-                                onHit: { var back = root.editFrom; root.editFrom = ""; root.composing = !root.composing; root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = ""; groupNameField.text = ""; if (!root.composing && back !== "") root.reopenConv(back) }
+                                onHit: { var back = root.editFrom; root.editFrom = ""; root.composing = !root.composing; root.newGid = root.freshGid(); root.talkGroup = []; root.convSel = root.composing ? "" : "table"; talkSearch.text = ""; groupNameField.text = ""; if (!root.composing && back !== "") root.reopenConv(back) }
                             }
                             ListView {
                                 Layout.fillWidth: true
@@ -2239,6 +2245,7 @@ Rectangle {
                                : root.composing && root.talkGroup.length === 0 ? "NEW PRIVATE CONVERSATION · pick who's in it"
                                : root.convSel === "mentions" ? "@ MENTIONS OF YOU · from every conversation (click one to open it)"
                                : root.currentConv() === "table" ? "# TABLE · public"
+                               : root.isRegionConv(root.currentConv()) ? "📍 " + (root.regionChannel(root.currentConv()) ? root.regionChannel(root.currentConv()).name.toUpperCase() : "REGION") + " · channel"
                                : "🔒 " + (root.localTitle(root.currentConv()) || root.sharedTitle(root.currentConv()) || "private") + "  ·  " + root.groupNames(root.talkGroup)
                         accent: root.currentConv() === "table" && !root.composing ? pal.amber : pal.violet
                         ColumnLayout {
@@ -2249,8 +2256,10 @@ Rectangle {
                                 Layout.fillWidth: true; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
                                 text: root.currentConv() === "table" && !root.composing
                                       ? "Everyone at the table reads this" + (v && v.talk_exposure > 0 ? " — and so does the Watch: +" + v.talk_exposure + " exposure per message (up to " + v.talk_exposure_cap + " a day). Plot in private." : ".") + " Write @Name to call someone."
+                                      : root.isRegionConv(root.currentConv())
+                                      ? "📍 The " + (root.regionChannel(root.currentConv()) ? root.regionChannel(root.currentConv()).name : "region") + " channel: every player with presence there reads it, privately (the Watch doesn't). Arrivals see what's said from then on. " + (root.regionChannel(root.currentConv()) && root.regionChannel(root.currentConv()).people.length ? "Here now: " + root.regionChannel(root.currentConv()).people.join(", ") + "." : "Nobody else is here yet — it opens when another player arrives.")
                                       : root.composing && root.editFrom !== ""
-                                      ? "🔒 Messages are sealed for exactly the people in a conversation, so a group with new members continues as a new conversation (its name comes along). Pick who's in it, then send the first message. New members don't see earlier messages; the old conversation stays in your list."
+                                      ? "🔒 Pick who's in the group. It stays one conversation; new members see messages from now on, not the earlier ones."
                                       : "🔒 Only the people in this conversation read it during the age. Everything opens with the archive when the age ends."
                             }
                             // naming: a new group's shared name, or your own name for this one
@@ -2270,11 +2279,11 @@ Rectangle {
                             }
                             RowLayout {
                                 Layout.fillWidth: true
-                                visible: !root.composing && root.talkQuery === "" && root.currentConv() !== "table" && root.convSel !== "mentions"
+                                visible: !root.composing && root.talkQuery === "" && root.currentConv() !== "table" && root.convSel !== "mentions" && !root.isRegionConv(root.currentConv())
                                 spacing: 10
                                 Btn { visible: !root.renaming; label: "✎ RENAME FOR ME"; c: pal.violet; onHit: { root.renaming = true; renameField.text = root.localTitle(root.currentConv()) || root.sharedTitle(root.currentConv()); renameField.forceActiveFocus() } }
                                 Btn { visible: !root.renaming && !!snap.net && snap.net.private_talk; label: "👥 EDIT MEMBERS"; c: pal.violet
-                                      onHit: { var from = root.currentConv(); var keep = root.talkGroup.slice(); root.composing = true; root.convSel = ""; root.talkGroup = keep; root.editFrom = from; talkSearch.text = ""; groupNameField.text = root.sharedTitle(from) || root.localTitle(from) } }
+                                      onHit: { var from = root.currentConv(); var keep = root.talkGroup.slice(); root.composing = true; root.newGid = root.freshGid(); root.convSel = ""; root.talkGroup = keep; root.editFrom = from; talkSearch.text = ""; groupNameField.text = root.sharedTitle(from) || root.localTitle(from) } }
                                 Btn { visible: !root.renaming; label: "✎ RENAME FOR EVERYONE"; c: pal.dim
                                       onHit: { talkInput.text = "[#" + (root.sharedTitle(root.currentConv()) || "new name") + "] renamed the group"; talkInput.forceActiveFocus() } }
                                 TextField {
@@ -2349,6 +2358,7 @@ Rectangle {
                                         }
                                         Text { width: parent.width; wrapMode: Text.WordWrap; font.family: pal.mono; font.pixelSize: 13; color: pal.text
                                                textFormat: Text.StyledText
+                                               onLinkActivated: function (link) { root.openLink(link) }
                                                text: root.titleOf(modelData.text) && root.bodyOf(modelData.text) === "renamed the group"
                                                      ? "<i>named the group “" + root.richText(root.titleOf(modelData.text)) + "”</i>"
                                                      : (root.titleOf(modelData.text) ? "<i>[" + root.richText(root.titleOf(modelData.text)) + "]</i> " : "") + root.richText(root.bodyOf(modelData.text)) }
@@ -2616,14 +2626,57 @@ Rectangle {
             }
             if (m.unread && !m.mine) { c.unread++; if (m.mention) c.mention = true }
         }
+        var regions = [], rcs = snap.region_channels || []
+        for (var r = 0; r < rcs.length; r++) {
+            var rc = rcs[r], e = by[rc.conv]
+            if (e) { e.people = rc.people; e.keys = rc.keys; out.splice(out.indexOf(e), 1) }
+            else e = { conv: rc.conv, people: rc.people, keys: rc.keys, last: null, unread: 0, mention: false }
+            e.region = rc
+            regions.push(e)
+        }
+        out = regions.concat(out)
         var mentions = said.filter(function (m) { return m.mention && !m.mine })
         var mc = { conv: "mentions", people: [], keys: [], last: mentions.length ? mentions[0] : null,
                    unread: mentions.filter(function (m) { return m.unread }).length, mention: true, count: mentions.length }
         return [mc, by["table"] || { conv: "table", people: [], keys: [], last: null, unread: 0, mention: false }].concat(out)
     }
     // Message text with @mentions highlighted: you in bold pink, others in violet.
+    // "[[issue:R:ID]]" in a message: a link to that issue (its title and region).
+    function issueLabel(rid, iid) {
+        var rs = v ? v.regions : [], r = null
+        for (var i = 0; i < rs.length; i++) if (rs[i].id === rid) r = rs[i]
+        if (!r) return "issue #" + iid
+        var is_ = r.issues || []
+        for (var j = 0; j < is_.length; j++) if (is_[j].id === iid) return is_[j].title + " · " + r.name
+        return "issue #" + iid + " · " + r.name + " (done or gone)"
+    }
+    function openLink(link) {
+        var m = /^issue:(\d+):(\d+)$/.exec(link); if (!m || !v) return
+        var rid = parseInt(m[1]), iid = parseInt(m[2])
+        for (var i = 0; i < v.regions.length; i++) if (v.regions[i].id === rid) {
+            root.regionSel = i; root.showTree = false
+            var is_ = v.regions[i].issues || []
+            for (var j = 0; j < is_.length; j++) if (is_[j].id === iid) root.issueSel = j
+        }
+        root.page = 2
+    }
+    // Put a link to an issue into the chat: the region's channel when you're there, else the table.
+    function shareIssue(rid, iid) {
+        root.page = 7
+        var cs = root.conversations(), target = null
+        for (var i = 0; i < cs.length; i++) if (cs[i].conv === "r:" + rid) target = cs[i]
+        if (target && (target.people || []).length) root.openConv(target)
+        talkInput.text = (talkInput.text ? talkInput.text + " " : "I'm on it: ") + "[[issue:" + rid + ":" + iid + "]] "
+        Qt.callLater(function () { talkInput.forceActiveFocus(); talkInput.cursorPosition = talkInput.text.length })
+    }
+    function talkInRegion(rid) {
+        root.page = 7
+        var cs = root.conversations()
+        for (var i = 0; i < cs.length; i++) if (cs[i].conv === "r:" + rid) { root.openConv(cs[i]); return }
+    }
     function richText(t, private_) {
         var esc = String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        esc = esc.replace(/\[\[issue:(\d+):(\d+)\]\]/g, function (all, r, i) { return "<a href=\"issue:" + r + ":" + i + "\"><font color='#ffb300'>🔧 " + root.issueLabel(parseInt(r), parseInt(i)).replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</font></a>" })
         var me = v && v.me ? v.me.name.toLowerCase() : ""
         return esc.replace(/@([A-Za-z0-9&'\-]{3,})/g, function (all, w) {
             var mine = me.split(/[^a-z0-9]+/).indexOf(w.toLowerCase()) >= 0
@@ -2643,6 +2696,7 @@ Rectangle {
     function convLabel(c) {
         if (c.conv === "mentions") return "@ MENTIONS OF YOU" + (c.count ? " (" + c.count + ")" : "")
         if (c.conv === "table") return "# TABLE"
+        if (isRegionConv(c.conv)) { var rc = regionChannel(c.conv); return "📍 " + (rc ? rc.name : c.conv) + "  ·  " + ((c.people || []).length ? (c.people || []).length + " here" : "only you") }
         var mine = localTitle(c.conv), shared = sharedTitle(c.conv)
         var t = mine ? mine + (shared && shared !== mine ? "  ·  " + shared : "") : shared
         if (!t) return "🔒 " + membersLabel(c.people)
@@ -2662,7 +2716,18 @@ Rectangle {
         var ks = keys.concat([me]).filter(function (k, i, a) { return a.indexOf(k) === i }).sort()
         return ks.map(function (k) { return k.substring(0, 8) }).join("+")
     }
-    function currentConv() { return root.convSel !== "" ? root.convSel : (root.talkGroup.length ? root.convIdFor(root.talkGroup) : "table") }
+    // A lasting group has an id that travels inside its messages ("[[g:…]]"): changing who's in it keeps
+    // one conversation. Region channels are "r:<region id>" (everyone with presence there).
+    property string newGid: ""
+    function freshGid() { var h = ""; for (var i = 0; i < 12; i++) h += "0123456789abcdef"[Math.floor(Math.random() * 16)]; return h }
+    function composeGid() { return root.editFrom.indexOf("g:") === 0 ? root.editFrom.substring(2) : root.newGid }
+    function isRegionConv(c) { return String(c).indexOf("r:") === 0 }
+    function regionChannel(c) { var rs = snap.region_channels || []; for (var i = 0; i < rs.length; i++) if (rs[i].conv === c) return rs[i]; return null }
+    function currentConv() {
+        if (root.convSel !== "") return root.convSel
+        if (root.composing && root.talkGroup.length) return "g:" + root.composeGid()
+        return root.talkGroup.length ? root.convIdFor(root.talkGroup) : "table"
+    }
     function openConv(c) { root.composing = false; root.editFrom = ""; root.convSel = c.conv; root.talkGroup = c.keys; talkSearch.text = ""; if (c.conv !== "mentions") Qt.callLater(function () { talkInput.forceActiveFocus() }) }
     // The open conversation, oldest first (or search results across all of them).
     function threadMessages() {
@@ -2728,15 +2793,25 @@ Rectangle {
     function sayIt() {
         var t = talkInput.text.trim(); if (!t) return
         var g = root.talkGroup
+        if (root.isRegionConv(root.currentConv()) && !root.composing) {
+            var rid = parseInt(root.currentConv().substring(2))
+            act("net_say", [JSON.stringify({ region: rid, text: t })], "Said in the " + (root.regionChannel(root.currentConv()) ? root.regionChannel(root.currentConv()).name : "region") + " channel.")
+            talkInput.text = ""
+            return
+        }
         if (root.composing && g.length === 0) { say("Pick at least one person for this conversation (or cancel to talk at the table).", pal.amber); return }
+        // A lasting group: new conversations and edited ones send with the group's id; an older
+        // (member-set) conversation keeps working as it was.
+        var gid = root.convSel.indexOf("g:") === 0 ? root.convSel.substring(2) : (root.composing && g.length ? root.composeGid() : "")
         if (root.composing && root.editFrom !== "") {
-            var mine = root.localTitle(root.editFrom), to = root.convIdFor(g)
+            var mine = root.localTitle(root.editFrom), to = "g:" + gid
             if (mine && to !== root.editFrom) callVia("net_name_conv", [JSON.stringify({ conv: to, name: mine })], function () {})
             root.editFrom = ""
         }
-        if (root.composing && g.length && groupNameField.text.trim() !== "") t = "[#" + groupNameField.text.trim().substring(0, 40) + "] " + t
+        if (root.composing && g.length && groupNameField.text.trim() !== "" && groupNameField.text.trim() !== root.sharedTitle("g:" + gid)) t = "[#" + groupNameField.text.trim().substring(0, 40) + "] " + t
         root.composing = false
-        act("net_say", [JSON.stringify({ to: g.length ? g : null, text: t })], g.length ? "Sent privately to " + groupNames(g) + "." : "Said.")
+        if (gid) root.convSel = "g:" + gid
+        act("net_say", [JSON.stringify({ to: g.length ? g : null, group: gid || undefined, text: t })], g.length ? "Sent privately to " + groupNames(g) + "." : "Said.")
         talkInput.text = ""
     }
     function startWorld() {

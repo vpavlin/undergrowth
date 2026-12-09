@@ -1054,6 +1054,54 @@ impl<L: WorldLog> Net<L> {
     }
 
     /// Talk: to everyone (`to` empty) or privately to one player or a group.
+    /// A private message to a lasting group (`group`: 8–16 hex, the group's id) or to a region's
+    /// channel (`region`: everyone with presence there). The tag travels inside the encrypted text
+    /// ("[[g:…]] " / "[[r:N]] "), so the protocol and older clients are unchanged.
+    pub fn say_in(&mut self, to: Vec<String>, group: Option<&str>, region: Option<u32>, text: &str) -> Result<(), String> {
+        if let Some(r) = region {
+            let (_, f, _) = self.current()?;
+            let me = self.identity.public_key();
+            let Some(&my_id) = f.players.get(&me) else { return Err("Only players in the world can use region channels.".into()) };
+            let name = f.world.regions.get(r as usize).map(|x| x.name.clone()).ok_or("No such region.")?;
+            if !f.world.present(my_id, r) {
+                return Err(format!("You have no presence in {name}: its channel is for the communities there."));
+            }
+            let keys: Vec<String> = f.players.iter().filter(|(k, id)| **k != me && f.world.present(**id, r)).map(|(k, _)| k.clone()).collect();
+            if keys.is_empty() {
+                return Err(format!("No other player is in {name} yet — its channel opens when someone else arrives."));
+            }
+            return self.say(keys, &format!("[[r:{r}]] {}", text.trim()));
+        }
+        if let Some(g) = group {
+            if !(8..=16).contains(&g.len()) || !g.chars().all(|c| c.is_ascii_hexdigit()) {
+                return Err("Bad group id.".into());
+            }
+            if to.is_empty() {
+                return Err("A group needs at least one other person.".into());
+            }
+            return self.say(to, &format!("[[g:{g}]] {}", text.trim()));
+        }
+        self.say(to, text)
+    }
+
+    /// Players with presence in each region I'm in (for the region channels).
+    fn region_channels(&self, f: &Fold, me_key: &str) -> Vec<Value> {
+        let Some(&me) = f.players.get(me_key) else { return Vec::new() };
+        f.world
+            .regions
+            .iter()
+            .filter(|r| f.world.present(me, r.id))
+            .map(|r| {
+                let others: Vec<(&String, &CommunityId)> = f.players.iter().filter(|(k, id)| k.as_str() != me_key && f.world.present(**id, r.id)).collect();
+                json!({
+                    "conv": format!("r:{}", r.id), "region": r.id, "name": r.name,
+                    "keys": others.iter().map(|(k, _)| k).collect::<Vec<_>>(),
+                    "people": others.iter().map(|(_, id)| f.world.communities[id].name.clone()).collect::<Vec<_>>(),
+                })
+            })
+            .collect()
+    }
+
     pub fn say(&mut self, to: Vec<String>, text: &str) -> Result<(), String> {
         let text = text.trim();
         if text.is_empty() {
@@ -2020,6 +2068,9 @@ impl<L: WorldLog> Net<L> {
                     }
                 }
             };
+            // A lasting group or a region channel: the tag rides at the start of the text.
+            let (tag, text) = split_conv_tag(&text);
+            let tag = tag.filter(|_| s.cipher.is_some());
             let mention = !mine && my_name.as_ref().is_some_and(|n| mentions(&text, n));
             let fresh = !mine && s.slot > self.state.read_slot;
             if fresh {
@@ -2047,7 +2098,9 @@ impl<L: WorldLog> Net<L> {
                 names(&mut s.to.iter())
             };
             // Conversation: the table, or the set of people in it (sender + recipients).
-            let conv = if s.cipher.is_some() {
+            let conv = if let Some(t) = tag {
+                t
+            } else if s.cipher.is_some() {
                 let mut ks: Vec<&String> = s.group.iter().chain([&s.from_key]).collect();
                 ks.sort();
                 ks.dedup();
@@ -2245,6 +2298,7 @@ impl<L: WorldLog> Net<L> {
             "check": check,
             "chronicle": chronicle,
             "said": said,
+            "region_channels": self.region_channels(&f, &me_key),
             "net": {
                 "source": self.state.source,
                 "age": age.name,
@@ -3124,5 +3178,36 @@ mod tests {
         assert!(!ev.contains("never revealed") && !ev.contains("did not reveal"), "{ev}");
         assert_eq!(s["net"]["rejected"], 0);
         let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// "[[g:abcd1234]] hi" → (Some("g:abcd1234"), "hi"); "[[r:3]] hi" → (Some("r:3"), "hi").
+pub fn split_conv_tag(text: &str) -> (Option<String>, String) {
+    if let Some(rest) = text.strip_prefix("[[") {
+        if let Some((tag, body)) = rest.split_once("]]") {
+            let ok = match tag.split_once(':') {
+                Some(("g", id)) => (8..=16).contains(&id.len()) && id.chars().all(|c| c.is_ascii_hexdigit()),
+                Some(("r", n)) => !n.is_empty() && n.len() <= 3 && n.chars().all(|c| c.is_ascii_digit()),
+                _ => false,
+            };
+            if ok {
+                return (Some(tag.to_string()), body.trim_start().to_string());
+            }
+        }
+    }
+    (None, text.to_string())
+}
+
+
+#[cfg(test)]
+mod conv_tag_tests {
+    use super::split_conv_tag;
+    #[test]
+    fn tags_name_the_conversation_and_are_stripped() {
+        assert_eq!(split_conv_tag("[[g:abcd1234]] hi all"), (Some("g:abcd1234".into()), "hi all".into()));
+        assert_eq!(split_conv_tag("[[r:3]] [#Upwell] plan"), (Some("r:3".into()), "[#Upwell] plan".into()));
+        assert_eq!(split_conv_tag("[[x:1]] no"), (None, "[[x:1]] no".into()));
+        assert_eq!(split_conv_tag("[[g:zz]] short"), (None, "[[g:zz]] short".into()));
+        assert_eq!(split_conv_tag("plain"), (None, "plain".into()));
     }
 }
