@@ -21,7 +21,7 @@ Rectangle {
         readonly property color panel: "#06080a"
         readonly property color panel2: "#0b0f12"
         readonly property color text: "#e8ffe8"
-        readonly property color dim: "#6f8a78"
+        readonly property color dim: "#93ad9b"   // was #6f8a78: too dark to read (player feedback)
         readonly property color faint: "#24302a"
         readonly property color green: "#39ff14"
         readonly property color cyan: "#00e5ff"
@@ -354,6 +354,19 @@ Rectangle {
         if (!merged) list.push(o)
         pushOrders(list, msg)
     }
+    // Type an amount: turns for most orders, credit for TRADE. Turns are capped by what's left.
+    function setOrderAmount(i, n) {
+        var list = JSON.parse(JSON.stringify(root.pending)); if (i < 0 || i >= list.length) return
+        var b = orderBody(list[i]); n = parseInt(n); if (isNaN(n)) return
+        if (b.turns !== undefined) {
+            var cap = b.turns + Math.max(0, root.turnsLeft())
+            if (n > cap) { say("Only " + cap + " turn(s) available for this order today.", pal.amber); n = cap }
+            if (n <= 0) list.splice(i, 1); else b.turns = n
+        } else if (orderKind(list[i]) === "Trade") { if (n <= 0) list.splice(i, 1); else b.credit = n }
+        else return
+        pushOrders(list, "")
+    }
+    function orderAmount(o) { var b = orderBody(o); return b.turns !== undefined ? b.turns : orderKind(o) === "Trade" ? b.credit : -1 }
     function adjustOrder(i, delta) {
         var list = JSON.parse(JSON.stringify(root.pending)); if (i < 0 || i >= list.length) return
         var b = orderBody(list[i])
@@ -420,13 +433,18 @@ Rectangle {
     // SPORE was dragged by the player: keep it where it was put.
     property bool sporeMoved: false
     function restoreSpore() {
-        var p = snap.conv_names ? snap.conv_names["~spore"] : ""
+        // "~spore2": the mushroom's own position; "~spore" (0.9.8–0.9.13): the old 470-wide frame,
+        // whose mushroom sat at its bottom-right.
+        var cn = snap.conv_names || {}, p = cn["~spore2"], old = false
+        if (!p) { p = cn["~spore"]; old = true }
         if (!p) return
         var xy = String(p).split(",")
         if (xy.length !== 2) return
+        var x = parseInt(xy[0]), y = parseInt(xy[1])
+        if (old) { x += 470 - spore.width; y += 150 }
         root.sporeMoved = true
-        spore.x = Math.max(0, Math.min(overlayBox.width - 120, parseInt(xy[0])))
-        spore.y = Math.max(0, Math.min(overlayBox.height - 120, parseInt(xy[1])))
+        spore.x = Math.max(0, Math.min(overlayBox.width - spore.width, x))
+        spore.y = Math.max(0, Math.min(overlayBox.height - spore.height, y))
     }
     property bool sporeRestored: false
     onSnapChanged: if (!root.sporeRestored && snap.conv_names) { root.sporeRestored = true; Qt.callLater(root.restoreSpore) }
@@ -841,8 +859,9 @@ Rectangle {
                 property bool home: !!v && modelData.id === v.me.home
                 x: rm.sx(index); y: rm.sy(index); width: rm.sw; height: rm.sh
                 color: pal.panel
-                border.color: crackdown ? pal.red : modelData.freed ? pal.green : mine ? pal.cyan : pal.dim
-                border.width: crackdown || mine ? 2 : 1
+                property bool picked: root.page === 2 && root.regionSel === index
+                border.color: picked ? pal.amber : crackdown ? pal.red : modelData.freed ? pal.green : mine ? pal.cyan : pal.dim
+                border.width: picked ? 3 : crackdown || mine ? 2 : 1
                 // With a map: stations you can't grow into yet are faint.
                 opacity: v && v.has_map && modelData.can_recruit === false ? 0.45 : 1
                 Column {
@@ -1531,14 +1550,19 @@ Rectangle {
                     spacing: 14
                     visible: !!v && root.page === 2
                     Panel {
-                        Layout.preferredWidth: 260
+                        Layout.preferredWidth: 470
                         Layout.fillHeight: true
-                        title: "REGIONS · ↑↓ keys"
+                        title: "REGIONS · click the map or the list · ↑↓ keys"
                         accent: pal.cyan
                         Flickable {
                             anchors.fill: parent
-                            contentHeight: regList.height
+                            contentHeight: regMapCol.height
                             clip: true
+                            Column {
+                            id: regMapCol
+                            spacing: 10
+                            RegionMap { width: 444; height: 300 }
+                            Rule { width: 444; c: pal.cyan }
                             Column {
                                 id: regList
                                 spacing: 4
@@ -1555,7 +1579,7 @@ Rectangle {
                                         T { visible: index === 0 && regList.mineCount > 0; text: "YOURS"; color: pal.cyan; font.pixelSize: 11; font.letterSpacing: 2; topPadding: 2 }
                                         T { visible: index === regList.mineCount; text: regList.mineCount > 0 ? "OTHERS" : ""; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 2; topPadding: regList.mineCount > 0 ? 8 : 0 }
                                         Rectangle {
-                                            width: 234; height: 30
+                                            width: 444; height: 28
                                             color: root.regionSel === modelData ? Qt.rgba(0, 0.9, 1, 0.14) : "transparent"
                                             T { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 150; elide: Text.ElideRight
                                                 text: (r.freed ? "◆ " : "◇ ") + r.name + (v && r.id === v.me.home ? " ⌂" : "")
@@ -1567,6 +1591,7 @@ Rectangle {
                                         }
                                     }
                                 }
+                            }
                             }
                         }
                     }
@@ -1800,18 +1825,18 @@ Rectangle {
                                             T { text: modelData.story || ""; color: pal.dim; font.pixelSize: 12; width: regionCol.width - 150; elide: Text.ElideRight }
                                             Row {
                                                 spacing: 12
-                                                T { text: "#" + modelData.id + " · needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "  · solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.dim; font.pixelSize: 12 }
-                                                T {
-                                                    text: "details ›"; color: pal.cyan; font.pixelSize: 12; font.underline: idMa.containsMouse
-                                                    MouseArea { id: idMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("ISSUE #" + modelData.id, root.issueDetails(modelData)) }
-                                                }
-                                                T {
-                                                    visible: root.isNet
-                                                    text: "💬 I'm on it ›"; color: pal.violet; font.pixelSize: 12; font.underline: shMa.containsMouse
-                                                    MouseArea { id: shMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.shareIssue(selRegion().id, modelData.id) }
-                                                }
+                                                T { width: regionCol.width - 190; elide: Text.ElideRight; text: "#" + modelData.id + " · needs " + modelData.need.toUpperCase() + (modelData.my_focus ? "  ★ your focus ×2" : "") + "  · solving cuts all grip by " + modelData.grip_cut; color: modelData.my_focus ? pal.amber : pal.dim; font.pixelSize: 12 }
                                             }
-                                            Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 30; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 }
+                                            Row { spacing: 10; Meter { value: modelData.progress; max: modelData.required; cells: 22; c: pal.amber } T { text: modelData.progress + "/" + modelData.required + "  (" + modelData.remaining + " to go)"; color: pal.dim; font.pixelSize: 12 }
+                                                  T {
+                                                      text: "details ›"; color: pal.cyan; font.pixelSize: 12; font.underline: idMa.containsMouse
+                                                      MouseArea { id: idMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.showDetails("ISSUE #" + modelData.id, root.issueDetails(modelData)) }
+                                                  }
+                                                  T {
+                                                      visible: root.isNet
+                                                      text: "💬 I'm on it ›"; color: pal.violet; font.pixelSize: 12; font.underline: shMa.containsMouse
+                                                      MouseArea { id: shMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.shareIssue(selRegion().id, modelData.id) }
+                                                  }
                                                   T { visible: parent.parent.parent.ordered > 0; text: "▶ in today's orders: " + parent.parent.parent.ordered + " turn(s)"; color: pal.cyan; font.pixelSize: 12; font.bold: true } }
                                         }
                                         Column {
@@ -1886,7 +1911,18 @@ Rectangle {
                                     Row {
                                         anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
                                         spacing: 6
-                                        T { text: root.orderCost(modelData) + "t"; color: pal.amber; anchors.verticalCenter: parent.verticalCenter; width: 40; horizontalAlignment: Text.AlignRight }
+                                        T { visible: root.orderAmount(modelData) < 0; text: root.orderCost(modelData) + "t"; color: pal.amber; anchors.verticalCenter: parent.verticalCenter; width: 40; horizontalAlignment: Text.AlignRight }
+                                        TextField {
+                                            visible: root.orderAmount(modelData) >= 0
+                                            width: 52; height: 26; anchors.verticalCenter: parent.verticalCenter
+                                            text: String(root.orderAmount(modelData)); horizontalAlignment: Text.AlignRight
+                                            validator: IntValidator { bottom: 0; top: 999 }
+                                            color: pal.amber; font.family: pal.mono; font.pixelSize: 13; selectByMouse: true
+                                            background: Rectangle { color: pal.panel2; border.color: parent.activeFocus ? pal.amber : pal.faint; border.width: 1 }
+                                            onEditingFinished: if (text !== String(root.orderAmount(modelData))) root.setOrderAmount(index, text)
+                                            Keys.onEscapePressed: root.forceActiveFocus()
+                                        }
+                                        T { visible: root.orderAmount(modelData) >= 0; text: root.orderKind(modelData) === "Trade" ? "c" : "t"; color: pal.amber; anchors.verticalCenter: parent.verticalCenter }
                                         Btn { label: "−"; c: pal.dim; onHit: root.adjustOrder(index, -1) }
                                         Btn { label: "+"; c: pal.green; onHit: root.adjustOrder(index, 1) }
                                         Btn { label: "✕"; c: pal.red; onHit: root.removeOrder(index) }
@@ -2877,7 +2913,7 @@ Rectangle {
         property real sway: 0
         transform: [
             Translate { y: -spore.hop },
-            Rotation { origin.x: spore.width - 40; origin.y: spore.height; angle: spore.sway }
+            Rotation { origin.x: spore.width / 2; origin.y: spore.height; angle: spore.sway }
         ]
         SequentialAnimation {
             id: sporeSway
@@ -2895,8 +2931,12 @@ Rectangle {
             onFinished: if (left > 0) { left--; restart() }
         }
         visible: !!v && root.sporeItems.length > 0
-        width: 470
-        height: bubble.height + 96
+        // The item is the mushroom; the bubble hangs off it toward the middle of the window
+        // (right of it on the left half, below it near the top) and stays inside the window.
+        width: sporeArt.implicitWidth + 8
+        height: sporeArt.implicitHeight
+        readonly property bool openRight: x + width / 2 < overlayBox.width / 2
+        readonly property bool openBelow: y < bubble.height + 16
         // Drag SPORE anywhere; it stays there. Until moved it sits bottom-right (on TALK above the composer).
         anchors.right: root.sporeMoved ? undefined : parent.right
         anchors.bottom: root.sporeMoved ? undefined : parent.bottom
@@ -2906,18 +2946,22 @@ Rectangle {
         anchors.bottomMargin: root.page === 7 ? 110 : 58
         DragHandler {
             target: spore
+            xAxis.minimum: 0; xAxis.maximum: overlayBox.width - spore.width
+            yAxis.minimum: 0; yAxis.maximum: overlayBox.height - spore.height
             onActiveChanged: {
                 if (active) { root.sporeMoved = true; return }
                 // Remember where it was put (local, per world; stored alongside conversation names).
-                callVia("net_name_conv", [JSON.stringify({ conv: "~spore", name: Math.round(spore.x) + "," + Math.round(spore.y) })], function () {})
+                callVia("net_name_conv", [JSON.stringify({ conv: "~spore2", name: Math.round(spore.x) + "," + Math.round(spore.y) })], function () {})
             }
         }
         Rectangle {
             id: bubble
             visible: !root.sporeHidden
-            width: parent.width - 20
+            width: Math.min(450, overlayBox.width - 16)
             height: bubbleText.implicitHeight + 40
-            anchors.right: parent.right
+            // toward the middle, then nudged back inside the window
+            x: { var want = spore.openRight ? 0 : spore.width - width; return Math.max(8 - spore.x, Math.min(want, overlayBox.width - 8 - spore.x - width)) }
+            y: spore.openBelow ? spore.height + 10 : -height - 10
             color: "#0d0410"
             border.color: pal.magenta
             border.width: 2
@@ -2937,12 +2981,12 @@ Rectangle {
                 MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeHidden = true; root.forceActiveFocus() } } }
             MouseArea { anchors.fill: parent; anchors.rightMargin: 26; z: -1; cursorShape: Qt.PointingHandCursor; onClicked: { root.sporeIdx = (root.sporeIdx + 1) % Math.max(1, root.sporeItems.length); root.forceActiveFocus() } }
             // the bubble's tail, pointing at the mushroom
-            T { x: bubble.width - 70; y: bubble.height - 4; text: "◥"; color: pal.magenta; font.pixelSize: 18 }
+            T { x: Math.max(6, Math.min(bubble.width - 26, spore.width / 2 - bubble.x - 8)); y: spore.openBelow ? -18 : bubble.height - 4
+                text: spore.openBelow ? "▲" : "▼"; color: pal.magenta; font.pixelSize: 16 }
         }
         T {
             id: sporeArt
-            anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            x: 4
             color: pal.magenta
             font.pixelSize: 14
             lineHeight: 0.85
