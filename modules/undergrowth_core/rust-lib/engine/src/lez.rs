@@ -12,7 +12,8 @@
 //! ```
 //! The age config is found on LEZ: an `AgeRef { cid }` entry (signed for this world id) names a
 //! Logos Storage CID; the file is accepted only if its sha256 is the world id. `age` is a fallback.
-//! The publishing account comes from `LEZ_ACCOUNT` (a wallet label or `Public/…` id), so each
+//! With `"relay": "http://…"` entries go to a relay (`ug-hub lez-relay`) that pays for them;
+//! otherwise the publishing account comes from `LEZ_ACCOUNT` (a wallet label or `Public/…` id), so each
 //! player process can use its own funded account with the same world file.
 //!
 //! Reading tolerates a node that stalls or replays blocks: events are keyed by transaction hash,
@@ -115,6 +116,53 @@ impl LezLog {
 
     fn call(&self, msg_hex: &str, age: &AgeConfig) -> Result<String, String> {
         let account = std::env::var("LEZ_ACCOUNT").map_err(|_| "set LEZ_ACCOUNT to your funded LEZ account (label or Public/…)".to_string())?;
+        self.call_as(msg_hex, age, &account)
+    }
+
+    /// Publish a signed entry paying from `account` (a relay rotates its funded accounts).
+    pub fn append_as(&self, entry: &Entry, account: &str) -> Result<String, String> {
+        let age = self.age()?;
+        self.check_window(&age, entry)?;
+        let (kind, day) = Self::kind_of(entry);
+        let msg = self.publish_msg(&age, kind, day, &serde_json::to_vec(entry).map_err(|e| e.to_string())?)?;
+        self.call_as(&msg, &age, account)
+    }
+
+    fn kind_of(entry: &Entry) -> (Kind, u32) {
+        match &entry.body {
+            Body::Commit { day, .. } => (Kind::Commit, *day),
+            Body::Reveal { day, .. } | Body::Unopenable { day, .. } => (Kind::Reveal, *day),
+            _ => (Kind::Any, 0),
+        }
+    }
+
+    /// The program's window for an entry (ms, like age_core::Timing::window): [from, to).
+    fn window_ms(age: &AgeConfig, kind: Kind, day: u32) -> Option<(u64, u64)> {
+        let (start, dms, rms) = (age.start() * 1000, age.day_slots * 1000, age.reveal_slots * 1000);
+        let day_start = |d: u32| start + dms * d as u64;
+        let end = day_start(age.config.max_days) + rms;
+        match kind {
+            Kind::Any => Some((0, end)),
+            Kind::Commit if day < age.config.max_days => Some((day_start(day) + rms, day_start(day + 1))),
+            Kind::Reveal if day < age.config.max_days => Some((day_start(day + 1), day_start(day + 1) + rms)),
+            _ => None,
+        }
+    }
+
+    /// A refused transaction is still charged: send only inside the window by the chain's clock,
+    /// with a margin for the finalized tip lagging the sequencer.
+    fn check_window(&self, age: &AgeConfig, entry: &Entry) -> Result<(), String> {
+        let (kind, day) = Self::kind_of(entry);
+        let now_ms = self.now_slot()? * 1000;
+        let Some((from, to)) = Self::window_ms(age, kind, day) else { return Err("no window for this entry".into()) };
+        const MARGIN_MS: u64 = 30_000;
+        if now_ms + MARGIN_MS < from || now_ms + MARGIN_MS >= to {
+            return Err(format!("not sent: outside its window on LEZ (chain time {}s, window {}–{}s) — a refused entry would still be charged", now_ms / 1000, from / 1000, to / 1000));
+        }
+        Ok(())
+    }
+
+    fn call_as(&self, msg_hex: &str, age: &AgeConfig, account: &str) -> Result<String, String> {
         let home = self.s("wallet_home")?;
         let mut cmd = std::process::Command::new(self.s("wallet_bin")?);
         if let Some(r0) = self.cfg["r0vm"].as_str() {
@@ -311,7 +359,19 @@ impl WorldLog for LezLog {
     }
 
     fn append(&self, entry: &Entry) -> Result<(), String> {
+        // A relay pays for us: hand it the signed entry (it publishes and checks the receipt).
+        if let Some(relay) = self.cfg["relay"].as_str() {
+            let r = ureq::post(&format!("{relay}/entry"))
+                .timeout(std::time::Duration::from_secs(120))
+                .send_json(serde_json::to_value(entry).map_err(|e| e.to_string())?);
+            return match r {
+                Ok(_) => Ok(()),
+                Err(ureq::Error::Status(_, resp)) => Err(format!("LEZ relay: {}", resp.into_string().unwrap_or_default())),
+                Err(e) => Err(format!("LEZ relay: {e}")),
+            };
+        }
         let age = self.age()?;
+        self.check_window(&age, entry)?;
         let (kind, day) = match &entry.body {
             Body::Commit { day, .. } => (Kind::Commit, *day),
             Body::Reveal { day, .. } | Body::Unopenable { day, .. } => (Kind::Reveal, *day),

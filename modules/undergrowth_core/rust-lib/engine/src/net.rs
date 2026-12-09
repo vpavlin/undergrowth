@@ -529,7 +529,7 @@ pub struct NetState {
     /// rules-15: drand rounds this client already posted a beacon for (a chain shows our own entry
     /// only after a block or two — don't post it again meanwhile).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
-    pub beacons_posted: Vec<u64>,
+    pub beacons_posted: Vec<(u64, u64)>,
     /// Talk up to this slot has been seen (unread counts).
     #[serde(default)]
     pub read_slot: u64,
@@ -1851,9 +1851,12 @@ impl<L: WorldLog> Net<L> {
             .collect();
         let mut posted = 0;
         for round in rounds {
-            if self.state.beacons_posted.contains(&round)
-                || log.iter().any(|l| matches!(&l.entry.body, Body::Beacon { round: r, sig } if *r == round && chain.verifies(round, sig)))
-            {
+            if log.iter().any(|l| matches!(&l.entry.body, Body::Beacon { round: r, sig } if *r == round && chain.verifies(round, sig))) {
+                continue;
+            }
+            // Posted by us but not in the log yet: give the chain 2 minutes (finality, a stall
+            // that drops blocks), then post again.
+            if self.state.beacons_posted.iter().any(|(r, at)| *r == round && now < at + 120) {
                 continue;
             }
             let stagger = u64::from_str_radix(&hex::encode(sha2::Sha256::digest(format!("{me}{round}").as_bytes()))[..8], 16).unwrap_or(0) % third;
@@ -1868,7 +1871,8 @@ impl<L: WorldLog> Net<L> {
                 },
             };
             self.post(&self.sign(age, Body::Beacon { round, sig }))?;
-            self.state.beacons_posted.push(round);
+            self.state.beacons_posted.retain(|(r, _)| *r != round);
+            self.state.beacons_posted.push((round, now));
             let keep = self.state.beacons_posted.len().saturating_sub(64);
             self.state.beacons_posted.drain(..keep);
             posted += 1;

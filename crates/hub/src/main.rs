@@ -378,6 +378,7 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let state_path = PathBuf::from(arg(&args, "--state").unwrap_or("invites.json"));
     match (args.first().map(String::as_str), args.get(1).map(String::as_str)) {
+        (Some("lez-relay"), _) => lez_relay(&args),
         (Some("serve"), _) => {
             let root = PathBuf::from(arg(&args, "--root").unwrap_or_else(|| die("--root DIR")));
             let listen = arg(&args, "--listen").unwrap_or("127.0.0.1:8090");
@@ -528,4 +529,89 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+}
+
+/// `ug-hub lez-relay --world lez:<world file> --listen ADDR --accounts A,B,…`: accepts signed
+/// game entries (POST /entry) for this one world and publishes them on LEZ, paying from the
+/// funded accounts in turn (ADR-0029: players sign with their game key, the relay only pays).
+/// Bounded per key: at most 40 entries a day of the age, so a player can't drain the accounts.
+fn lez_relay(args: &[String]) {
+    use ug_engine::net::WorldLog;
+    let world = arg(args, "--world").unwrap_or_else(|| die("--world lez:<world file>"));
+    let path = world.strip_prefix("lez:").unwrap_or_else(|| die("--world must be lez:<world file>"));
+    let listen = arg(args, "--listen").unwrap_or("127.0.0.1:4770");
+    let accounts: Vec<String> = arg(args, "--accounts").unwrap_or_else(|| die("--accounts A,B,…")).split(',').map(String::from).collect();
+    let log = ug_engine::lez::LezLog::open(path).unwrap_or_else(|e| die(&e));
+    let age = log.age().unwrap_or_else(|e| die(&e));
+    let wid = age.world_id();
+    let server = Server::http(listen).unwrap_or_else(|e| die(&format!("cannot listen on {listen}: {e}")));
+    eprintln!("lez-relay for world {} on {listen}, {} paying accounts", &wid[..8], accounts.len());
+    let mut turn = 0usize;
+    let mut used: BTreeMap<(String, u64), u32> = BTreeMap::new();
+    // Entries the chain refused (charged anyway): never pay for the same one twice.
+    let mut refused: std::collections::BTreeSet<String> = Default::default();
+    for mut req in server.incoming_requests() {
+        let reply = |req: Request, code: u16, text: String| {
+            let _ = req.respond(Response::from_string(text).with_status_code(code));
+        };
+        if req.method() != &Method::Post || req.url() != "/entry" {
+            reply(req, 404, "POST /entry".into());
+            continue;
+        }
+        let mut body = Vec::new();
+        if std::io::Read::read_to_end(&mut std::io::Read::take(req.as_reader(), 64 * 1024), &mut body).is_err() {
+            reply(req, 400, "bad body".into());
+            continue;
+        }
+        let Ok(entry) = serde_json::from_slice::<ug_engine::protocol::Entry>(&body) else {
+            reply(req, 400, "not an entry".into());
+            continue;
+        };
+        if !ug_engine::protocol::verify(&wid, &entry) {
+            reply(req, 403, "not signed for this world".into());
+            continue;
+        }
+        let id = hex::encode(sha2::Sha256::digest(&body));
+        if refused.contains(&id) {
+            reply(req, 409, "this entry was already refused by LEZ (not sent again)".into());
+            continue;
+        }
+        let now = log.now_slot().unwrap_or(0);
+        let day = now.saturating_sub(age.start()) / age.day_slots.max(1);
+        let n = used.entry((entry.key.clone(), day)).or_insert(0);
+        if *n >= 40 {
+            reply(req, 429, "daily limit for this key".into());
+            continue;
+        }
+        *n += 1;
+        let account = &accounts[turn % accounts.len()];
+        turn += 1;
+        let what = kind_name(&entry.body);
+        match log.append_as(&entry, account) {
+            Ok(tx) => {
+                eprintln!("published {what} for {} (tx {})", &entry.key[..12], &tx[..12.min(tx.len())]);
+                reply(req, 200, tx)
+            }
+            Err(e) => {
+                eprintln!("refused {what} for {}: {e}", &entry.key[..12]);
+                if e.starts_with("LEZ refused") {
+                    refused.insert(id);
+                }
+                reply(req, 422, e)
+            }
+        }
+    }
+}
+
+fn kind_name(b: &ug_engine::protocol::Body) -> &'static str {
+    use ug_engine::protocol::Body;
+    match b {
+        Body::Join { .. } => "Join",
+        Body::Commit { .. } => "Commit",
+        Body::Reveal { .. } => "Reveal",
+        Body::Beacon { .. } => "Beacon",
+        Body::AgeRef { .. } => "AgeRef",
+        Body::Say { .. } | Body::Whisper { .. } => "Talk",
+        _ => "Entry",
+    }
 }
