@@ -821,9 +821,30 @@ Rectangle {
         readonly property int sw: 124   // station size
         readonly property int sh: 38
         implicitHeight: regions.length <= 3 ? 140 : (regions.length <= 8 ? 250 : 330)
-        // the station's top-left corner, kept inside the panel
-        function sx(i) { var p = rm.layout.pos[i] || [0.5, 0.5]; return Math.max(0, Math.min(width - sw, p[0] * width - sw / 2)) }
-        function sy(i) { var p = rm.layout.pos[i] || [0.5, 0.5]; return Math.max(0, Math.min(height - sh, p[1] * height - sh / 2)) }
+        // Stations' top-left corners: the map's positions, kept inside the panel, then pushed apart
+        // until no two overlap (a few relaxation passes; 12 regions is cheap).
+        property var boxes: rm.place(width, height, layout, regions.length)
+        function place(w, h, lay, n) {
+            var b = [], gx = 8, gy = 6
+            var cx = function (v) { return Math.max(0, Math.min(w - sw, v)) }, cy = function (v) { return Math.max(0, Math.min(h - sh, v)) }
+            for (var i = 0; i < n; i++) { var p = lay.pos[i] || [0.5, 0.5]; b.push([cx(p[0] * w - sw / 2), cy(p[1] * h - sh / 2)]) }
+            for (var it = 0; it < 120; it++) {
+                var moved = false
+                for (var a = 0; a < n; a++) for (var c = a + 1; c < n; c++) {
+                    var dx = b[c][0] - b[a][0], dy = b[c][1] - b[a][1]
+                    var ox = sw + gx - Math.abs(dx), oy = sh + gy - Math.abs(dy)
+                    if (ox <= 0 || oy <= 0) continue
+                    moved = true
+                    if (ox / sw < oy / sh) { var sx_ = (dx >= 0 ? 1 : -1) * ox / 2; b[a][0] = cx(b[a][0] - sx_); b[c][0] = cx(b[c][0] + sx_) }
+                    else { var sy_ = (dy >= 0 ? 1 : -1) * oy / 2; b[a][1] = cy(b[a][1] - sy_); b[c][1] = cy(b[c][1] + sy_) }
+                }
+                if (!moved) break
+            }
+            return b
+        }
+        function sx(i) { return rm.boxes[i] ? rm.boxes[i][0] : 0 }
+        function sy(i) { return rm.boxes[i] ? rm.boxes[i][1] : 0 }
+        onBoxesChanged: tunnels.requestPaint()
         Canvas {
             id: tunnels
             anchors.fill: parent
@@ -863,17 +884,17 @@ Rectangle {
                 border.color: picked ? pal.amber : crackdown ? pal.red : modelData.freed ? pal.green : mine ? pal.cyan : pal.dim
                 border.width: picked ? 3 : crackdown || mine ? 2 : 1
                 // With a map: stations you can't grow into yet are faint.
-                opacity: v && v.has_map && modelData.can_recruit === false ? 0.45 : 1
+                opacity: v && v.has_map && modelData.can_recruit === false && !picked ? 0.45 : 1
                 Column {
                     x: 5; y: 3; spacing: 1
                     T {
                         width: rm.sw - 10; elide: Text.ElideRight
-                        text: (node.crackdown ? "⚡" : node.mine ? "● " : "  ") + node.modelData.name + (node.home ? " ⌂" : "")
+                        text: (node.crackdown ? "⚡" : node.mine ? "● " : "  ") + node.modelData.name + (node.home ? " ⌂" : "") + (root.ordersIn(node.modelData.id) > 0 ? "  ▶" + root.ordersIn(node.modelData.id) : "")
                         color: node.crackdown ? pal.red : node.modelData.freed ? pal.green : node.mine ? pal.cyan : pal.text
                         font.pixelSize: 11; font.bold: node.mine
                     }
                     T {   // the Concord's grip, as shading; "free" once it's under the line
-                        text: { var n = Math.round(node.modelData.avg_grip / 100), s = ""; for (var i = 0; i < 10; i++) s += i < n ? (i < 3 ? "░" : i < 6 ? "▒" : "▓") : "·"; return node.modelData.freed ? s.substring(0, 4) + " free" : s + " −" + node.modelData.to_free }
+                        text: { var n = Math.round(node.modelData.avg_grip / 140), s = ""; for (var i = 0; i < 7; i++) s += i < n ? (i < 2 ? "░" : i < 4 ? "▒" : "▓") : "·"; return (node.modelData.freed ? s.substring(0, 3) + " free" : s + " −" + node.modelData.to_free) + (node.mine ? " ●" + node.modelData.my_influence : "") }
                         color: node.modelData.freed ? pal.green : node.modelData.avg_grip > 550 ? pal.red : pal.amber
                         font.pixelSize: 10
                     }
@@ -1552,47 +1573,14 @@ Rectangle {
                     Panel {
                         Layout.preferredWidth: 470
                         Layout.fillHeight: true
-                        title: "REGIONS · click the map or the list · ↑↓ keys"
+                        title: "REGIONS · click a station · ↑↓ keys"
                         accent: pal.cyan
-                        Flickable {
-                            anchors.fill: parent
-                            contentHeight: regMapCol.height
-                            clip: true
-                            Column {
+                        Column {
                             id: regMapCol
-                            spacing: 10
-                            RegionMap { width: 444; height: 300 }
-                            Rule { width: 444; c: pal.cyan }
-                            Column {
-                                id: regList
-                                spacing: 4
-                                property var order: root.regionOrder()
-                                property int mineCount: v ? v.regions.filter(function (r) { return r.my_influence > 0 }).length : 0
-                                Repeater {
-                                    model: regList.order
-                                    delegate: Column {
-                                        required property var modelData   // index into v.regions
-                                        required property int index       // position in the list
-                                        property var r: v.regions[modelData]
-                                        spacing: 4
-                                        // section headers: yours, then the rest
-                                        T { visible: index === 0 && regList.mineCount > 0; text: "YOURS"; color: pal.cyan; font.pixelSize: 11; font.letterSpacing: 2; topPadding: 2 }
-                                        T { visible: index === regList.mineCount; text: regList.mineCount > 0 ? "OTHERS" : ""; color: pal.dim; font.pixelSize: 11; font.letterSpacing: 2; topPadding: regList.mineCount > 0 ? 8 : 0 }
-                                        Rectangle {
-                                            width: 444; height: 28
-                                            color: root.regionSel === modelData ? Qt.rgba(0, 0.9, 1, 0.14) : "transparent"
-                                            T { x: 8; anchors.verticalCenter: parent.verticalCenter; width: 150; elide: Text.ElideRight
-                                                text: (r.freed ? "◆ " : "◇ ") + r.name + (v && r.id === v.me.home ? " ⌂" : "")
-                                                color: root.regionSel === modelData ? pal.cyan : (r.freed ? pal.green : (r.my_influence > 0 ? pal.text : pal.dim)) }
-                                            T { anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter
-                                                text: (root.ordersIn(r.id) > 0 ? "▶" + root.ordersIn(r.id) + "  " : "") + (r.my_influence > 0 ? "you " + r.my_influence : String(r.avg_grip))
-                                                color: r.my_influence > 0 ? pal.cyan : (r.freed ? pal.green : pal.red); font.pixelSize: 12 }
-                                            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { root.regionSel = modelData; root.issueSel = 0; root.forceActiveFocus() } }
-                                        }
-                                    }
-                                }
-                            }
-                            }
+                            spacing: 8
+                            RegionMap { width: 444; height: Math.max(300, regMapCol.parent.height - regLegend.implicitHeight - 24) }
+                            T { id: regLegend; width: 444; wrapMode: Text.WordWrap; color: pal.dim; font.pixelSize: 11
+                                text: "● you're there (●N = your influence) · ⌂ home · ▶ your orders there · bar = the Concord's grip (−N to free it) · green = free · faint = out of reach (grow along the tunnels) · amber frame = the one you're looking at" }
                         }
                     }
                     Panel {
