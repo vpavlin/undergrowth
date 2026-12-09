@@ -2662,12 +2662,24 @@ Rectangle {
         root.page = 2
     }
     // Put a link to an issue into the chat: the region's channel when you're there, else the table.
+    // Where "I'm on it" goes: the group you have open, else the issue's own region channel (if anyone
+    // else is there). Never another region's channel. Nothing is sent until you press Enter.
     function shareIssue(rid, iid) {
+        var cs = root.conversations(), target = null, cur = root.convSel
+        var isGroup = function (c) { return c !== "" && c !== "table" && c !== "mentions" && !root.isRegionConv(c) }
+        if (isGroup(cur))
+            for (var i = 0; i < cs.length; i++) if (cs[i].conv === cur) target = cs[i]
+        if (!target)
+            for (var j = 0; j < cs.length; j++) if (cs[j].conv === "r:" + rid && (cs[j].people || []).length) target = cs[j]
+        if (!target) {
+            var rn = ""; for (var k = 0; k < (v ? v.regions.length : 0); k++) if (v.regions[k].id === rid) rn = v.regions[k].name
+            say("Nobody else is in " + (rn || "that region") + " yet, so its channel is just you. Open a group in TALK [7], then press \"I'm on it\" again.", pal.amber)
+            return
+        }
         root.page = 7
-        var cs = root.conversations(), target = null
-        for (var i = 0; i < cs.length; i++) if (cs[i].conv === "r:" + rid) target = cs[i]
-        if (target && (target.people || []).length) root.openConv(target)
+        root.openConv(target)
         talkInput.text = (talkInput.text ? talkInput.text + " " : "I'm on it: ") + "[[issue:" + rid + ":" + iid + "]] "
+        say("Link added — it goes to " + root.convLabel(target).replace(/^(🔒|📍|#)\s*/, "") + " when you press Enter.", pal.cyan)
         Qt.callLater(function () { talkInput.forceActiveFocus(); talkInput.cursorPosition = talkInput.text.length })
     }
     function talkInRegion(rid) {

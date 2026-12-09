@@ -1,7 +1,7 @@
 {
   "name": "undergrowth",
   "display_name": "Undergrowth",
-  "version": "0.9.13",
+  "version": "0.9.14",
   "type": "ui_qml",
   "category": "game",
   "description": "Undergrowth: build a parallel society, break the Concord. A turn-based strategy game on Logos.",

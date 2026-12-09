@@ -733,7 +733,7 @@ dependencies = [
 
 [[package]]
 name = "undergrowth_core"
-version = "0.9.13"
+version = "0.9.14"
 dependencies = [
  "base64",
  "logos-rust-sdk",
