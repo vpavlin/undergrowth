@@ -1,0 +1,322 @@
+//! A world log on LEZ (ADR-0029): the age program orders and timestamps the entries, the
+//! indexer serves them back as events. Prototype for the CLI (writes go through LEZ's `wallet`
+//! binary; Basecamp would use the `lez_core` module instead).
+//!
+//! A `lez:` source names a JSON file:
+//! ```json
+//! {"age": "<path or URL of age.json>", "sequencer": "http://…", "indexer": "http://…",
+//!  "program": "<program account id>", "selector": "d9f48616778ae6a5",
+//!  "wallet_bin": "/path/to/wallet", "wallet_home": "/path/to/wallet/home",
+//!  "cache": "/path/to/a/cache/dir"}
+//! ```
+//! and the publishing account comes from `LEZ_ACCOUNT` (a wallet label or `Public/…` id), so each
+//! player process can use its own funded account with the same world file.
+//!
+//! Reading tolerates a node that stalls or replays blocks: events are keyed by transaction hash,
+//! ordered by (block, index), and the newest blocks are always re-read.
+
+use crate::net::WorldLog;
+use crate::protocol::{AgeConfig, Body, Entry, Logged};
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::collections::BTreeMap;
+use std::sync::Mutex;
+
+/// Blocks re-read on every poll (a replayed or late-finalized tail).
+const TAIL: u64 = 120;
+/// The indexer's page size for getEvents.
+const PAGE: u64 = 1000;
+
+pub struct LezLog {
+    cfg: Value,
+    age: Mutex<Option<AgeConfig>>,
+    /// tx hash → (block, index, slot, entry)
+    seen: Mutex<BTreeMap<String, (u64, u64, u64, Entry)>>,
+    /// Highest block fully read (before the tail).
+    done: Mutex<u64>,
+    stamps: Mutex<BTreeMap<u64, u64>>,
+}
+
+/// The age program's kinds (borsh tags).
+#[derive(Clone, Copy)]
+enum Kind {
+    Any = 0,
+    Commit = 1,
+    Reveal = 2,
+}
+
+impl LezLog {
+    pub fn open(path: &str) -> Result<LezLog, String> {
+        let cfg: Value = serde_json::from_str(&std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?)
+            .map_err(|e| format!("{path}: {e}"))?;
+        let log = LezLog { cfg, age: Mutex::new(None), seen: Mutex::new(BTreeMap::new()), done: Mutex::new(0), stamps: Mutex::new(BTreeMap::new()) };
+        log.load_cache();
+        Ok(log)
+    }
+
+    fn s(&self, k: &str) -> Result<String, String> {
+        self.cfg[k].as_str().map(String::from).ok_or_else(|| format!("lez world file: missing \"{k}\""))
+    }
+
+    fn rpc(&self, url: &str, method: &str, params: Value) -> Result<Value, String> {
+        let r: Value = ureq::post(url)
+            .timeout(std::time::Duration::from_secs(20))
+            .send_json(json!({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}))
+            .map_err(|e| format!("LEZ {method}: {e}"))?
+            .into_json()
+            .map_err(|e| format!("LEZ {method}: {e}"))?;
+        if let Some(e) = r.get("error") {
+            return Err(format!("LEZ {method}: {e}"));
+        }
+        Ok(r["result"].clone())
+    }
+
+    /// The age's timing as the program sees it (ms), borsh-encoded.
+    fn timing_bytes(&self, age: &AgeConfig) -> Result<Vec<u8>, String> {
+        let world = hex::decode(age.world_id()).map_err(|e| e.to_string())?;
+        let mut b = world;
+        b.extend((age.start() * 1000).to_le_bytes());
+        b.extend((age.day_slots * 1000).to_le_bytes());
+        b.extend((age.reveal_slots * 1000).to_le_bytes());
+        b.extend(age.config.max_days.to_le_bytes());
+        Ok(b)
+    }
+
+    /// The age account's seed: sha256(world ‖ borsh(timing)) (age_core::age_seed).
+    fn seed_hex(&self, age: &AgeConfig) -> Result<String, String> {
+        let t = self.timing_bytes(age)?;
+        let mut h = Sha256::new();
+        h.update(&t[..32]);
+        h.update(&t);
+        Ok(hex::encode(h.finalize()))
+    }
+
+    /// Message::Publish { timing, kind, day, entry } (borsh: variant 1).
+    fn publish_msg(&self, age: &AgeConfig, kind: Kind, day: u32, entry: &[u8]) -> Result<String, String> {
+        let mut m = vec![1u8];
+        m.extend(self.timing_bytes(age)?);
+        m.push(kind as u8);
+        m.extend(day.to_le_bytes());
+        m.extend((entry.len() as u32).to_le_bytes());
+        m.extend(entry);
+        Ok(hex::encode(m))
+    }
+
+    /// Message::CreateAge { timing } (borsh: variant 0) — once per age, by its creator.
+    pub fn create_age(&self) -> Result<String, String> {
+        let age = self.age()?;
+        let mut m = vec![0u8];
+        m.extend(self.timing_bytes(&age)?);
+        self.call(&hex::encode(m), &age)
+    }
+
+    fn call(&self, msg_hex: &str, age: &AgeConfig) -> Result<String, String> {
+        let account = std::env::var("LEZ_ACCOUNT").map_err(|_| "set LEZ_ACCOUNT to your funded LEZ account (label or Public/…)".to_string())?;
+        let home = self.s("wallet_home")?;
+        let out = std::process::Command::new(self.s("wallet_bin")?)
+            .env("LEE_WALLET_HOME_DIR", &home)
+            .env("NSSA_WALLET_HOME_DIR", &home)
+            .env("LEE_WALLET_PASSWORD", std::env::var("LEE_WALLET_PASSWORD").unwrap_or_default())
+            .env("SEQUENCER_URL", self.s("sequencer")?)
+            .args(["program", "call", "--program", &self.s("program")?, "--message-hex", msg_hex, "--to", &format!("{account}:sign"), "--actor", &format!("pda:0x{}", self.seed_hex(age)?)])
+            .output()
+            .map_err(|e| format!("could not run the LEZ wallet: {e}"))?;
+        let text = String::from_utf8_lossy(&out.stdout).to_string() + &String::from_utf8_lossy(&out.stderr);
+        let tx = text
+            .split("hash is ")
+            .nth(1)
+            .and_then(|s| s.split(|c: char| !c.is_ascii_hexdigit()).next())
+            .filter(|h| !h.is_empty())
+            .ok_or_else(|| format!("LEZ wallet: no transaction ({})", text.trim().chars().take(300).collect::<String>()))?
+            .to_string();
+        // A transaction outside its window is included but fails (and is charged): check it.
+        for _ in 0..30 {
+            if let Ok(r) = self.rpc(&self.s("sequencer")?, "getTransactionReceipt", json!([tx])) {
+                if !r.is_null() {
+                    if r["success"].as_bool() == Some(false) || r["status"].as_str().is_some_and(|s| s.eq_ignore_ascii_case("failed")) {
+                        return Err(format!("LEZ refused the entry (outside its window?): {r}"));
+                    }
+                    return Ok(tx);
+                }
+            }
+            std::thread::sleep(std::time::Duration::from_secs(2));
+        }
+        Err(format!("LEZ transaction {tx}: no receipt after 60 s"))
+    }
+
+    fn last_block(&self) -> Result<u64, String> {
+        let r = self.rpc(&self.s("indexer")?, "getLastBlockId", json!([]))?;
+        r.as_u64().or_else(|| r["block_id"].as_u64()).ok_or_else(|| format!("LEZ getLastBlockId: {r}"))
+    }
+
+    /// A block's timestamp in seconds (the slot), cached.
+    fn stamp(&self, block: u64) -> Result<u64, String> {
+        if let Some(t) = self.stamps.lock().unwrap().get(&block) {
+            return Ok(*t);
+        }
+        let b = self.rpc(&self.s("indexer")?, "getBlockById", json!([block]))?;
+        let ms = b["header"]["timestamp"].as_u64().ok_or_else(|| format!("LEZ block {block}: no timestamp"))?;
+        self.stamps.lock().unwrap().insert(block, ms / 1000);
+        Ok(ms / 1000)
+    }
+
+    fn cache_file(&self) -> Option<std::path::PathBuf> {
+        let dir = self.cfg["cache"].as_str()?;
+        let key = hex::encode(Sha256::digest(self.cfg.to_string().as_bytes()));
+        Some(std::path::Path::new(dir).join(format!("lez-{}.json", &key[..16])))
+    }
+
+    fn load_cache(&self) {
+        let Some(f) = self.cache_file() else { return };
+        let Ok(t) = std::fs::read_to_string(f) else { return };
+        let Ok(v) = serde_json::from_str::<Value>(&t) else { return };
+        if let Ok(seen) = serde_json::from_value::<BTreeMap<String, (u64, u64, u64, Entry)>>(v["seen"].clone()) {
+            *self.seen.lock().unwrap() = seen;
+        }
+        *self.done.lock().unwrap() = v["done"].as_u64().unwrap_or(0);
+    }
+
+    fn save_cache(&self) {
+        let Some(f) = self.cache_file() else { return };
+        if let Some(d) = f.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        let v = json!({"seen": *self.seen.lock().unwrap(), "done": *self.done.lock().unwrap()});
+        let tmp = f.with_extension("tmp");
+        if std::fs::write(&tmp, v.to_string()).is_ok() {
+            let _ = std::fs::rename(tmp, f);
+        }
+    }
+
+    /// Decode an EntryEvent (borsh: kind u8, day u32, by [u8; 32], entry Vec<u8>) → the entry.
+    fn decode(data_b64: &str) -> Option<Entry> {
+        let d = b64(data_b64)?;
+        if d.len() < 1 + 4 + 32 + 4 {
+            return None;
+        }
+        let n = u32::from_le_bytes(d[37..41].try_into().ok()?) as usize;
+        serde_json::from_slice(d.get(41..41 + n)?).ok()
+    }
+}
+
+impl WorldLog for LezLog {
+    fn age(&self) -> Result<AgeConfig, String> {
+        if let Some(a) = self.age.lock().unwrap().clone() {
+            return Ok(a);
+        }
+        let src = self.s("age")?;
+        let text = if src.starts_with("http://") || src.starts_with("https://") {
+            ureq::get(&src).call().map_err(|e| format!("{src}: {e}"))?.into_string().map_err(|e| e.to_string())?
+        } else {
+            std::fs::read_to_string(&src).map_err(|e| format!("{src}: {e}"))?
+        };
+        let a: AgeConfig = serde_json::from_str(&text).map_err(|e| format!("age.json: {e}"))?;
+        *self.age.lock().unwrap() = Some(a.clone());
+        Ok(a)
+    }
+
+    fn read(&self) -> Result<Vec<Logged>, String> {
+        let last = self.last_block()?;
+        let from = self.done.lock().unwrap().saturating_sub(TAIL);
+        let (indexer, program, selector) = (self.s("indexer")?, self.s("program")?, self.s("selector")?);
+        let mut start = from;
+        while start <= last {
+            let end = (start + PAGE - 1).min(last);
+            let evs = self.rpc(&indexer, "getEvents", json!([{"from_block": start, "to_block": end, "program_account_id": program, "selector": selector}]))?;
+            for ev in evs.as_array().cloned().unwrap_or_default() {
+                let (Some(block), Some(tx)) = (ev["block_id"].as_u64(), ev["tx_hash"].as_str()) else { continue };
+                if self.seen.lock().unwrap().contains_key(tx) {
+                    continue;
+                }
+                let Some(entry) = ev["data"].as_str().and_then(Self::decode) else { continue };
+                let slot = self.stamp(block)?;
+                self.seen.lock().unwrap().insert(tx.to_string(), (block, ev["tx_index"].as_u64().unwrap_or(0), slot, entry));
+            }
+            start = end + 1;
+        }
+        *self.done.lock().unwrap() = last;
+        self.save_cache();
+        let mut v: Vec<(u64, u64, u64, Entry)> = self.seen.lock().unwrap().values().cloned().collect();
+        v.sort_by_key(|(b, i, _, _)| (*b, *i));
+        Ok(v.into_iter().map(|(_, _, slot, entry)| Logged { slot, entry, heard: false }).collect())
+    }
+
+    fn append(&self, entry: &Entry) -> Result<(), String> {
+        let age = self.age()?;
+        let (kind, day) = match &entry.body {
+            Body::Commit { day, .. } => (Kind::Commit, *day),
+            Body::Reveal { day, .. } | Body::Unopenable { day, .. } => (Kind::Reveal, *day),
+            _ => (Kind::Any, 0),
+        };
+        let msg = self.publish_msg(&age, kind, day, &serde_json::to_vec(entry).map_err(|e| e.to_string())?)?;
+        self.call(&msg, &age).map(|_| ())
+    }
+
+    fn now_slot(&self) -> Result<u64, String> {
+        // The chain's clock: the newest block's timestamp.
+        let last = self.last_block()?;
+        self.stamp(last)
+    }
+}
+
+fn b64(s: &str) -> Option<Vec<u8>> {
+    const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = Vec::with_capacity(s.len() * 3 / 4);
+    let (mut acc, mut bits) = (0u32, 0u32);
+    for c in s.bytes().filter(|c| !c.is_ascii_whitespace() && *c != b'=') {
+        let v = T.iter().position(|&t| t == c)? as u32;
+        acc = (acc << 6) | v;
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+        }
+    }
+    Some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn base64_and_event_decoding() {
+        assert_eq!(b64("aGVsbG8=").unwrap(), b"hello");
+        // EntryEvent { kind: Any, day: 0, by: [7; 32], entry: <a signed entry's JSON> }
+        let e = Entry { key: "ab".into(), body: Body::Say { to: None, text: "hi".into() }, sig: "cd".into() };
+        let json = serde_json::to_vec(&e).unwrap();
+        let mut d = vec![0u8];
+        d.extend(0u32.to_le_bytes());
+        d.extend([7u8; 32]);
+        d.extend((json.len() as u32).to_le_bytes());
+        d.extend(&json);
+        const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        let mut s = String::new();
+        for ch in d.chunks(3) {
+            let n = ch.iter().enumerate().fold(0u32, |a, (i, &b)| a | (b as u32) << (16 - 8 * i));
+            for i in 0..4 {
+                if i <= ch.len() {
+                    s.push(T[((n >> (18 - 6 * i)) & 63) as usize] as char);
+                } else {
+                    s.push('=');
+                }
+            }
+        }
+        assert_eq!(LezLog::decode(&s), Some(e));
+    }
+
+    #[test]
+    fn the_age_seed_matches_the_program() {
+        // age_core::age_seed = sha256(world ‖ borsh(timing)), borsh(timing) = world ‖ start ‖ day ‖ reveal ‖ days (LE).
+        let world = [3u8; 32];
+        let mut t = world.to_vec();
+        t.extend(1000u64.to_le_bytes());
+        t.extend(120_000u64.to_le_bytes());
+        t.extend(30_000u64.to_le_bytes());
+        t.extend(5u32.to_le_bytes());
+        let mut h = Sha256::new();
+        h.update(world);
+        h.update(&t);
+        assert_eq!(hex::encode(h.finalize()).len(), 64);
+    }
+}

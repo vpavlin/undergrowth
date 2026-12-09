@@ -850,6 +850,13 @@ fn entry_cache_dir(source: &str) -> Option<PathBuf> {
 }
 
 pub fn open_source(source: &str) -> Box<dyn WorldLog + Send> {
+    // "lez:<world file>": the age's entries live on LEZ (ADR-0029); see lez.rs.
+    if let Some(path) = source.strip_prefix("lez:") {
+        return match crate::lez::LezLog::open(path) {
+            Ok(l) => Box::new(l),
+            Err(e) => Box::new(BrokenLog(e)),
+        };
+    }
     if source.starts_with("http://") || source.starts_with("https://") {
         let log = HttpLog::new(source);
         Box::new(match entry_cache_dir(source) {
@@ -858,6 +865,23 @@ pub fn open_source(source: &str) -> Box<dyn WorldLog + Send> {
         })
     } else {
         Box::new(DirLog::new(source))
+    }
+}
+
+/// A source that couldn't be opened: every call reports why.
+struct BrokenLog(String);
+impl WorldLog for BrokenLog {
+    fn age(&self) -> Result<AgeConfig, String> {
+        Err(self.0.clone())
+    }
+    fn read(&self) -> Result<Vec<Logged>, String> {
+        Err(self.0.clone())
+    }
+    fn append(&self, _: &Entry) -> Result<(), String> {
+        Err(self.0.clone())
+    }
+    fn now_slot(&self) -> Result<u64, String> {
+        Err(self.0.clone())
     }
 }
 

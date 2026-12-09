@@ -442,6 +442,14 @@ pub fn main(args: Vec<String>) {
                     *halves[0].get(k).unwrap_or(&0) as f64 * 100.0 / h0 as f64, *halves[1].get(k).unwrap_or(&0) as f64 * 100.0 / h1 as f64);
             }
         }
+        "lez-create" => {
+            // Create the age's account on LEZ (once, by its creator): --world lez:<world file>.
+            let w = a.need("world");
+            let path = w.strip_prefix("lez:").unwrap_or_else(|| die("--world must be lez:<world file>"));
+            let log = ug_engine::lez::LezLog::open(path).unwrap_or_else(|e| die(&e));
+            let tx = log.create_age().unwrap_or_else(|e| die(&e));
+            println!("Age created on LEZ (tx {tx}).");
+        }
         "inspect" => {
             // Replay a world day by day and show one community: what it sealed and revealed,
             // its turns and key resources after each day. Read-only; needs no key.

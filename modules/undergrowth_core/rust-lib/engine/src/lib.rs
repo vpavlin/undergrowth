@@ -11,6 +11,7 @@ pub mod config;
 pub mod content;
 pub mod model;
 pub mod net;
+pub mod lez;
 pub mod orders;
 pub mod pair;
 pub mod practice;
