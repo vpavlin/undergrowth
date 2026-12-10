@@ -1859,8 +1859,18 @@ impl<L: WorldLog> Net<L> {
             if self.state.beacons_posted.iter().any(|(r, at)| *r == round && now < at + 120) {
                 continue;
             }
-            let stagger = u64::from_str_radix(&hex::encode(sha2::Sha256::digest(format!("{me}{round}").as_bytes()))[..8], 16).unwrap_or(0) % third;
-            if now < start + stagger {
+            // One poster per round: every client ranks the players the same way (by hash of key and
+            // round); rank r waits r × 60 s and posts only if nothing has appeared by then. A chain
+            // shows entries ~30 s late, so random staggers made every client post (sim-lez1: 92
+            // beacons for 12 days).
+            let mut keys: Vec<&String> = log.iter().filter(|l| matches!(l.entry.body, Body::Join { .. })).map(|l| &l.entry.key).collect();
+            keys.sort();
+            keys.dedup();
+            let order = |k: &str| hex::encode(sha2::Sha256::digest(format!("{k}{round}").as_bytes()));
+            keys.sort_by_key(|k| order(k));
+            let rank = keys.iter().position(|k| **k == me).unwrap_or(keys.len()) as u64;
+            let _ = third;
+            if now < start + rank * 60 {
                 continue;
             }
             let sig = match self.timelock.as_ref().and_then(|t| t.signature(round).ok().flatten()) {
