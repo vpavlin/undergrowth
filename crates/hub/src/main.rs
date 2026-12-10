@@ -536,20 +536,52 @@ mod tests {
 /// funded accounts in turn (ADR-0029: players sign with their game key, the relay only pays).
 /// Bounded per key: at most 40 entries a day of the age, so a player can't drain the accounts.
 fn lez_relay(args: &[String]) {
+    use std::sync::{mpsc, Arc};
     use ug_engine::net::WorldLog;
     let world = arg(args, "--world").unwrap_or_else(|| die("--world lez:<world file>"));
     let path = world.strip_prefix("lez:").unwrap_or_else(|| die("--world must be lez:<world file>"));
     let listen = arg(args, "--listen").unwrap_or("127.0.0.1:4770");
     let accounts: Vec<String> = arg(args, "--accounts").unwrap_or_else(|| die("--accounts A,B,…")).split(',').map(String::from).collect();
-    let log = ug_engine::lez::LezLog::open(path).unwrap_or_else(|e| die(&e));
+    let log = Arc::new(ug_engine::lez::LezLog::open(path).unwrap_or_else(|e| die(&e)));
     let age = log.age().unwrap_or_else(|e| die(&e));
     let wid = age.world_id();
+    // One worker per paying account, each with its own copy of the wallet home: requests are
+    // served in parallel (a call waits for its block, ~15–30 s), and no two calls share files.
+    let cfg: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap_or_default()).unwrap_or_default();
+    let home = cfg["wallet_home"].as_str().unwrap_or_else(|| die("world file: wallet_home")).to_string();
+    let cache = cfg["cache"].as_str().unwrap_or("/tmp").to_string();
+    type Job = (tiny_http::Request, ug_engine::protocol::Entry, String);
+    let (tx, rx) = mpsc::channel::<Job>();
+    let rx = Arc::new(Mutex::new(rx));
+    let refused = Arc::new(Mutex::new(std::collections::BTreeSet::<String>::new()));
+    for (i, account) in accounts.iter().enumerate() {
+        let w = format!("{cache}/relay-wallet-{i}");
+        let _ = std::fs::remove_dir_all(&w);
+        copy_dir(&home, &w).unwrap_or_else(|e| die(&format!("copy wallet home: {e}")));
+        let (rx, log, refused, account) = (rx.clone(), log.clone(), refused.clone(), account.clone());
+        std::thread::spawn(move || loop {
+            let job = rx.lock().unwrap().recv();
+            let Ok((req, entry, id)) = job else { return };
+            let what = kind_name(&entry.body);
+            let (code, text) = match log.append_with(&entry, &account, Some(&w)) {
+                Ok(tx) => {
+                    eprintln!("published {what} for {} (tx {}, account {i})", &entry.key[..12], &tx[..12.min(tx.len())]);
+                    (200, tx)
+                }
+                Err(e) => {
+                    eprintln!("refused {what} for {}: {e}", &entry.key[..12]);
+                    if e.starts_with("LEZ refused") {
+                        refused.lock().unwrap().insert(id);
+                    }
+                    (422, e)
+                }
+            };
+            let _ = req.respond(Response::from_string(text).with_status_code(code));
+        });
+    }
     let server = Server::http(listen).unwrap_or_else(|e| die(&format!("cannot listen on {listen}: {e}")));
-    eprintln!("lez-relay for world {} on {listen}, {} paying accounts", &wid[..8], accounts.len());
-    let mut turn = 0usize;
+    eprintln!("lez-relay for world {} on {listen}, {} paying accounts (parallel)", &wid[..8], accounts.len());
     let mut used: BTreeMap<(String, u64), u32> = BTreeMap::new();
-    // Entries the chain refused (charged anyway): never pay for the same one twice.
-    let mut refused: std::collections::BTreeSet<String> = Default::default();
     for mut req in server.incoming_requests() {
         let reply = |req: Request, code: u16, text: String| {
             let _ = req.respond(Response::from_string(text).with_status_code(code));
@@ -572,7 +604,7 @@ fn lez_relay(args: &[String]) {
             continue;
         }
         let id = hex::encode(sha2::Sha256::digest(&body));
-        if refused.contains(&id) {
+        if refused.lock().unwrap().contains(&id) {
             reply(req, 409, "this entry was already refused by LEZ (not sent again)".into());
             continue;
         }
@@ -584,23 +616,22 @@ fn lez_relay(args: &[String]) {
             continue;
         }
         *n += 1;
-        let account = &accounts[turn % accounts.len()];
-        turn += 1;
-        let what = kind_name(&entry.body);
-        match log.append_as(&entry, account) {
-            Ok(tx) => {
-                eprintln!("published {what} for {} (tx {})", &entry.key[..12], &tx[..12.min(tx.len())]);
-                reply(req, 200, tx)
-            }
-            Err(e) => {
-                eprintln!("refused {what} for {}: {e}", &entry.key[..12]);
-                if e.starts_with("LEZ refused") {
-                    refused.insert(id);
-                }
-                reply(req, 422, e)
-            }
+        let _ = tx.send((req, entry, id));
+    }
+}
+
+fn copy_dir(from: &str, to: &str) -> std::io::Result<()> {
+    std::fs::create_dir_all(to)?;
+    for e in std::fs::read_dir(from)? {
+        let e = e?;
+        let dst = std::path::Path::new(to).join(e.file_name());
+        if e.file_type()?.is_dir() {
+            copy_dir(&e.path().to_string_lossy(), &dst.to_string_lossy())?;
+        } else {
+            std::fs::copy(e.path(), dst)?;
         }
     }
+    Ok(())
 }
 
 fn kind_name(b: &ug_engine::protocol::Body) -> &'static str {

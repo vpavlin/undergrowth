@@ -121,11 +121,17 @@ impl LezLog {
 
     /// Publish a signed entry paying from `account` (a relay rotates its funded accounts).
     pub fn append_as(&self, entry: &Entry, account: &str) -> Result<String, String> {
+        self.append_with(entry, account, None)
+    }
+
+    /// Like `append_as`, with this worker's own copy of the wallet home (a relay runs one per
+    /// account in parallel; the wallet's files must not be shared between concurrent calls).
+    pub fn append_with(&self, entry: &Entry, account: &str, wallet_home: Option<&str>) -> Result<String, String> {
         let age = self.age()?;
         self.check_window(&age, entry)?;
         let (kind, day) = Self::kind_of(entry);
         let msg = self.publish_msg(&age, kind, day, &serde_json::to_vec(entry).map_err(|e| e.to_string())?)?;
-        self.call_as(&msg, &age, account)
+        self.call_home(&msg, &age, account, wallet_home)
     }
 
     fn kind_of(entry: &Entry) -> (Kind, u32) {
@@ -163,7 +169,14 @@ impl LezLog {
     }
 
     fn call_as(&self, msg_hex: &str, age: &AgeConfig, account: &str) -> Result<String, String> {
-        let home = self.s("wallet_home")?;
+        self.call_home(msg_hex, age, account, None)
+    }
+
+    fn call_home(&self, msg_hex: &str, age: &AgeConfig, account: &str, wallet_home: Option<&str>) -> Result<String, String> {
+        let home = match wallet_home {
+            Some(h) => h.to_string(),
+            None => self.s("wallet_home")?,
+        };
         let mut cmd = std::process::Command::new(self.s("wallet_bin")?);
         if let Some(r0) = self.cfg["r0vm"].as_str() {
             cmd.env("RISC0_SERVER_PATH", r0).env("RISC0_DEV_MODE", "1");
