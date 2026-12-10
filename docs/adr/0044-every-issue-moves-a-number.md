@@ -78,3 +78,11 @@ any effect; the whole common layer (what everyone solves first) changed nothing 
   into a speed-up. Needs AI test ages (≥ 3 per arm, ADR-0043's lesson): v3 tree vs no tree on
   seed 4242. If the Accord comes too easily, raise issue sizes or the Concord's pressure late.
 - Not in Public 2 (rules-10). The hub must run this version before a rules-14 age is published.
+
+## Amendment (owner, 2026-12-10)
+After the valid v4 AI rerun (sim-t4a2/b2/c2: 10/10/10 regions free, but nine arrived on days 25–29
+against 22–25 in the controls; 0/3 Accord vs 3/3): **tree ages hold 5 days** (new ages' default),
+every player gets **end-game advice** when the table is within two regions of the Accord (keep the
+freed regions under the line, push the nearly free ones), and **dismantle is off in tree v4** (no
+`dismantle` section = off; unused in six AI ages). Tier gates and keystones stay.
+

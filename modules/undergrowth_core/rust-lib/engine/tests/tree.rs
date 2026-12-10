@@ -22,6 +22,14 @@ fn finish(w: &mut World, ri: usize, key: &str) {
     i.contributions.insert(0, i.required);
 }
 
+/// The v2/v3 dismantle rules (v4 has none: off).
+fn with_v2_dismantle(w: &mut World) {
+    let v2: tree::IssueTree = serde_json::from_str(include_str!("fixtures/issue-tree-v2.json")).unwrap();
+    let mut t = w.config.issue_tree.clone().unwrap();
+    t.rules.dismantle = v2.rules.dismantle;
+    w.config.issue_tree = Some(t);
+}
+
 /// The v2/v3 rule (KEEP each solved issue) instead of v4's tending.
 fn per_issue_keep(w: &mut World) {
     let mut t = w.config.issue_tree.clone().unwrap();
@@ -93,6 +101,7 @@ fn perks_need_upkeep_and_keep_renews_them() {
 #[test]
 fn the_concord_can_dismantle_a_neglected_issue_and_dependents_pause() {
     let mut w = world();
+    with_v2_dismantle(&mut w);
     finish(&mut w, 0, "food");
     day(&mut w, vec![]);
     assert!(open(&w, 0).contains(&"making".to_string()));
@@ -119,6 +128,7 @@ fn the_concord_can_dismantle_a_neglected_issue_and_dependents_pause() {
 fn a_kept_issue_cannot_be_dismantled() {
     let mut w = world();
     per_issue_keep(&mut w);
+    with_v2_dismantle(&mut w);
     finish(&mut w, 0, "food");
     day(&mut w, vec![]);
     day(&mut w, vec![(0, vec![Order::Keep { region: 0, key: "food".into(), turns: 1 }])]);
@@ -259,4 +269,12 @@ fn only_services_lapse_and_two_players_can_share_the_tending() {
     day(&mut w, vec![(0, vec![keep(0)])]);
     assert_eq!(w.regions[0].tend_pool, 1);
     assert_eq!(tree::region_effects(&w, 0).0.upkeep_pct, 0);
+}
+
+#[test]
+fn the_v4_tree_has_no_dismantle() {
+    let t = tree::builtin();
+    assert!(t.rules.dismantle.is_off(), "v4 ships without a dismantle section");
+    let v2: tree::IssueTree = serde_json::from_str(include_str!("fixtures/issue-tree-v2.json")).unwrap();
+    assert!(!v2.rules.dismantle.is_off(), "older trees keep theirs");
 }

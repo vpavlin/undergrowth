@@ -697,6 +697,34 @@ pub fn advise(w: &World, me: CommunityId, pending: &[Order], limit: usize) -> Ve
             }
         }
     }
+    // The end game (owner 2026-12-10; AI tree ages reached nine free late and lost the hold): when
+    // the table is within two regions of the Accord, say where turns win it — keep the freed
+    // regions under the line and push the nearly free ones over it.
+    {
+        let thr = cfg.accord_grip_threshold;
+        let need = (cfg.accord_region_share * w.regions.len() as i64 + 999) / 1000;
+        let free = w.regions.iter().filter(|r| r.avg_grip() < thr).count() as i64;
+        if free + 2 >= need && free > 0 {
+            let mut slipping: Vec<(i64, &str)> = w.regions.iter().filter(|r| r.avg_grip() < thr && r.avg_grip() >= thr - 40).map(|r| (thr - r.avg_grip(), r.name.as_str())).collect();
+            slipping.sort();
+            let mut close: Vec<(i64, &str)> = w.regions.iter().filter(|r| r.avg_grip() >= thr && r.avg_grip() < thr + 80).map(|r| (r.avg_grip() - thr, r.name.as_str())).collect();
+            close.sort();
+            let fmt = |v: &[(i64, &str)], s: &str| v.iter().take(3).map(|(d, n)| format!("{n} ({s}{d})")).collect::<Vec<_>>().join(", ");
+            let mut t = if free >= need {
+                format!("The Accord is within reach: {free} of {} regions are free — held {} of {} days. Every freed region must STAY under {thr}.", w.regions.len(), w.accord_streak, cfg.accord_defence_days)
+            } else {
+                format!("The city is close: {free} free, {need} needed for the Accord.")
+            };
+            if !slipping.is_empty() {
+                t += &format!(" Slipping back (campaign there today): {}.", fmt(&slipping, "only "));
+            }
+            if !close.is_empty() && free < need {
+                t += &format!(" Nearly free (campaigns and issues there count most): {}.", fmt(&close, "+"));
+            }
+            t += " Tier-4/5 issues in regions that are already free don't help the Accord now.";
+            out.push((1, "warn", t));
+        }
+    }
     // Offers to me: never cut (Public 1: day-1 offers lapsed unseen). Gone once the accept is queued.
     for p in w.pacts.iter().filter(|p| p.b == me && p.status == PactStatus::Proposed) {
         if pending.iter().any(|o| matches!(*o, Order::AcceptPact { pact } if pact == p.id)) {

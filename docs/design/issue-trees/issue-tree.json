@@ -13,19 +13,11 @@
     },
     "maintain_every_days": 4,
     "maintain_turns": 1,
-    "dismantle": {
-      "cooldown_days_per_house": 3,
-      "progress_kept_pct": 50,
-      "legitimacy_cost": 20,
-      "protected_if_maintained_within_days": 2,
-      "never": [
-        "capstone_in_freed_region"
-      ]
-    },
     "tier_gates_note": "An issue of tier T opens only when every common slot of the listed tiers is solved in its region (on top of its own requires).",
     "max_extra_turns": 4,
     "tend_turns": 2,
-    "tend_note": "Services (perks with free time, food or production) keep working while their region is tended: tend_turns turns in total, from anyone present (KEEP orders pool), every maintain_every_days days. Other perks work for good once solved."
+    "tend_note": "Services (perks with free time, food or production) keep working while their region is tended: tend_turns turns in total, from anyone present (KEEP orders pool), every maintain_every_days days. Other perks work for good once solved.",
+    "dismantle_note": "Dismantle is off in v4 (owner 2026-12-10: the Concord never used it in six AI ages). Older trees keep theirs."
   },
   "common": [
     {

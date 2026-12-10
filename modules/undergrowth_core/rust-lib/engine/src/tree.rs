@@ -61,6 +61,13 @@ pub struct DismantleRules {
     pub never: Vec<String>,
 }
 
+impl DismantleRules {
+    /// A tree without a "dismantle" section (v4, owner 2026-12-10: unused in six AI ages) has none.
+    pub fn is_off(&self) -> bool {
+        *self == DismantleRules::default()
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Slot {
     pub slot: String,
@@ -526,6 +533,9 @@ pub fn solve(w: &mut World, ri: usize, issue: &Issue) {
 pub fn dismantles(w: &mut World, ev: &mut Vec<String>) {
     let Some(tree) = w.config.issue_tree.clone() else { return };
     let d = &tree.rules.dismantle;
+    if d.is_off() {
+        return;
+    }
     let day = w.day;
     let plans: Vec<(House, DismantleTarget)> = w.house_plans.iter().filter_map(|(h, p)| p.dismantle.clone().map(|t| (*h, t))).collect();
     for (house, t) in plans {

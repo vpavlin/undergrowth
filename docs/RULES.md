@@ -523,6 +523,8 @@ and the brief's TREE lines show it):
   **services**: they keep working while their region is **tended** — 2 turns in total from
   anyone present every 4 days (TEND, the turns pool; agree who puts them in). Every other effect
   works for good once solved. A region tended in the last 2 days can't be dismantled.
+- **In tree v4 the Concord can't dismantle** (it never did in six test ages), and **tree ages hold 5
+  days** instead of 6 (v4 freed as many regions as plain ages, but later).
 
 ## 16. Rules versions
 

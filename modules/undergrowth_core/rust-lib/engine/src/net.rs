@@ -1277,7 +1277,7 @@ impl<L: WorldLog> Net<L> {
             ));
         }
         // rules-12: what the undergrowth built and stopped keeping — the Concord can dismantle it.
-        if let Some(tree) = w.config.issue_tree.as_ref() {
+        if let Some(tree) = w.config.issue_tree.as_ref().filter(|t| !t.rules.dismantle.is_off()) {
             let d = &tree.rules.dismantle;
             let mut targets = Vec::new();
             for (ri, r) in w.regions.iter().enumerate() {
@@ -2626,7 +2626,15 @@ pub fn age_from_spec(spec: &Value, now: u64) -> Result<AgeConfig, String> {
             // How many consecutive days the freed regions must hold before the Accord is ratified.
             // With the Concord's emergencies (ADR-0043) the default hold is 5 days (sim 2026-12-05:
             // emergencies delayed the Accord ~5 days; owner: 5 of 30 is enough).
-            accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(if spec["emergencies"].as_bool().unwrap_or(false) && spec.get("concord_seats").is_some_and(|v| !v.is_null()) { 5 } else { Config::default().accord_defence_days }),
+            accord_defence_days: spec["hold_days"].as_u64().map(|d| d.clamp(1, 30) as u32).unwrap_or(
+                if (spec["emergencies"].as_bool().unwrap_or(false) && spec.get("concord_seats").is_some_and(|v| !v.is_null())) || issue_tree.is_some() {
+                    // Tree ages too (owner 2026-12-10): tree v4 frees as many regions as the
+                    // controls but 3–4 days later (sim-t4a2/b2/c2), so a 6-day hold missed the clock.
+                    5
+                } else {
+                    Config::default().accord_defence_days
+                },
+            ),
             // rules-6 (ADR-0037), the balance package: crackdowns once a third of the regions are
             // free, public talk raises exposure, two Accord author seats for players.
             // `"balance": false` turns it off.
