@@ -50,9 +50,31 @@ enum Kind {
 }
 
 impl LezLog {
+    /// `path`: a world file on disk, or its URL (`lez:https://…/world.json` — what players paste in
+    /// Basecamp). Without "cache" in the file, `UNDERGROWTH_LEZ_CACHE` (if set) is used.
     pub fn open(path: &str) -> Result<LezLog, String> {
-        let cfg: Value = serde_json::from_str(&std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?)
-            .map_err(|e| format!("{path}: {e}"))?;
+        let text = if path.starts_with("http://") || path.starts_with("https://") {
+            ureq::get(path)
+                .timeout(std::time::Duration::from_secs(30))
+                .call()
+                .map_err(|e| format!("{path}: {e}"))?
+                .into_string()
+                .map_err(|e| format!("{path}: {e}"))?
+        } else {
+            std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?
+        };
+        let mut cfg: Value = serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))?;
+        if cfg["cache"].is_null() {
+            // Like hub worlds: $UNDERGROWTH_CACHE, $XDG_CACHE_HOME/undergrowth or ~/.cache/undergrowth.
+            let root = std::env::var_os("UNDERGROWTH_LEZ_CACHE")
+                .or_else(|| std::env::var_os("UNDERGROWTH_CACHE"))
+                .map(std::path::PathBuf::from)
+                .or_else(|| std::env::var_os("XDG_CACHE_HOME").map(|d| std::path::PathBuf::from(d).join("undergrowth")))
+                .or_else(|| std::env::var_os("HOME").map(|d| std::path::PathBuf::from(d).join(".cache").join("undergrowth")));
+            if let Some(r) = root {
+                cfg["cache"] = json!(r.join("lez").to_string_lossy());
+            }
+        }
         let log = LezLog { cfg, age: Mutex::new(None), seen: Mutex::new(BTreeMap::new()), done: Mutex::new(0), stamps: Mutex::new(BTreeMap::new()) };
         log.load_cache();
         Ok(log)
