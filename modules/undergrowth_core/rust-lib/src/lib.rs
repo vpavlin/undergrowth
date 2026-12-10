@@ -535,6 +535,29 @@ impl UndergrowthCoreModule for Core {
         if source.is_empty() {
             return err("Enter the world's address.");
         }
+        // lez:<CID>: fetch the world file from Logos Storage (storage_module) into the cache the
+        // engine reads it from — up to 30 s here, then the player can press OPEN again.
+        if let Some(cid) = source.strip_prefix("lez:").filter(|c| ug_engine::lez::is_cid(c)) {
+            if let Some(f) = ug_engine::lez::world_file_cache(cid).filter(|f| !f.exists()) {
+                use ug_engine::net::Shelf;
+                let shelf = storage::StorageShelf::new(self.base().join("bundles"));
+                let mut got = None;
+                for _ in 0..30 {
+                    if let Some(b) = shelf.get(cid, "lez-world.json") {
+                        got = Some(b);
+                        break;
+                    }
+                    std::thread::sleep(std::time::Duration::from_secs(1));
+                }
+                match got {
+                    Some(b) => {
+                        let _ = std::fs::create_dir_all(f.parent().unwrap());
+                        let _ = std::fs::write(&f, b);
+                    }
+                    None => return err(format!("Fetching this world from Logos Storage ({}) — press OPEN again in a moment.", shelf.status())),
+                }
+            }
+        }
         match Net::open(open_source(&source), self.identity_obj(), &source) {
             Ok(mut n) => {
                 // Coming back to a world: restore its session (keys of unrevealed seals, keepers, …).

@@ -466,6 +466,20 @@ pub fn main(args: Vec<String>) {
                 log.append(&e).unwrap_or_else(|e| die(&e));
                 println!("age.json on Logos Storage as {cid}; AgeRef posted on LEZ.");
             }
+            // --relay URL: publish the players' world file on Logos Storage; its CID is the address.
+            if let Some(relay) = a.get("relay") {
+                let cfg: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(path).unwrap_or_default()).unwrap_or_default();
+                let mut w = serde_json::json!({"relay": relay});
+                for k in ["world", "program", "selector", "sequencer", "indexer", "storage"] {
+                    w[k] = cfg[k].clone();
+                }
+                if w["world"].is_null() {
+                    use ug_engine::net::WorldLog;
+                    w["world"] = serde_json::json!(log.age().unwrap_or_else(|e| die(&e)).world_id());
+                }
+                let cid = log.upload(serde_json::to_string_pretty(&w).unwrap().as_bytes(), "world.json").unwrap_or_else(|e| die(&e));
+                println!("World address (share this): lez:{cid}");
+            }
         }
         "inspect" => {
             // Replay a world day by day and show one community: what it sealed and revealed,

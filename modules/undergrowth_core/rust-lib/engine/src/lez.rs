@@ -53,7 +53,29 @@ impl LezLog {
     /// `path`: a world file on disk, or its URL (`lez:https://…/world.json` — what players paste in
     /// Basecamp). Without "cache" in the file, `UNDERGROWTH_LEZ_CACHE` (if set) is used.
     pub fn open(path: &str) -> Result<LezLog, String> {
-        let text = if path.starts_with("http://") || path.starts_with("https://") {
+        let text = if is_cid(path) {
+            // lez:<CID> — the world file on Logos Storage: a cached copy (Basecamp fetches it
+            // through storage_module first), else an HTTP gateway ($UNDERGROWTH_STORAGE_URL).
+            let cached = world_file_cache(path);
+            match cached.as_ref().and_then(|f| std::fs::read_to_string(f).ok()) {
+                Some(t) => t,
+                None => {
+                    let base = std::env::var("UNDERGROWTH_STORAGE_URL")
+                        .map_err(|_| format!("fetching the world {path} from Logos Storage… (try again in a moment)"))?;
+                    let t = ureq::get(&format!("{}/api/storage/v1/data/{path}/network/stream", base.trim_end_matches('/')))
+                        .timeout(std::time::Duration::from_secs(60))
+                        .call()
+                        .map_err(|e| format!("Logos Storage {path}: {e}"))?
+                        .into_string()
+                        .map_err(|e| e.to_string())?;
+                    if let Some(f) = cached {
+                        let _ = std::fs::create_dir_all(f.parent().unwrap());
+                        let _ = std::fs::write(f, &t);
+                    }
+                    t
+                }
+            }
+        } else if path.starts_with("http://") || path.starts_with("https://") {
             ureq::get(path)
                 .timeout(std::time::Duration::from_secs(30))
                 .call()
@@ -65,14 +87,8 @@ impl LezLog {
         };
         let mut cfg: Value = serde_json::from_str(&text).map_err(|e| format!("{path}: {e}"))?;
         if cfg["cache"].is_null() {
-            // Like hub worlds: $UNDERGROWTH_CACHE, $XDG_CACHE_HOME/undergrowth or ~/.cache/undergrowth.
-            let root = std::env::var_os("UNDERGROWTH_LEZ_CACHE")
-                .or_else(|| std::env::var_os("UNDERGROWTH_CACHE"))
-                .map(std::path::PathBuf::from)
-                .or_else(|| std::env::var_os("XDG_CACHE_HOME").map(|d| std::path::PathBuf::from(d).join("undergrowth")))
-                .or_else(|| std::env::var_os("HOME").map(|d| std::path::PathBuf::from(d).join(".cache").join("undergrowth")));
-            if let Some(r) = root {
-                cfg["cache"] = json!(r.join("lez").to_string_lossy());
+            if let Some(r) = cache_root() {
+                cfg["cache"] = json!(r.to_string_lossy());
             }
         }
         let log = LezLog { cfg, age: Mutex::new(None), seen: Mutex::new(BTreeMap::new()), done: Mutex::new(0), stamps: Mutex::new(BTreeMap::new()) };
@@ -336,10 +352,15 @@ impl LezLog {
 
     /// Upload the age config to Logos Storage (the creator, once); its CID.
     pub fn upload_age(&self, bytes: &[u8]) -> Result<String, String> {
+        self.upload(bytes, "age.json")
+    }
+
+    /// Upload a file to the world's Logos Storage node; its CID.
+    pub fn upload(&self, bytes: &[u8], name: &str) -> Result<String, String> {
         let base = self.s("storage")?;
         let r = ureq::post(&format!("{base}/api/storage/v1/data"))
             .set("Content-Type", "application/json")
-            .set("Content-Disposition", "attachment; filename=\"age.json\"")
+            .set("Content-Disposition", &format!("attachment; filename=\"{name}\""))
             .send_bytes(bytes)
             .map_err(|e| format!("Logos Storage upload: {e}"))?;
         Ok(r.into_string().map_err(|e| e.to_string())?.trim().to_string())
@@ -421,6 +442,29 @@ impl WorldLog for LezLog {
         let last = self.last_block()?;
         self.stamp(last)
     }
+}
+
+/// Where LEZ worlds cache things: $UNDERGROWTH_LEZ_CACHE, else like hub worlds
+/// ($UNDERGROWTH_CACHE, $XDG_CACHE_HOME/undergrowth or ~/.cache/undergrowth) + "/lez".
+pub fn cache_root() -> Option<std::path::PathBuf> {
+    if let Some(d) = std::env::var_os("UNDERGROWTH_LEZ_CACHE") {
+        return Some(d.into());
+    }
+    std::env::var_os("UNDERGROWTH_CACHE")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("XDG_CACHE_HOME").map(|d| std::path::PathBuf::from(d).join("undergrowth")))
+        .or_else(|| std::env::var_os("HOME").map(|d| std::path::PathBuf::from(d).join(".cache").join("undergrowth")))
+        .map(|r| r.join("lez"))
+}
+
+/// A Logos Storage CID (base58, "zDv…"), as opposed to a path or URL.
+pub fn is_cid(s: &str) -> bool {
+    s.len() >= 40 && s.len() <= 100 && s.starts_with('z') && s.chars().all(|c| c.is_ascii_alphanumeric())
+}
+
+/// Where the world file for `lez:<cid>` is cached.
+pub fn world_file_cache(cid: &str) -> Option<std::path::PathBuf> {
+    Some(cache_root()?.join("worlds").join(format!("{cid}.json")))
 }
 
 fn b64(s: &str) -> Option<Vec<u8>> {
