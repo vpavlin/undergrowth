@@ -74,6 +74,8 @@ Rectangle {
     function newGame() { act("quick_new", [JSON.stringify({ hex: 2, days: 14, communities: 7 })], function () { root.sel = -1; root.action = "" }) }
     function seal() {
         if (!playing) return
+        if (root.planDirty || planTimer.running) { planTimer.stop(); var p = root.plan; root.busy = true
+            callVia("quick_orders", [JSON.stringify(p)], function () { root.busy = false; root.planDirty = false; seal() }); return }
         var day = view.day
         act("quick_end", [], function (o) {
             var c = (o.chronicle || [])[0]
@@ -120,7 +122,25 @@ Rectangle {
         sendPlan(p)
     }
     function removeOrder(i) { var p = plan.slice(); p.splice(i, 1); sendPlan(p) }
-    function sendPlan(p) { root.plan = p; act("quick_orders", [JSON.stringify(p)]) }
+    // Edits change the plan at once; the core gets the latest plan shortly after (fast clicks never get lost).
+    property bool planDirty: false
+    function sendPlan(p) { root.plan = p; root.planDirty = true; planTimer.restart() }
+    Timer {
+        id: planTimer; interval: 250
+        onTriggered: {
+            if (root.busy) { restart(); return }
+            var sent = JSON.stringify(root.plan)
+            root.busy = true
+            callVia("quick_orders", [sent], function (raw) {
+                root.busy = false
+                var o = parse(raw)
+                if (!o) { root.say("No answer from the game core — is undergrowth_core loaded?"); return }
+                if (o.ok === false) { root.say(o.error || "That didn't work."); root.planDirty = false; act("quick_snapshot", []); return }
+                // keep newer local edits if the player clicked again meanwhile
+                if (JSON.stringify(root.plan) === sent) { root.planDirty = false; root.apply(o) } else { var keep = root.plan; root.snap = o; root.plan = keep }
+            })
+        }
+    }
     function orderIcon(o) {
         var k = kindOf(o)
         return k === "Keep" ? "tend" : k === "TackleIssue" ? "issue" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "shield" : k === "BuildCommons" ? "build" : "turns"
@@ -162,7 +182,7 @@ Rectangle {
     }
 
     // Map geometry: region positions (0..1000) to the map area; hex size from neighbour distance.
-    readonly property real cardW: action === "issue" ? 500 : 400
+    readonly property real cardW: 500
     readonly property real mapW: width - (sel >= 0 && !replay ? cardW + 40 : 40)
     readonly property real mapH: height - 64 - 104
     readonly property var bounds: {
@@ -214,7 +234,7 @@ Rectangle {
         else if (t.indexOf("free") >= 0 && t.indexOf("grip") < 0) { kind = "free"; col = pal.green; label = "FREE!" }
         else if (t.indexOf("crackdown") >= 0) { kind = "eye"; col = pal.violet; label = "crackdown" }
         else if (t.indexOf("solved") >= 0) { kind = "issue"; col = pal.amber; label = "issue solved" }
-        else if (t.indexOf("campaigned") >= 0) { kind = "shield"; col = pal.magenta; var m = text.match(/grip (\d+) → (\d+)/); label = m ? "grip −" + (m[1] - m[2]) : "pushed back" }
+        else if (t.indexOf("campaigned") >= 0) { kind = "shield"; col = pal.magenta; var m = text.match(/grip (\d+) → (\d+)/); label = m ? "grip −" + Math.round((m[1] - m[2]) / 10) : "pushed back" }
         else if (t.indexOf("built") >= 0 || t.indexOf("commons") >= 0) { kind = "build"; col = pal.cyan; label = "built" }
         else if (t.indexOf("joined") >= 0 || t.indexOf("grew") >= 0 || t.indexOf("recruit") >= 0) { kind = "grow"; col = pal.green; label = "grew" }
         if (rid < 0) return null
@@ -271,7 +291,7 @@ Rectangle {
         id: map
         anchors.fill: parent
         visible: !!view
-        property var deps: [root.snap, root.sel, root.replayStep, root.replay, root.width, root.height]
+        property var deps: [root.snap, root.sel, root.replayStep, root.replay, root.width, root.height, root.mapW, root.k]
         onDepsChanged: requestPaint()
         onPaint: {
             var ctx = getContext("2d")
@@ -610,6 +630,42 @@ Rectangle {
                                   value: card.r ? turnsOf("Keep", { region: card.r.id, key: "" }) : 0
                                   onStep: function (d) { setTurns("Keep", { region: card.r.id, key: "" }, value + d) } }
                     }
+                    // the picked issue
+                    Rectangle {
+                        readonly property var n: nodeByKey(card.r, pickedNode(card.r))
+                        visible: !!n
+                        width: parent.width; height: det.height + 20; radius: 6
+                        color: n && n.status === "open" ? rgba(pal.amber, 0.07) : pal.panel2; border.color: n && n.status === "open" ? pal.amber : pal.faint
+                        Column {
+                            id: det
+                            x: 12; y: 10; width: parent.width - 24; spacing: 5
+                            readonly property var n: parent.n
+                            Text { width: parent.width; wrapMode: Text.WordWrap; text: det.n ? det.n.title : ""; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
+                            Row {
+                                visible: !!det.n; spacing: 6
+                                Canvas { width: 22; height: 22; property var nn: det.n; onNnChanged: requestPaint()
+                                         onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 22, 22); if (det.n) ic.draw(nodeIcon(det.n), g, 11, 11, 7, pal.cyan) } }
+                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.cyan; font.family: mono; font.pixelSize: 10
+                                       text: det.n ? (meaningOf(nodeIcon(det.n)) ? meaningOf(nodeIcon(det.n)).t : "") + "  ·  tier " + det.n.tier + (det.n.layer === "Keystone" ? " keystone" : "") + "  ·  " + det.n.status : "" }
+                            }
+                            Repeater { model: det.n ? det.n.perk : []
+                                Text { width: det.width; wrapMode: Text.WordWrap; text: "→ " + modelData + (det.n.service ? "  (service: needs tending)" : ""); color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
+                            Text { visible: !!det.n && det.n.status === "locked"; width: det.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
+                                   text: det.n ? "locked — needs " + det.n.missing.join(", ") : "" }
+                            Text { visible: !!det.n && det.n.status === "solved"; width: det.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
+                                   text: det.n && det.n.solved_day ? "solved on day " + det.n.solved_day + (det.n.perk_active === false ? " · LAPSED: tend this region" : "") : "" }
+                            Item {
+                                visible: !!det.n && det.n.status === "open"
+                                width: det.width; height: 34
+                                readonly property var is: det.n && det.n.issue_id !== null && det.n.issue_id !== undefined ? issueOf(card.r.id, det.n.issue_id) : null
+                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 10
+                                       text: parent.is ? parent.is.progress + "/" + parent.is.required + " · +" + parent.is.my_per_turn + " a turn" + (parent.is.my_focus ? " ×2" : "") : "" }
+                                Stepper { anchors.right: parent.right; color: pal.amber
+                                          value: det.n ? turnsOf("TackleIssue", { region: card.r.id, issue: det.n.issue_id }) : 0
+                                          onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: det.n.issue_id }, value + d) } }
+                            }
+                        }
+                    }
                     // the tree as a graph: tiers top to bottom, a line from each issue to what it opens
                     Item {
                         id: tg
@@ -632,7 +688,7 @@ Rectangle {
                         }
                         Canvas {
                             anchors.fill: parent
-                            property var deps: [tg.tree, root.nodePick]
+                            property var deps: [tg.tree, root.nodePick, tg.width, tg.height, card.visible]
                             onDepsChanged: requestPaint()
                             onPaint: {
                                 var g = getContext("2d"); g.clearRect(0, 0, width, height)
@@ -691,42 +747,6 @@ Rectangle {
                                 Text { id: ttl; y: 51; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                                        text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
                                 MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
-                            }
-                        }
-                    }
-                    // the picked issue
-                    Rectangle {
-                        readonly property var n: nodeByKey(card.r, pickedNode(card.r))
-                        visible: !!n
-                        width: parent.width; height: det.height + 20; radius: 6
-                        color: n && n.status === "open" ? rgba(pal.amber, 0.07) : pal.panel2; border.color: n && n.status === "open" ? pal.amber : pal.faint
-                        Column {
-                            id: det
-                            x: 12; y: 10; width: parent.width - 24; spacing: 5
-                            readonly property var n: parent.n
-                            Text { width: parent.width; wrapMode: Text.WordWrap; text: det.n ? det.n.title : ""; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
-                            Row {
-                                visible: !!det.n; spacing: 6
-                                Canvas { width: 22; height: 22; property var nn: det.n; onNnChanged: requestPaint()
-                                         onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 22, 22); if (det.n) ic.draw(nodeIcon(det.n), g, 11, 11, 7, pal.cyan) } }
-                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.cyan; font.family: mono; font.pixelSize: 10
-                                       text: det.n ? (meaningOf(nodeIcon(det.n)) ? meaningOf(nodeIcon(det.n)).t : "") + "  ·  tier " + det.n.tier + (det.n.layer === "Keystone" ? " keystone" : "") + "  ·  " + det.n.status : "" }
-                            }
-                            Repeater { model: det.n ? det.n.perk : []
-                                Text { width: det.width; wrapMode: Text.WordWrap; text: "→ " + modelData + (det.n.service ? "  (service: needs tending)" : ""); color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
-                            Text { visible: !!det.n && det.n.status === "locked"; width: det.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
-                                   text: det.n ? "locked — needs " + det.n.missing.join(", ") : "" }
-                            Text { visible: !!det.n && det.n.status === "solved"; width: det.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
-                                   text: det.n && det.n.solved_day ? "solved on day " + det.n.solved_day + (det.n.perk_active === false ? " · LAPSED: tend this region" : "") : "" }
-                            Item {
-                                visible: !!det.n && det.n.status === "open"
-                                width: det.width; height: 34
-                                readonly property var is: det.n && det.n.issue_id !== null && det.n.issue_id !== undefined ? issueOf(card.r.id, det.n.issue_id) : null
-                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 10
-                                       text: parent.is ? parent.is.progress + "/" + parent.is.required + " · +" + parent.is.my_per_turn + " a turn" + (parent.is.my_focus ? " ×2" : "") : "" }
-                                Stepper { anchors.right: parent.right; color: pal.amber
-                                          value: det.n ? turnsOf("TackleIssue", { region: card.r.id, issue: det.n.issue_id }) : 0
-                                          onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: det.n.issue_id }, value + d) } }
                             }
                         }
                     }
