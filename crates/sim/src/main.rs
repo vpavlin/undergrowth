@@ -454,6 +454,108 @@ fn quick_dump(a: &[String]) {
     println!("{}", dir.display());
 }
 
+/// `ug-sim quick-human SEED [FOCUS FOCUS]`: a scripted player that uses only what the quick game's
+/// screen offers (MAKE, PLEDGE, SEND, SWAP with the first AI community holding the part) to build a
+/// Mesh, then a Ledger, then a Vault at home; the rest of its turns as the player bot. Prints the
+/// day each one stands, or where it got stuck.
+fn quick_human(a: &[String]) {
+    use ug_engine::parts::{self, Part};
+    let seed: u64 = a.first().map(|s| num(s)).unwrap_or(1);
+    let focus = if a.len() >= 3 { format!(r#"["{}", "{}"]"#, a[1], a[2]) } else { r#"["Weavers", "Archivists"]"#.into() };
+    let dir = std::env::temp_dir().join(format!("ug-qh-{}-{seed}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut p = ug_engine::practice::Practice::named("quick.json");
+    p.set_dir(dir.to_str().unwrap());
+    p.start(&format!(r#"{{"seed": {seed}, "hex": 2, "days": 14, "communities": 7, "focus": {focus}}}"#)).unwrap_or_else(|e| die(&e));
+    let goals = [CommonsKind::Mesh, CommonsKind::Ledger, CommonsKind::Vault];
+    let mut done: Vec<(CommonsKind, u32)> = Vec::new();
+    let mut log = Vec::new();
+    for _ in 0..14 {
+        let (w, me) = p.world().unwrap();
+        if w.outcome.is_some() {
+            break;
+        }
+        let c = &w.communities[&me];
+        let home = c.home;
+        let r = &w.regions[home as usize];
+        for &g in &goals {
+            if r.has_commons(g) && !done.iter().any(|d| d.0 == g) {
+                done.push((g, w.day));
+            }
+        }
+        let Some(&goal) = goals.iter().find(|g| !r.has_commons(**g)) else { break };
+        let mut orders: Vec<Order> = Vec::new();
+        let mut t = c.turns;
+        let site = r.commons.iter().any(|m| m.kind == goal && !m.pledges.is_empty());
+        if !site {
+            orders.push(Order::BuildCommons { region: home, kind: goal });
+            t -= ug_engine::orders::BUILD_TURNS;
+        }
+        let miss = parts::missing(w, r, goal);
+        let mut held = c.parts.clone();
+        let mine = parts::crafts(c);
+        let mut note = Vec::new();
+        for (part, n) in &miss {
+            let h = held.get(part).copied().unwrap_or(0);
+            if h > 0 {
+                let k = h.min(*n);
+                orders.push(Order::Send { part: *part, count: k, region: home });
+                *held.get_mut(part).unwrap() -= k;
+                t -= 1;
+                note.push(format!("send {k} {}", part.name()));
+            } else if mine.contains(part) {
+                let k = (*n).min(t / 2).max(0);
+                if k > 0 {
+                    orders.push(Order::Craft { part: *part, turns: 2 * k });
+                    t -= 2 * k;
+                    note.push(format!("make {k} {}", part.name()));
+                }
+            } else {
+                let give = held.iter().find(|&(&q, &v)| q != *part && v > 0).map(|(&q, _)| q);
+                let partner = w.communities.values().find(|o| o.id != me && !o.shattered && o.parts.get(part).copied().unwrap_or(0) > 0);
+                match (give, partner) {
+                    (Some(g), Some(o)) => {
+                        orders.push(Order::Swap { with: o.id, give: g, get: *part });
+                        *held.get_mut(&g).unwrap() -= 1;
+                        t -= 1;
+                        note.push(format!("swap {}→{} with {}", g.name(), part.name(), o.name));
+                    }
+                    _ => {
+                        // nobody to swap with (or nothing to give): make it yourself, slower
+                        let cost = parts::craft_cost(c, *part);
+                        let k = (*n).min(t / cost).max(0);
+                        if k > 0 {
+                            orders.push(Order::Craft { part: *part, turns: cost * k });
+                            t -= cost * k;
+                            note.push(format!("make {k} {} ({cost}t each, not your kind)", part.name()));
+                        }
+                    }
+                }
+            }
+        }
+        log.push(format!("day {:>2} {:?}: missing {:?} → {}", w.day, goal, miss.iter().map(|(p, n)| format!("{n} {}", p.name())).collect::<Vec<_>>(), note.join(", ")));
+        let mut rest = c.clone();
+        rest.turns = t.max(0);
+        orders.extend(smart::orders(w, &rest));
+        p.set_orders(&serde_json::to_string(&orders).unwrap()).unwrap_or_else(|e| die(&e));
+        p.end_day().unwrap_or_else(|e| die(&e));
+    }
+    let (w, me) = p.world().unwrap();
+    let r = &w.regions[w.communities[&me].home as usize];
+    for &g in &goals {
+        if r.has_commons(g) && !done.iter().any(|d| d.0 == g) {
+            done.push((g, w.day));
+        }
+    }
+    let _ = Part::ALL;
+    if std::env::var("QH_LOG").is_ok() {
+        for l in &log {
+            println!("{l}");
+        }
+    }
+    println!("seed {seed} focus {focus}: built {:?}", done.iter().map(|(k, d)| format!("{k:?} by day {d}")).collect::<Vec<_>>());
+}
+
 fn main() {
     // Exit quietly when the output is cut short (`ug-sim … | head`) instead of panicking.
     #[cfg(unix)]
@@ -461,6 +563,10 @@ fn main() {
         libc::signal(libc::SIGPIPE, libc::SIG_DFL);
     }
     let raw: Vec<String> = std::env::args().skip(1).collect();
+    if raw.first().map(String::as_str) == Some("quick-human") {
+        quick_human(&raw[1..]);
+        return;
+    }
     if raw.first().map(String::as_str) == Some("quick-dump") {
         quick_dump(&raw[1..]);
         return;

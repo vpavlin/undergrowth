@@ -43,8 +43,17 @@ impl Part {
     }
 }
 
-/// Turns of crafting per part.
+/// Turns of crafting per part of your own kind (your focus's); any other kind takes twice as long.
 pub const CRAFT_TURNS: i64 = 2;
+
+/// Turns one part of `part` takes `c` to make.
+pub fn craft_cost(c: &Community, part: Part) -> i64 {
+    if crafts(c).contains(&part) {
+        CRAFT_TURNS
+    } else {
+        2 * CRAFT_TURNS
+    }
+}
 
 /// What each commons needs delivered to its district.
 pub fn recipe(kind: CommonsKind) -> [(Part, i64); 2] {
@@ -123,11 +132,9 @@ pub fn check(w: &World, cid: CommunityId, o: &Order) -> Option<String> {
     let me = &w.communities[&cid];
     match *o {
         Order::Craft { part, turns } => {
-            if !crafts(me).contains(&part) {
-                return Some(format!("you can't make {} — your focus makes {}", part.name(), crafts(me).iter().map(|p| p.name()).collect::<Vec<_>>().join(" and ")));
-            }
-            if turns < CRAFT_TURNS {
-                return Some(format!("a part takes {CRAFT_TURNS} turns"));
+            let cost = craft_cost(me, part);
+            if turns < cost {
+                return Some(format!("one {} takes you {cost} turns", part.name()));
             }
             None
         }
@@ -165,7 +172,7 @@ pub fn resolve(w: &mut World, orders: &BTreeMap<CommunityId, Vec<Order>>, rng: &
     for (&cid, list) in orders {
         for o in list {
             if let Order::Craft { part, turns } = *o {
-                let n = turns / CRAFT_TURNS;
+                let n = w.communities.get(&cid).map_or(0, |c| turns / craft_cost(c, part));
                 if let Some(c) = w.communities.get_mut(&cid) {
                     *c.parts.entry(part).or_insert(0) += n;
                     private.push((cid, format!("You made {n} {}.", part.name())));
@@ -382,8 +389,9 @@ mod tests {
         p.end_day().unwrap();
         let (w, me) = p.world().unwrap();
         assert_eq!(w.communities[&me].parts.get(&Part::Signal), Some(&2));
-        // can't make what isn't yours
+        // other kinds take twice as long
         assert!(check(w, me, &Order::Craft { part: Part::Funds, turns: 2 }).is_some());
+        assert!(check(w, me, &Order::Craft { part: Part::Funds, turns: 4 }).is_none());
         // day 2: pledge (opens the site) and send the parts home: delivered at once, the Mesh stands
         let orders = format!(
             r#"[{{"BuildCommons": {{"region": {home}, "kind": "Mesh"}}}}, {{"Send": {{"part": "Signal", "count": 2, "region": {home}}}}}, {{"Send": {{"part": "Tools", "count": 1, "region": {home}}}}}]"#
@@ -424,6 +432,7 @@ pub fn view(w: &World, me: CommunityId) -> serde_json::Value {
     json!({
         "kinds": Part::ALL.iter().map(|p| p.name()).collect::<Vec<_>>(),
         "craft_turns": CRAFT_TURNS,
+        "craft_cost": Part::ALL.iter().map(|&p| (p.name().to_string(), craft_cost(c, p))).collect::<BTreeMap<_, _>>(),
         "held": kinds(&c.parts),
         "crafts": crafts(c).iter().map(|p| p.name()).collect::<Vec<_>>(),
         "recipes": recipes,

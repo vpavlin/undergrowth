@@ -122,7 +122,7 @@ Rectangle {
 
     // ---------------------------------------------------------------- orders
     function kindOf(o) { for (var k in o) return k; return "" }
-    function cost(o) { var k = kindOf(o), b = o[k]; return k === "BuildCommons" ? 2 : (k === "Trade" || k === "Send" || k === "Swap") ? 1 : (b.turns || 0) }
+    function cost(o) { var k = kindOf(o), b = o[k]; return k === "BuildCommons" ? 3 : (k === "Trade" || k === "Send" || k === "Swap") ? 1 : (b.turns || 0) }
     function usedTurns() { var t = 0; for (var i = 0; i < plan.length; i++) t += cost(plan[i]); return t }
     function turnsLeft() { return me ? me.turns - usedTurns() : 0 }
     function findOrder(kind, match) {
@@ -154,8 +154,8 @@ Rectangle {
     function toggleBuild(region, kind) {
         var p = plan.slice(), i = findOrder("BuildCommons", { region: region, kind: kind })
         if (i >= 0) p.splice(i, 1)
-        else if (turnsLeft() >= 2) p.push({ BuildCommons: { region: region, kind: kind } })
-        else { say("A pledge takes 2 turns."); return }
+        else if (turnsLeft() >= 3) p.push({ BuildCommons: { region: region, kind: kind } })
+        else { say("A pledge takes 3 turns."); return }
         sendPlan(p)
     }
     function removeOrder(i) { var p = plan.slice(); p.splice(i, 1); sendPlan(p) }
@@ -252,6 +252,9 @@ Rectangle {
         if (turnsLeft() < 1) { say("A swap takes 1 turn."); return }
         q.push({ Swap: { with: sw.with, give: partKey(sw.give), get: partKey(p) } }); sendPlan(q)
     }
+    function craftCost(p) { return parts && parts.craft_cost ? parts.craft_cost[p] : 2 }
+    function craftN(p) { return turnsOf("Craft", { part: partKey(p) }) / craftCost(p) }
+    function setCraft(p, n) { setTurns("Craft", { part: partKey(p) }, Math.max(0, n) * craftCost(p)) }
     function swapPlanned(p) { for (var i = 0; i < plan.length; i++) if (kindOf(plan[i]) === "Swap" && plan[i].Swap.get === partKey(p)) return true; return false }
     function commonsOf(r, kind) { if (!r) return null; for (var i = 0; i < r.commons.length; i++) if (r.commons[i].kind === kind) return r.commons[i]; return null }
     function nodeByKey(r, key) { if (!r || !r.tree) return null; for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].key === key) return r.tree.nodes[i]; return null }
@@ -972,7 +975,7 @@ Rectangle {
                         width: parent.width; spacing: 6
                         Text { text: "BUILD COMMONS" + (card.canWork ? "" : " — needs presence here"); color: card.canWork ? pal.violet : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
                         Text { visible: !!card.r; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
-                               text: card.r ? "A pledge: 2 turns + " + card.r.pledge_cost.supplies + " supplies, " + card.r.pledge_cost.credit + " credit, " + card.r.pledge_cost.knowledge + " knowledge. Built once enough pledges are in; it serves everyone here." : "" }
+                               text: card.r ? "A pledge: 3 turns + " + card.r.pledge_cost.supplies + " supplies, " + card.r.pledge_cost.credit + " credit, " + card.r.pledge_cost.knowledge + " knowledge. Built once enough pledges are in; it serves everyone here." : "" }
                         Row {
                             spacing: 8
                             Repeater {
@@ -1220,7 +1223,7 @@ Rectangle {
             Rectangle { width: parent.width; height: 1; color: pal.faint }
             Item { visible: !!parts && !!ccard.c && !ccard.c.built; width: 1; height: 1 }
             Text { visible: !parts; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
-                   text: ccard.r ? "How it's built: communities here pledge 2 turns plus " + ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit and " + ccard.r.pledge_cost.knowledge + " knowledge each. When enough pledges are in, it stands. Some issues in the tree need it." : "" }
+                   text: ccard.r ? "How it's built: communities here pledge 3 turns plus " + ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit and " + ccard.r.pledge_cost.knowledge + " knowledge each. When enough pledges are in, it stands. Some issues in the tree need it." : "" }
             // with parts: 1) a pledge opens the site, 2) the parts are brought here, 3) it stands
             Column {
                 id: recipeCol
@@ -1229,7 +1232,7 @@ Rectangle {
                 readonly property var site: ccard.r ? siteOf(ccard.r.id, commonsKind) : null
                 readonly property var rec: parts && commonsKind ? parts.recipes[commonsKind] : null
                 Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
-                       text: (parent.site ? "The site is open. " : "1 · A pledge opens the site (2 turns + " + (ccard.r ? ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit, " + ccard.r.pledge_cost.knowledge + " knowledge" : "") + "). ")
+                       text: (parent.site ? "The site is open. " : "1 · A pledge opens the site (3 turns + " + (ccard.r ? ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit, " + ccard.r.pledge_cost.knowledge + " knowledge" : "") + "). ")
                              + "2 · Bring the parts here — couriers travel one border a night. 3 · It stands the night they're all in." }
                 Repeater {
                     model: recipeCol.rec ? Object.keys(recipeCol.rec) : []
@@ -1253,13 +1256,14 @@ Rectangle {
                                   on: sendCount(partRow.p, ccard.r.id) > 0; onClicked: toggleSend(partRow.p, ccard.r.id, Math.min(held(partRow.p), partRow.miss)) }
                             Btn { visible: held(partRow.p) === 0 && !!swapFor(partRow.p); label: swapPlanned(partRow.p) ? "SWAP ✓" : "SWAP"; tint: partCols[partRow.p]
                                   on: swapPlanned(partRow.p); onClicked: toggleSwap(partRow.p) }
-                            Text { visible: held(partRow.p) === 0 && !swapFor(partRow.p) && parts.crafts.indexOf(partRow.p) >= 0; anchors.verticalCenter: parent.verticalCenter
-                                   text: "MAKE it ↓"; color: partCols[partRow.p]; font.family: mono; font.pixelSize: 10; font.bold: true }
+                            Btn { visible: held(partRow.p) === 0 && (!swapFor(partRow.p) || craftCost(partRow.p) === 2)
+                                  label: craftN(partRow.p) > 0 ? "MAKING ✓" : "MAKE · " + craftCost(partRow.p) + "t"; tint: partCols[partRow.p]; on: craftN(partRow.p) > 0
+                                  onClicked: setCraft(partRow.p, craftN(partRow.p) > 0 ? 0 : 1) }
                         }
                     }
                 }
                 Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
-                       text: "SWAP: one of your parts for one of an AI community's (1 turn). SEND: a courier from your home (1 turn); the Concord may stop it crossing a tightly held district without a Mesh." }
+                       text: "SEND: a courier from your home (1 turn); the Concord may stop it crossing a tightly held district without a Mesh. SWAP: one of your parts for one of an AI community's (1 turn). MAKE: your own kind takes 2 turns a part, other kinds 4. Parts you make today can be sent tomorrow." }
             }
             Item {
                 width: parent.width; height: 40
@@ -1268,7 +1272,7 @@ Rectangle {
                        color: ccard.canWork ? pal.dim : pal.red
                        text: ccard.canWork ? (ccard.planned ? "Your pledge is in today's orders." : "Pledge today?") : "You need presence here to pledge." }
                 Btn { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; visible: ccard.canWork
-                      label: ccard.planned ? "PLEDGED ✓ (undo)" : "PLEDGE · 2 turns"; tint: pal.violet; on: ccard.planned
+                      label: ccard.planned ? "PLEDGED ✓ (undo)" : "PLEDGE · 3 turns"; tint: pal.violet; on: ccard.planned
                       onClicked: toggleBuild(ccard.r.id, commonsKind) }
             }
         }
@@ -1369,17 +1373,17 @@ Rectangle {
         Column {
             visible: !!parts
             x: 610; y: 12; spacing: 4
-            Text { text: "MAKE PARTS · 2 turns each"; color: "#ffd27a"; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+            Text { text: "MAKE YOUR PARTS · 2t each"; color: "#ffd27a"; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
             Repeater {
                 model: parts ? parts.crafts : []
                 Row {
                     spacing: 6
-                    readonly property int n: turnsOf("Craft", { part: partKey(modelData) }) / 2
+                    readonly property int n: craftN(modelData)
                     Icon { width: 22; height: 22; size: 7; name: partIcon(modelData); color: partCols[modelData] }
                     Text { width: 96; anchors.verticalCenter: parent.verticalCenter; text: modelData + " · have " + held(modelData); color: pal.text; font.family: mono; font.pixelSize: 10 }
-                    Btn { width: 24; height: 22; label: "−"; tint: partCols[modelData]; onClicked: setTurns("Craft", { part: partKey(modelData) }, (parent.n - 1) * 2) }
+                    Btn { width: 24; height: 22; label: "−"; tint: partCols[modelData]; onClicked: setCraft(modelData, parent.n - 1) }
                     Text { width: 20; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter; text: "+" + parent.n; color: parent.n > 0 ? partCols[modelData] : pal.dim; font.family: mono; font.pixelSize: 12; font.bold: true }
-                    Btn { width: 24; height: 22; label: "+"; tint: partCols[modelData]; onClicked: setTurns("Craft", { part: partKey(modelData) }, (parent.n + 1) * 2) }
+                    Btn { width: 24; height: 22; label: "+"; tint: partCols[modelData]; onClicked: setCraft(modelData, parent.n + 1) }
                 }
             }
         }
@@ -1476,6 +1480,21 @@ Rectangle {
                                     Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
                                     Text { text: modelData.v; color: modelData.c; font.family: mono; font.pixelSize: 12 } }
                                 Text { width: parent.width; wrapMode: Text.WordWrap; text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 9 } }
+                        }
+                    }
+                    Rectangle { visible: !!parts; width: parent.width; height: 1; color: pal.faint }
+                    Text { visible: !!parts; text: "PARTS · what you hold and make"; color: "#ffd27a"; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                    Repeater {
+                        model: parts ? parts.kinds : []
+                        Row {
+                            spacing: 8
+                            readonly property int n: craftN(modelData)
+                            Icon { width: 26; height: 26; size: 8; name: partIcon(modelData); color: partCols[modelData] }
+                            Text { width: 190; anchors.verticalCenter: parent.verticalCenter; color: pal.text; font.family: mono; font.pixelSize: 10
+                                   text: modelData + " · have " + held(modelData) + " · " + craftCost(modelData) + "t" + (craftCost(modelData) === 2 ? " (yours)" : "") }
+                            Btn { width: 24; height: 22; label: "−"; tint: partCols[modelData]; onClicked: setCraft(modelData, parent.n - 1) }
+                            Text { width: 22; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter; text: "+" + parent.n; color: parent.n > 0 ? partCols[modelData] : pal.dim; font.family: mono; font.pixelSize: 12; font.bold: true }
+                            Btn { width: 24; height: 22; label: "+"; tint: partCols[modelData]; onClicked: setCraft(modelData, parent.n + 1) }
                         }
                     }
                     Rectangle { width: parent.width; height: 1; color: pal.faint }
