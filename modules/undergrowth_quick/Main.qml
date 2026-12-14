@@ -619,13 +619,13 @@ Rectangle {
                         readonly property real colW: (width - 26) / 4
                         readonly property real rowH: 92
                         width: parent.width; height: tiers.length * rowH
+                        // every row on the same 4-column grid, so the gaps between columns stay free for lines
                         function pos(n) {
-                            var row = tiers.indexOf(n.tier), col = 0, cnt = 0
-                            for (var i = 0; i < tree.nodes.length; i++) if (tree.nodes[i].tier === n.tier) { if (tree.nodes[i].key === n.key) col = cnt; cnt++ }
-                            // centre the row
-                            var x0 = 26 + (4 - cnt) * colW / 2
-                            return { x: x0 + col * colW + colW / 2, y: row * rowH + 25 }
+                            var row = tiers.indexOf(n.tier), col = 0
+                            for (var i = 0, c = 0; i < tree.nodes.length; i++) if (tree.nodes[i].tier === n.tier) { if (tree.nodes[i].key === n.key) col = c; c++ }
+                            return { x: 26 + (col + 0.5) * colW, y: row * rowH + 25, row: row, col: col }
                         }
+                        function channel(row) { return row * rowH + 84 }   // the gap under a row
                         Repeater {
                             model: tg.tiers
                             Text { x: 0; y: index * tg.rowH + 18; text: "T" + modelData; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true }
@@ -637,19 +637,31 @@ Rectangle {
                             onPaint: {
                                 var g = getContext("2d"); g.clearRect(0, 0, width, height)
                                 if (!tg.tree) return
-                                var ns = tg.tree.nodes, picked = pickedNode(card.r)
+                                var ns = tg.tree.nodes, picked = pickedNode(card.r), e = 0
+                                // right angles only: down from the issue, along the gap, down into what it opens;
+                                // an edge that skips tiers turns down a gap between columns.
+                                var hotList = []
+                                for (var pass = 0; pass < 2; pass++)
                                 for (var i = 0; i < ns.length; i++) {
                                     var to = ns[i], rk = to.requires_keys || []
                                     for (var j = 0; j < rk.length; j++) {
                                         var from = nodeByKey(card.r, rk[j]); if (!from) continue
-                                        var a = tg.pos(from), b = tg.pos(to)
                                         var hot = from.key === picked || to.key === picked
+                                        if ((pass === 0) === hot) continue      // hot lines drawn last, on top
+                                        var a = tg.pos(from), b = tg.pos(to), off = ((e++ % 3) - 1) * 3
                                         g.beginPath(); g.moveTo(a.x, a.y + 24)
-                                        g.bezierCurveTo(a.x, a.y + 24 + 26, b.x, b.y - 24 - 26, b.x, b.y - 24)
-                                        g.strokeStyle = from.status === "solved" ? rgba(pal.green, hot ? 0.95 : 0.55) : rgba(pal.dim, hot ? 0.8 : 0.3)
+                                        var y1 = tg.channel(a.row) + off
+                                        g.lineTo(a.x, y1)
+                                        if (b.row > a.row + 1) {
+                                            var lane = 26 + (b.col + (b.x >= a.x ? 0 : 1)) * tg.colW + off
+                                            g.lineTo(lane, y1)
+                                            var y2 = tg.channel(b.row - 1) + off
+                                            g.lineTo(lane, y2); g.lineTo(b.x, y2)
+                                        } else g.lineTo(b.x, y1)
+                                        g.lineTo(b.x, b.y - 24)
+                                        g.strokeStyle = from.status === "solved" ? rgba(pal.green, hot ? 1 : 0.5) : rgba(pal.dim, hot ? 0.85 : 0.28)
                                         g.lineWidth = hot ? 2.5 : 1.5; g.stroke()
                                     }
-                                    // needs a commons here: a small dashed tick from the side
                                 }
                             }
                         }
@@ -675,7 +687,8 @@ Rectangle {
                                 Rectangle { readonly property int t: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id })
                                             visible: t > 0; x: 10; y: -2; width: 18; height: 18; radius: 9; color: pal.amber
                                             Text { anchors.centerIn: parent; text: parent.t; color: "#000"; font.pixelSize: 9; font.bold: true } }
-                                Text { y: 50; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 50; width: ttl.paintedWidth + 6; height: ttl.paintedHeight + 2; color: "#06080a" }
+                                Text { id: ttl; y: 51; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                                        text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
                                 MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
                             }
