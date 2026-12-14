@@ -415,6 +415,40 @@ fn batch(o: &Opts) {
     }
 }
 
+/// `ug-sim quick-dump DIR DAYS [SEED]`: play a quick game (hex map, ADR-0048) with the player
+/// bot in your seat and write the view's snapshot before each day's end (snap-NN.json, NN = day)
+/// — data for the quick-game UI mockups.
+fn quick_dump(a: &[String]) {
+    let dir = std::path::PathBuf::from(a.first().unwrap_or_else(|| die("quick-dump DIR DAYS [SEED]")));
+    let days: u32 = a.get(1).map(|s| num(s)).unwrap_or(6);
+    let seed: u64 = a.get(2).map(|s| num(s)).unwrap_or(7);
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut p = ug_engine::practice::Practice::named("quick.json");
+    p.set_dir(dir.to_str().unwrap());
+    let over = std::env::var("QUICK_CONFIG").unwrap_or_else(|_| "{}".into());
+    p.start(&format!(r#"{{"seed": {seed}, "hex": 2, "days": 14, "communities": 7, "name": "Cinder Collective", "config": {over}}}"#)).unwrap_or_else(|e| die(&e));
+    for _ in 0..days {
+        if !p.snapshot()["view"]["outcome"].is_null() {
+            break;
+        }
+        let orders = {
+            let (w, me) = p.world().unwrap();
+            smart::orders(w, &w.communities[&me])
+        };
+        p.set_orders(&serde_json::to_string(&orders).unwrap()).unwrap_or_else(|e| die(&e));
+        let snap = p.snapshot();
+        let day = snap["view"]["day"].as_u64().unwrap_or(0);
+        std::fs::write(dir.join(format!("snap-{day:02}.json")), serde_json::to_string_pretty(&snap).unwrap()).unwrap();
+        if p.end_day().is_err() {
+            break;
+        }
+    }
+    let snap = p.snapshot();
+    let day = snap["view"]["day"].as_u64().unwrap_or(0);
+    std::fs::write(dir.join(format!("snap-{day:02}.json")), serde_json::to_string_pretty(&snap).unwrap()).unwrap();
+    println!("{}", dir.display());
+}
+
 fn main() {
     // Exit quietly when the output is cut short (`ug-sim … | head`) instead of panicking.
     #[cfg(unix)]
@@ -422,6 +456,10 @@ fn main() {
         libc::signal(libc::SIGPIPE, libc::SIG_DFL);
     }
     let raw: Vec<String> = std::env::args().skip(1).collect();
+    if raw.first().map(String::as_str) == Some("quick-dump") {
+        quick_dump(&raw[1..]);
+        return;
+    }
     if raw.first().map(String::as_str) == Some("tf") {
         tf::main(raw[1..].to_vec());
         return;

@@ -36,6 +36,18 @@ const COMMUNITY_NAMES: [&str; 11] = [
 ];
 const KEEP_DAYS: usize = 40;
 
+/// The quick game's balance (ADR-0048): 14 days instead of 30–40, so districts fall sooner
+/// and the Accord needs fewer of them, held for less long. Tuned by bot sweeps
+/// (`ug-sim quick-dump`); a spec's "config" overrides any of it.
+pub const QUICK_RULES: &str = r#"{
+    "accord_grip_threshold": 600,
+    "accord_region_share": 420,
+    "accord_defence_days": 2,
+    "issue_grip": 60,
+    "campaign_grip_pct": 160,
+    "protection_days": 4
+}"#;
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DayLog {
     pub day: u32,
@@ -57,11 +69,18 @@ pub struct Session {
 #[derive(Default)]
 pub struct Practice {
     dir: Option<PathBuf>,
+    /// The save file's name (default "practice.json"); quick games keep their own.
+    name: Option<&'static str>,
     session: Option<Session>,
     loaded: bool,
 }
 
 impl Practice {
+    /// A practice slot saved under its own file name (e.g. "quick.json").
+    pub fn named(name: &'static str) -> Self {
+        Practice { name: Some(name), ..Default::default() }
+    }
+
     pub fn set_dir(&mut self, dir: &str) {
         if !dir.is_empty() {
             self.dir = Some(PathBuf::from(dir));
@@ -73,7 +92,7 @@ impl Practice {
         let base = self.dir.clone().unwrap_or_else(|| {
             PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into())).join(".undergrowth")
         });
-        base.join("practice.json")
+        base.join(self.name.unwrap_or("practice.json"))
     }
 
     fn load(&mut self) {
@@ -108,7 +127,12 @@ impl Practice {
         };
         let seed = v["seed"].as_u64().unwrap_or_else(seed_from_time);
         let days = v["days"].as_u64().unwrap_or(40).clamp(10, 120) as u32;
-        let n_regions = v["regions"].as_u64().unwrap_or(5).clamp(3, REGION_NAMES.len() as u64) as usize;
+        // "hex": R — a quick game on a hex map of radius R (19 regions for R = 2; ADR-0048).
+        let hex = v["hex"].as_i64().filter(|&r| r > 0).map(|r| r.min(3));
+        let n_regions = match hex {
+            Some(r) => (3 * r * (r + 1) + 1) as usize,
+            None => v["regions"].as_u64().unwrap_or(5).clamp(3, REGION_NAMES.len() as u64) as usize,
+        };
         let n_comm = v["communities"]
             .as_u64()
             .unwrap_or(8)
@@ -124,14 +148,31 @@ impl Practice {
             .unwrap_or(vec![Focus::Weavers, Focus::Archivists]);
 
         // A practice world gets a map too: borders to grow along, drawn from the seed.
-        let (map, links) = crate::setup::generate_map(n_regions, seed);
-        let config = Config {
+        let (map, links) = match hex {
+            Some(r) => crate::setup::hex_map(r),
+            None => crate::setup::generate_map(n_regions, seed),
+        };
+        let mut config = Config {
             seed,
             max_days: days,
             map,
             links,
             ..Config::default()
         };
+        // A quick game is short: its own balance (QUICK_RULES), then any "config" overrides.
+        let mut over = if hex.is_some() { serde_json::from_str::<Value>(QUICK_RULES).unwrap() } else { json!({}) };
+        if let Some(o) = v["config"].as_object() {
+            for (k, x) in o {
+                over[k] = x.clone();
+            }
+        }
+        if over.as_object().is_some_and(|o| !o.is_empty()) {
+            let mut c = serde_json::to_value(&config).map_err(|e| e.to_string())?;
+            for (k, x) in over.as_object().unwrap() {
+                c[k] = x.clone();
+            }
+            config = serde_json::from_value(c).map_err(|e| format!("bad config override: {e}"))?;
+        }
         let mut specs = vec![CommunitySpec {
             name: name.chars().take(32).collect(),
             focus,
@@ -141,7 +182,8 @@ impl Practice {
             specs.push(CommunitySpec {
                 name: COMMUNITY_NAMES[(i - 1) % COMMUNITY_NAMES.len()].into(),
                 focus: vec![Focus::ALL[(i * 5 + 2) % 8], Focus::ALL[(i * 3 + 1) % 8]],
-                home: (i % n_regions) as RegionId,
+                // on a hex map, spread the homes over the board
+                home: if hex.is_some() { (i * n_regions / n_comm) as RegionId } else { (i % n_regions) as RegionId },
             });
         }
         let regions = crate::setup::region_names(n_regions, seed);
@@ -206,6 +248,12 @@ impl Practice {
             s.log.remove(0);
         }
         self.save()
+    }
+
+    /// The world and your community (tools and tests; the view uses `snapshot`).
+    pub fn world(&mut self) -> Option<(&World, CommunityId)> {
+        self.load();
+        self.session.as_ref().map(|s| (&s.world, s.me))
     }
 
     pub fn abandon(&mut self) {
@@ -292,6 +340,24 @@ mod tests {
         assert!(p.end_day().is_err());
         p.abandon();
         assert_eq!(p.snapshot()["mode"], "none");
+    }
+
+    #[test]
+    fn a_quick_game_on_a_hex_map() {
+        let dir = std::env::temp_dir().join(format!("ug-practice-{}-hex", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let mut p = Practice::named("quick.json");
+        p.set_dir(dir.to_str().unwrap());
+        p.start(r#"{"seed": 7, "hex": 2, "days": 14, "communities": 7}"#).unwrap();
+        assert!(dir.join("quick.json").exists() && !dir.join("practice.json").exists());
+        let snap = p.snapshot();
+        assert_eq!(snap["view"]["regions"].as_array().unwrap().len(), 19);
+        let (pos, links) = crate::setup::hex_map(2);
+        assert_eq!(pos.len(), 19);
+        assert_eq!(links.len(), 42); // 19-hex board: 42 shared edges
+        assert_eq!(pos[9], [500, 500]); // the middle hex
+        p.end_day().unwrap();
+        assert_eq!(p.snapshot()["view"]["day"], 2);
     }
 
     #[test]

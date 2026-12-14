@@ -89,6 +89,22 @@ pub trait UndergrowthCoreModule: Send + 'static {
     /// Stop pairing.
     fn pair_cancel(&mut self) -> String;
 
+    /// Quick game (ADR-0048): a short solo game on a hex map, kept apart from the practice world.
+    /// `spec` as for `new_practice`, plus "hex": radius. Returns the quick snapshot.
+    fn quick_new(&mut self, spec: String) -> String;
+
+    /// The quick game's snapshot ({"mode": "none"} when there is none).
+    fn quick_snapshot(&mut self) -> String;
+
+    /// Replace the quick game's pending orders (JSON array). Returns the quick snapshot.
+    fn quick_orders(&mut self, orders: String) -> String;
+
+    /// End the quick game's day (solo: the day opens when you seal). Returns the quick snapshot.
+    fn quick_end(&mut self) -> String;
+
+    /// Delete the quick game.
+    fn quick_abandon(&mut self) -> String;
+
     fn on_context_ready(&mut self, _ctx: &RustModuleContext) {}
 }
 
@@ -109,6 +125,8 @@ use ug_engine::practice;
 #[derive(Default)]
 struct Core {
     practice: practice::Practice,
+    /// The quick game's own slot (quick.json), created on first use.
+    quick: Option<practice::Practice>,
     dir: String,
     net: Option<Net<Box<dyn WorldLog + Send>>>,
     net_loaded: bool,
@@ -119,6 +137,20 @@ struct Core {
 use ug_engine::net::{open_source, read_identity, Identity, Net, NetState, WorldLog};
 
 impl Core {
+    fn quick(&mut self) -> &mut practice::Practice {
+        let dir = self.dir.clone();
+        self.quick.get_or_insert_with(|| {
+            let mut p = practice::Practice::named("quick.json");
+            p.set_dir(&dir);
+            p
+        })
+    }
+    fn quick_result(&mut self, r: Result<(), String>) -> String {
+        match r {
+            Ok(()) => self.quick().snapshot().to_string(),
+            Err(e) => err(e),
+        }
+    }
     fn base(&self) -> std::path::PathBuf {
         if self.dir.is_empty() {
             std::path::PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into())).join(".undergrowth")
@@ -751,8 +783,33 @@ impl UndergrowthCoreModule for Core {
         self.publish()
     }
 
+    fn quick_new(&mut self, spec: String) -> String {
+        let r = self.quick().start(&spec);
+        self.quick_result(r)
+    }
+
+    fn quick_snapshot(&mut self) -> String {
+        self.quick().snapshot().to_string()
+    }
+
+    fn quick_orders(&mut self, orders: String) -> String {
+        let r = self.quick().set_orders(&orders);
+        self.quick_result(r)
+    }
+
+    fn quick_end(&mut self) -> String {
+        let r = self.quick().end_day();
+        self.quick_result(r)
+    }
+
+    fn quick_abandon(&mut self) -> String {
+        self.quick().abandon();
+        self.quick().snapshot().to_string()
+    }
+
     fn on_context_ready(&mut self, ctx: &RustModuleContext) {
         self.dir = ctx.instance_persistence_path.clone();
+        self.quick = None;
         self.net_loaded = false;
         self.practice.set_dir(&ctx.instance_persistence_path);
     }

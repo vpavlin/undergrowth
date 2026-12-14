@@ -190,6 +190,33 @@ impl World {
     }
 }
 
+/// A hex map of the given radius (quick games, ADR-0048): one region per hex, borders between
+/// neighbouring hexes. Regions are listed row by row (top to bottom, left to right); positions
+/// are pointy-top hex centres in 0..1000 (integer geometry: every client draws the same map).
+pub fn hex_map(radius: i64) -> (Vec<[i64; 2]>, Vec<[u32; 2]>) {
+    let r_max = radius.clamp(1, 4);
+    let w = 360 / r_max; // horizontal distance between neighbours
+    let h = w * 866 / 1000; // vertical distance between rows (√3/2)
+    let mut cells: Vec<(i64, i64)> = Vec::new();
+    for r in -r_max..=r_max {
+        for q in -r_max..=r_max {
+            if (q + r).abs() <= r_max {
+                cells.push((q, r));
+            }
+        }
+    }
+    let pos = cells.iter().map(|&(q, r)| [500 + (2 * q + r) * w / 2, 500 + r * h]).collect();
+    let mut links = Vec::new();
+    for (a, &(q, r)) in cells.iter().enumerate() {
+        for (dq, dr) in [(1, 0), (0, 1), (-1, 1)] {
+            if let Some(b) = cells.iter().position(|&c| c == (q + dq, r + dr)) {
+                links.push([a as u32, b as u32]);
+            }
+        }
+    }
+    (pos, links)
+}
+
 /// rules-6: a map for `n` regions from `seed`: positions (x, y in 0..1000) and borders. Integer
 /// geometry only (every client must draw the same map). The borders are the shortest spanning
 /// tree (so the map is connected) plus more short borders that cross none, up to 3 each, and up

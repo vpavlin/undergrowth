@@ -1,0 +1,18 @@
+{
+  "name": "undergrowth_quick",
+  "display_name": "Undergrowth Quick",
+  "version": "0.1.0",
+  "type": "ui_qml",
+  "category": "game",
+  "description": "Undergrowth Quick: a short solo game on a hex map against the Concord. No clock: the day opens when you seal it.",
+  "view": "Main.qml",
+  "icon": "icon.png",
+  "dependencies": ["undergrowth_core"],
+  "provides": [],
+  "uses": [],
+  "nix": {
+    "packages": { "build": [], "runtime": [] },
+    "external_libraries": [],
+    "cmake": { "find_packages": [], "extra_sources": [], "extra_include_dirs": [], "extra_link_libraries": [] }
+  }
+}
