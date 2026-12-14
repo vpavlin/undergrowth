@@ -192,7 +192,7 @@ Rectangle {
     function orderTitle(o) {
         var k = kindOf(o), b = o[k]
         if (k === "TackleIssue") { var is = issueOf(b.region, b.issue); return is ? is.title : "issue" }
-        if (k === "Craft") return "make " + (b.turns / 2) + " " + b.part.toLowerCase()
+        if (k === "Craft") return "make " + Math.floor(b.turns / craftCost(b.part.toLowerCase())) + " " + b.part.toLowerCase()
         if (k === "Send") return "send " + b.count + " " + b.part.toLowerCase()
         if (k === "Swap") return "swap " + b.give.toLowerCase() + "→" + b.get.toLowerCase()
         return k === "Keep" ? "tend" : k === "Recruit" ? "recruit" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "pledge " + b.kind : k === "Trade" ? "trade" : k
@@ -650,7 +650,8 @@ Rectangle {
             z: 7
             readonly property var r: region(modelData.region)
             visible: index <= replayStep
-            x: hx(r) - width / 2; y: hy(r) - hs * 0.3
+            readonly property int nth: { var k = 0; for (var i = 0; i < index; i++) if (replayEvents[i].region === modelData.region) k++; return k }
+            x: hx(r) - width / 2; y: hy(r) - hs * 0.3 + nth * 34
             height: 30; width: Math.min(hs * 1.7, lbl.implicitWidth + 44); radius: 15
             color: "#000"; border.color: modelData.color; border.width: index === replayStep ? 3 : 2
             scale: visible ? 1 : 0.3
@@ -1267,7 +1268,8 @@ Rectangle {
             }
             Item {
                 width: parent.width; height: 40
-                visible: !(ccard.c && ccard.c.built)
+                // with parts, an open site needs parts, not another pledge
+                visible: !(ccard.c && ccard.c.built) && !(parts && ccard.c && !ccard.planned)
                 Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width - 170; wrapMode: Text.WordWrap; font.family: mono; font.pixelSize: 11
                        color: ccard.canWork ? pal.dim : pal.red
                        text: ccard.canWork ? (ccard.planned ? "Your pledge is in today's orders." : "Pledge today?") : "You need presence here to pledge." }

@@ -1,7 +1,7 @@
 {
   "name": "undergrowth_quick",
   "display_name": "Undergrowth Quick",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "ui_qml",
   "category": "game",
   "description": "Undergrowth Quick: a short solo game on a hex map against the Concord. No clock: the day opens when you seal it.",
