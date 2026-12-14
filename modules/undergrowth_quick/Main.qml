@@ -122,7 +122,7 @@ Rectangle {
 
     // ---------------------------------------------------------------- orders
     function kindOf(o) { for (var k in o) return k; return "" }
-    function cost(o) { var k = kindOf(o), b = o[k]; return k === "BuildCommons" ? 2 : k === "Trade" ? 1 : (b.turns || 0) }
+    function cost(o) { var k = kindOf(o), b = o[k]; return k === "BuildCommons" ? 2 : (k === "Trade" || k === "Send" || k === "Swap") ? 1 : (b.turns || 0) }
     function usedTurns() { var t = 0; for (var i = 0; i < plan.length; i++) t += cost(plan[i]); return t }
     function turnsLeft() { return me ? me.turns - usedTurns() : 0 }
     function findOrder(kind, match) {
@@ -180,15 +180,21 @@ Rectangle {
     }
     function orderIcon(o) {
         var k = kindOf(o)
+        if (k === "Craft" || k === "Send") return partIcon(o[k].part.toLowerCase())
+        if (k === "Swap") return partIcon(o[k].get.toLowerCase())
         return k === "Keep" ? "tend" : k === "TackleIssue" ? "issue" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "shield" : k === "BuildCommons" ? "build" : "turns"
     }
     function orderColor(o) {
         var k = kindOf(o)
+        if (k === "Craft" || k === "Send" || k === "Swap") return "#ffd27a"
         return k === "Keep" ? pal.cyan : k === "TackleIssue" ? pal.amber : k === "Recruit" ? pal.green : k === "Produce" ? pal.cyan : k === "Campaign" ? pal.magenta : pal.violet
     }
     function orderTitle(o) {
         var k = kindOf(o), b = o[k]
         if (k === "TackleIssue") { var is = issueOf(b.region, b.issue); return is ? is.title : "issue" }
+        if (k === "Craft") return "make " + (b.turns / 2) + " " + b.part.toLowerCase()
+        if (k === "Send") return "send " + b.count + " " + b.part.toLowerCase()
+        if (k === "Swap") return "swap " + b.give.toLowerCase() + "→" + b.get.toLowerCase()
         return k === "Keep" ? "tend" : k === "Recruit" ? "recruit" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "pledge " + b.kind : k === "Trade" ? "trade" : k
     }
     function orderWhere(o) {
@@ -214,6 +220,39 @@ Rectangle {
         if (view.crackdown && view.crackdown.region === rid) return view.crackdown
         return null
     }
+    // ---- parts (quick games): Tools, Signal, Plans, Funds
+    readonly property var parts: snap.parts || null
+    readonly property var partCols: ({ tools: "#ffd27a", signal: "#00e5ff", plans: "#c8a2ff", funds: "#ffb300" })
+    function partIcon(p) { return p === "tools" ? "produce" : p === "funds" ? "credit" : p }
+    function held(p) { return parts && parts.held ? (parts.held[p] || 0) : 0 }
+    function partsOf(rid) { return parts && parts.regions ? parts.regions[rid] : null }
+    function siteOf(rid, kind) { var pr = partsOf(rid); if (!pr) return null; for (var i = 0; i < pr.sites.length; i++) if (pr.sites[i].kind === kind) return pr.sites[i]; return null }
+    function sendCount(p, rid) { var i = findOrder("Send", { part: partKey(p), region: rid }); return i < 0 ? 0 : plan[i].Send.count }
+    function partKey(p) { return p.charAt(0).toUpperCase() + p.slice(1) }
+    function toggleSend(p, rid, n) {
+        var q = plan.slice(), i = findOrder("Send", { part: partKey(p), region: rid })
+        if (i >= 0) q.splice(i, 1)
+        else if (turnsLeft() >= 1) q.push({ Send: { part: partKey(p), count: n, region: rid } })
+        else { say("Sending takes 1 turn."); return }
+        sendPlan(q)
+    }
+    function swapFor(p) {   // an AI community holding p, and a part of yours to give
+        if (!parts) return null
+        var give = ""
+        for (var k = 0; k < parts.kinds.length; k++) if (parts.kinds[k] !== p && held(parts.kinds[k]) > 0) { give = parts.kinds[k]; break }
+        if (!give) return null
+        for (var i = 0; i < parts.others.length; i++) { var o = parts.others[i]; if (!o.player && (o.held[p] || 0) > 0) return { with: o.id, name: o.name, give: give } }
+        return null
+    }
+    function toggleSwap(p) {
+        var sw = swapFor(p)
+        var q = plan.slice()
+        for (var i = 0; i < q.length; i++) if (kindOf(q[i]) === "Swap" && q[i].Swap.get === partKey(p)) { q.splice(i, 1); sendPlan(q); return }
+        if (!sw) { say("Nobody near has " + p + " to spare, or you have nothing to give."); return }
+        if (turnsLeft() < 1) { say("A swap takes 1 turn."); return }
+        q.push({ Swap: { with: sw.with, give: partKey(sw.give), get: partKey(p) } }); sendPlan(q)
+    }
+    function swapPlanned(p) { for (var i = 0; i < plan.length; i++) if (kindOf(plan[i]) === "Swap" && plan[i].Swap.get === partKey(p)) return true; return false }
     function commonsOf(r, kind) { if (!r) return null; for (var i = 0; i < r.commons.length; i++) if (r.commons[i].kind === kind) return r.commons[i]; return null }
     function nodeByKey(r, key) { if (!r || !r.tree) return null; for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].key === key) return r.tree.nodes[i]; return null }
     function nodeOfIssue(r, iss) {
@@ -349,6 +388,9 @@ Rectangle {
         else if (t.indexOf("crackdown") >= 0) { kind = "eye"; col = pal.violet; label = "crackdown" }
         else if (t.indexOf("solved") >= 0) { kind = "issue"; col = pal.amber; label = "issue solved" }
         else if (t.indexOf("campaigned") >= 0) { kind = "shield"; col = pal.magenta; var m = text.match(/grip (\d+) → (\d+)/); if (m && Math.round((m[1] - m[2]) / 10) <= 0) return null; label = m ? "grip −" + Math.round((m[1] - m[2]) / 10) : "pushed back" }
+        else if (t.indexOf("stopped a courier") >= 0) { kind = "raid"; col = pal.red; label = "courier stopped" }
+        else if (t.indexOf("delivered") >= 0) { var dm = text.match(/delivered (\d+) (\w+)/); kind = dm ? partIcon(dm[2]) : "build"; col = "#ffd27a"; label = dm ? "+" + dm[1] + " " + dm[2] : "delivered" }
+        else if (t.indexOf("came together") >= 0 || t.indexOf("now runs") >= 0) { kind = "build"; col = pal.cyan; label = "built!" }
         else if (t.indexOf("built") >= 0 || t.indexOf("commons") >= 0) { kind = "build"; col = pal.cyan; label = "built" }
         else if (t.indexOf("joined") >= 0 || t.indexOf("grew") >= 0 || t.indexOf("recruit") >= 0) { kind = "grow"; col = pal.green; label = "grew" }
         if (rid < 0) return null
@@ -572,6 +614,24 @@ Rectangle {
                 }
             }
         }
+        // couriers on their way: a glowing diamond where each is, a line to where it's going
+        Repeater {
+            model: parts ? parts.couriers.length : 0
+            Item {
+                readonly property var k: parts.couriers[index]
+                readonly property var at: k ? region(k.path[k.at]) : null
+                readonly property var to: k ? region(k.path[k.path.length - 1]) : null
+                readonly property color c: k && k.me ? pal.green : "#ffd27a"
+                visible: !!at
+                x: at ? hx(at) + hs * 0.38 : 0; y: at ? hy(at) - hs * 0.55 : 0
+                Behavior on x { NumberAnimation { duration: 900; easing.type: Easing.InOutCubic } }
+                Behavior on y { NumberAnimation { duration: 900; easing.type: Easing.InOutCubic } }
+                Rectangle { x: -9; y: -9; width: 18; height: 18; rotation: 45; color: rgba(parent.c, 0.25); border.color: parent.c; border.width: 2
+                    SequentialAnimation on opacity { loops: Animation.Infinite; NumberAnimation { to: 0.5; duration: 700 } NumberAnimation { to: 1; duration: 700 } } }
+                Text { x: 12; y: -8; text: parent.k ? parent.k.count + " " + parent.k.part + " → " + (parent.to ? parent.to.name : "") + (parent.k.risk > 0 ? " · " + parent.k.risk + "% risk" : "") : ""
+                       color: parent.c; font.family: mono; font.pixelSize: 9; font.bold: true; style: Text.Outline; styleColor: "#000" }
+            }
+        }
         MouseArea {
             anchors.fill: parent
             z: -1
@@ -697,8 +757,20 @@ Rectangle {
                     onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 72, 72); g.beginPath(); g.arc(36, 36, 31, 0, Math.PI * 0.6); g.strokeStyle = pal.amber; g.lineWidth = 3; g.stroke() }
                     RotationAnimation on rotation { loops: Animation.Infinite; from: 0; to: 360; duration: 2600; running: districtOpen }
                 }
+                id: plot
+                readonly property var site: dv.rr ? siteOf(dv.rr.id, modelData.k) : null
                 Text { anchors.horizontalCenter: parent.horizontalCenter; y: 76; color: parent.c ? (parent.c.built ? pal.cyan : pal.amber) : pal.dim; font.family: mono; font.pixelSize: 10
-                       text: parent.c ? (parent.c.built ? modelData.k : modelData.k + " " + parent.c.pledges + "/" + parent.c.needed) : "+ " + modelData.k }
+                       text: parent.c ? (parent.c.built ? modelData.k : parts ? modelData.k + " · site open" : modelData.k + " " + parent.c.pledges + "/" + parent.c.needed) : "+ " + modelData.k }
+                Row {
+                    visible: !!parent.site
+                    anchors.horizontalCenter: parent.horizontalCenter; y: 92; spacing: 4
+                    Repeater {
+                        model: plot.site ? Object.keys(plot.site.missing) : []
+                        Row { spacing: 1
+                            Icon { width: 16; height: 16; size: 5; name: partIcon(modelData); color: partCols[modelData] }
+                            Text { text: "×" + (plot.site ? plot.site.missing[modelData] : 0); color: partCols[modelData]; font.family: mono; font.pixelSize: 9 } }
+                    }
+                }
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { commonsKind = modelData.k; root.forceActiveFocus() } }
             }
         }
@@ -1141,13 +1213,54 @@ Rectangle {
                 Column { anchors.verticalCenter: parent.verticalCenter; spacing: 4
                     Text { text: commonsKind.toUpperCase(); color: pal.text; font.family: mono; font.pixelSize: 20; font.bold: true; font.letterSpacing: 2 }
                     Text { color: ccard.c && ccard.c.built ? pal.green : pal.amber; font.family: mono; font.pixelSize: 11
-                           text: !ccard.c ? "not started here" : ccard.c.built ? "BUILT — serving everyone here" : "being built: " + ccard.c.pledges + " of " + ccard.c.needed + " pledges" } }
+                           text: !ccard.c ? "not started here" : ccard.c.built ? "BUILT — serving everyone here" : parts ? "site open — waiting for parts" : "being built: " + ccard.c.pledges + " of " + ccard.c.needed + " pledges" } }
             }
             Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.text; font.family: mono; font.pixelSize: 12; text: ccard.it ? ccard.it.t : "" }
             Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 11; text: ccard.it ? "→ " + ccard.it.d : "" }
             Rectangle { width: parent.width; height: 1; color: pal.faint }
-            Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
+            Item { visible: !!parts && !!ccard.c && !ccard.c.built; width: 1; height: 1 }
+            Text { visible: !parts; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
                    text: ccard.r ? "How it's built: communities here pledge 2 turns plus " + ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit and " + ccard.r.pledge_cost.knowledge + " knowledge each. When enough pledges are in, it stands. Some issues in the tree need it." : "" }
+            // with parts: 1) a pledge opens the site, 2) the parts are brought here, 3) it stands
+            Column {
+                id: recipeCol
+                visible: !!parts && !!ccard.r && !(ccard.c && ccard.c.built)
+                width: parent.width; spacing: 8
+                readonly property var site: ccard.r ? siteOf(ccard.r.id, commonsKind) : null
+                readonly property var rec: parts && commonsKind ? parts.recipes[commonsKind] : null
+                Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
+                       text: (parent.site ? "The site is open. " : "1 · A pledge opens the site (2 turns + " + (ccard.r ? ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit, " + ccard.r.pledge_cost.knowledge + " knowledge" : "") + "). ")
+                             + "2 · Bring the parts here — couriers travel one border a night. 3 · It stands the night they're all in." }
+                Repeater {
+                    model: recipeCol.rec ? Object.keys(recipeCol.rec) : []
+                    Item {
+                        id: partRow
+                        readonly property string p: modelData
+                        readonly property int need: recipeCol.rec ? recipeCol.rec[p] : 0
+                        readonly property var pr: partsOf(ccard.r.id)
+                        readonly property int here: pr ? (pr.stock[p] || 0) : 0
+                        readonly property int miss: recipeCol.site ? (recipeCol.site.missing[p] || 0) : Math.max(0, need - here)
+                        width: ccol.width; height: 54
+                        Rectangle { anchors.fill: parent; radius: 6; color: pal.panel2; border.color: parent.miss > 0 ? rgba(partCols[parent.p], 0.5) : rgba(pal.green, 0.6) }
+                        Icon { x: 8; y: 9; width: 36; height: 36; size: 11; name: partIcon(parent.p); color: partCols[parent.p] }
+                        Text { x: 52; y: 8; text: parent.p.toUpperCase() + "  ×" + parent.need; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
+                        Text { x: 52; y: 28; color: parent.miss > 0 ? pal.dim : pal.green; font.family: mono; font.pixelSize: 10
+                               text: parent.miss > 0 ? "here " + parent.here + " · still missing " + parent.miss + " · you have " + held(parent.p) : "all here ✓" }
+                        Row {
+                            anchors.right: parent.right; anchors.rightMargin: 8; anchors.verticalCenter: parent.verticalCenter; spacing: 6
+                            visible: parent.miss > 0
+                            Btn { visible: held(partRow.p) > 0; label: sendCount(partRow.p, ccard.r.id) > 0 ? "SENT ✓" : "SEND " + Math.min(held(partRow.p), partRow.miss); tint: partCols[partRow.p]
+                                  on: sendCount(partRow.p, ccard.r.id) > 0; onClicked: toggleSend(partRow.p, ccard.r.id, Math.min(held(partRow.p), partRow.miss)) }
+                            Btn { visible: held(partRow.p) === 0 && !!swapFor(partRow.p); label: swapPlanned(partRow.p) ? "SWAP ✓" : "SWAP"; tint: partCols[partRow.p]
+                                  on: swapPlanned(partRow.p); onClicked: toggleSwap(partRow.p) }
+                            Text { visible: held(partRow.p) === 0 && !swapFor(partRow.p) && parts.crafts.indexOf(partRow.p) >= 0; anchors.verticalCenter: parent.verticalCenter
+                                   text: "MAKE it ↓"; color: partCols[partRow.p]; font.family: mono; font.pixelSize: 10; font.bold: true }
+                        }
+                    }
+                }
+                Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                       text: "SWAP: one of your parts for one of an AI community's (1 turn). SEND: a courier from your home (1 turn); the Concord may stop it crossing a tightly held district without a Mesh." }
+            }
             Item {
                 width: parent.width; height: 40
                 visible: !(ccard.c && ccard.c.built)
@@ -1248,12 +1361,30 @@ Rectangle {
                 Icon { width: 20; height: 20; size: 7; name: "produce"; color: pal.cyan }
                 Text { anchors.verticalCenter: parent.verticalCenter; text: "PRODUCE"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
                 Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 9
-                       text: me ? "+" + me.yield.supplies + " food +" + me.yield.credit + " cr +" + me.yield.knowledge + " kn /turn · " + me.days_food + "d food" : "" } }
+                       text: me ? me.days_food + " days of food" : "" } }
             TurnSlider { width: 250; color: pal.cyan; value: turnsOf("Produce", {}); max: me ? me.turns : 0; limit: maxFor("Produce", {})
                          onMoved: function (v) { setTurns("Produce", {}, v) } }
         }
+        // MAKE: parts of your kind (quick games with parts)
+        Column {
+            visible: !!parts
+            x: 610; y: 12; spacing: 4
+            Text { text: "MAKE PARTS · 2 turns each"; color: "#ffd27a"; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+            Repeater {
+                model: parts ? parts.crafts : []
+                Row {
+                    spacing: 6
+                    readonly property int n: turnsOf("Craft", { part: partKey(modelData) }) / 2
+                    Icon { width: 22; height: 22; size: 7; name: partIcon(modelData); color: partCols[modelData] }
+                    Text { width: 96; anchors.verticalCenter: parent.verticalCenter; text: modelData + " · have " + held(modelData); color: pal.text; font.family: mono; font.pixelSize: 10 }
+                    Btn { width: 24; height: 22; label: "−"; tint: partCols[modelData]; onClicked: setTurns("Craft", { part: partKey(modelData) }, (parent.n - 1) * 2) }
+                    Text { width: 20; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter; text: "+" + parent.n; color: parent.n > 0 ? partCols[modelData] : pal.dim; font.family: mono; font.pixelSize: 12; font.bold: true }
+                    Btn { width: 24; height: 22; label: "+"; tint: partCols[modelData]; onClicked: setTurns("Craft", { part: partKey(modelData) }, (parent.n + 1) * 2) }
+                }
+            }
+        }
         Flickable {
-            x: 620; y: 0; height: 100; width: parent.width - 620 - 300; clip: true
+            x: parts ? 880 : 620; y: 0; height: 100; width: parent.width - x - 300; clip: true
             contentWidth: chips.width; flickableDirection: Flickable.HorizontalFlick
             Row {
                 id: chips
@@ -1448,6 +1579,15 @@ Rectangle {
                             Text { width: 420; wrapMode: Text.WordWrap; text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } } }
                 }
                 Item { width: 1; height: 6 }
+                Text { visible: !!parts; text: "PARTS"; color: "#ffd27a"; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                Row { visible: !!parts; spacing: 14
+                    Repeater { model: ["tools", "signal", "plans", "funds"]
+                        Row { spacing: 4
+                            Icon { width: 24; height: 24; size: 7; name: partIcon(modelData); color: partCols[modelData] }
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: modelData; color: pal.text; font.family: mono; font.pixelSize: 10 } } } }
+                Text { visible: !!parts; width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                       text: "Every focus makes one kind (MAKE, bottom bar). Commons need parts of several kinds brought to their district: SEND by courier (◆ on the map, one border a night — patrols may stop it) or SWAP with an AI community." }
+                Item { width: 1; height: 6 }
                 Text { text: "IN A DISTRICT"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
                 Text { width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
                        text: "Glowing dots are people (yours green, others in their colours); squares are the Concord's patrols, in the colour of the house holding the district — fewer as its grip weakens. The three plots are Mesh, Ledger and Vault: lit when built, a turning amber arc while pledges come in; click one. The circles in the middle are its open issues (where you're present): click one.\n\nIn THE TREE, lines lead from an issue to what it opens; s = a service that needs the district tended." }
@@ -1611,6 +1751,20 @@ Rectangle {
             ctx.beginPath(); ctx.arc(x + s * 0.45, y - s * 0.1, s * 0.4, Math.PI * 1.35, Math.PI * 0.75); ctx.stroke()
         }
 
+        function signal(ctx, x, y, s, c) { // a mast with waves
+            stroke(ctx, c, Math.max(1.5, s / 6))
+            ctx.beginPath(); ctx.moveTo(x, y + s); ctx.lineTo(x, y - s * 0.2); ctx.stroke()
+            ctx.beginPath(); ctx.arc(x, y - s * 0.3, s * 0.18, 0, Math.PI * 2); ctx.stroke()
+            ctx.beginPath(); ctx.arc(x, y - s * 0.3, s * 0.55, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke()
+            ctx.beginPath(); ctx.arc(x, y - s * 0.3, s * 0.9, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke()
+        }
+        function plans(ctx, x, y, s, c) { // a blueprint: a sheet with a grid and a fold
+            stroke(ctx, c, Math.max(1.5, s / 6))
+            ctx.beginPath(); ctx.moveTo(x - s * 0.8, y - s * 0.8); ctx.lineTo(x + s * 0.4, y - s * 0.8); ctx.lineTo(x + s * 0.8, y - s * 0.4)
+            ctx.lineTo(x + s * 0.8, y + s * 0.8); ctx.lineTo(x - s * 0.8, y + s * 0.8); ctx.closePath(); ctx.stroke()
+            ctx.beginPath(); ctx.moveTo(x - s * 0.4, y - s * 0.2); ctx.lineTo(x + s * 0.4, y - s * 0.2); ctx.moveTo(x - s * 0.4, y + s * 0.25); ctx.lineTo(x + s * 0.4, y + s * 0.25)
+            ctx.moveTo(x, y - s * 0.5); ctx.lineTo(x, y + s * 0.55); ctx.stroke()
+        }
         function draw(name, ctx, x, y, s, c) { var f = ic[name]; if (typeof f === "function") f(ctx, x, y, s, c) }
     }
 }

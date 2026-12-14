@@ -410,3 +410,40 @@ mod tests {
         assert_eq!(path.len(), 5); // corner to corner of a radius-2 board: 4 steps
     }
 }
+
+/// What the quick game's screen needs about parts (null-free; only when `config.parts`).
+pub fn view(w: &World, me: CommunityId) -> serde_json::Value {
+    use serde_json::json;
+    let name = |id: CommunityId| w.communities.get(&id).map(|c| c.name.clone()).unwrap_or_default();
+    let c = &w.communities[&me];
+    let recipes: BTreeMap<String, BTreeMap<String, i64>> = [CommonsKind::Mesh, CommonsKind::Ledger, CommonsKind::Vault]
+        .iter()
+        .map(|&k| (format!("{k:?}"), recipe(k).iter().map(|&(p, n)| (p.name().to_string(), n)).collect()))
+        .collect();
+    let kinds = |m: &BTreeMap<Part, i64>| Part::ALL.iter().map(|p| (p.name().to_string(), m.get(p).copied().unwrap_or(0))).collect::<BTreeMap<_, _>>();
+    json!({
+        "kinds": Part::ALL.iter().map(|p| p.name()).collect::<Vec<_>>(),
+        "craft_turns": CRAFT_TURNS,
+        "held": kinds(&c.parts),
+        "crafts": crafts(c).iter().map(|p| p.name()).collect::<Vec<_>>(),
+        "recipes": recipes,
+        "regions": w.regions.iter().map(|r| json!({
+            "id": r.id,
+            "stock": kinds(&r.stock),
+            "risk": intercept_pct(w, r),
+            "sites": r.commons.iter().filter(|m| !m.built && !m.pledges.is_empty()).map(|m| json!({
+                "kind": format!("{:?}", m.kind),
+                "missing": missing(w, r, m.kind).iter().map(|&(p, n)| (p.name().to_string(), n)).collect::<BTreeMap<_, _>>(),
+            })).collect::<Vec<_>>(),
+        })).collect::<Vec<_>>(),
+        "couriers": w.couriers.iter().map(|k| json!({
+            "me": k.owner == me, "owner": name(k.owner), "part": k.part.name(), "count": k.count,
+            "path": k.path, "at": k.at,
+            "risk": k.path.iter().skip(k.at + 1).map(|&r| intercept_pct(w, &w.regions[r as usize])).max().unwrap_or(0),
+        })).collect::<Vec<_>>(),
+        "others": w.communities.values().filter(|o| o.id != me && !o.shattered).map(|o| json!({
+            "id": o.id, "name": o.name, "player": w.players.contains(&o.id), "held": kinds(&o.parts),
+            "crafts": crafts(o).iter().map(|p| p.name()).collect::<Vec<_>>(),
+        })).collect::<Vec<_>>(),
+    })
+}

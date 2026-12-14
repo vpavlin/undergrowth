@@ -298,6 +298,7 @@ impl Practice {
             "pending_turns": pending_turns,
             "check": check,
             "chronicle": chronicle,
+            "parts": if s.world.config.parts { crate::parts::view(&s.world, s.me) } else { Value::Null },
         })
     }
 }
