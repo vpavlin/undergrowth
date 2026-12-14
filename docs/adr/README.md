@@ -47,3 +47,4 @@ Use [`template.md`](template.md). Number sequentially. Never rewrite an accepted
 | [0041](0041-crackdown-budget.md) | The Concord's crackdown budget; the Concord votes when it wins (rules-10) | Accepted |
 | [0042](0042-issue-trees.md) | Issue trees: a pre-written, public catalogue of issues with dependencies and perks (v0.2, rules-11) | Proposed |
 | [0043](0043-states-of-emergency.md) | The Concord's states of emergency: blackout, devaluation, bank closure (rules-11) | Accepted (test ages) |
+| [0048](0048-quick-game.md) | Quick game: hex map, days end when everyone has sealed, no server | Proposed |
