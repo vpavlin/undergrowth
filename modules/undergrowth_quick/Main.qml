@@ -69,7 +69,19 @@ Rectangle {
     }
     function say(t) { root.toast = t; toastTimer.restart() }
     Timer { id: toastTimer; interval: 5000; onTriggered: root.toast = "" }
-    Component.onCompleted: { act("quick_snapshot", []); forceActiveFocus() }
+    // The quick game needs core 0.9.16+ (quick_* calls). Until it answers, keep asking; after a few
+    // tries say what to do (an older core answers nothing, which left a blank screen in 0.1.0).
+    property int coreMisses: 0
+    function poll() {
+        callVia("quick_snapshot", [], function (raw) {
+            var o = parse(raw)
+            if (o && o.ok !== false) { root.coreMisses = 0; if (root.snap.mode === "loading" || root.snap.mode === "oldcore") root.apply(o); return }
+            root.coreMisses++
+            if (root.coreMisses >= 3 && (root.snap.mode === "loading" || root.snap.mode === "oldcore")) root.snap = { mode: "oldcore" }
+        })
+    }
+    Timer { interval: 3000; repeat: true; running: root.snap.mode === "loading" || root.snap.mode === "oldcore"; onTriggered: root.poll() }
+    Component.onCompleted: { poll(); forceActiveFocus() }
 
     function newGame() { act("quick_new", [JSON.stringify({ hex: 2, days: 14, communities: 7 })], function () { root.sel = -1; root.action = "" }) }
     function seal() {
@@ -1007,6 +1019,20 @@ Rectangle {
         }
         Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 12
                text: "? or H opens this · Esc closes"; color: pal.dim; font.family: mono; font.pixelSize: 10 }
+    }
+
+    // ================================================================ core too old / not loaded
+    Rectangle {
+        visible: snap.mode === "oldcore"
+        z: 9
+        anchors.centerIn: parent; width: 640; height: 260; radius: 12
+        color: rgba(pal.panel, 0.97); border.color: pal.amber; border.width: 2
+        Column {
+            anchors.centerIn: parent; width: parent.width - 80; spacing: 14
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: "UPDATE UNDERGROWTH CORE"; color: pal.amber; font.family: mono; font.pixelSize: 22; font.bold: true; font.letterSpacing: 3 }
+            Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; color: pal.text; font.family: mono; font.pixelSize: 13
+                   text: "The quick game needs Undergrowth Core 0.9.16 or newer, and the one installed doesn't answer.\n\nOpen Package Manager, search \"Undergrowth Core\" and press UPGRADE. This screen starts the game by itself once the new core is running." }
+        }
     }
 
     // ================================================================ no game / game over

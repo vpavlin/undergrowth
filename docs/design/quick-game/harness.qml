@@ -22,6 +22,7 @@ Window {
         id: logos
         function callModule(mod, method, a) {
             if (scene === "start" && method === "quick_snapshot") return JSON.stringify({ ok: true, mode: "none" })
+            if (scene === "oldcore") return ""
             if (method === "quick_end") win.day++
             var s = JSON.parse(read(win.day))
             if (method === "quick_orders") s.pending = JSON.parse(a[0])
@@ -46,6 +47,6 @@ Window {
             shot.start()
         }
     }
-    Timer { id: shot; interval: win.scene === "playback" ? 4800 : 900
+    Timer { id: shot; interval: win.scene === "playback" ? 4800 : win.scene === "oldcore" ? 9000 : 900
             onTriggered: { console.warn("grab", args[args.length - 1]); var ok = win.contentItem.grabToImage(function (r) { console.warn("saved", r.saveToFile(args[args.length - 1])); Qt.quit() }); console.warn("grab ok", ok) } }
 }
