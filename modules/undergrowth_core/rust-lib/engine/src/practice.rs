@@ -48,7 +48,8 @@ pub const QUICK_RULES: &str = r#"{
     "issue_cost_tier": 10,
     "issue_grip": 35,
     "campaign_grip_pct": 160,
-    "protection_days": 4
+    "protection_days": 4,
+    "parts": true
 }"#;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -195,8 +196,12 @@ impl Practice {
         }
         let regions = crate::setup::region_names(n_regions, seed);
         self.loaded = true;
+        let mut world = World::new(config, regions, specs);
+        if world.config.parts {
+            world.players = vec![0]; // you: AI communities can't take your parts without your order
+        }
         self.session = Some(Session {
-            world: World::new(config, regions, specs),
+            world,
             me: 0,
             pending: Vec::new(),
             log: Vec::new(),

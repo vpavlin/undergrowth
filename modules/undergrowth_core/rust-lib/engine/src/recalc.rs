@@ -53,11 +53,13 @@ pub fn recalculate(world: &mut World, orders: &Orders) -> DayReport {
     produce(world, &accepted);
     trade(world, &accepted, &mut private);
     aid(world, &accepted, &mut private);
+    crate::parts::resolve(world, &accepted, &mut rng, &mut ev, &mut private);
     gather(world, &accepted);
     lie_low(world, &accepted);
     recruit(world, &accepted);
     let completed = issues(world, &accepted, &mut ev);
     commons(world, &accepted, &mut ev);
+    crate::parts::build_sites(world, &mut ev);
     keep(world, &accepted, &mut ev);
     let defence = campaigns(world, &accepted, &mut ev);
     conflict(world, &accepted, &mut rng, &mut ev);
@@ -279,6 +281,12 @@ fn check(w: &World, cid: CommunityId, o: &Order, recruiting: &[RegionId]) -> Opt
             Some(p) if p.involves(cid) && p.status == PactStatus::Active => None,
             _ => reject(w, cid, o, "no active pact of yours with that id"),
         },
+        Order::Craft { .. } | Order::Send { .. } | Order::Swap { .. } => {
+            if !w.config.parts {
+                return reject(w, cid, o, "parts aren't part of this age");
+            }
+            crate::parts::check(w, cid, o).and_then(|why| reject(w, cid, o, &why))
+        }
         _ => None,
     }
 }
@@ -826,7 +834,8 @@ fn commons(w: &mut World, orders: &Orders, ev: &mut Vec<String>) {
                     continue;
                 }
                 *m.pledges.entry(cid).or_insert(0) += 1;
-                if m.pledges.values().sum::<i64>() >= needed {
+                // quick games: a pledge opens the site; the parts build it (parts::build_sites)
+                if !w.config.parts && m.pledges.values().sum::<i64>() >= needed {
                     m.built = true;
                     m.health = 1000;
                     let builders: Vec<CommunityId> = m.pledges.keys().copied().collect();

@@ -94,6 +94,7 @@ impl World {
                     paused: BTreeMap::new(),
                     tended: 0,
                     tend_pool: 0,
+                    stock: Default::default(),
                 }
             })
             .collect();
@@ -116,6 +117,7 @@ impl World {
                 score: 0,
                 yesterday: Snapshot::default(),
                 betrayals: 0,
+                parts: Default::default(),
             };
             c.turns = daily_allowance(&config, &c);
             regions[home as usize].influence.insert(id, STARTING_INFLUENCE);
@@ -143,6 +145,7 @@ impl World {
             house_plans: Default::default(),
             emergencies: Vec::new(),
             dismantled: Vec::new(),
+            couriers: Vec::new(),
             prev_root: String::new(),
         };
         // rules-12: a tree replaces the random issues: open what the tree opens on day 1.
@@ -182,6 +185,7 @@ impl World {
             score: 0,
             yesterday: Snapshot::default(),
             betrayals: 0,
+            parts: Default::default(),
         };
         c.turns = daily_allowance(&self.config, &c);
         self.regions[home as usize].influence.insert(id, STARTING_INFLUENCE);

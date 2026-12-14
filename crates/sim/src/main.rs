@@ -433,7 +433,12 @@ fn quick_dump(a: &[String]) {
         }
         let orders = {
             let (w, me) = p.world().unwrap();
-            smart::orders(w, &w.communities[&me])
+            let c = &w.communities[&me];
+            let mut o = ug_engine::parts::bot_orders(w, c);
+            let mut rest = c.clone();
+            rest.turns -= o.iter().map(|x| x.turn_cost()).sum::<i64>();
+            o.extend(smart::orders(w, &rest));
+            o
         };
         p.set_orders(&serde_json::to_string(&orders).unwrap()).unwrap_or_else(|e| die(&e));
         let snap = p.snapshot();

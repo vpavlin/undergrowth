@@ -165,6 +165,9 @@ pub struct Config {
     /// that starts each period) enters that day, not the next. Omitted when false.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub join_until_orders: bool,
+    /// Quick games: parts and projects (parts.rs). Omitted when off.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub parts: bool,
     /// rules-12 (ADR-0042): the age's issue tree. Omitted when none (the old random refill).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub issue_tree: Option<crate::tree::IssueTree>,
@@ -241,6 +244,7 @@ impl Default for Config {
             emergency_max: 0,
             join_until_orders: false,
             issue_tree: None,
+            parts: false,
         }
     }
 }

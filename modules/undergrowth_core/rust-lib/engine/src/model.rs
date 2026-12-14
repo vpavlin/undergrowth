@@ -118,6 +118,9 @@ pub struct Community {
     /// Pacts this community has broken — public and permanent.
     #[serde(default)]
     pub betrayals: u32,
+    /// Parts held (quick games, parts.rs). Omitted when none.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub parts: BTreeMap<crate::parts::Part, i64>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -191,6 +194,9 @@ pub struct Region {
     pub tended: u32,
     #[serde(default, skip_serializing_if = "is_zero_i64")]
     pub tend_pool: i64,
+    /// Parts delivered here for its building sites (quick games). Omitted when none.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub stock: BTreeMap<crate::parts::Part, i64>,
 }
 
 fn is_zero_u32(v: &u32) -> bool {
@@ -472,6 +478,9 @@ pub struct World {
     /// rules-12: tree issues the Concord dismantled. Omitted when none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub dismantled: Vec<crate::tree::Dismantled>,
+    /// Couriers carrying parts (quick games). Omitted when none.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub couriers: Vec<crate::parts::Courier>,
     /// State root of the parent state (empty at genesis). The current root
     /// is always `hash_world(self)`, so roots form a hash chain (ADR-0006).
     pub prev_root: String,

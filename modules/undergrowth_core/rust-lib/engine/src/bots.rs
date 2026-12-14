@@ -43,7 +43,16 @@ pub fn all_orders(world: &World, raider_share: i64) -> BTreeMap<CommunityId, Vec
         .map(|c| {
             let style = style_of(world, c, raider_share);
             let mut rng = Rng::new(world.config.seed ^ ((c.id as u64) << 32) ^ world.day as u64);
-            (c.id, orders_for(world, c, style, &mut rng, raider_share))
+            // quick games: parts first (deliveries, crafting, swaps), the rest with what's left
+            let parts = crate::parts::bot_orders(world, c);
+            if parts.is_empty() {
+                return (c.id, orders_for(world, c, style, &mut rng, raider_share));
+            }
+            let mut rest = c.clone();
+            rest.turns -= parts.iter().map(|o| o.turn_cost()).sum::<i64>();
+            let mut all = parts;
+            all.extend(orders_for(world, &rest, style, &mut rng, raider_share));
+            (c.id, all)
         })
         .collect()
 }

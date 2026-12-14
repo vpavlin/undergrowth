@@ -26,6 +26,12 @@ pub enum Order {
     Keep { region: RegionId, key: String, turns: i64 },
     /// Gather supplies, credit and knowledge.
     Produce { turns: i64 },
+    /// Quick games (parts.rs): make parts of your focus's kind (2 turns each).
+    Craft { part: crate::parts::Part, turns: i64 },
+    /// Quick games: send parts by courier to a district's building sites (1 turn).
+    Send { part: crate::parts::Part, count: i64, region: RegionId },
+    /// Quick games: swap one part for one of another community's (1 turn).
+    Swap { with: CommunityId, give: crate::parts::Part, get: crate::parts::Part },
     /// Grow membership and influence in a region. Raises Exposure.
     Recruit { region: RegionId, turns: i64 },
     /// Work on a local issue. Several communities can contribute.
@@ -106,6 +112,8 @@ impl Order {
         match *self {
             Order::BuildCommons { .. } => BUILD_TURNS,
             Order::HousePlan { .. } => 0,
+            Order::Send { .. } | Order::Swap { .. } => 1,
+            Order::Craft { turns, .. } => turns,
             Order::Trade { .. }
             | Order::Aid { .. }
             | Order::ProposePact { .. }
