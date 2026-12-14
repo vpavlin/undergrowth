@@ -41,6 +41,8 @@ Window {
             else if (scene === "build") { g.sel = home; g.action = "build" }
             else if (scene === "grow") { g.sel = g.view.regions[home].borders[0]; g.action = "grow" }
             else if (scene === "playback") { g.seal() }
+            else if (scene === "legend") { g.legend = true }
+            else if (scene === "tree2") { g.sel = home; g.action = "issue"; var t = g.view.regions[home].tree; for (var i = 0; i < t.nodes.length; i++) if (t.nodes[i].tier === 3) { g.nodePick = t.nodes[i].key; break } }
             shot.start()
         }
     }

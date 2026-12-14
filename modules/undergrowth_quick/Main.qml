@@ -162,7 +162,8 @@ Rectangle {
     }
 
     // Map geometry: region positions (0..1000) to the map area; hex size from neighbour distance.
-    readonly property real mapW: width - (sel >= 0 && !replay ? 440 : 40)
+    readonly property real cardW: action === "issue" ? 500 : 400
+    readonly property real mapW: width - (sel >= 0 && !replay ? cardW + 40 : 40)
     readonly property real mapH: height - 64 - 104
     readonly property var bounds: {
         if (!view) return { x0: 0, y0: 0, x1: 1000, y1: 1000, d: 180 }
@@ -248,7 +249,8 @@ Rectangle {
     }
 
     Keys.onPressed: function (ev) {
-        if (ev.key === Qt.Key_Escape) { if (replay) endReplay(); else { sel = -1; action = "" } ev.accepted = true }
+        if (ev.key === Qt.Key_Question || ev.key === Qt.Key_H) { legend = !legend; ev.accepted = true }
+        else if (ev.key === Qt.Key_Escape) { if (legend) legend = false; else if (replay) endReplay(); else { sel = -1; action = "" } ev.accepted = true }
         else if (ev.key === Qt.Key_Space || ev.key === Qt.Key_Return) { if (replay) endReplay(); else seal(); ev.accepted = true }
     }
 
@@ -428,6 +430,11 @@ Rectangle {
         Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: pal.faint }
         Text { x: 24; y: 13; text: "UNDERGROWTH"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
         Text { x: 24; y: 38; text: "QUICK GAME · SOLO"; color: pal.dim; font.family: mono; font.pixelSize: 10; font.letterSpacing: 2 }
+        Rectangle {
+            x: 214; y: 14; width: 36; height: 36; radius: 18; color: legend ? rgba(pal.cyan, 0.25) : "transparent"; border.color: pal.cyan; border.width: 2
+            Text { anchors.centerIn: parent; text: "?"; color: pal.cyan; font.family: mono; font.pixelSize: 18; font.bold: true }
+            MouseArea { anchors.fill: parent; onClicked: legend = !legend }
+        }
         Row {
             visible: !!view
             anchors.horizontalCenter: parent.horizontalCenter; y: 12; spacing: 4
@@ -526,7 +533,7 @@ Rectangle {
         visible: !!view && sel >= 0 && !replay
         z: 6
         readonly property var r: sel >= 0 && view ? region(sel) : null
-        x: parent.width - 420; y: 80; width: 400; height: parent.height - 80 - 112; radius: 8
+        x: parent.width - cardW - 20; y: 80; width: cardW; height: parent.height - 80 - 112; radius: 8
         color: rgba(pal.panel, 0.96); border.color: pal.faint; border.width: 1
         Flickable {
             anchors.fill: parent; anchors.margins: 1; clip: true
@@ -582,7 +589,10 @@ Rectangle {
                     visible: action === "issue" && !!card.r
                     width: parent.width; spacing: 10
                     readonly property var tree: card.r ? card.r.tree : null
-                    Text { text: parent.tree ? "THE TREE  ·  " + parent.tree.label : "ISSUES HERE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                    Item { width: parent.width; height: 16
+                        Text { text: parent.parent.tree ? "THE TREE  ·  " + parent.parent.tree.label : "ISSUES HERE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                        Text { anchors.right: parent.right; text: "icons? ›"; color: pal.cyan; font.family: mono; font.pixelSize: 10; font.bold: true
+                               MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: legend = true } } }
                     Text { visible: !!parent.tree; width: parent.width; wrapMode: Text.WordWrap; text: parent.tree ? parent.tree.blurb : ""
                            color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
                     // services need tending: 2 turns from anyone here every 4 days
@@ -600,36 +610,74 @@ Rectangle {
                                   value: card.r ? turnsOf("Keep", { region: card.r.id, key: "" }) : 0
                                   onStep: function (d) { setTurns("Keep", { region: card.r.id, key: "" }, value + d) } }
                     }
-                    Repeater {
-                        model: parent.tree ? [1, 2, 3, 4, 5] : []
-                        Row {
-                            readonly property int tier: modelData
-                            readonly property var nodes: card.r.tree.nodes.filter(function (n) { return n.tier === tier })
-                            visible: nodes.length > 0
-                            spacing: 6
-                            Text { width: 22; y: 14; text: "T" + tier; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true }
-                            Repeater {
-                                model: parent.nodes
-                                Item {
-                                    readonly property var n: modelData
-                                    readonly property color c: n.status === "solved" ? pal.green : n.status === "open" ? pal.amber : rgba(pal.dim, 0.6)
-                                    readonly property bool picked: pickedNode(card.r) === n.key
-                                    width: 80; height: 78
-                                    Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 46; height: 46; radius: n.layer === "Keystone" ? 6 : 23
-                                                color: n.status === "solved" ? rgba(pal.green, 0.18) : "#000"; border.color: parent.picked ? pal.text : parent.c; border.width: parent.picked ? 3 : n.status === "locked" ? 1 : 2 }
-                                    Canvas { anchors.horizontalCenter: parent.horizontalCenter; width: 46; height: 46
-                                        property var deps: [parent.c, n.progress]
-                                        onDepsChanged: requestPaint()
-                                        onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 46, 46); ic.draw(nodeIcon(n), g, 23, 23, 11, parent.c)
-                                            if (n.status === "open" && n.progress) { g.beginPath(); g.arc(23, 23, 21, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n.progress / n.required)); g.strokeStyle = pal.green; g.lineWidth = 3; g.stroke() } } }
-                                    Rectangle { visible: n.service; x: 54; y: 0; width: 12; height: 12; radius: 6; color: "#000"; border.color: pal.cyan
-                                                Text { anchors.centerIn: parent; text: "s"; color: pal.cyan; font.pixelSize: 8; font.bold: true } }
-                                    Rectangle { visible: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id }) > 0; x: 10; y: -2; width: 18; height: 18; radius: 9; color: pal.amber
-                                                Text { anchors.centerIn: parent; text: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id }); color: "#000"; font.pixelSize: 9; font.bold: true } }
-                                    Text { y: 49; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
-                                           text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
-                                    MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
+                    // the tree as a graph: tiers top to bottom, a line from each issue to what it opens
+                    Item {
+                        id: tg
+                        visible: !!parent.tree
+                        readonly property var tree: parent.tree
+                        readonly property var tiers: { var t = []; if (tree) for (var i = 0; i < tree.nodes.length; i++) if (t.indexOf(tree.nodes[i].tier) < 0) t.push(tree.nodes[i].tier); t.sort(); return t }
+                        readonly property real colW: (width - 26) / 4
+                        readonly property real rowH: 92
+                        width: parent.width; height: tiers.length * rowH
+                        function pos(n) {
+                            var row = tiers.indexOf(n.tier), col = 0, cnt = 0
+                            for (var i = 0; i < tree.nodes.length; i++) if (tree.nodes[i].tier === n.tier) { if (tree.nodes[i].key === n.key) col = cnt; cnt++ }
+                            // centre the row
+                            var x0 = 26 + (4 - cnt) * colW / 2
+                            return { x: x0 + col * colW + colW / 2, y: row * rowH + 25 }
+                        }
+                        Repeater {
+                            model: tg.tiers
+                            Text { x: 0; y: index * tg.rowH + 18; text: "T" + modelData; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true }
+                        }
+                        Canvas {
+                            anchors.fill: parent
+                            property var deps: [tg.tree, root.nodePick]
+                            onDepsChanged: requestPaint()
+                            onPaint: {
+                                var g = getContext("2d"); g.clearRect(0, 0, width, height)
+                                if (!tg.tree) return
+                                var ns = tg.tree.nodes, picked = pickedNode(card.r)
+                                for (var i = 0; i < ns.length; i++) {
+                                    var to = ns[i], rk = to.requires_keys || []
+                                    for (var j = 0; j < rk.length; j++) {
+                                        var from = nodeByKey(card.r, rk[j]); if (!from) continue
+                                        var a = tg.pos(from), b = tg.pos(to)
+                                        var hot = from.key === picked || to.key === picked
+                                        g.beginPath(); g.moveTo(a.x, a.y + 24)
+                                        g.bezierCurveTo(a.x, a.y + 24 + 26, b.x, b.y - 24 - 26, b.x, b.y - 24)
+                                        g.strokeStyle = from.status === "solved" ? rgba(pal.green, hot ? 0.95 : 0.55) : rgba(pal.dim, hot ? 0.8 : 0.3)
+                                        g.lineWidth = hot ? 2.5 : 1.5; g.stroke()
+                                    }
+                                    // needs a commons here: a small dashed tick from the side
                                 }
+                            }
+                        }
+                        Repeater {
+                            model: tg.tree ? tg.tree.nodes : []
+                            Item {
+                                readonly property var n: modelData
+                                readonly property var p: tg.pos(n)
+                                readonly property color c: n.status === "solved" ? pal.green : n.status === "open" ? pal.amber : rgba(pal.dim, 0.6)
+                                readonly property bool picked: pickedNode(card.r) === n.key
+                                x: p.x - 40; y: p.y - 25; width: 80; height: 78
+                                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48; radius: n.layer === "Keystone" ? 6 : 24
+                                            color: n.status === "solved" ? "#0b2a10" : "#000"; border.color: parent.picked ? pal.text : parent.c; border.width: parent.picked ? 3 : n.status === "locked" ? 1 : 2 }
+                                Canvas { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48
+                                    property var deps: [parent.c, n.progress, n.status]
+                                    onDepsChanged: requestPaint()
+                                    onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 48, 48); ic.draw(nodeIcon(n), g, 24, 24, 11, parent.c)
+                                        if (n.status === "open" && n.progress) { g.beginPath(); g.arc(24, 24, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n.progress / n.required)); g.strokeStyle = pal.green; g.lineWidth = 3; g.stroke() } } }
+                                Rectangle { visible: n.service; x: 56; y: 0; width: 13; height: 13; radius: 7; color: "#000"; border.color: pal.cyan
+                                            Text { anchors.centerIn: parent; text: "s"; color: pal.cyan; font.pixelSize: 8; font.bold: true } }
+                                Rectangle { visible: (n.needs_commons || []).length > 0 && n.status !== "solved"; x: 8; y: 30; width: 16; height: 16; radius: 3; color: "#000"; border.color: pal.cyan
+                                            Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw((n.needs_commons[0] || "").toLowerCase(), g, 8, 8, 5, pal.cyan) } } }
+                                Rectangle { readonly property int t: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id })
+                                            visible: t > 0; x: 10; y: -2; width: 18; height: 18; radius: 9; color: pal.amber
+                                            Text { anchors.centerIn: parent; text: parent.t; color: "#000"; font.pixelSize: 9; font.bold: true } }
+                                Text { y: 50; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                                       text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
+                                MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
                             }
                         }
                     }
@@ -644,6 +692,13 @@ Rectangle {
                             x: 12; y: 10; width: parent.width - 24; spacing: 5
                             readonly property var n: parent.n
                             Text { width: parent.width; wrapMode: Text.WordWrap; text: det.n ? det.n.title : ""; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
+                            Row {
+                                visible: !!det.n; spacing: 6
+                                Canvas { width: 22; height: 22; property var nn: det.n; onNnChanged: requestPaint()
+                                         onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 22, 22); if (det.n) ic.draw(nodeIcon(det.n), g, 11, 11, 7, pal.cyan) } }
+                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.cyan; font.family: mono; font.pixelSize: 10
+                                       text: det.n ? (meaningOf(nodeIcon(det.n)) ? meaningOf(nodeIcon(det.n)).t : "") + "  ·  tier " + det.n.tier + (det.n.layer === "Keystone" ? " keystone" : "") + "  ·  " + det.n.status : "" }
+                            }
                             Repeater { model: det.n ? det.n.perk : []
                                 Text { width: det.width; wrapMode: Text.WordWrap; text: "→ " + modelData + (det.n.service ? "  (service: needs tending)" : ""); color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
                             Text { visible: !!det.n && det.n.status === "locked"; width: det.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
@@ -770,6 +825,21 @@ Rectangle {
         }
         return open || (ns.length ? ns[0].key : "")
     }
+    // What each issue icon means (the legend; nodeIcon picks one from the issue's effect).
+    readonly property var iconMeanings: [
+        { i: "turns", c: "#39ff14", t: "free time", d: "+1 turn a day for you or everyone living there" },
+        { i: "supplies", c: "#39ff14", t: "food", d: "people there eat less" },
+        { i: "produce", c: "#39ff14", t: "production", d: "more from every PRODUCE turn" },
+        { i: "shield", c: "#39ff14", t: "safety", d: "fewer raids" },
+        { i: "grow", c: "#39ff14", t: "growth", d: "GROW brings more people" },
+        { i: "free", c: "#39ff14", t: "pressure", d: "grip falls faster, PUSH hits harder" },
+        { i: "credit", c: "#39ff14", t: "money", d: "better trade, more credit" },
+        { i: "knowledge", c: "#39ff14", t: "knowledge", d: "more knowledge" },
+        { i: "build", c: "#39ff14", t: "commons", d: "pledges cost less" },
+        { i: "mesh", c: "#39ff14", t: "momentum", d: "all issue work here goes faster" }
+    ]
+    function meaningOf(icon) { for (var i = 0; i < iconMeanings.length; i++) if (iconMeanings[i].i === icon) return iconMeanings[i]; return null }
+    property bool legend: false
     // An icon for a tree node from what it does (until each issue gets its own art).
     function nodeIcon(n) {
         var p = (n.perk || []).join(" ").toLowerCase()
@@ -833,6 +903,77 @@ Rectangle {
         Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.bottom: parent.bottom; anchors.bottomMargin: 6
                text: "CONTINUE ›  (space)"; color: pal.green; font.family: mono; font.pixelSize: 10; font.bold: true }
         MouseArea { anchors.fill: parent; onClicked: endReplay() }
+    }
+
+    // ================================================================ legend
+    Rectangle {
+        visible: legend
+        z: 11
+        anchors.centerIn: parent; width: Math.min(parent.width - 60, 1040); height: Math.min(parent.height - 100, 700); radius: 12
+        color: rgba(pal.panel, 0.98); border.color: pal.cyan; border.width: 2
+        MouseArea { anchors.fill: parent }
+        Text { x: 28; y: 20; text: "WHAT THE ICONS MEAN"; color: pal.cyan; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
+        Text { anchors.right: parent.right; anchors.rightMargin: 22; y: 16; text: "×"; color: pal.dim; font.pixelSize: 26
+               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: legend = false } }
+        Row {
+            x: 28; y: 64; spacing: 40
+            // left: the issues
+            Column {
+                width: 470; spacing: 8
+                Text { text: "ISSUES — the icon is what solving it gives"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                Repeater {
+                    model: iconMeanings
+                    Row {
+                        spacing: 10
+                        Rectangle { width: 34; height: 34; radius: 17; color: "#000"; border.color: pal.green; border.width: 2
+                                    Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 17, 17, 9, pal.green) } } }
+                        Column { anchors.verticalCenter: parent.verticalCenter
+                            Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
+                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
+                    }
+                }
+            }
+            // right: states and the map
+            Column {
+                width: 470; spacing: 8
+                Text { text: "IN THE TREE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                Repeater {
+                    model: [{ c: "#39ff14", fill: true, t: "solved", d: "its effect works now" },
+                            { c: "#ffb300", ring: true, t: "open", d: "you can work on it; the green ring is progress" },
+                            { c: "#93ad9b", t: "locked", d: "solve what leads to it first" },
+                            { c: "#e8ffe8", sq: true, t: "keystone", d: "a region's crowning issue (square)" }]
+                    Row {
+                        spacing: 10
+                        Rectangle { width: 34; height: 34; radius: modelData.sq ? 5 : 17; color: modelData.fill ? "#0b2a10" : "#000"; border.color: modelData.c; border.width: 2
+                                    Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw("issue", g, 17, 17, 8, modelData.c)
+                                             if (modelData.ring) { g.beginPath(); g.arc(17, 17, 15, -Math.PI / 2, Math.PI * 0.6); g.strokeStyle = "#39ff14"; g.lineWidth = 3; g.stroke() } } } }
+                        Column { anchors.verticalCenter: parent.verticalCenter
+                            Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
+                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
+                    }
+                }
+                Text { width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                       text: "Lines: solving the upper issue opens the lower one (green once it's solved).  s = a service: it keeps working only while the region is tended (2 turns every 4 days, from anyone there).  A small square on an issue = it needs that commons built here." }
+                Item { width: 1; height: 6 }
+                Text { text: "ON THE MAP"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                Repeater {
+                    model: [{ i: "issue", c: "#ffb300", t: "open issues", d: "how many you can work on there" },
+                            { i: "mesh", c: "#00e5ff", t: "Mesh · Ledger · Vault", d: "commons built there (dim: being pledged)" },
+                            { i: "eye", c: "#ff3355", t: "crackdown", d: "the Concord strikes here today: PUSH to blunt it" },
+                            { i: "people", c: "#39ff14", t: "◆ you · letters = others", d: "the bigger the token, the stronger the presence" },
+                            { i: "free", c: "#39ff14", t: "colour · bar", d: "colour = the house holding it most; the bar = grip left above the free line" }]
+                    Row {
+                        spacing: 10
+                        Canvas { width: 34; height: 34; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 17, 17, 9, modelData.c) } }
+                        Column { anchors.verticalCenter: parent.verticalCenter
+                            Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
+                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
+                    }
+                }
+            }
+        }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 12
+               text: "? or H opens this · Esc closes"; color: pal.dim; font.family: mono; font.pixelSize: 10 }
     }
 
     // ================================================================ no game / game over
