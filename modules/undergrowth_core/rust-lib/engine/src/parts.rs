@@ -417,6 +417,55 @@ mod tests {
         }
         assert_eq!(path.len(), 5); // corner to corner of a radius-2 board: 4 steps
     }
+
+    fn world_with(name: &str) -> World {
+        let mut p = quick(name);
+        p.world().unwrap().0.clone()
+    }
+    fn run(w: &mut World, orders: Vec<(CommunityId, Vec<Order>)>) {
+        let o: BTreeMap<CommunityId, Vec<Order>> = orders.into_iter().collect();
+        crate::recalc::recalculate(w, &o);
+    }
+
+    #[test]
+    fn a_player_swaps_only_by_ordering_it_too() {
+        let mut w = world_with("swap");
+        w.players = vec![0, 1];
+        w.communities.get_mut(&0).unwrap().parts.insert(Part::Signal, 1);
+        w.communities.get_mut(&1).unwrap().parts.insert(Part::Funds, 1);
+        run(&mut w, vec![(0, vec![Order::Swap { with: 1, give: Part::Signal, get: Part::Funds }])]);
+        assert_eq!(w.communities[&0].parts.get(&Part::Signal), Some(&1), "no swap without the other player's order");
+        run(&mut w, vec![
+            (0, vec![Order::Swap { with: 1, give: Part::Signal, get: Part::Funds }]),
+            (1, vec![Order::Swap { with: 0, give: Part::Funds, get: Part::Signal }]),
+        ]);
+        assert_eq!(w.communities[&0].parts.get(&Part::Funds), Some(&1));
+        assert_eq!(w.communities[&1].parts.get(&Part::Signal), Some(&1));
+        assert!(w.communities[&0].parts.get(&Part::Signal).is_none(), "one swap, not two");
+    }
+
+    #[test]
+    fn you_cant_send_what_you_dont_have_and_couriers_take_the_road() {
+        let mut w = world_with("send");
+        let me = 0;
+        w.communities.get_mut(&me).unwrap().parts.insert(Part::Tools, 1);
+        assert!(check(&w, me, &Order::Send { part: Part::Tools, count: 2, region: 18 }).is_some());
+        assert!(check(&w, me, &Order::Send { part: Part::Plans, count: 1, region: 18 }).is_some());
+        let home = w.communities[&me].home;
+        let path = route(&w, home, 18);
+        for &r in &path {
+            w.regions[r as usize].grip = [0; 4]; // a safe road (only the road: no early Accord)
+        }
+        run(&mut w, vec![(me, vec![Order::Send { part: Part::Tools, count: 1, region: 18 }])]);
+        let mut nights = 1;
+        while w.regions[18].stock.get(&Part::Tools).is_none() && nights < 10 {
+            assert_eq!(w.couriers.len(), 1);
+            run(&mut w, vec![]);
+            nights += 1;
+        }
+        assert_eq!(nights, path.len() - 1, "one border a night");
+        assert!(w.couriers.is_empty());
+    }
 }
 
 /// What the quick game's screen needs about parts (null-free; only when `config.parts`).
