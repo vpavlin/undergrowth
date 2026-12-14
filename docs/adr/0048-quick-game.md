@@ -65,3 +65,15 @@ replay-as-proof for Arcade leaderboards.
 - Risk: the Arcade has few players online at once, so multiplayer may find empty lobbies; solo has
   to be good on its own.
 - Not decided: the name; whether quick-game results count toward anything in the slow ages.
+
+## Note (owner, 2026-12-14): the quick game is built on issue tree v4
+
+"We need the issue tree… otherwise this is gonna be boring; build the quick one on top of it."
+Quick games use the built-in tree v4 (ADR-0044: every issue moves a number, services need
+tending) with cheaper tiers so 14 days climb it: an issue costs 15 + 10 × tier²
+(25 / 55 / 105 / 175 / 265; ages: 60 / 180 / 380 / 660 / 1020). The rest of the quick balance:
+free below 62 average grip, 8 of 19 districts held 2 days, issue grip cut 35 per tier, campaigns
+160 %. Bot sweep (20 games, the player bot in your seat): first district free ~day 3, ~6.5 free
+at the end, tiers solved per game T1 30 · T2 8.6 · T3 4.2 · T4 0.8, the Accord in 4/20.
+The region card shows the region's tree: tiers of icons (solved / open / locked, services marked),
+the picked issue's effect and what it still needs, and the TEND bar.

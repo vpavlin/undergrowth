@@ -123,16 +123,16 @@ Rectangle {
     function sendPlan(p) { root.plan = p; act("quick_orders", [JSON.stringify(p)]) }
     function orderIcon(o) {
         var k = kindOf(o)
-        return k === "TackleIssue" ? "issue" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "shield" : k === "BuildCommons" ? "build" : "turns"
+        return k === "Keep" ? "tend" : k === "TackleIssue" ? "issue" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "shield" : k === "BuildCommons" ? "build" : "turns"
     }
     function orderColor(o) {
         var k = kindOf(o)
-        return k === "TackleIssue" ? pal.amber : k === "Recruit" ? pal.green : k === "Produce" ? pal.cyan : k === "Campaign" ? pal.magenta : pal.violet
+        return k === "Keep" ? pal.cyan : k === "TackleIssue" ? pal.amber : k === "Recruit" ? pal.green : k === "Produce" ? pal.cyan : k === "Campaign" ? pal.magenta : pal.violet
     }
     function orderTitle(o) {
         var k = kindOf(o), b = o[k]
         if (k === "TackleIssue") { var is = issueOf(b.region, b.issue); return is ? shortTitle(is.title) : "issue" }
-        return k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "build " + b.kind : k
+        return k === "Keep" ? "tend" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "build " + b.kind : k
     }
     function orderWhere(o) {
         var k = kindOf(o), b = o[k]
@@ -416,7 +416,7 @@ Rectangle {
             var k = kindOf(plan[i]), b = plan[i][k]
             if (a === "produce" && k === "Produce" && region(sel) && me && sel === me.home) t += b.turns
             if (b.region !== sel) continue
-            if ((a === "issue" && k === "TackleIssue") || (a === "grow" && k === "Recruit") || (a === "push" && k === "Campaign")) t += b.turns
+            if ((a === "issue" && (k === "TackleIssue" || k === "Keep")) || (a === "grow" && k === "Recruit") || (a === "push" && k === "Campaign")) t += b.turns
             if (a === "build" && k === "BuildCommons") t += 2
         }
         return t
@@ -577,33 +577,103 @@ Rectangle {
                 }
                 Rectangle { width: parent.width; height: 1; color: pal.faint }
 
-                // ---- ISSUE
+                // ---- ISSUE: the region's issue tree (v4) — tiers of icons, the picked one below
                 Column {
                     visible: action === "issue" && !!card.r
                     width: parent.width; spacing: 10
-                    Text { text: "ISSUES HERE  ·  each solved one cuts the grip"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                    readonly property var tree: card.r ? card.r.tree : null
+                    Text { text: parent.tree ? "THE TREE  ·  " + parent.tree.label : "ISSUES HERE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                    Text { visible: !!parent.tree; width: parent.width; wrapMode: Text.WordWrap; text: parent.tree ? parent.tree.blurb : ""
+                           color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
+                    // services need tending: 2 turns from anyone here every 4 days
+                    Rectangle {
+                        readonly property var tend: parent.tree ? parent.tree.tend : null
+                        readonly property bool hasServices: parent.tree ? parent.tree.nodes.some(function (n) { return n.service && n.status === "solved" }) : false
+                        visible: !!tend && hasServices
+                        width: parent.width; height: 44; radius: 6; color: rgba(pal.cyan, 0.06); border.color: rgba(pal.cyan, 0.5)
+                        Canvas { x: 8; y: 8; width: 28; height: 28; onPaint: { var g = getContext("2d"); ic.draw("tend", g, 14, 14, 9, pal.cyan) } }
+                        Text { x: 42; y: 6; width: parent.width - 170; wrapMode: Text.WordWrap; color: pal.cyan; font.family: mono; font.pixelSize: 10
+                               text: !parent.tend ? "" : (parent.tend.due_in === null || parent.tend.due_in === undefined ? "services: tend " + parent.tend.turns + " turns every 4 days"
+                                     : parent.tend.due_in <= 0 ? "SERVICES STOP TONIGHT — tend " + Math.max(0, parent.tend.turns - parent.tend.pool) + " more turn(s)"
+                                     : "services run " + parent.tend.due_in + " more day(s)") + " · tended " + parent.tend.pool + "/" + parent.tend.turns }
+                        Stepper { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; color: pal.cyan
+                                  value: card.r ? turnsOf("Keep", { region: card.r.id, key: "" }) : 0
+                                  onStep: function (d) { setTurns("Keep", { region: card.r.id, key: "" }, value + d) } }
+                    }
                     Repeater {
-                        model: card.r ? card.r.issues : []
+                        model: parent.tree ? [1, 2, 3, 4, 5] : []
+                        Row {
+                            readonly property int tier: modelData
+                            readonly property var nodes: card.r.tree.nodes.filter(function (n) { return n.tier === tier })
+                            visible: nodes.length > 0
+                            spacing: 6
+                            Text { width: 22; y: 14; text: "T" + tier; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true }
+                            Repeater {
+                                model: parent.nodes
+                                Item {
+                                    readonly property var n: modelData
+                                    readonly property color c: n.status === "solved" ? pal.green : n.status === "open" ? pal.amber : rgba(pal.dim, 0.6)
+                                    readonly property bool picked: pickedNode(card.r) === n.key
+                                    width: 80; height: 78
+                                    Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 46; height: 46; radius: n.layer === "Keystone" ? 6 : 23
+                                                color: n.status === "solved" ? rgba(pal.green, 0.18) : "#000"; border.color: parent.picked ? pal.text : parent.c; border.width: parent.picked ? 3 : n.status === "locked" ? 1 : 2 }
+                                    Canvas { anchors.horizontalCenter: parent.horizontalCenter; width: 46; height: 46
+                                        property var deps: [parent.c, n.progress]
+                                        onDepsChanged: requestPaint()
+                                        onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 46, 46); ic.draw(nodeIcon(n), g, 23, 23, 11, parent.c)
+                                            if (n.status === "open" && n.progress) { g.beginPath(); g.arc(23, 23, 21, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n.progress / n.required)); g.strokeStyle = pal.green; g.lineWidth = 3; g.stroke() } } }
+                                    Rectangle { visible: n.service; x: 54; y: 0; width: 12; height: 12; radius: 6; color: "#000"; border.color: pal.cyan
+                                                Text { anchors.centerIn: parent; text: "s"; color: pal.cyan; font.pixelSize: 8; font.bold: true } }
+                                    Rectangle { visible: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id }) > 0; x: 10; y: -2; width: 18; height: 18; radius: 9; color: pal.amber
+                                                Text { anchors.centerIn: parent; text: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id }); color: "#000"; font.pixelSize: 9; font.bold: true } }
+                                    Text { y: 49; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                                           text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
+                                    MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
+                                }
+                            }
+                        }
+                    }
+                    // the picked issue
+                    Rectangle {
+                        readonly property var n: nodeByKey(card.r, pickedNode(card.r))
+                        visible: !!n
+                        width: parent.width; height: det.height + 20; radius: 6
+                        color: n && n.status === "open" ? rgba(pal.amber, 0.07) : pal.panel2; border.color: n && n.status === "open" ? pal.amber : pal.faint
+                        Column {
+                            id: det
+                            x: 12; y: 10; width: parent.width - 24; spacing: 5
+                            readonly property var n: parent.n
+                            Text { width: parent.width; wrapMode: Text.WordWrap; text: det.n ? det.n.title : ""; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
+                            Repeater { model: det.n ? det.n.perk : []
+                                Text { width: det.width; wrapMode: Text.WordWrap; text: "→ " + modelData + (det.n.service ? "  (service: needs tending)" : ""); color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
+                            Text { visible: !!det.n && det.n.status === "locked"; width: det.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
+                                   text: det.n ? "locked — needs " + det.n.missing.join(", ") : "" }
+                            Text { visible: !!det.n && det.n.status === "solved"; width: det.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
+                                   text: det.n && det.n.solved_day ? "solved on day " + det.n.solved_day + (det.n.perk_active === false ? " · LAPSED: tend this region" : "") : "" }
+                            Item {
+                                visible: !!det.n && det.n.status === "open"
+                                width: det.width; height: 34
+                                readonly property var is: det.n && det.n.issue_id !== null && det.n.issue_id !== undefined ? issueOf(card.r.id, det.n.issue_id) : null
+                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 10
+                                       text: parent.is ? parent.is.progress + "/" + parent.is.required + " · +" + parent.is.my_per_turn + " a turn" + (parent.is.my_focus ? " ×2" : "") : "" }
+                                Stepper { anchors.right: parent.right; color: pal.amber
+                                          value: det.n ? turnsOf("TackleIssue", { region: card.r.id, issue: det.n.issue_id }) : 0
+                                          onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: det.n.issue_id }, value + d) } }
+                            }
+                        }
+                    }
+                    // no tree (older worlds): the plain list
+                    Repeater {
+                        model: card.r && !card.r.tree ? card.r.issues : []
                         Rectangle {
                             readonly property int t: turnsOf("TackleIssue", { region: card.r.id, issue: modelData.id })
-                            width: cardCol.width; height: 96; radius: 6; color: t > 0 ? rgba(pal.amber, 0.08) : pal.panel2
-                            border.color: t > 0 ? pal.amber : pal.faint; border.width: 1
-                            Rectangle { x: 10; y: 12; width: 48; height: 48; radius: 24; color: "#000"; border.color: rgba(pal.amber, 0.5); border.width: 1
-                                Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw(modelData.my_focus ? "issue" : "issue", g, 24, 24, 11, pal.amber) } }
-                                Canvas { anchors.fill: parent
-                                    property real p: modelData.progress / Math.max(1, modelData.required)
-                                    onPChanged: requestPaint()
-                                    onPaint: { var g = getContext("2d"); g.clearRect(0, 0, width, height); g.beginPath()
-                                        g.arc(24, 24, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * p); g.strokeStyle = pal.green; g.lineWidth = 4; g.stroke() } } }
-                            Text { x: 70; y: 10; width: parent.width - 80; elide: Text.ElideRight; text: modelData.title; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
-                            Text { x: 70; y: 30; text: "needs " + modelData.need + (modelData.my_focus ? " ✓ (×2 for you)" : "") + " · −" + Math.round(modelData.grip_cut / 10) + " grip"
-                                   color: modelData.my_focus ? pal.green : pal.dim; font.family: mono; font.pixelSize: 10 }
-                            Text { x: 70; y: 48; text: modelData.progress + " / " + modelData.required + "  ·  +" + modelData.my_per_turn + " a turn"; color: pal.dim; font.family: mono; font.pixelSize: 10 }
-                            Stepper { x: parent.width - 124; y: 58; value: parent.t; color: pal.amber
+                            width: cardCol.width; height: 60; radius: 6; color: pal.panel2; border.color: t > 0 ? pal.amber : pal.faint
+                            Text { x: 10; y: 8; width: parent.width - 140; elide: Text.ElideRight; text: modelData.title; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true; textFormat: Text.PlainText }
+                            Text { x: 10; y: 30; text: modelData.progress + " / " + modelData.required; color: pal.dim; font.family: mono; font.pixelSize: 10 }
+                            Stepper { x: parent.width - 124; y: 15; value: parent.t; color: pal.amber
                                       onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: modelData.id }, parent.t + d) } }
                         }
                     }
-                    Text { visible: card.r && card.r.issues.length === 0; text: "No open issues here."; color: pal.dim; font.family: mono; font.pixelSize: 12 }
                 }
                 // ---- GROW
                 Column {
@@ -685,6 +755,35 @@ Rectangle {
         if (o.Accord) return "The Accord is signed on day " + o.Accord.day + ". The Concord's houses lost their grip on " + (a ? a.freed : "") + " districts and couldn't take them back." + (mine ? "\n\nYour community led the way." : "")
         if (o.ConcordHolds) return "Day " + o.ConcordHolds.day + ": the Concord still holds the city. " + (a ? a.freed + " of the " + a.need + " districts needed were free." : "") + "\n\nAnother night, another try."
         return JSON.stringify(o)
+    }
+    // The tree: which node the card shows (picked, else the first open one with your turns, else the first open)
+    property string nodePick: ""
+    onSelChanged: nodePick = ""
+    function nodeByKey(r, key) { if (!r || !r.tree) return null; for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].key === key) return r.tree.nodes[i]; return null }
+    function pickedNode(r) {
+        if (!r || !r.tree) return ""
+        if (nodePick && nodeByKey(r, nodePick)) return nodePick
+        var ns = r.tree.nodes, open = ""
+        for (var i = 0; i < ns.length; i++) if (ns[i].status === "open") {
+            if (turnsOf("TackleIssue", { region: r.id, issue: ns[i].issue_id }) > 0) return ns[i].key
+            if (!open) open = ns[i].key
+        }
+        return open || (ns.length ? ns[0].key : "")
+    }
+    // An icon for a tree node from what it does (until each issue gets its own art).
+    function nodeIcon(n) {
+        var p = (n.perk || []).join(" ").toLowerCase()
+        if (p.indexOf("turn") >= 0) return "turns"
+        if (p.indexOf("food") >= 0 || p.indexOf("upkeep") >= 0) return "supplies"
+        if (p.indexOf("per produce") >= 0) return "produce"
+        if (p.indexOf("raid") >= 0) return "shield"
+        if (p.indexOf("recruit") >= 0) return "grow"
+        if (p.indexOf("campaign") >= 0 || p.indexOf("grip") >= 0) return "free"
+        if (p.indexOf("trade") >= 0 || p.indexOf("credit") >= 0) return "credit"
+        if (p.indexOf("knowledge") >= 0) return "knowledge"
+        if (p.indexOf("commons") >= 0 || p.indexOf("pledge") >= 0) return "build"
+        if (p.indexOf("progress") >= 0) return "mesh"
+        return "issue"
     }
     function commonsOf(r, kind) { if (!r) return null; for (var i = 0; i < r.commons.length; i++) if (r.commons[i].kind === kind) return r.commons[i]; return null }
 

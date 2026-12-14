@@ -36,14 +36,17 @@ const COMMUNITY_NAMES: [&str; 11] = [
 ];
 const KEEP_DAYS: usize = 40;
 
-/// The quick game's balance (ADR-0048): 14 days instead of 30–40, so districts fall sooner
-/// and the Accord needs fewer of them, held for less long. Tuned by bot sweeps
+/// The quick game's balance (ADR-0048): 14 days instead of 30–40, so districts fall sooner,
+/// the Accord needs fewer of them held for less long, and the tree's tiers are cheap enough to
+/// climb (25 / 55 / 105 / 175 / 265 instead of 60 / 180 / 380 / 660 / 1020). Tuned by bot sweeps
 /// (`ug-sim quick-dump`); a spec's "config" overrides any of it.
 pub const QUICK_RULES: &str = r#"{
-    "accord_grip_threshold": 600,
+    "accord_grip_threshold": 620,
     "accord_region_share": 420,
     "accord_defence_days": 2,
-    "issue_grip": 60,
+    "issue_cost_base": 15,
+    "issue_cost_tier": 10,
+    "issue_grip": 35,
     "campaign_grip_pct": 160,
     "protection_days": 4
 }"#;
@@ -159,6 +162,10 @@ impl Practice {
             links,
             ..Config::default()
         };
+        // The issue tree (v4, ADR-0044): quick games always; practice worlds with "issue_tree": true.
+        if hex.is_some() || v["issue_tree"].as_bool().unwrap_or(false) {
+            config.issue_tree = Some(crate::tree::builtin());
+        }
         // A quick game is short: its own balance (QUICK_RULES), then any "config" overrides.
         let mut over = if hex.is_some() { serde_json::from_str::<Value>(QUICK_RULES).unwrap() } else { json!({}) };
         if let Some(o) = v["config"].as_object() {
