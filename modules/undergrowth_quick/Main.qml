@@ -1,11 +1,16 @@
 // Undergrowth Quick — Basecamp view (ADR-0048): a short solo game on a hex map.
 //
 // Pure QML, no backend: every call goes to undergrowth_core (quick_* methods), which returns
-// the quick game's snapshot. The map is the screen: click a hex, pick an action in the ring,
-// set turns on the card, SEAL; the day opens and plays back on the map.
+// the quick game's snapshot. The map is the screen: click a district and it opens up (people
+// moving, what's built, its issues), act on the card beside it, SEAL (twice) and the day opens
+// and plays back on the map. Everything that changes animates.
+// Performance: the hex map and the district are GPU shapes and plain items that stay alive
+// between snapshots (index models), so a click only updates bindings; your own edits show at
+// once and reach the core shortly after.
 // Every Text shows plain text only (names must never render as markup).
 
 import QtQuick
+import QtQuick.Shapes
 
 Rectangle {
     id: root
@@ -25,17 +30,24 @@ Rectangle {
     property var snap: ({ mode: "loading" })
     readonly property var view: snap.view || null
     readonly property var me: view ? view.me : null
-    readonly property bool playing: snap.mode === "practice" && view && !view.outcome
-    property int sel: -1               // selected region id
-    property string action: ""         // ring action on the selected hex: issue | grow | produce | push | build
-    property var plan: []              // pending orders (mirrors snap.pending)
+    readonly property bool playing: snap.mode === "practice" && !!view && !view.outcome
+    property int sel: -1               // the open district
+    readonly property bool districtOpen: sel >= 0 && !replay && !!view
+    property string cardTab: "act"     // act | tree
+    property string issueKey: ""       // the big issue card (a tree node key in the open district)
+    property string drawer: ""         // "" | profile | chronicle | communities
+    property bool legend: false
+    property var plan: []              // pending orders (your edits; mirrors snap.pending once sent)
     property bool busy: false
+    property bool sealArmed: false
     property string toast: ""
-    // playback of the day that just opened
     property bool replay: false
     property var replayEvents: []
     property int replayStep: -1
 
+    function rgba(c, a) { var q = Qt.color(c); return Qt.rgba(q.r, q.g, q.b, a) }
+
+    // ---------------------------------------------------------------- the core
     function callVia(method, args, cb) {
         var done = function (raw) { if (cb) cb(raw === undefined || raw === null ? "" : raw) }
         if (typeof logos === "undefined" || logos === null) { Qt.callLater(function () { done("") }); return }
@@ -53,7 +65,7 @@ Rectangle {
     }
     function apply(o) {
         root.snap = o
-        root.plan = (o.pending || []).slice()
+        if (!root.planDirty) root.plan = (o.pending || []).slice()
     }
     function act(method, args, after) {
         if (root.busy) return
@@ -69,8 +81,9 @@ Rectangle {
     }
     function say(t) { root.toast = t; toastTimer.restart() }
     Timer { id: toastTimer; interval: 5000; onTriggered: root.toast = "" }
+
     // The quick game needs core 0.9.16+ (quick_* calls). Until it answers, keep asking; after a few
-    // tries say what to do (an older core answers nothing, which left a blank screen in 0.1.0).
+    // tries say what to do (an older core answers nothing).
     property int coreMisses: 0
     function poll() {
         callVia("quick_snapshot", [], function (raw) {
@@ -83,15 +96,25 @@ Rectangle {
     Timer { interval: 3000; repeat: true; running: root.snap.mode === "loading" || root.snap.mode === "oldcore"; onTriggered: root.poll() }
     Component.onCompleted: { poll(); forceActiveFocus() }
 
-    function newGame() { act("quick_new", [JSON.stringify({ hex: 2, days: 14, communities: 7 })], function () { root.sel = -1; root.action = "" }) }
+    function newGame() { act("quick_new", [JSON.stringify({ hex: 2, days: 14, communities: 7 })], function () { root.sel = -1; root.drawer = "" }) }
+    // SEAL twice (or space twice): the first press arms it for a few seconds.
     function seal() {
-        if (!playing) return
-        if (root.planDirty || planTimer.running) { planTimer.stop(); var p = root.plan; root.busy = true
-            callVia("quick_orders", [JSON.stringify(p)], function () { root.busy = false; root.planDirty = false; seal() }); return }
+        if (!playing || busy) return
+        if (!sealArmed) { sealArmed = true; sealDisarm.restart(); return }
+        sealArmed = false
+        doSeal()
+    }
+    Timer { id: sealDisarm; interval: 6000; onTriggered: root.sealArmed = false }
+    function doSeal() {
+        if (root.planDirty || planTimer.running) {
+            planTimer.stop(); root.busy = true
+            callVia("quick_orders", [JSON.stringify(root.plan)], function () { root.busy = false; root.planDirty = false; doSeal() })
+            return
+        }
         var day = view.day
         act("quick_end", [], function (o) {
             var c = (o.chronicle || [])[0]
-            root.sel = -1; root.action = ""
+            root.sel = -1; root.issueKey = ""
             if (c && c.day === day) startReplay(c)
         })
     }
@@ -101,7 +124,6 @@ Rectangle {
     function cost(o) { var k = kindOf(o), b = o[k]; return k === "BuildCommons" ? 2 : k === "Trade" ? 1 : (b.turns || 0) }
     function usedTurns() { var t = 0; for (var i = 0; i < plan.length; i++) t += cost(plan[i]); return t }
     function turnsLeft() { return me ? me.turns - usedTurns() : 0 }
-    // Find the planned order matching kind + fields.
     function findOrder(kind, match) {
         for (var i = 0; i < plan.length; i++) {
             var k = kindOf(plan[i]); if (k !== kind) continue
@@ -116,7 +138,8 @@ Rectangle {
     function setTurns(kind, body, turns) {
         var p = plan.slice(), i = findOrder(kind, body)
         var have = i < 0 ? 0 : p[i][kind].turns
-        turns = Math.max(0, Math.min(turns, have + turnsLeft()))
+        turns = Math.max(0, Math.min(Math.round(turns), have + turnsLeft()))
+        if (turns === have) return
         if (i >= 0) p.splice(i, 1)
         if (turns > 0) {
             var b = {}; for (var f in body) b[f] = body[f]; b.turns = turns
@@ -126,19 +149,20 @@ Rectangle {
         }
         sendPlan(p)
     }
+    function maxFor(kind, body) { return turnsOf(kind, body) + turnsLeft() }
     function toggleBuild(region, kind) {
         var p = plan.slice(), i = findOrder("BuildCommons", { region: region, kind: kind })
         if (i >= 0) p.splice(i, 1)
         else if (turnsLeft() >= 2) p.push({ BuildCommons: { region: region, kind: kind } })
-        else { say("Building takes 2 turns."); return }
+        else { say("A pledge takes 2 turns."); return }
         sendPlan(p)
     }
     function removeOrder(i) { var p = plan.slice(); p.splice(i, 1); sendPlan(p) }
-    // Edits change the plan at once; the core gets the latest plan shortly after (fast clicks never get lost).
+    // Edits change the plan at once; the core gets the latest plan shortly after.
     property bool planDirty: false
-    function sendPlan(p) { root.plan = p; root.planDirty = true; planTimer.restart() }
+    function sendPlan(p) { root.plan = p; root.planDirty = true; root.sealArmed = false; planTimer.restart() }
     Timer {
-        id: planTimer; interval: 250
+        id: planTimer; interval: 300
         onTriggered: {
             if (root.busy) { restart(); return }
             var sent = JSON.stringify(root.plan)
@@ -148,8 +172,8 @@ Rectangle {
                 var o = parse(raw)
                 if (!o) { root.say("No answer from the game core — is undergrowth_core loaded?"); return }
                 if (o.ok === false) { root.say(o.error || "That didn't work."); root.planDirty = false; act("quick_snapshot", []); return }
-                // keep newer local edits if the player clicked again meanwhile
-                if (JSON.stringify(root.plan) === sent) { root.planDirty = false; root.apply(o) } else { var keep = root.plan; root.snap = o; root.plan = keep }
+                if (JSON.stringify(root.plan) === sent) root.planDirty = false
+                root.apply(o)
             })
         }
     }
@@ -163,28 +187,25 @@ Rectangle {
     }
     function orderTitle(o) {
         var k = kindOf(o), b = o[k]
-        if (k === "TackleIssue") { var is = issueOf(b.region, b.issue); return is ? shortTitle(is.title) : "issue" }
-        return k === "Keep" ? "tend" : k === "Recruit" ? "grow" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "build " + b.kind : k
+        if (k === "TackleIssue") { var is = issueOf(b.region, b.issue); return is ? is.title : "issue" }
+        return k === "Keep" ? "tend" : k === "Recruit" ? "recruit" : k === "Produce" ? "produce" : k === "Campaign" ? "push back " + b.house : k === "BuildCommons" ? "pledge " + b.kind : k === "Trade" ? "trade" : k
     }
     function orderWhere(o) {
         var k = kindOf(o), b = o[k]
-        return (b.region !== undefined ? region(b.region).name : "home") + (k === "BuildCommons" ? " · 2t" : " · " + cost(o) + "t")
+        return (b.region !== undefined && region(b.region) ? region(b.region).name : "home") + " · " + cost(o) + "t"
     }
-    function shortTitle(t) { return t.length > 22 ? t.slice(0, 21) + "…" : t }
 
-    // ---------------------------------------------------------------- world helpers
-    function region(id) { return view ? view.regions[id] : null }
+    // ---------------------------------------------------------------- the world
+    function region(id) { return view && id >= 0 && id < view.regions.length ? view.regions[id] : null }
     function issueOf(rid, iid) { var r = region(rid); if (!r) return null; for (var i = 0; i < r.issues.length; i++) if (r.issues[i].id === iid) return r.issues[i]; return null }
     function topHouse(r) { var b = 0; for (var i = 1; i < 4; i++) if (r.grip[i] > r.grip[b]) b = i; return b }
     function hexColor(r) { return r.freed ? pal.green : houseCols[topHouse(r)] }
     function threshold() { return view && view.accord ? view.accord.threshold : 350 }
-    // 0..1: how hard the Concord holds it (threshold → 0, 900 → 1)
+    // 0..1: how hard the Concord holds it (free line → 0, 900 → 1)
     function hold(r) { return Math.max(0, Math.min(1, (r.avg_grip - threshold()) / (900 - threshold()))) }
-    function commColor(c) {
-        if (c.me) return pal.green
-        return otherCols[c.id % otherCols.length]
-    }
-    function rgba(c, a) { var q = Qt.color(c); return Qt.rgba(q.r, q.g, q.b, a) }
+    function commColor(c) { return c.me ? pal.green : otherCols[c.id % otherCols.length] }
+    function commById(id) { if (!view) return null; for (var i = 0; i < view.communities.length; i++) if (view.communities[i].id === id) return view.communities[i]; return null }
+    function myInfluence(r) { for (var i = 0; i < r.influence.length; i++) if (r.influence[i].me) return r.influence[i].value; return 0 }
     function crackdownAt(rid) {
         if (!view) return null
         var cs = view.crackdowns || []
@@ -192,11 +213,73 @@ Rectangle {
         if (view.crackdown && view.crackdown.region === rid) return view.crackdown
         return null
     }
+    function commonsOf(r, kind) { if (!r) return null; for (var i = 0; i < r.commons.length; i++) if (r.commons[i].kind === kind) return r.commons[i]; return null }
+    function nodeByKey(r, key) { if (!r || !r.tree) return null; for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].key === key) return r.tree.nodes[i]; return null }
+    function nodeOfIssue(r, iss) {
+        if (!r || !r.tree) return null
+        for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].issue_id === iss.id) return r.tree.nodes[i]
+        return null
+    }
+    function hasServices(r) { return !!(r && r.tree && r.tree.tend && r.tree.nodes.some(function (n) { return n.service && n.status === "solved" })) }
+    // Where you can do what (the engine's rules: issues, pledges and tending need presence; recruiting
+    // needs presence or a border; pushing back works anywhere).
+    function reach(r) {
+        if (!r || !me) return ""
+        if (r.id === me.home) return "home"
+        if (r.present) return "here"
+        if (r.can_recruit) return "border"
+        return "far"
+    }
+    function nearestMine(r) {
+        if (!r || !view) return ""
+        var bs = r.borders || []
+        for (var i = 0; i < bs.length; i++) if (view.regions[bs[i]].present) return view.regions[bs[i]].name
+        return ""
+    }
+    function outcomeText(o) {
+        var a = view ? view.accord : null
+        var mine = a && a.authors_now && a.authors_now.length && me && a.authors_now[0].id === me.id
+        if (o.Accord) return "The Accord is signed on day " + o.Accord.day + ". The Concord's houses lost their grip on " + (a ? a.freed : "") + " districts and couldn't take them back." + (mine ? "\n\nYour community led the way." : "")
+        if (o.ConcordHolds) return "Day " + o.ConcordHolds.day + ": the Concord still holds the city. " + (a ? a.freed + " of the " + a.need + " districts needed were free." : "") + "\n\nAnother night, another try."
+        return JSON.stringify(o)
+    }
 
-    // Map geometry: region positions (0..1000) to the map area; hex size from neighbour distance.
-    readonly property real cardW: 500
-    readonly property real mapW: width - (sel >= 0 && !replay ? cardW + 40 : 40)
-    readonly property real mapH: height - 64 - 104
+    // What each issue icon means (the legend; nodeIcon picks one from the issue's effect).
+    readonly property var iconMeanings: [
+        { i: "turns", t: "free time", d: "+1 turn a day for you or everyone living there" },
+        { i: "supplies", t: "food", d: "people there eat less" },
+        { i: "produce", t: "production", d: "more from every PRODUCE turn" },
+        { i: "shield", t: "safety", d: "fewer raids" },
+        { i: "grow", t: "growth", d: "RECRUIT brings more people" },
+        { i: "free", t: "pressure", d: "grip falls faster, PUSH BACK hits harder" },
+        { i: "credit", t: "money", d: "better trade, more credit" },
+        { i: "knowledge", t: "knowledge", d: "more knowledge" },
+        { i: "build", t: "commons", d: "pledges cost less" },
+        { i: "mesh", t: "momentum", d: "all issue work here goes faster" }
+    ]
+    function meaningOf(icon) { for (var i = 0; i < iconMeanings.length; i++) if (iconMeanings[i].i === icon) return iconMeanings[i]; return null }
+    function nodeIcon(n) {
+        var p = (n.perk || []).join(" ").toLowerCase()
+        if (p.indexOf("turn") >= 0) return "turns"
+        if (p.indexOf("food") >= 0 || p.indexOf("upkeep") >= 0) return "supplies"
+        if (p.indexOf("per produce") >= 0) return "produce"
+        if (p.indexOf("raid") >= 0) return "shield"
+        if (p.indexOf("recruit") >= 0) return "grow"
+        if (p.indexOf("campaign") >= 0 || p.indexOf("grip") >= 0) return "free"
+        if (p.indexOf("trade") >= 0 || p.indexOf("credit") >= 0) return "credit"
+        if (p.indexOf("knowledge") >= 0) return "knowledge"
+        if (p.indexOf("commons") >= 0 || p.indexOf("pledge") >= 0) return "build"
+        if (p.indexOf("progress") >= 0) return "mesh"
+        return "issue"
+    }
+    function issueIcon(r, iss) { var n = nodeOfIssue(r, iss); return n ? nodeIcon(n) : "issue" }
+
+    // ---------------------------------------------------------------- map geometry
+    readonly property real cardW: 470
+    readonly property real mapTop: 72
+    readonly property real mapBottom: height - 108
+    readonly property real mapW: width - 40
+    readonly property real mapH: mapBottom - mapTop
     readonly property var bounds: {
         if (!view) return { x0: 0, y0: 0, x1: 1000, y1: 1000, d: 180 }
         var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, d = 1e9
@@ -208,21 +291,18 @@ Rectangle {
         }
         return { x0: x0, y0: y0, x1: x1, y1: y1, d: d < 1e9 ? d : 180 }
     }
-    // scale so the board (plus one hex of margin) fits
     readonly property real k: {
         var b = bounds, w = b.x1 - b.x0 + b.d * 1.3, h = b.y1 - b.y0 + b.d * 1.4
         return Math.min(mapW / w, mapH / h)
     }
     readonly property real hs: bounds.d * k / Math.sqrt(3)
     function hx(r) { return 20 + mapW / 2 + (r.pos[0] - (bounds.x0 + bounds.x1) / 2) * k }
-    function hy(r) { return 64 + mapH / 2 + (r.pos[1] - (bounds.y0 + bounds.y1) / 2) * k }
-    function hexPath(ctx, x, y, s) {
-        ctx.beginPath()
-        for (var q = 0; q < 6; q++) {
-            var a = Math.PI / 180 * (60 * q - 30)
-            if (q === 0) ctx.moveTo(x + s * Math.cos(a), y + s * Math.sin(a)); else ctx.lineTo(x + s * Math.cos(a), y + s * Math.sin(a))
-        }
-        ctx.closePath()
+    function hy(r) { return mapTop + mapH / 2 + (r.pos[1] - (bounds.y0 + bounds.y1) / 2) * k }
+    // corners of a pointy-top hex (closed)
+    function hexPts(cx, cy, s) {
+        var pts = []
+        for (var q = 0; q <= 6; q++) { var a = Math.PI / 180 * (60 * q - 30); pts.push(Qt.point(cx + s * Math.cos(a), cy + s * Math.sin(a))) }
+        return pts
     }
     function hexAt(px, py) {
         if (!view) return -1
@@ -233,9 +313,14 @@ Rectangle {
         }
         return bd < hs * hs ? best : -1
     }
+    function openDistrict(i) {
+        root.issueKey = ""; root.cardTab = "act"; root.drawer = ""
+        root.sel = i
+        root.forceActiveFocus()
+    }
+    function closeAll() { root.issueKey = ""; root.sel = -1; root.drawer = ""; root.legend = false }
 
     // ---------------------------------------------------------------- playback
-    // The day's events as map events: which region, what kind, a short label.
     function eventOf(text) {
         if (!view) return null
         var rid = -1
@@ -246,7 +331,7 @@ Rectangle {
         else if (t.indexOf("free") >= 0 && t.indexOf("grip") < 0) { kind = "free"; col = pal.green; label = "FREE!" }
         else if (t.indexOf("crackdown") >= 0) { kind = "eye"; col = pal.violet; label = "crackdown" }
         else if (t.indexOf("solved") >= 0) { kind = "issue"; col = pal.amber; label = "issue solved" }
-        else if (t.indexOf("campaigned") >= 0) { kind = "shield"; col = pal.magenta; var m = text.match(/grip (\d+) → (\d+)/); label = m ? "grip −" + Math.round((m[1] - m[2]) / 10) : "pushed back" }
+        else if (t.indexOf("campaigned") >= 0) { kind = "shield"; col = pal.magenta; var m = text.match(/grip (\d+) → (\d+)/); if (m && Math.round((m[1] - m[2]) / 10) <= 0) return null; label = m ? "grip −" + Math.round((m[1] - m[2]) / 10) : "pushed back" }
         else if (t.indexOf("built") >= 0 || t.indexOf("commons") >= 0) { kind = "build"; col = pal.cyan; label = "built" }
         else if (t.indexOf("joined") >= 0 || t.indexOf("grew") >= 0 || t.indexOf("recruit") >= 0) { kind = "grow"; col = pal.green; label = "grew" }
         if (rid < 0) return null
@@ -262,7 +347,6 @@ Rectangle {
             seen[key] = true
             evs.push(e)
         }
-        // your own events first, then the rest; at most 8
         evs.sort(function (a, b) { return (b.mine ? 1 : 0) - (a.mine ? 1 : 0) })
         root.replayEvents = evs.slice(0, 8)
         root.replayStep = -1
@@ -270,11 +354,10 @@ Rectangle {
         replayTimer.restart()
     }
     Timer {
-        id: replayTimer; interval: 1100; repeat: true
+        id: replayTimer; interval: 1000; repeat: true
         onTriggered: { if (root.replayStep < root.replayEvents.length - 1) root.replayStep++; else stop() }
     }
     function endReplay() { replayTimer.stop(); root.replay = false; root.replayStep = -1 }
-    function replayShown(i) { return root.replay && i <= root.replayStep }
     function eventAtRegion(rid) {
         for (var i = 0; i <= replayStep && i < replayEvents.length; i++) if (replayEvents[i].region === rid) return replayEvents[i]
         return null
@@ -282,11 +365,80 @@ Rectangle {
 
     Keys.onPressed: function (ev) {
         if (ev.key === Qt.Key_Question || ev.key === Qt.Key_H) { legend = !legend; ev.accepted = true }
-        else if (ev.key === Qt.Key_Escape) { if (legend) legend = false; else if (replay) endReplay(); else { sel = -1; action = "" } ev.accepted = true }
+        else if (ev.key === Qt.Key_Escape) {
+            if (legend) legend = false; else if (issueKey) issueKey = ""; else if (drawer) drawer = ""; else if (replay) endReplay(); else sel = -1
+            ev.accepted = true
+        }
         else if (ev.key === Qt.Key_Space || ev.key === Qt.Key_Return) { if (replay) endReplay(); else seal(); ev.accepted = true }
+        else if (ev.key === Qt.Key_P) { drawer = drawer === "profile" ? "" : "profile"; ev.accepted = true }
+        else if (ev.key === Qt.Key_C) { drawer = drawer === "chronicle" ? "" : "chronicle"; ev.accepted = true }
+        else if (ev.key === Qt.Key_L) { drawer = drawer === "communities" ? "" : "communities"; ev.accepted = true }
     }
 
-    // ================================================================ background
+    // ================================================================ small parts
+    // An icon from the icon set; repaints when its name or colour change.
+    component Icon: Canvas {
+        property string name: "issue"
+        property color color: "#39ff14"
+        property real size: Math.min(width, height) * 0.32
+        onNameChanged: requestPaint(); onColorChanged: requestPaint(); onSizeChanged: requestPaint()
+        onPaint: { var g = getContext("2d"); g.clearRect(0, 0, width, height); ic.draw(name, g, width / 2, height / 2, size, color) }
+    }
+    // A number that counts to its new value.
+    component Count: Text {
+        property real value: 0
+        property real shown: value
+        Behavior on shown { NumberAnimation { duration: 650; easing.type: Easing.OutCubic } }
+        text: Math.round(shown)
+    }
+    // Turns on an order: drag or click the track; the number shows what you chose.
+    component TurnSlider: Item {
+        id: sl
+        property int value: 0
+        property int max: 10            // the scale: your turns for the day
+        property int limit: max         // what you can still put here
+        property color color: "#39ff14"
+        property bool enabled2: true
+        signal moved(int v)
+        width: 220; height: 30
+        opacity: enabled2 ? 1 : 0.35
+        readonly property real trackW: width - 52
+        Rectangle { id: track; x: 0; y: 13; width: sl.trackW; height: 4; radius: 2; color: rgba(sl.color, 0.08) }
+        Rectangle { x: 0; y: 13; height: 4; radius: 2; color: rgba(sl.color, 0.22); width: sl.trackW * Math.min(1, sl.limit / Math.max(1, sl.max)) }
+        Rectangle { x: 0; y: 13; height: 4; radius: 2; color: sl.color; width: sl.max > 0 ? sl.trackW * Math.min(1, sl.value / Math.max(1, sl.max)) : 0
+                    Behavior on width { NumberAnimation { duration: 140 } } }
+        Repeater { model: Math.min(sl.max, 30) + 1
+            Rectangle { visible: sl.max <= 30; x: sl.trackW * index / Math.max(1, sl.max) - 1; y: 11; width: 2; height: 8; color: rgba(sl.color, index <= sl.value ? 0.0 : 0.25) } }
+        Rectangle {
+            id: knob
+            x: (sl.max > 0 ? sl.trackW * Math.min(1, sl.value / Math.max(1, sl.max)) : 0) - 9; y: 6; width: 18; height: 18; radius: 9
+            color: "#000"; border.color: sl.color; border.width: 3
+            Behavior on x { NumberAnimation { duration: 140 } }
+        }
+        Text { x: sl.trackW + 10; anchors.verticalCenter: parent.verticalCenter; text: sl.value + "t"; color: sl.value > 0 ? sl.color : pal.dim
+               font.family: mono; font.pixelSize: 15; font.bold: true }
+        MouseArea {
+            x: -10; width: sl.trackW + 20; height: parent.height; enabled: sl.enabled2
+            function at(mx) { return Math.max(0, Math.min(sl.max, Math.round((mx - 10) / Math.max(1, sl.trackW) * sl.max))) }
+            onPressed: function (m) { var v = Math.min(at(m.x), sl.limit); if (v !== sl.value) sl.moved(v) }
+            onPositionChanged: function (m) { if (pressed) { var v = Math.min(at(m.x), sl.limit); if (v !== sl.value) sl.moved(v) } }
+            onReleased: root.forceActiveFocus()
+        }
+    }
+    component Btn: Rectangle {
+        id: bt
+        property string label: ""
+        property color tint: "#39ff14"
+        property bool on: false
+        signal clicked()
+        width: lb.implicitWidth + 26; height: 30; radius: 5
+        color: on ? rgba(bt.tint, 0.25) : (ma.containsMouse ? rgba(bt.tint, 0.12) : "transparent"); border.color: bt.tint; border.width: on ? 2 : 1
+        Behavior on color { ColorAnimation { duration: 150 } }
+        Text { id: lb; anchors.centerIn: parent; text: bt.label; color: bt.tint; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+        MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; onClicked: { bt.clicked(); root.forceActiveFocus() } }
+    }
+
+    // ================================================================ background (painted once)
     Canvas {
         anchors.fill: parent
         onWidthChanged: requestPaint(); onHeightChanged: requestPaint()
@@ -299,645 +451,140 @@ Rectangle {
     }
 
     // ================================================================ the map
-    Canvas {
-        id: map
+    Item {
+        id: mapLayer
         anchors.fill: parent
         visible: !!view
-        property var deps: [root.snap, root.sel, root.replayStep, root.replay, root.width, root.height, root.mapW, root.k]
-        onDepsChanged: requestPaint()
-        onPaint: {
-            var ctx = getContext("2d")
-            ctx.clearRect(0, 0, width, height)
-            if (!view) return
-            var rs = view.regions
-            for (var i = 0; i < rs.length; i++) {
-                var r = rs[i], x = hx(r), y = hy(r), col = hexColor(r), h = hold(r)
-                var quiet = (replay && !eventAtRegion(i)) || (sel >= 0 && !replay && i !== sel)
-                hexPath(ctx, x, y, hs - 3)
-                ctx.fillStyle = r.freed ? rgba(pal.green, 0.16) : rgba(col, 0.03 + h * 0.15)
-                ctx.fill()
-                ctx.save(); hexPath(ctx, x, y, hs - 4); ctx.clip()
-                ctx.strokeStyle = rgba(col, 0.07); ctx.lineWidth = 1
-                for (var yy = y - hs; yy < y + hs; yy += 5) { ctx.beginPath(); ctx.moveTo(x - hs, yy); ctx.lineTo(x + hs, yy); ctx.stroke() }
-                ctx.restore()
-                ctx.save()
-                ctx.shadowColor = col; ctx.shadowBlur = r.freed ? 22 : 5
-                hexPath(ctx, x, y, hs - 3)
-                ctx.strokeStyle = rgba(col, r.freed ? 0.95 : 0.3 + h * 0.4); ctx.lineWidth = r.freed ? 3 : 2
-                ctx.stroke(); ctx.restore()
-                // grip bar along the bottom edge: how far from free
-                if (!r.freed) {
-                    var bw = hs * 0.9, bx = x - bw / 2, by = y + hs * 0.66
-                    ctx.fillStyle = rgba(col, 0.15); ctx.fillRect(bx, by, bw, 4)
-                    ctx.fillStyle = col; ctx.fillRect(bx, by, bw * h, 4)
-                }
-                // commons (bright when built, dim while pledged)
-                var cm = r.commons || []
-                for (var m = 0; m < cm.length; m++)
-                    ic.draw(cm[m].kind.toLowerCase(), ctx, x - (cm.length - 1) * 11 + m * 22, y + hs * 0.47, 7, cm[m].built ? pal.cyan : rgba(pal.cyan, 0.35))
-                // open issues: flag + count
-                if (r.issues.length) {
-                    ic.draw("issue", ctx, x - 6, y - hs * 0.72, 7, pal.amber)
-                    ctx.fillStyle = pal.amber; ctx.font = "bold 11px '" + mono + "'"; ctx.fillText(String(r.issues.length), x + 4, y - hs * 0.65)
-                }
-                // a crackdown here
-                var cd = crackdownAt(i)
-                if (cd) {
-                    ctx.save(); ctx.shadowColor = pal.red; ctx.shadowBlur = 12
-                    ic.draw("eye", ctx, x + hs * 0.5, y - hs * 0.3, 9, pal.red); ctx.restore()
-                }
-                if (quiet) { hexPath(ctx, x, y, hs - 3); ctx.fillStyle = "rgba(0,0,0,0.45)"; ctx.fill() }
-            }
-            if (sel >= 0 && !replay) {
-                var s = rs[sel]
-                ctx.save(); ctx.shadowColor = pal.green; ctx.shadowBlur = 26
-                hexPath(ctx, hx(s), hy(s), hs - 1); ctx.strokeStyle = pal.green; ctx.lineWidth = 4; ctx.stroke(); ctx.restore()
-            }
-            if (replay) {
-                for (var e = 0; e <= replayStep && e < replayEvents.length; e++) {
-                    var ev = replayEvents[e], er = rs[ev.region]
-                    for (var rr = 0; rr < 3; rr++) {
-                        ctx.beginPath(); ctx.arc(hx(er), hy(er), hs * 0.35 + rr * hs * 0.2, 0, Math.PI * 2)
-                        ctx.strokeStyle = rgba(ev.color, (e === replayStep ? 0.7 : 0.35) - rr * 0.15); ctx.lineWidth = 2; ctx.stroke()
-                    }
-                }
-            }
-        }
-    }
+        // a district open: the map steps back
+        opacity: districtOpen ? 0.18 : 1
+        scale: districtOpen ? 0.97 : 1
+        Behavior on opacity { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
+        Behavior on scale { NumberAnimation { duration: 350; easing.type: Easing.OutCubic } }
 
-    // labels and community tokens
-    Repeater {
-        model: view ? view.regions : []
-        Item {
-            readonly property var r: modelData
-            x: hx(r) - hs; y: hy(r) - hs; width: hs * 2; height: hs * 2
-            opacity: (replay && !eventAtRegion(index)) || (sel >= 0 && !replay && index !== sel) ? 0.5 : 1
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.45
-                width: hs * 1.6; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; textFormat: Text.PlainText
-                text: r.name.toUpperCase(); color: r.freed ? pal.green : pal.text
-                font.family: mono; font.pixelSize: Math.max(9, hs * 0.14); font.bold: true; font.letterSpacing: 1
-            }
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.45 + Math.max(11, hs * 0.18)
-                textFormat: Text.PlainText
-                text: r.freed ? "FREE" : houses[topHouse(r)].toLowerCase() + " " + Math.round(r.avg_grip / 10)
-                color: r.freed ? pal.green : rgba(hexColor(r), 0.85)
-                font.family: mono; font.pixelSize: Math.max(8, hs * 0.12)
-            }
-            Row {
-                anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.95
-                spacing: -5
-                Repeater {
-                    model: r.influence.slice(0, 4)
-                    Rectangle {
-                        readonly property color c: commColor(modelData)
-                        width: Math.min(hs * 0.5, 16 + Math.sqrt(modelData.value) * 1.3); height: width; radius: width / 2
-                        color: "#000"; border.color: c; border.width: modelData.me ? 3 : 2
-                        Rectangle { anchors.fill: parent; anchors.margins: 3; radius: width / 2; color: rgba(parent.c, modelData.me ? 0.35 : 0.15) }
-                        Text { anchors.centerIn: parent; text: modelData.me ? "◆" : modelData.name.charAt(0); color: parent.c
-                               font.family: mono; font.pixelSize: 11; font.bold: true; textFormat: Text.PlainText }
-                    }
-                }
-            }
-        }
-    }
-    MouseArea {
-        anchors.fill: parent
-        enabled: !!view && !replay
-        z: -1
-        onClicked: function (m) { var i = hexAt(m.x, m.y); root.sel = i; root.action = i >= 0 ? "issue" : ""; root.forceActiveFocus() }
-    }
-
-    // ================================================================ the ring
-    Item {
-        visible: playing && sel >= 0 && !replay
-        z: 7
-        readonly property var r: sel >= 0 && view ? region(sel) : null
-        x: r ? hx(r) : 0; y: r ? hy(r) : 0
         Repeater {
-            model: [{ a: "issue", i: "issue", t: "ISSUE", c: pal.amber }, { a: "grow", i: "grow", t: "GROW", c: pal.green },
-                    { a: "push", i: "shield", t: "PUSH", c: pal.magenta }, { a: "build", i: "build", t: "BUILD", c: pal.violet },
-                    { a: "produce", i: "produce", t: "PRODUCE", c: pal.cyan }]
+            model: view ? view.regions.length : 0
             Item {
-                // fan out toward the middle of the map so edge hexes keep their buttons on screen
-                readonly property real ang: ringBase() + Math.PI / 180 * (index - 2) * 50
-                readonly property int n: ringTurns(modelData.a)
-                x: Math.cos(ang) * (hs + 40) - 29; y: Math.sin(ang) * (hs + 40) - 29; width: 58; height: 58
-                Rectangle { anchors.fill: parent; radius: 29; color: action === modelData.a ? rgba(modelData.c, 0.3) : "#05080a"
-                            border.color: modelData.c; border.width: action === modelData.a ? 3 : 2 }
-                Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 29, 25, 11, modelData.c) } }
-                Text { anchors.horizontalCenter: parent.horizontalCenter; y: 41; text: modelData.t; color: modelData.c
-                       font.family: mono; font.pixelSize: 8; font.bold: true }
-                Rectangle {
-                    visible: parent.n > 0; x: 40; y: -4; width: 22; height: 22; radius: 11; color: modelData.c
-                    Text { anchors.centerIn: parent; text: parent.parent.n; color: "#000"; font.family: mono; font.pixelSize: 11; font.bold: true }
+                id: hd
+                readonly property var r: view ? view.regions[index] : null
+                readonly property color col: r ? hexColor(r) : pal.dim
+                readonly property real h: r ? hold(r) : 0
+                readonly property var ev: replay ? eventAtRegion(index) : null
+                visible: !!r
+                x: r ? hx(r) - hs : 0; y: r ? hy(r) - hs : 0; width: hs * 2; height: hs * 2
+                opacity: replay && !ev ? 0.4 : 1
+                Behavior on opacity { NumberAnimation { duration: 300 } }
+                Shape {
+                    anchors.fill: parent
+                    preferredRendererType: Shape.CurveRenderer
+                    ShapePath {   // glow
+                        strokeColor: rgba(hd.col, r && r.freed ? 0.35 : 0.12); strokeWidth: r && r.freed ? 12 : 8; fillColor: "transparent"; joinStyle: ShapePath.RoundJoin
+                        PathPolyline { path: hexPts(hs, hs, hs - 6) }
+                    }
+                    ShapePath {
+                        strokeColor: rgba(hd.col, r && r.freed ? 0.95 : 0.35 + hd.h * 0.45); strokeWidth: r && r.freed ? 3 : 2
+                        fillColor: r && r.freed ? rgba(pal.green, 0.17) : rgba(hd.col, 0.04 + hd.h * 0.16); joinStyle: ShapePath.RoundJoin
+                        Behavior on fillColor { ColorAnimation { duration: 700 } }
+                        Behavior on strokeColor { ColorAnimation { duration: 700 } }
+                        PathPolyline { path: hexPts(hs, hs, hs - 3) }
+                    }
                 }
-                MouseArea { anchors.fill: parent; onClicked: root.action = modelData.a }
-            }
-        }
-    }
-    function ringBase() {
-        var r = sel >= 0 ? region(sel) : null
-        if (!r) return -Math.PI / 2
-        var dx = 20 + mapW / 2 - hx(r), dy = 64 + mapH / 2 - hy(r)
-        return Math.abs(dx) + Math.abs(dy) < hs * 0.5 ? -Math.PI / 2 : Math.atan2(dy, dx)
-    }
-    function ringTurns(a) {
-        if (sel < 0) return 0
-        var t = 0
-        for (var i = 0; i < plan.length; i++) {
-            var k = kindOf(plan[i]), b = plan[i][k]
-            if (a === "produce" && k === "Produce" && region(sel) && me && sel === me.home) t += b.turns
-            if (b.region !== sel) continue
-            if ((a === "issue" && (k === "TackleIssue" || k === "Keep")) || (a === "grow" && k === "Recruit") || (a === "push" && k === "Campaign")) t += b.turns
-            if (a === "build" && k === "BuildCommons") t += 2
-        }
-        return t
-    }
-
-    // ================================================================ top bar
-    Rectangle {
-        x: 0; y: 0; width: parent.width; height: 64; color: rgba("#000000", 0.88); z: 6
-        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: pal.faint }
-        Text { x: 24; y: 13; text: "UNDERGROWTH"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
-        Text { x: 24; y: 38; text: "QUICK GAME · SOLO"; color: pal.dim; font.family: mono; font.pixelSize: 10; font.letterSpacing: 2 }
-        Rectangle {
-            x: 214; y: 14; width: 36; height: 36; radius: 18; color: legend ? rgba(pal.cyan, 0.25) : "transparent"; border.color: pal.cyan; border.width: 2
-            Text { anchors.centerIn: parent; text: "?"; color: pal.cyan; font.family: mono; font.pixelSize: 18; font.bold: true }
-            MouseArea { anchors.fill: parent; onClicked: legend = !legend }
-        }
-        Row {
-            visible: !!view
-            anchors.horizontalCenter: parent.horizontalCenter; y: 12; spacing: 4
-            Repeater {
-                model: view ? view.max_days : 0
-                Rectangle {
-                    width: Math.min(22, 300 / Math.max(1, view.max_days)); height: 8; radius: 1
-                    color: index < view.day - 1 ? rgba(pal.green, 0.55) : index === view.day - 1 ? pal.green : "transparent"
-                    border.color: index === view.day - 1 ? pal.green : pal.faint; border.width: 1
-                }
-            }
-        }
-        Text { visible: !!view; anchors.horizontalCenter: parent.horizontalCenter; y: 28
-               text: view ? "DAY " + Math.min(view.day, view.max_days) + " / " + view.max_days : ""
-               color: pal.text; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
-        Row {
-            visible: !!me
-            anchors.right: parent.right; anchors.rightMargin: 24; y: 14; spacing: 20
-            Repeater {
-                model: me ? [{ i: "people", v: me.res.people, c: pal.green, t: "people" },
-                             { i: "supplies", v: me.res.supplies, c: pal.amber, t: "supplies (food: " + me.upkeep + " a day)" },
-                             { i: "credit", v: me.res.credit, c: pal.amber, t: "credit" },
-                             { i: "knowledge", v: me.res.knowledge, c: pal.cyan, t: "knowledge" },
-                             { i: "free", v: view.accord.freed + "/" + view.accord.need, c: pal.green, t: "regions free / needed for the Accord" }] : []
+                // open issues: a flag and how many
                 Row {
-                    spacing: 6
-                    Canvas { width: 30; height: 36; onPaint: { var c = getContext("2d"); ic.draw(modelData.i, c, 15, 18, 11, modelData.c) } }
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData.v; color: pal.text; font.family: mono; font.pixelSize: 20; font.bold: true }
+                    visible: r && r.issues.length > 0
+                    anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.2; spacing: 2
+                    Icon { width: 16; height: 16; name: "issue"; color: pal.amber; size: 6 }
+                    Text { text: r ? r.issues.length : ""; color: pal.amber; font.family: mono; font.pixelSize: 11; font.bold: true }
                 }
-            }
-        }
-    }
-
-    // ================================================================ bottom bar
-    Rectangle {
-        visible: playing && !replay
-        z: 6
-        x: 0; y: parent.height - 96; width: parent.width; height: 96; color: rgba("#000000", 0.9)
-        Rectangle { width: parent.width; height: 1; color: pal.faint }
-        Column {
-            x: 24; y: 14; spacing: 8
-            Text { text: "TURNS  " + turnsLeft() + " LEFT"; color: turnsLeft() > 0 ? pal.dim : pal.green; font.family: mono; font.pixelSize: 11; font.letterSpacing: 2 }
-            Row {
-                spacing: 3
-                Repeater {
-                    model: me ? me.turns : 0
-                    Rectangle {
-                        readonly property var o: orderAtTurn(index)
-                        width: Math.min(14, 300 / Math.max(1, me.turns) - 3); height: 26; radius: 2
-                        color: o ? rgba(orderColor(o), 0.75) : "transparent"
-                        border.color: o ? "transparent" : pal.dim; border.width: 1
-                    }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.44
+                    width: hs * 1.6; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; textFormat: Text.PlainText
+                    text: r ? r.name.toUpperCase() : ""; color: r && r.freed ? pal.green : pal.text
+                    font.family: mono; font.pixelSize: Math.max(9, hs * 0.14); font.bold: true; font.letterSpacing: 1
                 }
-            }
-        }
-        Flickable {
-            x: 340; y: 0; height: 96; width: parent.width - 340 - 290; clip: true
-            contentWidth: chips.width; flickableDirection: Flickable.HorizontalFlick
-            Row {
-                id: chips
-                y: 22; spacing: 10
-                Repeater {
-                    model: plan
-                    Rectangle {
-                        width: 176; height: 52; radius: 6; color: pal.panel2
-                        border.color: rgba(orderColor(modelData), 0.6); border.width: 1
-                        Canvas { x: 6; y: 8; width: 36; height: 36; onPaint: { var g = getContext("2d"); ic.draw(orderIcon(modelData), g, 18, 18, 11, orderColor(modelData)) } }
-                        Text { x: 46; y: 8; width: 106; elide: Text.ElideRight; text: orderTitle(modelData); color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true; textFormat: Text.PlainText }
-                        Text { x: 46; y: 27; width: 120; elide: Text.ElideRight; text: orderWhere(modelData); color: pal.dim; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText }
-                        Text { x: parent.width - 18; y: 4; text: "×"; color: pal.dim; font.pixelSize: 15
-                               MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: removeOrder(index) } }
-                    }
+                Text {
+                    anchors.horizontalCenter: parent.horizontalCenter; y: hs * 0.44 + Math.max(11, hs * 0.18)
+                    textFormat: Text.PlainText
+                    text: !r ? "" : r.freed ? "FREE" : houses[topHouse(r)].toLowerCase() + " " + Math.round(r.avg_grip / 10)
+                    color: r && r.freed ? pal.green : rgba(hd.col, 0.9)
+                    font.family: mono; font.pixelSize: Math.max(8, hs * 0.12)
                 }
-                Text { visible: plan.length === 0; y: 16; text: "Click a hex to give orders there."; color: pal.dim; font.family: mono; font.pixelSize: 13 }
-            }
-        }
-        Rectangle {
-            id: sealBtn
-            anchors.right: parent.right; anchors.rightMargin: 24; anchors.verticalCenter: parent.verticalCenter
-            width: 220; height: 58; radius: 8; color: sealMa.containsMouse ? rgba(pal.green, 0.3) : rgba(pal.green, 0.16); border.color: pal.green; border.width: 2
-            Text { anchors.centerIn: parent; text: busy ? "…" : "SEAL DAY " + (view ? view.day : ""); color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
-            Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.bottom; anchors.topMargin: 2
-                   text: turnsLeft() > 0 ? turnsLeft() + " turns unused · space" : "the day opens at once · space"; color: pal.dim; font.family: mono; font.pixelSize: 9 }
-            MouseArea { id: sealMa; anchors.fill: parent; hoverEnabled: true; onClicked: seal() }
-        }
-    }
-    function orderAtTurn(t) {
-        var acc = 0
-        for (var i = 0; i < plan.length; i++) { acc += cost(plan[i]); if (t < acc) return plan[i] }
-        return null
-    }
-
-    // ================================================================ region card
-    Rectangle {
-        id: card
-        visible: !!view && sel >= 0 && !replay
-        z: 6
-        readonly property var r: sel >= 0 && view ? region(sel) : null
-        x: parent.width - cardW - 20; y: 80; width: cardW; height: parent.height - 80 - 112; radius: 8
-        color: rgba(pal.panel, 0.96); border.color: pal.faint; border.width: 1
-        Flickable {
-            anchors.fill: parent; anchors.margins: 1; clip: true
-            contentHeight: cardCol.height + 36
-            Column {
-                id: cardCol
-                x: 22; y: 18; width: card.width - 44; spacing: 12
-                Item { width: parent.width; height: 30
-                    Text { text: card.r ? card.r.name.toUpperCase() : ""; color: card.r && card.r.freed ? pal.green : pal.text; font.family: mono; font.pixelSize: 22; font.bold: true; font.letterSpacing: 2; textFormat: Text.PlainText }
-                    Text { anchors.right: parent.right; text: "×"; color: pal.dim; font.pixelSize: 22
-                           MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { root.sel = -1; root.action = "" } } }
-                }
-                Text { text: card.r ? (me && card.r.id === me.home ? "your home" : card.r.present ? "you are here" : card.r.can_recruit ? "next to you — you can grow here" : "out of reach") : ""
-                       color: pal.dim; font.family: mono; font.pixelSize: 12 }
-                // grip per house
-                Column {
-                    width: parent.width; spacing: 4
-                    visible: !!card.r
-                    Text { text: card.r ? (card.r.freed ? "FREE — keep it under the line" : "THE CONCORD'S GRIP  ·  free below " + Math.round(threshold() / 10)) : ""
-                           color: card.r && card.r.freed ? pal.green : pal.dim; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                // who's here: a dot per community, bigger = more influence (colours: the COMMUNITIES list)
+                Row {
+                    anchors.horizontalCenter: parent.horizontalCenter; y: hs * 1.0
+                    spacing: 3
                     Repeater {
-                        model: card.r ? 4 : 0
-                        Row {
-                            spacing: 8
-                            Text { width: 84; text: houses[index]; color: houseCols[index]; font.family: mono; font.pixelSize: 11 }
-                            Rectangle {
-                                width: cardCol.width - 130; height: 8; radius: 2; anchors.verticalCenter: parent.verticalCenter; color: rgba(houseCols[index], 0.12)
-                                Rectangle { width: parent.width * Math.min(1, card.r.grip[index] / 1000); height: parent.height; radius: 2; color: houseCols[index] }
-                                Rectangle { x: parent.width * threshold() / 1000; width: 2; height: 14; y: -3; color: pal.green }
-                            }
-                            Text { text: Math.round(card.r.grip[index] / 10); color: pal.text; font.family: mono; font.pixelSize: 11 }
-                        }
-                    }
-                }
-                // who's here
-                Flow {
-                    width: parent.width; spacing: 10
-                    Repeater {
-                        model: card.r ? card.r.influence : []
-                        Row {
-                            spacing: 5
-                            Rectangle { width: 20; height: 20; radius: 10; color: "#000"; border.color: commColor(modelData); border.width: 2
-                                        Text { anchors.centerIn: parent; text: modelData.me ? "◆" : modelData.name.charAt(0); color: commColor(modelData); font.family: mono; font.pixelSize: 9; font.bold: true; textFormat: Text.PlainText } }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: (modelData.me ? "you" : modelData.name) + " " + modelData.value
-                                   color: pal.text; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText }
-                        }
-                    }
-                }
-                Rectangle { width: parent.width; height: 1; color: pal.faint }
-
-                // ---- ISSUE: the region's issue tree (v4) — tiers of icons, the picked one below
-                Column {
-                    visible: action === "issue" && !!card.r
-                    width: parent.width; spacing: 10
-                    readonly property var tree: card.r ? card.r.tree : null
-                    Item { width: parent.width; height: 16
-                        Text { text: parent.parent.tree ? "THE TREE  ·  " + parent.parent.tree.label : "ISSUES HERE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                        Text { anchors.right: parent.right; text: "icons? ›"; color: pal.cyan; font.family: mono; font.pixelSize: 10; font.bold: true
-                               MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: legend = true } } }
-                    Text { visible: !!parent.tree; width: parent.width; wrapMode: Text.WordWrap; text: parent.tree ? parent.tree.blurb : ""
-                           color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
-                    // services need tending: 2 turns from anyone here every 4 days
-                    Rectangle {
-                        readonly property var tend: parent.tree ? parent.tree.tend : null
-                        readonly property bool hasServices: parent.tree ? parent.tree.nodes.some(function (n) { return n.service && n.status === "solved" }) : false
-                        visible: !!tend && hasServices
-                        width: parent.width; height: 44; radius: 6; color: rgba(pal.cyan, 0.06); border.color: rgba(pal.cyan, 0.5)
-                        Canvas { x: 8; y: 8; width: 28; height: 28; onPaint: { var g = getContext("2d"); ic.draw("tend", g, 14, 14, 9, pal.cyan) } }
-                        Text { x: 42; y: 6; width: parent.width - 170; wrapMode: Text.WordWrap; color: pal.cyan; font.family: mono; font.pixelSize: 10
-                               text: !parent.tend ? "" : (parent.tend.due_in === null || parent.tend.due_in === undefined ? "services: tend " + parent.tend.turns + " turns every 4 days"
-                                     : parent.tend.due_in <= 0 ? "SERVICES STOP TONIGHT — tend " + Math.max(0, parent.tend.turns - parent.tend.pool) + " more turn(s)"
-                                     : "services run " + parent.tend.due_in + " more day(s)") + " · tended " + parent.tend.pool + "/" + parent.tend.turns }
-                        Stepper { anchors.right: parent.right; anchors.rightMargin: 6; anchors.verticalCenter: parent.verticalCenter; color: pal.cyan
-                                  value: card.r ? turnsOf("Keep", { region: card.r.id, key: "" }) : 0
-                                  onStep: function (d) { setTurns("Keep", { region: card.r.id, key: "" }, value + d) } }
-                    }
-                    // the picked issue
-                    Rectangle {
-                        readonly property var n: nodeByKey(card.r, pickedNode(card.r))
-                        visible: !!n
-                        width: parent.width; height: det.height + 20; radius: 6
-                        color: n && n.status === "open" ? rgba(pal.amber, 0.07) : pal.panel2; border.color: n && n.status === "open" ? pal.amber : pal.faint
-                        Column {
-                            id: det
-                            x: 12; y: 10; width: parent.width - 24; spacing: 5
-                            readonly property var n: parent.n
-                            Text { width: parent.width; wrapMode: Text.WordWrap; text: det.n ? det.n.title : ""; color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true; textFormat: Text.PlainText }
-                            Row {
-                                visible: !!det.n; spacing: 6
-                                Canvas { width: 22; height: 22; property var nn: det.n; onNnChanged: requestPaint()
-                                         onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 22, 22); if (det.n) ic.draw(nodeIcon(det.n), g, 11, 11, 7, pal.cyan) } }
-                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.cyan; font.family: mono; font.pixelSize: 10
-                                       text: det.n ? (meaningOf(nodeIcon(det.n)) ? meaningOf(nodeIcon(det.n)).t : "") + "  ·  tier " + det.n.tier + (det.n.layer === "Keystone" ? " keystone" : "") + "  ·  " + det.n.status : "" }
-                            }
-                            Repeater { model: det.n ? det.n.perk : []
-                                Text { width: det.width; wrapMode: Text.WordWrap; text: "→ " + modelData + (det.n.service ? "  (service: needs tending)" : ""); color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
-                            Text { visible: !!det.n && det.n.status === "locked"; width: det.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
-                                   text: det.n ? "locked — needs " + det.n.missing.join(", ") : "" }
-                            Text { visible: !!det.n && det.n.status === "solved"; width: det.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText
-                                   text: det.n && det.n.solved_day ? "solved on day " + det.n.solved_day + (det.n.perk_active === false ? " · LAPSED: tend this region" : "") : "" }
-                            Item {
-                                visible: !!det.n && det.n.status === "open"
-                                width: det.width; height: 34
-                                readonly property var is: det.n && det.n.issue_id !== null && det.n.issue_id !== undefined ? issueOf(card.r.id, det.n.issue_id) : null
-                                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 10
-                                       text: parent.is ? parent.is.progress + "/" + parent.is.required + " · +" + parent.is.my_per_turn + " a turn" + (parent.is.my_focus ? " ×2" : "") : "" }
-                                Stepper { anchors.right: parent.right; color: pal.amber
-                                          value: det.n ? turnsOf("TackleIssue", { region: card.r.id, issue: det.n.issue_id }) : 0
-                                          onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: det.n.issue_id }, value + d) } }
-                            }
-                        }
-                    }
-                    // the tree as a graph: tiers top to bottom, a line from each issue to what it opens
-                    Item {
-                        id: tg
-                        visible: !!parent.tree
-                        readonly property var tree: parent.tree
-                        readonly property var tiers: { var t = []; if (tree) for (var i = 0; i < tree.nodes.length; i++) if (t.indexOf(tree.nodes[i].tier) < 0) t.push(tree.nodes[i].tier); t.sort(); return t }
-                        readonly property real colW: (width - 26) / 4
-                        readonly property real rowH: 92
-                        width: parent.width; height: tiers.length * rowH
-                        // every row on the same 4-column grid, so the gaps between columns stay free for lines
-                        function pos(n) {
-                            var row = tiers.indexOf(n.tier), col = 0
-                            for (var i = 0, c = 0; i < tree.nodes.length; i++) if (tree.nodes[i].tier === n.tier) { if (tree.nodes[i].key === n.key) col = c; c++ }
-                            return { x: 26 + (col + 0.5) * colW, y: row * rowH + 25, row: row, col: col }
-                        }
-                        function channel(row) { return row * rowH + 84 }   // the gap under a row
-                        Repeater {
-                            model: tg.tiers
-                            Text { x: 0; y: index * tg.rowH + 18; text: "T" + modelData; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true }
-                        }
-                        Canvas {
-                            anchors.fill: parent
-                            property var deps: [tg.tree, root.nodePick, tg.width, tg.height, card.visible]
-                            onDepsChanged: requestPaint()
-                            onPaint: {
-                                var g = getContext("2d"); g.clearRect(0, 0, width, height)
-                                if (!tg.tree) return
-                                var ns = tg.tree.nodes, picked = pickedNode(card.r), e = 0
-                                // right angles only: down from the issue, along the gap, down into what it opens;
-                                // an edge that skips tiers turns down a gap between columns.
-                                var hotList = []
-                                for (var pass = 0; pass < 2; pass++)
-                                for (var i = 0; i < ns.length; i++) {
-                                    var to = ns[i], rk = to.requires_keys || []
-                                    for (var j = 0; j < rk.length; j++) {
-                                        var from = nodeByKey(card.r, rk[j]); if (!from) continue
-                                        var hot = from.key === picked || to.key === picked
-                                        if ((pass === 0) === hot) continue      // hot lines drawn last, on top
-                                        var a = tg.pos(from), b = tg.pos(to), off = 0   // shared stretches merge into one track
-                                        g.beginPath(); g.moveTo(a.x, a.y + 24)
-                                        var y1 = tg.channel(a.row) + off
-                                        g.lineTo(a.x, y1)
-                                        if (b.row > a.row + 1) {
-                                            var lane = 26 + (b.col + (b.x >= a.x ? 0 : 1)) * tg.colW + off
-                                            g.lineTo(lane, y1)
-                                            var y2 = tg.channel(b.row - 1) + off
-                                            g.lineTo(lane, y2); g.lineTo(b.x, y2)
-                                        } else g.lineTo(b.x, y1)
-                                        g.lineTo(b.x, b.y - 24)
-                                        g.strokeStyle = from.status === "solved" ? rgba(pal.green, hot ? 1 : 0.5) : rgba(pal.dim, hot ? 0.85 : 0.28)
-                                        g.lineWidth = hot ? 2.5 : 1.5; g.stroke()
-                                    }
-                                }
-                            }
-                        }
-                        Repeater {
-                            model: tg.tree ? tg.tree.nodes : []
-                            Item {
-                                readonly property var n: modelData
-                                readonly property var p: tg.pos(n)
-                                readonly property color c: n.status === "solved" ? pal.green : n.status === "open" ? pal.amber : rgba(pal.dim, 0.6)
-                                readonly property bool picked: pickedNode(card.r) === n.key
-                                x: p.x - 40; y: p.y - 25; width: 80; height: 78
-                                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48; radius: n.layer === "Keystone" ? 6 : 24
-                                            color: n.status === "solved" ? "#0b2a10" : "#000"; border.color: parent.picked ? pal.text : parent.c; border.width: parent.picked ? 3 : n.status === "locked" ? 1 : 2 }
-                                Canvas { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48
-                                    property var deps: [parent.c, n.progress, n.status]
-                                    onDepsChanged: requestPaint()
-                                    onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 48, 48); ic.draw(nodeIcon(n), g, 24, 24, 11, parent.c)
-                                        if (n.status === "open" && n.progress) { g.beginPath(); g.arc(24, 24, 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, n.progress / n.required)); g.strokeStyle = pal.green; g.lineWidth = 3; g.stroke() } } }
-                                Rectangle { visible: n.service; x: 56; y: 0; width: 13; height: 13; radius: 7; color: "#000"; border.color: pal.cyan
-                                            Text { anchors.centerIn: parent; text: "s"; color: pal.cyan; font.pixelSize: 8; font.bold: true } }
-                                Rectangle { visible: (n.needs_commons || []).length > 0 && n.status !== "solved"; x: 8; y: 30; width: 16; height: 16; radius: 3; color: "#000"; border.color: pal.cyan
-                                            Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw((n.needs_commons[0] || "").toLowerCase(), g, 8, 8, 5, pal.cyan) } } }
-                                Rectangle { readonly property int t: turnsOf("TackleIssue", { region: card.r.id, issue: n.issue_id })
-                                            visible: t > 0; x: 10; y: -2; width: 18; height: 18; radius: 9; color: pal.amber
-                                            Text { anchors.centerIn: parent; text: parent.t; color: "#000"; font.pixelSize: 9; font.bold: true } }
-                                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 50; width: ttl.paintedWidth + 6; height: ttl.paintedHeight + 2; color: "#06080a" }
-                                Text { id: ttl; y: 51; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
-                                       text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
-                                MouseArea { anchors.fill: parent; onClicked: root.nodePick = n.key }
-                            }
-                        }
-                    }
-                    // no tree (older worlds): the plain list
-                    Repeater {
-                        model: card.r && !card.r.tree ? card.r.issues : []
+                        model: r ? Math.min(5, r.influence.length) : 0
                         Rectangle {
-                            readonly property int t: turnsOf("TackleIssue", { region: card.r.id, issue: modelData.id })
-                            width: cardCol.width; height: 60; radius: 6; color: pal.panel2; border.color: t > 0 ? pal.amber : pal.faint
-                            Text { x: 10; y: 8; width: parent.width - 140; elide: Text.ElideRight; text: modelData.title; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true; textFormat: Text.PlainText }
-                            Text { x: 10; y: 30; text: modelData.progress + " / " + modelData.required; color: pal.dim; font.family: mono; font.pixelSize: 10 }
-                            Stepper { x: parent.width - 124; y: 15; value: parent.t; color: pal.amber
-                                      onStep: function (d) { setTurns("TackleIssue", { region: card.r.id, issue: modelData.id }, parent.t + d) } }
+                            readonly property var c: hd.r.influence[index]
+                            readonly property color cc: c ? commColor(c) : pal.dim
+                            width: c ? Math.min(hs * 0.36, 10 + Math.sqrt(c.value) * 0.9) : 0; height: width; radius: width / 2
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: rgba(cc, c && c.me ? 0.45 : 0.22); border.color: cc; border.width: c && c.me ? 2.5 : 1.5
+                            Behavior on width { NumberAnimation { duration: 500 } }
                         }
                     }
                 }
-                // ---- GROW
-                Column {
-                    visible: action === "grow" && !!card.r
-                    width: parent.width; spacing: 10
-                    Text { text: "GROW  ·  more people, more presence"; color: pal.green; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                    Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
-                           text: card.r && card.r.can_recruit ? "Each turn brings about " + (card.r.recruit_per_turn_x10 / 10) + " people here. It also draws the Concord's eye a little."
-                                                             : "You can only grow where you are or next to it." }
-                    Stepper { visible: card.r && card.r.can_recruit; value: card.r ? turnsOf("Recruit", { region: card.r.id }) : 0; color: pal.green
-                              onStep: function (d) { setTurns("Recruit", { region: card.r.id }, value + d) } }
-                }
-                // ---- PUSH (campaign)
-                Column {
-                    visible: action === "push" && !!card.r
-                    width: parent.width; spacing: 10
-                    Text { text: "PUSH BACK  ·  direct action against a house"; color: pal.magenta; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                // commons built (bright) or being pledged (dim)
+                Row {
+                    anchors.horizontalCenter: parent.horizontalCenter; y: hs * 1.28; spacing: 4
                     Repeater {
-                        model: card.r ? 4 : 0
-                        Row {
-                            spacing: 10
-                            Text { width: 100; anchors.verticalCenter: parent.verticalCenter; text: houses[index] + " " + Math.round(card.r.grip[index] / 10); color: houseCols[index]; font.family: mono; font.pixelSize: 12 }
-                            Text { width: 110; anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 10
-                                   text: me ? "−" + (me.campaign_per_turn[index].grip / 10) + " a turn" : "" }
-                            Stepper { value: turnsOf("Campaign", { region: card.r.id, house: houses[index] }); color: houseCols[index]
-                                      onStep: function (d) { setTurns("Campaign", { region: card.r.id, house: houses[index] }, value + d) } }
-                        }
+                        model: r ? r.commons.length : 0
+                        Icon { width: 16; height: 16; size: 6; name: hd.r.commons[index].kind.toLowerCase(); color: hd.r.commons[index].built ? pal.cyan : rgba(pal.cyan, 0.35) }
                     }
                 }
-                // ---- BUILD
-                Column {
-                    visible: action === "build" && !!card.r
-                    width: parent.width; spacing: 10
-                    Text { text: "BUILD  ·  commons the whole region shares"; color: pal.violet; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                    Text { visible: !!card.r; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
-                           text: card.r ? "A pledge costs 2 turns and " + card.r.pledge_cost.supplies + " supplies, " + card.r.pledge_cost.credit + " credit, " + card.r.pledge_cost.knowledge + " knowledge." : "" }
-                    Repeater {
-                        model: [{ k: "Mesh", i: "mesh", t: "lowers exposure, halves the Watch's reach" }, { k: "Ledger", i: "ledger", t: "the Creditors can't freeze credit here" },
-                                { k: "Vault", i: "vault", t: "the Ministry can't take knowledge" }]
-                        Rectangle {
-                            readonly property var c: commonsOf(card.r, modelData.k)
-                            readonly property bool planned: card.r ? findOrder("BuildCommons", { region: card.r.id, kind: modelData.k }) >= 0 : false
-                            width: cardCol.width; height: 64; radius: 6; color: planned ? rgba(pal.violet, 0.12) : pal.panel2
-                            border.color: planned ? pal.violet : pal.faint; border.width: 1
-                            Canvas { x: 10; y: 10; width: 44; height: 44; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 22, 22, 13, pal.cyan) } }
-                            Text { x: 64; y: 10; text: modelData.k + (c ? (c.built ? "  ✓ built" : "  " + c.pledges + "/" + c.needed + " pledges") : ""); color: pal.text; font.family: mono; font.pixelSize: 13; font.bold: true }
-                            Text { x: 64; y: 32; width: parent.width - 150; wrapMode: Text.WordWrap; text: modelData.t; color: pal.dim; font.family: mono; font.pixelSize: 10 }
-                            Rectangle {
-                                visible: !(c && c.built)
-                                anchors.right: parent.right; anchors.rightMargin: 10; anchors.verticalCenter: parent.verticalCenter
-                                width: 74; height: 30; radius: 4; color: parent.planned ? pal.violet : "transparent"; border.color: pal.violet
-                                Text { anchors.centerIn: parent; text: parent.parent.planned ? "PLEDGED" : "PLEDGE"; color: parent.parent.planned ? "#000" : pal.violet; font.family: mono; font.pixelSize: 10; font.bold: true }
-                                MouseArea { anchors.fill: parent; onClicked: toggleBuild(card.r.id, modelData.k) }
-                            }
-                        }
-                    }
+                // grip above the free line (inside the hex's full-width band)
+                Rectangle {
+                    visible: r && !r.freed
+                    x: hs - hs * 0.42; y: hs * 1.5; width: hs * 0.84; height: 4; radius: 2; color: rgba(hd.col, 0.15)
+                    Rectangle { width: parent.width * hd.h; height: 4; radius: 2; color: hd.col; Behavior on width { NumberAnimation { duration: 700 } } }
                 }
-                // ---- PRODUCE
-                Column {
-                    visible: action === "produce" && !!me
-                    width: parent.width; spacing: 10
-                    Text { text: "PRODUCE  ·  food, credit, knowledge"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                    Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
-                           text: me ? "Each turn: +" + me.yield.supplies + " supplies, +" + me.yield.credit + " credit, +" + me.yield.knowledge + " knowledge. You eat " + me.upkeep + " a day (" + me.days_food + " days of food left)." : "" }
-                    Stepper { value: turnsOf("Produce", {}); color: pal.cyan
-                              onStep: function (d) { setTurns("Produce", {}, value + d) } }
-                }
-                // what the core says about the plan
+                Icon { visible: !!(r && crackdownAt(index)); x: hs * 1.35; y: hs * 0.62; width: 26; height: 26; size: 9; name: "eye"; color: pal.red }
+                // playback rings
                 Repeater {
-                    model: (snap.check || []).slice(0, 3)
-                    Text { width: cardCol.width; wrapMode: Text.WordWrap; text: "⚠ " + modelData; color: pal.amber; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
+                    model: hd.ev ? 3 : 0
+                    Rectangle {
+                        anchors.centerIn: parent; width: hs * 0.6; height: width; radius: width / 2; color: "transparent"
+                        border.color: hd.ev ? hd.ev.color : "transparent"; border.width: 2
+                        SequentialAnimation on scale { loops: Animation.Infinite; running: !!hd.ev
+                            PauseAnimation { duration: index * 300 }
+                            NumberAnimation { from: 0.4; to: 1.8; duration: 1100; easing.type: Easing.OutCubic } }
+                        SequentialAnimation on opacity { loops: Animation.Infinite; running: !!hd.ev
+                            PauseAnimation { duration: index * 300 }
+                            NumberAnimation { from: 0.9; to: 0; duration: 1100 } }
+                    }
                 }
             }
         }
-    }
-    function outcomeText(o) {
-        var a = view ? view.accord : null
-        var mine = a && a.authors_now && a.authors_now.length && me && a.authors_now[0].id === me.id
-        if (o.Accord) return "The Accord is signed on day " + o.Accord.day + ". The Concord's houses lost their grip on " + (a ? a.freed : "") + " districts and couldn't take them back." + (mine ? "\n\nYour community led the way." : "")
-        if (o.ConcordHolds) return "Day " + o.ConcordHolds.day + ": the Concord still holds the city. " + (a ? a.freed + " of the " + a.need + " districts needed were free." : "") + "\n\nAnother night, another try."
-        return JSON.stringify(o)
-    }
-    // The tree: which node the card shows (picked, else the first open one with your turns, else the first open)
-    property string nodePick: ""
-    onSelChanged: nodePick = ""
-    function nodeByKey(r, key) { if (!r || !r.tree) return null; for (var i = 0; i < r.tree.nodes.length; i++) if (r.tree.nodes[i].key === key) return r.tree.nodes[i]; return null }
-    function pickedNode(r) {
-        if (!r || !r.tree) return ""
-        if (nodePick && nodeByKey(r, nodePick)) return nodePick
-        var ns = r.tree.nodes, open = ""
-        for (var i = 0; i < ns.length; i++) if (ns[i].status === "open") {
-            if (turnsOf("TackleIssue", { region: r.id, issue: ns[i].issue_id }) > 0) return ns[i].key
-            if (!open) open = ns[i].key
+        MouseArea {
+            anchors.fill: parent
+            z: -1
+            enabled: !!view && !replay && !districtOpen
+            onClicked: function (m) { var i = hexAt(m.x, m.y); if (i >= 0) openDistrict(i); root.forceActiveFocus() }
         }
-        return open || (ns.length ? ns[0].key : "")
-    }
-    // What each issue icon means (the legend; nodeIcon picks one from the issue's effect).
-    readonly property var iconMeanings: [
-        { i: "turns", c: "#39ff14", t: "free time", d: "+1 turn a day for you or everyone living there" },
-        { i: "supplies", c: "#39ff14", t: "food", d: "people there eat less" },
-        { i: "produce", c: "#39ff14", t: "production", d: "more from every PRODUCE turn" },
-        { i: "shield", c: "#39ff14", t: "safety", d: "fewer raids" },
-        { i: "grow", c: "#39ff14", t: "growth", d: "GROW brings more people" },
-        { i: "free", c: "#39ff14", t: "pressure", d: "grip falls faster, PUSH hits harder" },
-        { i: "credit", c: "#39ff14", t: "money", d: "better trade, more credit" },
-        { i: "knowledge", c: "#39ff14", t: "knowledge", d: "more knowledge" },
-        { i: "build", c: "#39ff14", t: "commons", d: "pledges cost less" },
-        { i: "mesh", c: "#39ff14", t: "momentum", d: "all issue work here goes faster" }
-    ]
-    function meaningOf(icon) { for (var i = 0; i < iconMeanings.length; i++) if (iconMeanings[i].i === icon) return iconMeanings[i]; return null }
-    property bool legend: false
-    // An icon for a tree node from what it does (until each issue gets its own art).
-    function nodeIcon(n) {
-        var p = (n.perk || []).join(" ").toLowerCase()
-        if (p.indexOf("turn") >= 0) return "turns"
-        if (p.indexOf("food") >= 0 || p.indexOf("upkeep") >= 0) return "supplies"
-        if (p.indexOf("per produce") >= 0) return "produce"
-        if (p.indexOf("raid") >= 0) return "shield"
-        if (p.indexOf("recruit") >= 0) return "grow"
-        if (p.indexOf("campaign") >= 0 || p.indexOf("grip") >= 0) return "free"
-        if (p.indexOf("trade") >= 0 || p.indexOf("credit") >= 0) return "credit"
-        if (p.indexOf("knowledge") >= 0) return "knowledge"
-        if (p.indexOf("commons") >= 0 || p.indexOf("pledge") >= 0) return "build"
-        if (p.indexOf("progress") >= 0) return "mesh"
-        return "issue"
-    }
-    function commonsOf(r, kind) { if (!r) return null; for (var i = 0; i < r.commons.length; i++) if (r.commons[i].kind === kind) return r.commons[i]; return null }
-
-    component Stepper: Row {
-        id: st
-        property int value: 0
-        property color color: "#39ff14"
-        signal step(int d)
-        spacing: 6
-        Rectangle { width: 30; height: 30; radius: 4; color: "transparent"; border.color: st.color
-                    Text { anchors.centerIn: parent; text: "−"; color: st.color; font.pixelSize: 18; font.bold: true }
-                    MouseArea { anchors.fill: parent; onClicked: st.step(-1) } }
-        Text { width: 36; horizontalAlignment: Text.AlignHCenter; anchors.verticalCenter: parent.verticalCenter
-               text: st.value + "t"; color: st.value > 0 ? st.color : pal.dim; font.family: mono; font.pixelSize: 15; font.bold: true }
-        Rectangle { width: 30; height: 30; radius: 4; color: "transparent"; border.color: st.color
-                    Text { anchors.centerIn: parent; text: "+"; color: st.color; font.pixelSize: 18; font.bold: true }
-                    MouseArea { anchors.fill: parent; onClicked: st.step(1) } }
     }
 
-    // ================================================================ playback overlay
+    // ================================================================ playback labels
     Repeater {
         model: replay ? replayEvents : []
         Rectangle {
             z: 7
-            visible: index <= replayStep
             readonly property var r: region(modelData.region)
-            x: hx(r) - width / 2; y: hy(r) - hs * 0.28
-            height: 30; width: Math.min(hs * 1.66, lbl.implicitWidth + 44); radius: 15
+            visible: index <= replayStep
+            x: hx(r) - width / 2; y: hy(r) - hs * 0.3
+            height: 30; width: Math.min(hs * 1.7, lbl.implicitWidth + 44); radius: 15
             color: "#000"; border.color: modelData.color; border.width: index === replayStep ? 3 : 2
-            opacity: index === replayStep ? 1 : 0.8
-            Canvas { x: 6; y: 3; width: 26; height: 26; onPaint: { var g = getContext("2d"); ic.draw(modelData.icon, g, 13, 13, 8, modelData.color) } }
+            scale: visible ? 1 : 0.3
+            Behavior on scale { NumberAnimation { duration: 420; easing.type: Easing.OutBack } }
+            Icon { x: 5; y: 2; width: 26; height: 26; size: 8; name: modelData.icon; color: modelData.color }
             Text { id: lbl; x: 34; width: parent.width - 40; elide: Text.ElideRight; anchors.verticalCenter: parent.verticalCenter; text: modelData.label; color: modelData.color
                    font.family: mono; font.pixelSize: 11; font.bold: true; textFormat: Text.PlainText }
         }
     }
     Rectangle {
-        visible: replay
         z: 8
-        anchors.horizontalCenter: parent.horizontalCenter; y: parent.height - 110; width: Math.min(parent.width - 80, 760); height: 86; radius: 10
+        anchors.horizontalCenter: parent.horizontalCenter; width: Math.min(parent.width - 80, 760); height: 86; radius: 10
+        y: replay ? parent.height - 110 : parent.height + 20
+        Behavior on y { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
         color: rgba(pal.panel, 0.96); border.color: pal.green; border.width: 2
         readonly property var cur: replayStep >= 0 && replayStep < replayEvents.length ? replayEvents[replayStep] : null
         Text { anchors.horizontalCenter: parent.horizontalCenter; y: 10
@@ -947,84 +594,750 @@ Rectangle {
                color: pal.text; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText }
         Text { anchors.right: parent.right; anchors.rightMargin: 12; anchors.bottom: parent.bottom; anchors.bottomMargin: 6
                text: "CONTINUE ›  (space)"; color: pal.green; font.family: mono; font.pixelSize: 10; font.bold: true }
-        MouseArea { anchors.fill: parent; onClicked: endReplay() }
+        MouseArea { anchors.fill: parent; enabled: replay; onClicked: { endReplay(); root.forceActiveFocus() } }
+    }
+
+    // ================================================================ the district, opened up
+    Item {
+        id: dv
+        z: 4
+        readonly property var r: sel >= 0 ? region(sel) : null
+        property var lastR: null
+        onRChanged: if (r) lastR = r
+        readonly property var rr: r || lastR
+        readonly property real areaW: root.width - cardW - 60
+        readonly property real areaH: mapBottom - mapTop - 10
+        readonly property real rad: Math.min(areaW / Math.sqrt(3), areaH / 2) * 0.96
+        readonly property real cx: 20 + areaW / 2
+        readonly property real cy: mapTop + 5 + areaH / 2
+        // open: grow out of the hex on the map
+        property real t: districtOpen ? 1 : 0
+        Behavior on t { NumberAnimation { duration: 420; easing.type: Easing.OutCubic } }
+        visible: t > 0.01 && !!rr
+        opacity: t
+        width: rad * 2; height: rad * 2
+        x: (rr ? (hx(rr) + (cx - hx(rr)) * t) : cx) - rad
+        y: (rr ? (hy(rr) + (cy - hy(rr)) * t) : cy) - rad
+        scale: (hs / rad) + (1 - hs / rad) * t
+        readonly property color col: rr ? hexColor(rr) : pal.dim
+        readonly property string where: reach(rr)
+
+        Shape {
+            anchors.fill: parent
+            preferredRendererType: Shape.CurveRenderer
+            ShapePath { strokeColor: rgba(dv.col, 0.18); strokeWidth: 18; fillColor: "#03050a"; joinStyle: ShapePath.RoundJoin
+                        PathPolyline { path: hexPts(dv.rad, dv.rad, dv.rad - 10) } }
+            ShapePath { strokeColor: rgba(dv.col, 0.85); strokeWidth: 3; fillColor: rgba(dv.col, dv.rr && dv.rr.freed ? 0.12 : 0.07); joinStyle: ShapePath.RoundJoin
+                        PathPolyline { path: hexPts(dv.rad, dv.rad, dv.rad - 4) } }
+            ShapePath { strokeColor: rgba(dv.col, 0.2); strokeWidth: 1; fillColor: "transparent"; strokeStyle: ShapePath.DashLine; dashPattern: [2, 6]
+                        PathPolyline { path: hexPts(dv.rad, dv.rad, dv.rad * 0.62) } }
+        }
+        Column {
+            anchors.horizontalCenter: parent.horizontalCenter; y: dv.rad * 0.16; spacing: 2
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: dv.rr ? dv.rr.name.toUpperCase() : ""; color: dv.rr && dv.rr.freed ? pal.green : pal.text
+                   font.family: mono; font.pixelSize: 22; font.bold: true; font.letterSpacing: 3; textFormat: Text.PlainText }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: dv.rr && dv.rr.tree ? dv.rr.tree.label : ""; color: pal.dim; font.family: mono; font.pixelSize: 11 }
+        }
+
+        // people: a glowing body per handful of members, wandering; the Concord's patrols in the house colour
+        Repeater {
+            model: dv.rr && districtOpen ? dv.people : []
+            Item {
+                id: body
+                property real tx: 0
+                property real ty: 0
+                x: dv.rad + tx; y: dv.rad + ty
+                Behavior on x { NumberAnimation { id: ax; duration: 2000; easing.type: Easing.InOutSine } }
+                Behavior on y { NumberAnimation { duration: ax.duration; easing.type: Easing.InOutSine } }
+                function wander() {
+                    var a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * dv.rad * (modelData.patrol ? 0.72 : 0.6)
+                    ax.duration = 1600 + Math.random() * 2600 * (modelData.patrol ? 1.6 : 1)
+                    tx = Math.cos(a) * d; ty = Math.sin(a) * d * 0.9
+                }
+                Component.onCompleted: { var a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * dv.rad * 0.6; tx = Math.cos(a) * d; ty = Math.sin(a) * d * 0.9 }
+                Timer { interval: 900 + Math.random() * 2200; running: districtOpen; repeat: true; onTriggered: body.wander() }
+                Rectangle { x: -9; y: -9; width: 18; height: 18; radius: modelData.patrol ? 3 : 9; color: rgba(modelData.c, 0.18) }
+                Rectangle { x: -3.5; y: -3.5; width: 7; height: 7; radius: modelData.patrol ? 1 : 3.5; color: modelData.c }
+            }
+        }
+        // what's built here: three plots
+        Repeater {
+            model: [{ k: "Mesh", i: "mesh", x: -0.55, y: 0.28 }, { k: "Ledger", i: "ledger", x: 0.55, y: 0.28 }, { k: "Vault", i: "vault", x: 0, y: 0.42 }]
+            Item {
+                readonly property var c: commonsOf(dv.rr, modelData.k)
+                x: dv.rad + modelData.x * dv.rad - 36; y: dv.rad + modelData.y * dv.rad - 36; width: 72; height: 92
+                Rectangle {
+                    width: 72; height: 72; radius: 10; color: parent.c && parent.c.built ? rgba(pal.cyan, 0.14) : "transparent"
+                    border.color: rgba(pal.cyan, parent.c ? (parent.c.built ? 0.9 : 0.5) : 0.18); border.width: parent.c && parent.c.built ? 2 : 1
+                    SequentialAnimation on opacity { loops: Animation.Infinite; running: !!(parent.c && parent.c.built) && districtOpen
+                        NumberAnimation { to: 0.6; duration: 1400; easing.type: Easing.InOutSine } NumberAnimation { to: 1; duration: 1400; easing.type: Easing.InOutSine } }
+                }
+                Icon { width: 72; height: 72; size: 20; name: modelData.i; color: parent.c && parent.c.built ? pal.cyan : rgba(pal.cyan, parent.c ? 0.55 : 0.2) }
+                // under construction: a turning arc
+                Canvas {
+                    visible: !!(parent.c && !parent.c.built)
+                    width: 72; height: 72
+                    onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 72, 72); g.beginPath(); g.arc(36, 36, 31, 0, Math.PI * 0.6); g.strokeStyle = pal.amber; g.lineWidth = 3; g.stroke() }
+                    RotationAnimation on rotation { loops: Animation.Infinite; from: 0; to: 360; duration: 2600; running: districtOpen }
+                }
+                Text { anchors.horizontalCenter: parent.horizontalCenter; y: 76; color: parent.c ? (parent.c.built ? pal.cyan : pal.amber) : pal.dim; font.family: mono; font.pixelSize: 10
+                       text: parent.c ? (parent.c.built ? modelData.k : modelData.k + " " + parent.c.pledges + "/" + parent.c.needed) : "+ " + modelData.k }
+                MouseArea { anchors.fill: parent; onClicked: { cardTab = "act"; actionFocus = "build"; root.forceActiveFocus() } }
+            }
+        }
+        // its open issues, around the middle; click for the big card
+        Repeater {
+            model: dv.rr ? dv.rr.issues.length : 0
+            Item {
+                readonly property var iss: dv.rr.issues[index]
+                readonly property int n: dv.rr.issues.length
+                readonly property real gap: Math.min(128, dv.rad * 1.4 / Math.max(1, n))
+                readonly property int t: iss ? turnsOf("TackleIssue", { region: dv.rr.id, issue: iss.id }) : 0
+                x: dv.rad + (index - (n - 1) / 2) * gap - 50; y: dv.rad - dv.rad * 0.28 + (index % 2) * 22; width: 100; height: 86
+                scale: districtOpen ? 1 : 0.2
+                Behavior on scale { NumberAnimation { duration: 380 + index * 70; easing.type: Easing.OutBack } }
+                Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 52; height: 52; radius: 26; color: "#000"; border.color: parent.t > 0 ? pal.text : pal.amber; border.width: parent.t > 0 ? 3 : 2 }
+                Icon { anchors.horizontalCenter: parent.horizontalCenter; width: 52; height: 52; size: 12; name: parent.iss ? issueIcon(dv.rr, parent.iss) : "issue"; color: pal.amber }
+                Canvas {
+                    anchors.horizontalCenter: parent.horizontalCenter; width: 52; height: 52
+                    property real p: parent.iss ? parent.iss.progress / Math.max(1, parent.iss.required) : 0
+                    onPChanged: requestPaint()
+                    onPaint: { var g = getContext("2d"); g.clearRect(0, 0, 52, 52); if (p <= 0) return; g.beginPath(); g.arc(26, 26, 24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, p)); g.strokeStyle = pal.green; g.lineWidth = 3; g.stroke() }
+                }
+                Rectangle { visible: parent.t > 0; x: 54; y: -4; width: 22; height: 22; radius: 11; color: pal.amber
+                            Text { anchors.centerIn: parent; text: parent.parent.t; color: "#000"; font.family: mono; font.pixelSize: 11; font.bold: true } }
+                Text { y: 55; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                       text: parent.iss ? parent.iss.title : ""; color: pal.text; font.family: mono; font.pixelSize: 9; textFormat: Text.PlainText }
+                MouseArea { anchors.fill: parent; onClicked: { var nd = nodeOfIssue(dv.rr, parent.iss); issueKey = nd ? nd.key : "#" + parent.iss.id; root.forceActiveFocus() } }
+            }
+        }
+        // what you can do here
+        Rectangle {
+            anchors.horizontalCenter: parent.horizontalCenter; y: dv.rad * 1.68; width: dv.rad * 1.15; height: wl.implicitHeight + 16; radius: 8
+            color: rgba("#000000", 0.75); border.color: dv.where === "far" ? pal.red : dv.where === "border" ? pal.amber : rgba(pal.green, 0.6)
+            Text {
+                id: wl; x: 10; y: 8; width: parent.width - 20; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap
+                color: dv.where === "far" ? pal.red : dv.where === "border" ? pal.amber : pal.green; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText
+                text: !dv.rr ? "" : dv.where === "home" ? "Your home · influence " + myInfluence(dv.rr) + " · everything works here"
+                    : dv.where === "here" ? "You're here · influence " + myInfluence(dv.rr) + " · issues, pledges and tending work here"
+                    : dv.where === "border" ? "You're not here yet. It borders " + (nearestMine(dv.rr) || "a district you're in") + ": RECRUIT here to gain influence. PUSH BACK works anywhere."
+                    : "Out of reach: no presence and no border with your districts. Grow toward it district by district (RECRUIT next door). PUSH BACK still works here."
+            }
+        }
+        MouseArea { anchors.fill: parent; z: -1; onClicked: root.forceActiveFocus() }
+        // the people shown: yours and others' (one body per ~12 influence), and the Concord's patrols
+        readonly property var people: {
+            var out = []
+            if (!rr) return out
+            for (var i = 0; i < rr.influence.length; i++) {
+                var c = rr.influence[i], n = Math.max(1, Math.min(26, Math.round(c.value / 12)))
+                for (var j = 0; j < n; j++) out.push({ c: commColor(c), patrol: false })
+            }
+            var p = rr.freed ? 0 : Math.max(1, Math.round(hold(rr) * 7)), hc = houseCols[topHouse(rr)]
+            for (var q = 0; q < p; q++) out.push({ c: hc, patrol: true })
+            return out
+        }
+    }
+    // a click outside the district closes it
+    MouseArea {
+        z: 3; anchors.fill: parent; enabled: districtOpen && !issueKey
+        onClicked: { sel = -1; root.forceActiveFocus() }
+    }
+    property string actionFocus: ""
+
+    // ================================================================ the district card (right)
+    Rectangle {
+        id: card
+        z: 6
+        readonly property var r: dv.rr
+        readonly property string where: reach(r)
+        readonly property bool canWork: where === "home" || where === "here"
+        x: districtOpen ? parent.width - cardW - 20 : parent.width + 20
+        Behavior on x { NumberAnimation { duration: 380; easing.type: Easing.OutCubic } }
+        y: mapTop + 6; width: cardW; height: mapBottom - mapTop - 14; radius: 10
+        visible: x < parent.width
+        color: rgba(pal.panel, 0.97); border.color: rgba(dv.col, 0.55); border.width: 1
+        MouseArea { anchors.fill: parent; onClicked: root.forceActiveFocus() }
+        Flickable {
+            anchors.fill: parent; anchors.margins: 1; clip: true
+            contentHeight: cc.height + 30
+            Column {
+                id: cc
+                x: 20; y: 16; width: card.width - 40; spacing: 12
+                Item { width: parent.width; height: 28
+                    Text { text: card.r ? card.r.name.toUpperCase() : ""; color: card.r && card.r.freed ? pal.green : pal.text; font.family: mono; font.pixelSize: 20; font.bold: true; font.letterSpacing: 2; textFormat: Text.PlainText }
+                    Text { anchors.right: parent.right; text: "×"; color: pal.dim; font.pixelSize: 24
+                           MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { sel = -1; root.forceActiveFocus() } } }
+                }
+                // the grip per house
+                Column {
+                    width: parent.width; spacing: 3
+                    Text { text: card.r ? (card.r.freed ? "FREE — keep it under the line" : "THE CONCORD'S GRIP · free below " + Math.round(threshold() / 10)) : ""
+                           color: card.r && card.r.freed ? pal.green : pal.dim; font.family: mono; font.pixelSize: 10; font.letterSpacing: 1 }
+                    Repeater {
+                        model: card.r ? 4 : 0
+                        Row {
+                            spacing: 8
+                            Text { width: 78; text: houses[index]; color: houseCols[index]; font.family: mono; font.pixelSize: 10 }
+                            Rectangle {
+                                width: cc.width - 120; height: 7; radius: 2; anchors.verticalCenter: parent.verticalCenter; color: rgba(houseCols[index], 0.12)
+                                Rectangle { width: parent.width * Math.min(1, card.r.grip[index] / 1000); height: parent.height; radius: 2; color: houseCols[index]
+                                            Behavior on width { NumberAnimation { duration: 600 } } }
+                                Rectangle { x: parent.width * threshold() / 1000; width: 2; height: 13; y: -3; color: pal.green }
+                            }
+                            Text { text: Math.round(card.r.grip[index] / 10); color: pal.text; font.family: mono; font.pixelSize: 10 }
+                        }
+                    }
+                }
+                Row {
+                    spacing: 6
+                    Btn { label: "ACT"; tint: pal.green; on: cardTab === "act"; onClicked: cardTab = "act" }
+                    Btn { label: "THE TREE"; tint: pal.amber; on: cardTab === "tree"; onClicked: cardTab = "tree"; visible: !!(card.r && card.r.tree) }
+                }
+                Rectangle { width: parent.width; height: 1; color: pal.faint }
+
+                // ---- ACT: every action you can take here, each with its slider
+                Column {
+                    visible: cardTab === "act"
+                    width: parent.width; spacing: 14
+                    // issues
+                    Column {
+                        width: parent.width; spacing: 6
+                        Text { text: "WORK ON AN ISSUE" + (card.canWork ? "" : " — needs presence here"); color: card.canWork ? pal.amber : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Repeater {
+                            model: card.r ? card.r.issues.length : 0
+                            Item {
+                                readonly property var iss: card.r.issues[index]
+                                width: cc.width; height: 46
+                                Icon { x: 0; y: 2; width: 30; height: 30; size: 9; name: issueIcon(card.r, parent.iss); color: pal.amber }
+                                Text { x: 36; y: 0; width: parent.width - 36; elide: Text.ElideRight; text: parent.iss.title; color: pal.text; font.family: mono; font.pixelSize: 11; font.bold: true; textFormat: Text.PlainText
+                                       MouseArea { anchors.fill: parent; onClicked: { var nd = nodeOfIssue(card.r, parent.parent.iss); issueKey = nd ? nd.key : "#" + parent.parent.iss.id } } }
+                                Text { x: 36; y: 16; text: parent.iss.progress + "/" + parent.iss.required + (parent.iss.my_focus ? " ×2" : ""); color: pal.dim; font.family: mono; font.pixelSize: 9 }
+                                TurnSlider {
+                                    x: 120; y: 14; width: cc.width - 120; color: pal.amber; enabled2: card.canWork
+                                    value: turnsOf("TackleIssue", { region: card.r.id, issue: parent.iss.id })
+                                    max: me ? me.turns : 0; limit: maxFor("TackleIssue", { region: card.r.id, issue: parent.iss.id })
+                                    onMoved: function (v) { setTurns("TackleIssue", { region: card.r.id, issue: parent.iss.id }, v) }
+                                }
+                            }
+                        }
+                    }
+                    // recruit
+                    Column {
+                        width: parent.width; spacing: 4
+                        Text { text: "RECRUIT PEOPLE"; color: card.r && card.r.can_recruit ? pal.green : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                               text: !card.r ? "" : card.r.can_recruit ? "About " + (card.r.recruit_per_turn_x10 / 10) + " people a turn join you here: more influence, more hands. The Concord notices a little."
+                                                                       : "Only where you are or right next to it." }
+                        TurnSlider { width: parent.width; color: pal.green; enabled2: !!(card.r && card.r.can_recruit)
+                                     value: card.r ? turnsOf("Recruit", { region: card.r.id }) : 0; max: me ? me.turns : 0; limit: card.r ? maxFor("Recruit", { region: card.r.id }) : 0
+                                     onMoved: function (v) { setTurns("Recruit", { region: card.r.id }, v) } }
+                    }
+                    // push back
+                    Column {
+                        width: parent.width; spacing: 4
+                        Text { text: "PUSH BACK  · works anywhere"; color: pal.magenta; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Repeater {
+                            model: card.r ? 4 : 0
+                            Item {
+                                width: cc.width; height: 30
+                                Text { y: 7; width: 116; text: houses[index] + " −" + (me ? me.campaign_per_turn[index].grip / 10 : 0) + "/t"; color: houseCols[index]; font.family: mono; font.pixelSize: 10 }
+                                TurnSlider { x: 120; width: cc.width - 120; color: houseCols[index]
+                                             value: turnsOf("Campaign", { region: card.r.id, house: houses[index] }); max: me ? me.turns : 0; limit: maxFor("Campaign", { region: card.r.id, house: houses[index] })
+                                             onMoved: function (v) { setTurns("Campaign", { region: card.r.id, house: houses[index] }, v) } }
+                            }
+                        }
+                    }
+                    // build
+                    Column {
+                        id: buildCol
+                        width: parent.width; spacing: 6
+                        Text { text: "BUILD COMMONS" + (card.canWork ? "" : " — needs presence here"); color: card.canWork ? pal.violet : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Text { visible: !!card.r; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                               text: card.r ? "A pledge: 2 turns + " + card.r.pledge_cost.supplies + " supplies, " + card.r.pledge_cost.credit + " credit, " + card.r.pledge_cost.knowledge + " knowledge. Built once enough pledges are in; it serves everyone here." : "" }
+                        Row {
+                            spacing: 8
+                            Repeater {
+                                model: [{ k: "Mesh", i: "mesh", t: "hides you from the Watch" }, { k: "Ledger", i: "ledger", t: "credit the Creditors can't freeze" }, { k: "Vault", i: "vault", t: "knowledge the Ministry can't take" }]
+                                Rectangle {
+                                    readonly property var c: commonsOf(card.r, modelData.k)
+                                    readonly property bool planned: card.r ? findOrder("BuildCommons", { region: card.r.id, kind: modelData.k }) >= 0 : false
+                                    width: (cc.width - 16) / 3; height: 96; radius: 8
+                                    color: planned ? rgba(pal.violet, 0.2) : pal.panel2; border.color: planned ? pal.violet : pal.faint
+                                    opacity: card.canWork || (c && c.built) ? 1 : 0.4
+                                    Behavior on color { ColorAnimation { duration: 200 } }
+                                    Icon { anchors.horizontalCenter: parent.horizontalCenter; y: 4; width: 40; height: 40; size: 12; name: modelData.i; color: pal.cyan }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 44; color: pal.text; font.family: mono; font.pixelSize: 10; font.bold: true
+                                           text: modelData.k + (parent.c ? (parent.c.built ? " ✓" : " " + parent.c.pledges + "/" + parent.c.needed) : "") }
+                                    Text { x: 4; y: 58; width: parent.width - 8; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 8; text: modelData.t }
+                                    Text { anchors.horizontalCenter: parent.horizontalCenter; y: 80; visible: !(parent.c && parent.c.built) && card.canWork
+                                           text: parent.planned ? "PLEDGED ✓" : "PLEDGE ›"; color: pal.violet; font.family: mono; font.pixelSize: 9; font.bold: true }
+                                    MouseArea { anchors.fill: parent; enabled: card.canWork && !(parent.c && parent.c.built); onClicked: { toggleBuild(card.r.id, modelData.k); root.forceActiveFocus() } }
+                                }
+                            }
+                        }
+                    }
+                    // tend
+                    Column {
+                        visible: hasServices(card.r)
+                        width: parent.width; spacing: 4
+                        readonly property var tend: card.r && card.r.tree ? card.r.tree.tend : null
+                        Text { text: "TEND THE SERVICES"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; font.family: mono; font.pixelSize: 10
+                               color: parent.tend && parent.tend.due_in !== null && parent.tend.due_in <= 0 ? pal.red : pal.dim
+                               text: !parent.tend ? "" : (parent.tend.due_in !== null && parent.tend.due_in !== undefined && parent.tend.due_in <= 0 ? "SERVICES STOP TONIGHT. " : "Services run " + parent.tend.due_in + " more day(s). ") + "Tended " + parent.tend.pool + "/" + parent.tend.turns + " — anyone here can help." }
+                        TurnSlider { width: parent.width; color: pal.cyan; enabled2: card.canWork
+                                     value: card.r ? turnsOf("Keep", { region: card.r.id, key: "" }) : 0; max: me ? me.turns : 0; limit: card.r ? maxFor("Keep", { region: card.r.id, key: "" }) : 0
+                                     onMoved: function (v) { setTurns("Keep", { region: card.r.id, key: "" }, v) } }
+                    }
+                    Repeater {
+                        model: (snap.check || []).slice(0, 3)
+                        Text { width: cc.width; wrapMode: Text.WordWrap; text: "⚠ " + modelData; color: pal.amber; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
+                    }
+                }
+
+                // ---- THE TREE
+                Item {
+                    id: tg
+                    visible: cardTab === "tree" && !!tree
+                    readonly property var tree: card.r ? card.r.tree : null
+                    readonly property var tiers: { var t = []; if (tree) for (var i = 0; i < tree.nodes.length; i++) if (t.indexOf(tree.nodes[i].tier) < 0) t.push(tree.nodes[i].tier); t.sort(); return t }
+                    readonly property real colW: (width - 26) / 4
+                    readonly property real rowH: 92
+                    width: parent.width; height: tiers.length * rowH + 10
+                    function pos(n) {
+                        var row = tiers.indexOf(n.tier), col = 0
+                        for (var i = 0, c = 0; i < tree.nodes.length; i++) if (tree.nodes[i].tier === n.tier) { if (tree.nodes[i].key === n.key) col = c; c++ }
+                        return { x: 26 + (col + 0.5) * colW, y: row * rowH + 25, row: row, col: col }
+                    }
+                    function channel(row) { return row * rowH + 84 }
+                    Repeater { model: tg.tiers
+                        Text { x: 0; y: index * tg.rowH + 18; text: "T" + modelData; color: pal.dim; font.family: mono; font.pixelSize: 10; font.bold: true } }
+                    Canvas {
+                        anchors.fill: parent
+                        property var deps: [tg.tree, tg.width, tg.height, tg.visible, issueKey]
+                        onDepsChanged: requestPaint()
+                        onPaint: {
+                            var g = getContext("2d"); g.clearRect(0, 0, width, height)
+                            if (!tg.tree || !tg.visible) return
+                            var ns = tg.tree.nodes
+                            for (var pass = 0; pass < 2; pass++)
+                            for (var i = 0; i < ns.length; i++) {
+                                var to = ns[i], rk = to.requires_keys || []
+                                for (var j = 0; j < rk.length; j++) {
+                                    var from = nodeByKey(card.r, rk[j]); if (!from) continue
+                                    var hot = from.key === issueKey || to.key === issueKey
+                                    if ((pass === 0) === hot) continue
+                                    var a = tg.pos(from), b = tg.pos(to)
+                                    g.beginPath(); g.moveTo(a.x, a.y + 24)
+                                    var y1 = tg.channel(a.row)
+                                    g.lineTo(a.x, y1)
+                                    if (b.row > a.row + 1) {
+                                        var lane = 26 + (b.col + (b.x >= a.x ? 0 : 1)) * tg.colW
+                                        g.lineTo(lane, y1); var y2 = tg.channel(b.row - 1); g.lineTo(lane, y2); g.lineTo(b.x, y2)
+                                    } else g.lineTo(b.x, y1)
+                                    g.lineTo(b.x, b.y - 24)
+                                    g.strokeStyle = from.status === "solved" ? rgba(pal.green, hot ? 1 : 0.5) : rgba(pal.dim, hot ? 0.85 : 0.28)
+                                    g.lineWidth = hot ? 2.5 : 1.5; g.stroke()
+                                }
+                            }
+                        }
+                    }
+                    Repeater {
+                        model: tg.tree ? tg.tree.nodes.length : 0
+                        Item {
+                            readonly property var n: tg.tree.nodes[index]
+                            readonly property var p: tg.pos(n)
+                            readonly property color c: n.status === "solved" ? pal.green : n.status === "open" ? pal.amber : rgba(pal.dim, 0.6)
+                            x: p.x - 40; y: p.y - 25; width: 80; height: 78
+                            Rectangle { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48; radius: n.layer === "Keystone" ? 6 : 24
+                                        color: n.status === "solved" ? "#0b2a10" : "#000"; border.color: issueKey === n.key ? pal.text : parent.c; border.width: issueKey === n.key ? 3 : n.status === "locked" ? 1 : 2 }
+                            Icon { anchors.horizontalCenter: parent.horizontalCenter; width: 48; height: 48; size: 11; name: nodeIcon(n); color: parent.c }
+                            Rectangle { visible: n.service; x: 56; y: 0; width: 13; height: 13; radius: 7; color: "#000"; border.color: pal.cyan
+                                        Text { anchors.centerIn: parent; text: "s"; color: pal.cyan; font.pixelSize: 8; font.bold: true } }
+                            Rectangle { anchors.horizontalCenter: parent.horizontalCenter; y: 50; width: ttl.paintedWidth + 6; height: ttl.paintedHeight + 2; color: "#06080a" }
+                            Text { id: ttl; y: 51; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
+                                   text: n.title; color: n.status === "locked" ? pal.dim : pal.text; font.family: mono; font.pixelSize: 8; textFormat: Text.PlainText }
+                            MouseArea { anchors.fill: parent; onClicked: { issueKey = n.key; root.forceActiveFocus() } }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ================================================================ the big issue card
+    Rectangle {
+        id: icard
+        z: 9
+        readonly property var r: dv.rr
+        readonly property var n: issueKey && issueKey.charAt(0) !== "#" ? nodeByKey(r, issueKey) : null
+        readonly property var iss: {
+            if (!r) return null
+            if (n && n.issue_id !== null && n.issue_id !== undefined) return issueOf(r.id, n.issue_id)
+            if (issueKey.charAt(0) === "#") return issueOf(r.id, parseInt(issueKey.slice(1)))
+            return null
+        }
+        readonly property string title: n ? n.title : iss ? iss.title : ""
+        readonly property string status: n ? n.status : iss ? "open" : ""
+        readonly property color c: status === "solved" ? pal.green : status === "open" ? pal.amber : pal.dim
+        readonly property bool canWork: reach(r) === "home" || reach(r) === "here"
+        visible: opacity > 0.01
+        opacity: issueKey !== "" && districtOpen ? 1 : 0
+        scale: issueKey !== "" && districtOpen ? 1 : 0.85
+        Behavior on opacity { NumberAnimation { duration: 220 } }
+        Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
+        x: dv.cx - width / 2; y: Math.max(mapTop + 10, dv.cy - height / 2); width: Math.min(600, dv.areaW - 40); height: icol.height + 40; radius: 12
+        color: rgba(pal.panel, 0.98); border.color: c; border.width: 2
+        MouseArea { anchors.fill: parent; onClicked: root.forceActiveFocus() }
+        Text { anchors.right: parent.right; anchors.rightMargin: 16; y: 10; text: "×"; color: pal.dim; font.pixelSize: 24
+               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { issueKey = ""; root.forceActiveFocus() } } }
+        Column {
+            id: icol
+            x: 24; y: 20; width: parent.width - 48; spacing: 10
+            Row {
+                spacing: 16
+                Rectangle { width: 84; height: 84; radius: icard.n && icard.n.layer === "Keystone" ? 10 : 42; color: "#000"; border.color: icard.c; border.width: 3
+                    Icon { anchors.fill: parent; size: 20; name: icard.n ? nodeIcon(icard.n) : icard.iss ? issueIcon(icard.r, icard.iss) : "issue"; color: icard.c } }
+                Column {
+                    width: icol.width - 100; spacing: 4; anchors.verticalCenter: parent.verticalCenter
+                    Text { width: parent.width; wrapMode: Text.WordWrap; text: icard.title; color: pal.text; font.family: mono; font.pixelSize: 18; font.bold: true; textFormat: Text.PlainText }
+                    Text { color: icard.c; font.family: mono; font.pixelSize: 11
+                           text: (icard.n ? "tier " + icard.n.tier + (icard.n.layer === "Keystone" ? " · keystone" : "") + " · " : "") + icard.status.toUpperCase()
+                                 + (icard.iss ? " · needs " + icard.iss.need + (icard.iss.my_focus ? " (yours: ×2)" : "") : "") }
+                }
+            }
+            Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.text; font.family: mono; font.pixelSize: 12; textFormat: Text.PlainText
+                   text: icard.n && icard.n.story ? icard.n.story : icard.iss && icard.iss.story ? icard.iss.story : "" }
+            Rectangle { width: parent.width; height: 1; color: pal.faint }
+            Text { text: "WHY IT MATTERS"; color: pal.dim; font.family: mono; font.pixelSize: 10; font.letterSpacing: 2 }
+            Text { visible: !!icard.iss; width: parent.width; wrapMode: Text.WordWrap; color: pal.magenta; font.family: mono; font.pixelSize: 11
+                   text: icard.iss ? "Solving it cuts the Concord's grip here by " + Math.round(icard.iss.grip_cut / 10) + " — every solved issue pushes this district toward FREE." : "" }
+            Repeater { model: icard.n ? icard.n.perk : []
+                Row { spacing: 8
+                    Icon { width: 22; height: 22; size: 7; name: icard.n ? nodeIcon(icard.n) : "issue"; color: pal.green }
+                    Text { width: icol.width - 30; wrapMode: Text.WordWrap; anchors.verticalCenter: parent.verticalCenter; color: pal.green; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText
+                           text: modelData + (icard.n.service ? " — a service: keep the district tended" : " — for good") } } }
+            Text { visible: !!icard.n && icard.opens.length > 0; width: parent.width; wrapMode: Text.WordWrap; color: pal.cyan; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText
+                   text: "Opens: " + icard.opens.join(", ") }
+            Text { visible: !!icard.n && icard.n.status === "locked"; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText
+                   text: icard.n ? "Locked — first: " + icard.n.missing.join(", ") : "" }
+            Text { visible: !!icard.n && icard.n.status === "solved"; color: pal.green; font.family: mono; font.pixelSize: 11
+                   text: icard.n && icard.n.solved_day ? "Solved on day " + icard.n.solved_day + (icard.n.perk_active === false ? " · LAPSED: tend this district" : "") : "" }
+            // work on it
+            Column {
+                visible: !!icard.iss
+                width: parent.width; spacing: 6
+                Rectangle { width: parent.width; height: 8; radius: 3; color: rgba(pal.green, 0.15)
+                    Rectangle { width: icard.iss ? parent.width * Math.min(1, icard.iss.progress / Math.max(1, icard.iss.required)) : 0; height: 8; radius: 3; color: pal.green
+                                Behavior on width { NumberAnimation { duration: 500 } } } }
+                Text { color: pal.dim; font.family: mono; font.pixelSize: 10
+                       text: icard.iss ? icard.iss.progress + " of " + icard.iss.required + " · each of your turns adds " + icard.iss.my_per_turn + " · others working on it: " + (icard.iss.contributors || []).length : "" }
+                Item {
+                    width: parent.width; height: 34
+                    Text { y: 6; text: icard.canWork ? "YOUR TURNS" : "needs presence here"; color: icard.canWork ? pal.amber : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true }
+                    TurnSlider { x: 120; width: parent.width - 120; color: pal.amber; enabled2: icard.canWork
+                                 value: icard.iss && icard.r ? turnsOf("TackleIssue", { region: icard.r.id, issue: icard.iss.id }) : 0
+                                 max: me ? me.turns : 0; limit: icard.iss && icard.r ? maxFor("TackleIssue", { region: icard.r.id, issue: icard.iss.id }) : 0
+                                 onMoved: function (v) { setTurns("TackleIssue", { region: icard.r.id, issue: icard.iss.id }, v) } }
+                }
+            }
+        }
+        readonly property var opens: {
+            var out = []
+            if (!n || !r || !r.tree) return out
+            for (var i = 0; i < r.tree.nodes.length; i++) if ((r.tree.nodes[i].requires_keys || []).indexOf(n.key) >= 0) out.push(r.tree.nodes[i].title)
+            return out
+        }
+    }
+
+    // ================================================================ top bar
+    Rectangle {
+        x: 0; y: 0; width: parent.width; height: 64; color: rgba("#000000", 0.9); z: 10
+        Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: pal.faint }
+        Text { x: 24; y: 13; text: "UNDERGROWTH"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
+        Text { x: 24; y: 38; text: "QUICK GAME · SOLO"; color: pal.dim; font.family: mono; font.pixelSize: 10; font.letterSpacing: 2 }
+        Row {
+            x: 214; y: 16; spacing: 8
+            Btn { label: "?"; tint: pal.cyan; on: legend; onClicked: legend = !legend }
+            Btn { label: "YOU"; tint: pal.green; on: drawer === "profile"; visible: !!view; onClicked: drawer = drawer === "profile" ? "" : "profile" }
+            Btn { label: "CHRONICLE"; tint: pal.green; on: drawer === "chronicle"; visible: !!view; onClicked: drawer = drawer === "chronicle" ? "" : "chronicle" }
+            Btn { label: "COMMUNITIES"; tint: pal.green; on: drawer === "communities"; visible: !!view; onClicked: drawer = drawer === "communities" ? "" : "communities" }
+        }
+        Row {
+            visible: !!view
+            anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: 60; y: 12; spacing: 4
+            Repeater {
+                model: view ? view.max_days : 0
+                Rectangle {
+                    width: Math.min(18, 250 / Math.max(1, view.max_days)); height: 8; radius: 1
+                    color: index < view.day - 1 ? rgba(pal.green, 0.55) : index === view.day - 1 ? pal.green : "transparent"
+                    border.color: index === view.day - 1 ? pal.green : pal.faint; border.width: 1
+                    Behavior on color { ColorAnimation { duration: 500 } }
+                }
+            }
+        }
+        Text { visible: !!view; anchors.horizontalCenter: parent.horizontalCenter; anchors.horizontalCenterOffset: 60; y: 28
+               text: view ? "DAY " + Math.min(view.day, view.max_days) + " / " + view.max_days : ""
+               color: pal.text; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
+        // your numbers: click for what they mean
+        Row {
+            visible: !!me
+            anchors.right: parent.right; anchors.rightMargin: 24; y: 14; spacing: 18
+            Repeater {
+                model: me ? [{ i: "people", v: me.res.people, c: pal.green }, { i: "supplies", v: me.res.supplies, c: pal.amber },
+                             { i: "credit", v: me.res.credit, c: pal.amber }, { i: "knowledge", v: me.res.knowledge, c: pal.cyan }] : []
+                Row {
+                    spacing: 5
+                    Icon { width: 30; height: 36; size: 11; name: modelData.i; color: modelData.c }
+                    Count { anchors.verticalCenter: parent.verticalCenter; value: modelData.v; color: pal.text; font.family: mono; font.pixelSize: 20; font.bold: true }
+                }
+            }
+            Row {
+                spacing: 5
+                Icon { width: 30; height: 36; size: 11; name: "free"; color: pal.green }
+                Text { anchors.verticalCenter: parent.verticalCenter; text: view ? view.accord.freed + "/" + view.accord.need : ""; color: pal.green; font.family: mono; font.pixelSize: 20; font.bold: true }
+            }
+            MouseArea { width: 1; height: 1 }
+        }
+        MouseArea {
+            enabled: !!me
+            anchors.right: parent.right; width: 560; height: parent.height
+            onClicked: { drawer = drawer === "profile" ? "" : "profile"; root.forceActiveFocus() }
+        }
+    }
+
+    // ================================================================ bottom bar
+    Rectangle {
+        z: 10
+        x: 0; width: parent.width; height: 100; color: rgba("#000000", 0.92)
+        y: playing && !replay ? parent.height - 100 : parent.height + 10
+        Behavior on y { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+        Rectangle { width: parent.width; height: 1; color: pal.faint }
+        Column {
+            x: 24; y: 14; spacing: 8
+            Text { text: "TURNS  " + turnsLeft() + " LEFT of " + (me ? me.turns : 0); color: turnsLeft() > 0 ? pal.dim : pal.green; font.family: mono; font.pixelSize: 11; font.letterSpacing: 2 }
+            Row {
+                spacing: 3
+                Repeater {
+                    model: me ? me.turns : 0
+                    Rectangle {
+                        readonly property var o: orderAtTurn(index)
+                        width: Math.min(14, 300 / Math.max(1, me.turns) - 3); height: 26; radius: 2
+                        color: o ? rgba(orderColor(o), 0.8) : "transparent"
+                        border.color: o ? "transparent" : pal.dim; border.width: 1
+                        Behavior on color { ColorAnimation { duration: 180 } }
+                    }
+                }
+            }
+        }
+        Flickable {
+            x: 340; y: 0; height: 100; width: parent.width - 340 - 300; clip: true
+            contentWidth: chips.width; flickableDirection: Flickable.HorizontalFlick
+            Row {
+                id: chips
+                y: 24; spacing: 10
+                Repeater {
+                    model: plan
+                    Rectangle {
+                        width: 180; height: 52; radius: 6; color: pal.panel2
+                        border.color: rgba(orderColor(modelData), 0.6); border.width: 1
+                        opacity: 0; Component.onCompleted: opacity = 1
+                        Behavior on opacity { NumberAnimation { duration: 250 } }
+                        Icon { x: 6; y: 8; width: 36; height: 36; size: 11; name: orderIcon(modelData); color: orderColor(modelData) }
+                        Text { x: 46; y: 8; width: 110; elide: Text.ElideRight; text: orderTitle(modelData); color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true; textFormat: Text.PlainText }
+                        Text { x: 46; y: 27; width: 126; elide: Text.ElideRight; text: orderWhere(modelData); color: pal.dim; font.family: mono; font.pixelSize: 11; textFormat: Text.PlainText }
+                        Text { x: parent.width - 18; y: 4; text: "×"; color: pal.dim; font.pixelSize: 15
+                               MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: { removeOrder(index); root.forceActiveFocus() } } }
+                        MouseArea { x: 0; width: parent.width - 24; height: parent.height
+                                    onClicked: { var b = modelData[kindOf(modelData)]; if (b.region !== undefined) openDistrict(b.region); else drawer = "profile" } }
+                    }
+                }
+                Text { visible: plan.length === 0; y: 16; text: "Click a district to act there · YOU for production"; color: pal.dim; font.family: mono; font.pixelSize: 13 }
+            }
+        }
+        Rectangle {
+            id: sealBtn
+            anchors.right: parent.right; anchors.rightMargin: 24; anchors.verticalCenter: parent.verticalCenter
+            width: 250; height: 60; radius: 8
+            readonly property color c: sealArmed ? pal.amber : pal.green
+            color: sealMa.containsMouse || sealArmed ? rgba(c, 0.3) : rgba(c, 0.14); border.color: c; border.width: 2
+            Behavior on color { ColorAnimation { duration: 200 } }
+            SequentialAnimation on scale { loops: Animation.Infinite; running: sealArmed
+                NumberAnimation { to: 1.04; duration: 400 } NumberAnimation { to: 1; duration: 400 } }
+            Text { anchors.centerIn: parent; text: busy ? "…" : sealArmed ? "SEAL? press again" : "SEAL DAY " + (view ? view.day : "")
+                   color: parent.c; font.family: mono; font.pixelSize: sealArmed ? 15 : 18; font.bold: true; font.letterSpacing: 2 }
+            Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.top: parent.bottom; anchors.topMargin: 2
+                   text: sealArmed ? (turnsLeft() > 0 ? turnsLeft() + " turns still unused!" : "the day opens at once") : (turnsLeft() > 0 ? turnsLeft() + " turns unused · space" : "all turns planned · space")
+                   color: sealArmed && turnsLeft() > 0 ? pal.amber : pal.dim; font.family: mono; font.pixelSize: 9 }
+            MouseArea { id: sealMa; anchors.fill: parent; hoverEnabled: true; onClicked: { seal(); root.forceActiveFocus() } }
+        }
+    }
+    function orderAtTurn(t) {
+        var acc = 0
+        for (var i = 0; i < plan.length; i++) { acc += cost(plan[i]); if (t < acc) return plan[i] }
+        return null
+    }
+
+    // ================================================================ the drawer (left): you, the chronicle, the communities
+    Rectangle {
+        id: drw
+        z: 9
+        x: drawer !== "" ? 16 : -width - 20
+        Behavior on x { NumberAnimation { duration: 360; easing.type: Easing.OutCubic } }
+        visible: x > -width - 10
+        y: mapTop + 6; width: 440; height: mapBottom - mapTop - 14; radius: 10
+        color: rgba(pal.panel, 0.98); border.color: rgba(pal.green, 0.5)
+        MouseArea { anchors.fill: parent; onClicked: root.forceActiveFocus() }
+        Text { anchors.right: parent.right; anchors.rightMargin: 14; y: 8; text: "×"; color: pal.dim; font.pixelSize: 22; z: 2
+               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { drawer = ""; root.forceActiveFocus() } } }
+        Flickable {
+            anchors.fill: parent; anchors.margins: 1; clip: true
+            contentHeight: dcol.height + 30
+            Column {
+                id: dcol
+                x: 20; y: 16; width: drw.width - 40; spacing: 10
+
+                // ---- YOU
+                Column {
+                    visible: drawer === "profile" && !!me
+                    width: parent.width; spacing: 10
+                    Text { text: me ? me.name.toUpperCase() : ""; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2; textFormat: Text.PlainText }
+                    Text { text: me ? "focus: " + me.focus.join(" + ") + " — issues needing these go twice as fast" : ""; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10 }
+                    Repeater {
+                        model: !me ? [] : [
+                            { i: "people", c: pal.green, t: "People", v: me.res.people + (me.yesterday ? "  (" + (me.res.people - me.yesterday.people >= 0 ? "+" : "") + (me.res.people - me.yesterday.people) + ")" : ""), d: "Your members. More people = more influence and more done per turn, but they eat." },
+                            { i: "supplies", c: pal.amber, t: "Supplies", v: me.res.supplies + " · eat " + me.upkeep + "/day · " + me.days_food + " days left", d: "Food. Run out and people leave. PRODUCE or trade credit for it." },
+                            { i: "credit", c: pal.amber, t: "Credit", v: String(me.res.credit), d: "Money: pledges for commons cost credit; it can buy supplies." },
+                            { i: "knowledge", c: pal.cyan, t: "Knowledge", v: String(me.res.knowledge), d: "Pledges cost knowledge; spent on issues it adds progress." },
+                            { i: "turns", c: pal.green, t: "Turns", v: me.turns + " a day", d: "Your time each day. Free-time issues (hourglass) add more, up to +4." },
+                            { i: "eye", c: pal.red, t: "Exposure", v: Math.round(me.exposure / 10) + " · raid chance " + (me.raid ? me.raid.chance_pct : 0) + "%", d: "How visible you are to the Concord. Recruiting and pushing back raise it; a Mesh lowers it." },
+                            { i: "shield", c: pal.violet, t: "Morale", v: Math.round(me.morale / 10) + " (" + (me.morale >= 700 ? "high" : me.morale >= 400 ? "steady" : "low") + ")", d: "Low morale makes everything weaker." },
+                            { i: "free", c: pal.green, t: "Score", v: String(me.score), d: "Your share in the parallel society: issues, commons, districts. The leaders write the Accord." }]
+                        Row {
+                            spacing: 10
+                            Icon { width: 34; height: 34; size: 10; name: modelData.i; color: modelData.c }
+                            Column { width: dcol.width - 44
+                                Row { spacing: 8
+                                    Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
+                                    Text { text: modelData.v; color: modelData.c; font.family: mono; font.pixelSize: 12 } }
+                                Text { width: parent.width; wrapMode: Text.WordWrap; text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 9 } }
+                        }
+                    }
+                    Rectangle { width: parent.width; height: 1; color: pal.faint }
+                    Text { text: "PRODUCE · not tied to a district"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                    Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                           text: me ? "Your community works: each turn gives +" + me.yield.supplies + " supplies, +" + me.yield.credit + " credit, +" + me.yield.knowledge + " knowledge." : "" }
+                    TurnSlider { width: parent.width; color: pal.cyan; value: turnsOf("Produce", {}); max: me ? me.turns : 0; limit: maxFor("Produce", {})
+                                 onMoved: function (v) { setTurns("Produce", {}, v) } }
+                    Repeater {
+                        model: (snap.advice || []).slice(0, 3)
+                        Text { width: dcol.width; wrapMode: Text.WordWrap; text: "› " + modelData.text; color: modelData.level === "warn" ? pal.amber : pal.dim; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText }
+                    }
+                }
+
+                // ---- CHRONICLE
+                Column {
+                    visible: drawer === "chronicle"
+                    width: parent.width; spacing: 10
+                    Text { text: "THE CHRONICLE"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
+                    Text { visible: (snap.chronicle || []).length === 0; text: "Nothing yet: seal your first day."; color: pal.dim; font.family: mono; font.pixelSize: 11 }
+                    Repeater {
+                        model: snap.chronicle || []
+                        Column {
+                            width: dcol.width; spacing: 3
+                            Text { text: "DAY " + modelData.day; color: pal.amber; font.family: mono; font.pixelSize: 12; font.bold: true }
+                            Repeater { model: (modelData.private || [])
+                                Text { width: dcol.width; wrapMode: Text.WordWrap; text: "◆ " + modelData; color: pal.green; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
+                            Repeater { model: (modelData.events || [])
+                                Text { width: dcol.width; wrapMode: Text.WordWrap; text: "· " + modelData; color: pal.text; font.family: mono; font.pixelSize: 10; textFormat: Text.PlainText } }
+                        }
+                    }
+                }
+
+                // ---- COMMUNITIES
+                Column {
+                    visible: drawer === "communities" && !!view
+                    width: parent.width; spacing: 10
+                    Text { text: "COMMUNITIES"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 2 }
+                    Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                           text: view ? "The Accord: " + view.accord.freed + " of " + view.accord.need + " districts free" + (view.accord.held ? ", held " + view.accord.held + " of " + view.accord.hold_days + " days" : "") + ". The top communities by score write it." : "" }
+                    Repeater {
+                        model: view ? view.communities.slice().sort(function (a, b) { return (a.rank || 99) - (b.rank || 99) }) : []
+                        Rectangle {
+                            width: dcol.width; height: 52; radius: 6
+                            color: modelData.me ? rgba(pal.green, 0.08) : pal.panel2; border.color: modelData.me ? pal.green : pal.faint
+                            Rectangle { x: 10; y: 14; width: 22; height: 22; radius: 11; color: rgba(commColor(modelData), 0.3); border.color: commColor(modelData); border.width: 2 }
+                            Text { x: 42; y: 7; width: parent.width - 150; elide: Text.ElideRight; text: (modelData.rank ? "#" + modelData.rank + "  " : "") + (modelData.me ? modelData.name + " (you)" : modelData.name)
+                                   color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true; textFormat: Text.PlainText }
+                            Text { x: 42; y: 27; width: parent.width - 150; elide: Text.ElideRight; color: pal.dim; font.family: mono; font.pixelSize: 9; textFormat: Text.PlainText
+                                   text: (modelData.where || []).map(function (w) { return w.region }).join(", ") }
+                            Column { anchors.right: parent.right; anchors.rightMargin: 10; y: 7
+                                Text { anchors.right: parent.right; text: modelData.score + " pts"; color: pal.green; font.family: mono; font.pixelSize: 12; font.bold: true }
+                                Text { anchors.right: parent.right; text: modelData.people + " people"; color: pal.dim; font.family: mono; font.pixelSize: 9 } }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // ================================================================ legend
     Rectangle {
-        visible: legend
-        z: 11
+        visible: opacity > 0.01
+        opacity: legend ? 1 : 0
+        Behavior on opacity { NumberAnimation { duration: 200 } }
+        z: 12
         anchors.centerIn: parent; width: Math.min(parent.width - 60, 1040); height: Math.min(parent.height - 100, 700); radius: 12
         color: rgba(pal.panel, 0.98); border.color: pal.cyan; border.width: 2
         MouseArea { anchors.fill: parent }
         Text { x: 28; y: 20; text: "WHAT THE ICONS MEAN"; color: pal.cyan; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
         Text { anchors.right: parent.right; anchors.rightMargin: 22; y: 16; text: "×"; color: pal.dim; font.pixelSize: 26
-               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: legend = false } }
+               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { legend = false; root.forceActiveFocus() } } }
         Row {
             x: 28; y: 64; spacing: 40
-            // left: the issues
             Column {
                 width: 470; spacing: 8
                 Text { text: "ISSUES — the icon is what solving it gives"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
                 Repeater {
                     model: iconMeanings
-                    Row {
-                        spacing: 10
+                    Row { spacing: 10
                         Rectangle { width: 34; height: 34; radius: 17; color: "#000"; border.color: pal.green; border.width: 2
-                                    Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 17, 17, 9, pal.green) } } }
+                                    Icon { anchors.fill: parent; size: 9; name: modelData.i; color: pal.green } }
                         Column { anchors.verticalCenter: parent.verticalCenter
                             Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
-                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
-                    }
+                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } } }
                 }
             }
-            // right: states and the map
             Column {
                 width: 470; spacing: 8
-                Text { text: "IN THE TREE"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
-                Repeater {
-                    model: [{ c: "#39ff14", fill: true, t: "solved", d: "its effect works now" },
-                            { c: "#ffb300", ring: true, t: "open", d: "you can work on it; the green ring is progress" },
-                            { c: "#93ad9b", t: "locked", d: "solve what leads to it first" },
-                            { c: "#e8ffe8", sq: true, t: "keystone", d: "a region's crowning issue (square)" }]
-                    Row {
-                        spacing: 10
-                        Rectangle { width: 34; height: 34; radius: modelData.sq ? 5 : 17; color: modelData.fill ? "#0b2a10" : "#000"; border.color: modelData.c; border.width: 2
-                                    Canvas { anchors.fill: parent; onPaint: { var g = getContext("2d"); ic.draw("issue", g, 17, 17, 8, modelData.c)
-                                             if (modelData.ring) { g.beginPath(); g.arc(17, 17, 15, -Math.PI / 2, Math.PI * 0.6); g.strokeStyle = "#39ff14"; g.lineWidth = 3; g.stroke() } } } }
-                        Column { anchors.verticalCenter: parent.verticalCenter
-                            Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
-                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
-                    }
-                }
-                Text { width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
-                       text: "Lines: solving the upper issue opens the lower one (green once it's solved).  s = a service: it keeps working only while the region is tended (2 turns every 4 days, from anyone there).  A small square on an issue = it needs that commons built here." }
-                Item { width: 1; height: 6 }
                 Text { text: "ON THE MAP"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
                 Repeater {
-                    model: [{ i: "issue", c: "#ffb300", t: "open issues", d: "how many you can work on there" },
+                    model: [{ i: "issue", c: "#ffb300", t: "open issues", d: "how many there are to work on" },
                             { i: "mesh", c: "#00e5ff", t: "Mesh · Ledger · Vault", d: "commons built there (dim: being pledged)" },
-                            { i: "eye", c: "#ff3355", t: "crackdown", d: "the Concord strikes here today: PUSH to blunt it" },
-                            { i: "people", c: "#39ff14", t: "◆ you · letters = others", d: "the bigger the token, the stronger the presence" },
+                            { i: "eye", c: "#ff3355", t: "crackdown", d: "the Concord strikes here today: PUSH BACK to blunt it" },
+                            { i: "people", c: "#39ff14", t: "dots", d: "communities there: green ring = you, colours as in COMMUNITIES; bigger = more influence" },
                             { i: "free", c: "#39ff14", t: "colour · bar", d: "colour = the house holding it most; the bar = grip left above the free line" }]
-                    Row {
-                        spacing: 10
-                        Canvas { width: 34; height: 34; onPaint: { var g = getContext("2d"); ic.draw(modelData.i, g, 17, 17, 9, modelData.c) } }
+                    Row { spacing: 10
+                        Icon { width: 34; height: 34; size: 9; name: modelData.i; color: modelData.c }
                         Column { anchors.verticalCenter: parent.verticalCenter
                             Text { text: modelData.t; color: pal.text; font.family: mono; font.pixelSize: 12; font.bold: true }
-                            Text { text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } }
-                    }
+                            Text { width: 420; wrapMode: Text.WordWrap; text: modelData.d; color: pal.dim; font.family: mono; font.pixelSize: 10 } } }
                 }
+                Item { width: 1; height: 6 }
+                Text { text: "IN A DISTRICT"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
+                Text { width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
+                       text: "Glowing dots are people (yours green); squares are the Concord's patrols — fewer as the grip weakens. The three plots are Mesh, Ledger and Vault: lit when built, a turning amber arc while pledges come in. The circles in the middle are its open issues: click one.\n\nIn THE TREE, lines lead from an issue to what it opens; s = a service that needs the district tended." }
             }
         }
         Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 12
-               text: "? or H opens this · Esc closes"; color: pal.dim; font.family: mono; font.pixelSize: 10 }
+               text: "? or H · P you · C chronicle · L communities · space seal (twice) · Esc back"; color: pal.dim; font.family: mono; font.pixelSize: 10 }
     }
 
-    // ================================================================ core too old / not loaded
+    // ================================================================ core too old / start / the end
     Rectangle {
         visible: snap.mode === "oldcore"
-        z: 9
+        z: 13
         anchors.centerIn: parent; width: 640; height: 260; radius: 12
         color: rgba(pal.panel, 0.97); border.color: pal.amber; border.width: 2
         Column {
@@ -1034,13 +1347,13 @@ Rectangle {
                    text: "The quick game needs Undergrowth Core 0.9.16 or newer, and the one installed doesn't answer.\n\nOpen Package Manager, search \"Undergrowth Core\" and press UPGRADE. This screen starts the game by itself once the new core is running." }
         }
     }
-
-    // ================================================================ no game / game over
     Rectangle {
-        visible: snap.mode === "none" || (view && !!view.outcome && !replay)
-        z: 9
+        visible: snap.mode === "none" || (!!view && !!view.outcome && !replay)
+        z: 13
         anchors.centerIn: parent; width: 620; height: 330; radius: 12
         color: rgba(pal.panel, 0.97); border.color: pal.green; border.width: 2
+        scale: visible ? 1 : 0.9
+        Behavior on scale { NumberAnimation { duration: 300; easing.type: Easing.OutBack } }
         Column {
             anchors.centerIn: parent; width: parent.width - 80; spacing: 16
             Text { anchors.horizontalCenter: parent.horizontalCenter; text: view && view.outcome ? (view.outcome.Accord ? "THE ACCORD" : "THE CONCORD HOLDS") : "A QUICK GAME"
@@ -1048,19 +1361,22 @@ Rectangle {
             Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; color: pal.text; font.family: mono; font.pixelSize: 13
                    textFormat: Text.PlainText
                    text: view && view.outcome ? outcomeText(view.outcome)
-                         : "Fourteen days. Nineteen districts under the Concord's four houses. You and six other communities build a parallel society: solve local issues, grow, push back. Free eight districts and hold them for two days, and the Accord is yours.\n\nNo clock: the day opens when you seal it." }
+                         : "Fourteen days. Nineteen districts under the Concord's four houses. You and six other communities build a parallel society: solve local issues, recruit, push back. Free eight districts and hold them for two days, and the Accord is yours.\n\nNo clock: the day opens when you seal it." }
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
                 width: 260; height: 54; radius: 8; color: ngMa.containsMouse ? rgba(pal.green, 0.3) : rgba(pal.green, 0.16); border.color: pal.green; border.width: 2
                 Text { anchors.centerIn: parent; text: view && view.outcome ? "PLAY AGAIN" : "START"; color: pal.green; font.family: mono; font.pixelSize: 18; font.bold: true; font.letterSpacing: 3 }
-                MouseArea { id: ngMa; anchors.fill: parent; hoverEnabled: true; onClicked: newGame() }
+                MouseArea { id: ngMa; anchors.fill: parent; hoverEnabled: true; onClicked: { newGame(); root.forceActiveFocus() } }
             }
         }
     }
     Rectangle {
-        visible: root.toast !== ""
-        z: 10
-        anchors.horizontalCenter: parent.horizontalCenter; y: 76; height: 34; width: tt.implicitWidth + 40; radius: 6
+        z: 14
+        anchors.horizontalCenter: parent.horizontalCenter; height: 34; width: tt.implicitWidth + 40; radius: 6
+        y: root.toast !== "" ? 76 : 30
+        opacity: root.toast !== "" ? 1 : 0
+        Behavior on y { NumberAnimation { duration: 250 } }
+        Behavior on opacity { NumberAnimation { duration: 250 } }
         color: "#000"; border.color: pal.amber
         Text { id: tt; anchors.centerIn: parent; text: root.toast; color: pal.amber; font.family: mono; font.pixelSize: 12; textFormat: Text.PlainText }
     }

@@ -37,16 +37,18 @@ Window {
             console.warn("args", JSON.stringify(args), ld.status); var g = ld.item
             if (!g) { console.log("no item"); Qt.quit(); return }
             var home = g.me ? g.me.home : 0
-            if (scene === "orders") { g.sel = home; g.action = "issue" }
-            else if (scene === "push") { g.sel = home; g.action = "push" }
-            else if (scene === "build") { g.sel = home; g.action = "build" }
-            else if (scene === "grow") { g.sel = g.view.regions[home].borders[0]; g.action = "grow" }
-            else if (scene === "playback") { g.seal() }
+            if (scene === "district") { g.sel = home }
+            else if (scene === "border") { g.sel = g.view.regions[home].borders[0] }
+            else if (scene === "far") { var far = -1; for (var i = 0; i < g.view.regions.length; i++) if (!g.view.regions[i].can_recruit) { far = i; break } g.sel = far }
+            else if (scene === "issuecard") { g.sel = home; var t = g.view.regions[home].tree; for (var j = 0; j < t.nodes.length; j++) if (t.nodes[j].status === "open") { g.issueKey = t.nodes[j].key; break } }
+            else if (scene === "tree") { g.sel = home; g.cardTab = "tree" }
+            else if (scene === "profile" || scene === "chronicle" || scene === "communities") { g.drawer = scene }
+            else if (scene === "sealarmed") { g.seal() }
+            else if (scene === "playback") { g.seal(); g.seal() }
             else if (scene === "legend") { g.legend = true }
-            else if (scene === "tree2") { g.sel = home; g.action = "issue"; var t = g.view.regions[home].tree; for (var i = 0; i < t.nodes.length; i++) if (t.nodes[i].tier === 3) { g.nodePick = t.nodes[i].key; break } }
             shot.start()
         }
     }
-    Timer { id: shot; interval: win.scene === "playback" ? 4800 : win.scene === "oldcore" ? 9000 : 900
+    Timer { id: shot; interval: win.scene === "playback" ? 4800 : win.scene === "oldcore" ? 9000 : 2600
             onTriggered: { console.warn("grab", args[args.length - 1]); var ok = win.contentItem.grabToImage(function (r) { console.warn("saved", r.saveToFile(args[args.length - 1])); Qt.quit() }); console.warn("grab ok", ok) } }
 }
