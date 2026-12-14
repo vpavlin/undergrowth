@@ -37,15 +37,17 @@ Window {
             console.warn("args", JSON.stringify(args), ld.status); var g = ld.item
             if (!g) { console.log("no item"); Qt.quit(); return }
             var home = g.me ? g.me.home : 0
-            if (scene === "district") { g.sel = home }
-            else if (scene === "border") { g.sel = g.view.regions[home].borders[0] }
-            else if (scene === "far") { var far = -1; for (var i = 0; i < g.view.regions.length; i++) if (!g.view.regions[i].can_recruit) { far = i; break } g.sel = far }
+            if (scene === "district") { g.openDistrict(home) }
+            else if (scene === "border") { var bi = -1, bs = g.view.regions[home].borders; for (var q = 0; q < bs.length; q++) if (!g.view.regions[bs[q]].present) { bi = bs[q]; break } g.openDistrict(bi >= 0 ? bi : bs[0]) }
+            else if (scene === "far") { var far = -1; for (var i = 0; i < g.view.regions.length; i++) if (!g.view.regions[i].can_recruit) { far = i; break } g.openDistrict(far) }
             else if (scene === "issuecard") { g.sel = home; var t = g.view.regions[home].tree; for (var j = 0; j < t.nodes.length; j++) if (t.nodes[j].status === "open") { g.issueKey = t.nodes[j].key; break } }
             else if (scene === "tree") { g.sel = home; g.cardTab = "tree" }
             else if (scene === "profile" || scene === "chronicle" || scene === "communities") { g.drawer = scene }
             else if (scene === "sealarmed") { g.seal() }
             else if (scene === "playback") { g.seal(); g.seal() }
             else if (scene === "legend") { g.legend = true }
+            else if (scene === "commons") { g.openDistrict(home); g.commonsKind = "Mesh" }
+            else if (scene === "push") { g.openDistrict(home); g.cardTab = "push" }
             shot.start()
         }
     }

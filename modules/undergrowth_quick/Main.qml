@@ -33,7 +33,8 @@ Rectangle {
     readonly property bool playing: snap.mode === "practice" && !!view && !view.outcome
     property int sel: -1               // the open district
     readonly property bool districtOpen: sel >= 0 && !replay && !!view
-    property string cardTab: "act"     // act | tree
+    property string cardTab: "issues"  // issues | recruit | push | build | tree
+    property string commonsKind: ""    // the commons card (Mesh / Ledger / Vault) in the open district
     property string issueKey: ""       // the big issue card (a tree node key in the open district)
     property string drawer: ""         // "" | profile | chronicle | communities
     property bool legend: false
@@ -314,11 +315,27 @@ Rectangle {
         return bd < hs * hs ? best : -1
     }
     function openDistrict(i) {
-        root.issueKey = ""; root.cardTab = "act"; root.drawer = ""
+        root.issueKey = ""; root.commonsKind = ""; root.drawer = ""
         root.sel = i
+        root.cardTab = defaultTab(region(i))
         root.forceActiveFocus()
     }
-    function closeAll() { root.issueKey = ""; root.sel = -1; root.drawer = ""; root.legend = false }
+    function defaultTab(r) { var w = reach(r); return w === "home" || w === "here" ? "issues" : w === "border" ? "recruit" : "push" }
+    function openIssue(rid, iss) {
+        if (sel !== rid) openDistrict(rid)
+        var nd = nodeOfIssue(region(rid), iss)
+        root.issueKey = nd ? nd.key : "#" + iss.id
+    }
+    function closeAll() { root.issueKey = ""; root.commonsKind = ""; root.sel = -1; root.drawer = ""; root.legend = false }
+    // one layer at a time: help, then a card, then the district
+    function closeTop() {
+        if (legend) legend = false
+        else if (commonsKind) commonsKind = ""
+        else if (issueKey) issueKey = ""
+        else if (drawer) drawer = ""
+        else if (replay) endReplay()
+        else sel = -1
+    }
 
     // ---------------------------------------------------------------- playback
     function eventOf(text) {
@@ -366,7 +383,7 @@ Rectangle {
     Keys.onPressed: function (ev) {
         if (ev.key === Qt.Key_Question || ev.key === Qt.Key_H) { legend = !legend; ev.accepted = true }
         else if (ev.key === Qt.Key_Escape) {
-            if (legend) legend = false; else if (issueKey) issueKey = ""; else if (drawer) drawer = ""; else if (replay) endReplay(); else sel = -1
+            closeTop()
             ev.accepted = true
         }
         else if (ev.key === Qt.Key_Space || ev.key === Qt.Key_Return) { if (replay) endReplay(); else seal(); ev.accepted = true }
@@ -682,12 +699,12 @@ Rectangle {
                 }
                 Text { anchors.horizontalCenter: parent.horizontalCenter; y: 76; color: parent.c ? (parent.c.built ? pal.cyan : pal.amber) : pal.dim; font.family: mono; font.pixelSize: 10
                        text: parent.c ? (parent.c.built ? modelData.k : modelData.k + " " + parent.c.pledges + "/" + parent.c.needed) : "+ " + modelData.k }
-                MouseArea { anchors.fill: parent; onClicked: { cardTab = "act"; actionFocus = "build"; root.forceActiveFocus() } }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { commonsKind = modelData.k; root.forceActiveFocus() } }
             }
         }
         // its open issues, around the middle; click for the big card
         Repeater {
-            model: dv.rr ? dv.rr.issues.length : 0
+            model: dv.rr && (dv.where === "home" || dv.where === "here") ? dv.rr.issues.length : 0
             Item {
                 readonly property var iss: dv.rr.issues[index]
                 readonly property int n: dv.rr.issues.length
@@ -708,7 +725,28 @@ Rectangle {
                             Text { anchors.centerIn: parent; text: parent.parent.t; color: "#000"; font.family: mono; font.pixelSize: 11; font.bold: true } }
                 Text { y: 55; width: parent.width; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; maximumLineCount: 2; elide: Text.ElideRight
                        text: parent.iss ? parent.iss.title : ""; color: pal.text; font.family: mono; font.pixelSize: 9; textFormat: Text.PlainText }
-                MouseArea { anchors.fill: parent; onClicked: { var nd = nodeOfIssue(dv.rr, parent.iss); issueKey = nd ? nd.key : "#" + parent.iss.id; root.forceActiveFocus() } }
+                MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { openIssue(dv.rr.id, parent.iss); root.forceActiveFocus() } }
+            }
+        }
+        // where you're not: say what you can do, big
+        Column {
+            visible: dv.where === "border" || dv.where === "far"
+            anchors.horizontalCenter: parent.horizontalCenter; y: dv.rad * 0.62; spacing: 10
+            Text { anchors.horizontalCenter: parent.horizontalCenter; text: dv.rr ? dv.rr.issues.length + " issues here — work on them once you're here" : ""; color: pal.dim; font.family: mono; font.pixelSize: 11 }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter; spacing: 12
+                Btn { visible: dv.where === "border"; label: "RECRUIT HERE ›"; tint: pal.green; on: cardTab === "recruit"; onClicked: cardTab = "recruit" }
+                Btn { label: "PUSH BACK ›"; tint: pal.magenta; on: cardTab === "push"; onClicked: cardTab = "push" }
+            }
+        }
+        // what the dots are
+        Column {
+            x: dv.rad * 1.38; y: dv.rad * 0.5; spacing: 4
+            Repeater {
+                model: dv.rr ? [{ c: pal.green, sq: false, t: "you" }, { c: "#e8ffe8", sq: false, t: "other communities" }, { c: houseCols[topHouse(dv.rr)], sq: true, t: "Concord patrols (" + houses[topHouse(dv.rr)] + ")" }] : []
+                Row { spacing: 6
+                    Rectangle { width: 8; height: 8; radius: modelData.sq ? 1 : 4; color: modelData.c; anchors.verticalCenter: parent.verticalCenter }
+                    Text { text: modelData.t; color: pal.dim; font.family: mono; font.pixelSize: 9 } }
             }
         }
         // what you can do here
@@ -743,7 +781,7 @@ Rectangle {
         z: 3; anchors.fill: parent; enabled: districtOpen && !issueKey
         onClicked: { sel = -1; root.forceActiveFocus() }
     }
-    property string actionFocus: ""
+
 
     // ================================================================ the district card (right)
     Rectangle {
@@ -789,29 +827,34 @@ Rectangle {
                         }
                     }
                 }
-                Row {
-                    spacing: 6
-                    Btn { label: "ACT"; tint: pal.green; on: cardTab === "act"; onClicked: cardTab = "act" }
-                    Btn { label: "THE TREE"; tint: pal.amber; on: cardTab === "tree"; onClicked: cardTab = "tree"; visible: !!(card.r && card.r.tree) }
+                Flow {
+                    width: parent.width; spacing: 6
+                    Btn { label: "ISSUES"; tint: pal.amber; on: cardTab === "issues"; visible: card.canWork; onClicked: cardTab = "issues" }
+                    Btn { label: "RECRUIT"; tint: pal.green; on: cardTab === "recruit"; visible: !!(card.r && card.r.can_recruit); onClicked: cardTab = "recruit" }
+                    Btn { label: "PUSH BACK"; tint: pal.magenta; on: cardTab === "push"; onClicked: cardTab = "push" }
+                    Btn { label: "BUILD"; tint: pal.violet; on: cardTab === "build"; visible: card.canWork; onClicked: cardTab = "build" }
+                    Btn { label: "TREE"; tint: pal.amber; on: cardTab === "tree"; visible: !!(card.r && card.r.tree); onClicked: cardTab = "tree" }
                 }
                 Rectangle { width: parent.width; height: 1; color: pal.faint }
 
                 // ---- ACT: every action you can take here, each with its slider
                 Column {
-                    visible: cardTab === "act"
+                    visible: cardTab !== "tree"
                     width: parent.width; spacing: 14
                     // issues
                     Column {
+                        visible: cardTab === "issues"
                         width: parent.width; spacing: 6
-                        Text { text: "WORK ON AN ISSUE" + (card.canWork ? "" : " — needs presence here"); color: card.canWork ? pal.amber : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; text: "Each solved issue cuts the Concord's grip here and gives everyone here something for good. Click one for the full story."; color: pal.dim; font.family: mono; font.pixelSize: 10 }
                         Repeater {
                             model: card.r ? card.r.issues.length : 0
                             Item {
                                 readonly property var iss: card.r.issues[index]
                                 width: cc.width; height: 46
                                 Icon { x: 0; y: 2; width: 30; height: 30; size: 9; name: issueIcon(card.r, parent.iss); color: pal.amber }
-                                Text { x: 36; y: 0; width: parent.width - 36; elide: Text.ElideRight; text: parent.iss.title; color: pal.text; font.family: mono; font.pixelSize: 11; font.bold: true; textFormat: Text.PlainText
-                                       MouseArea { anchors.fill: parent; onClicked: { var nd = nodeOfIssue(card.r, parent.parent.iss); issueKey = nd ? nd.key : "#" + parent.parent.iss.id } } }
+                                Text { x: 36; y: 0; width: parent.width - 36; elide: Text.ElideRight; text: parent.iss.title + "  ›"; color: pal.text; font.family: mono; font.pixelSize: 11; font.bold: true; textFormat: Text.PlainText }
+                                MouseArea { x: 0; y: 0; width: 118; height: 34; cursorShape: Qt.PointingHandCursor; onClicked: { openIssue(card.r.id, parent.iss); root.forceActiveFocus() } }
+                                MouseArea { x: 36; y: 0; width: parent.width - 36; height: 14; cursorShape: Qt.PointingHandCursor; onClicked: { openIssue(card.r.id, parent.iss); root.forceActiveFocus() } }
                                 Text { x: 36; y: 16; text: parent.iss.progress + "/" + parent.iss.required + (parent.iss.my_focus ? " ×2" : ""); color: pal.dim; font.family: mono; font.pixelSize: 9 }
                                 TurnSlider {
                                     x: 120; y: 14; width: cc.width - 120; color: pal.amber; enabled2: card.canWork
@@ -824,6 +867,7 @@ Rectangle {
                     }
                     // recruit
                     Column {
+                        visible: cardTab === "recruit"
                         width: parent.width; spacing: 4
                         Text { text: "RECRUIT PEOPLE"; color: card.r && card.r.can_recruit ? pal.green : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
                         Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
@@ -835,8 +879,9 @@ Rectangle {
                     }
                     // push back
                     Column {
+                        visible: cardTab === "push"
                         width: parent.width; spacing: 4
-                        Text { text: "PUSH BACK  · works anywhere"; color: pal.magenta; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                        Text { width: parent.width; wrapMode: Text.WordWrap; text: "Direct action against one house's grip here — protests, strikes, refusing to pay. Works anywhere, even where you have no one. Raises your exposure."; color: pal.dim; font.family: mono; font.pixelSize: 10 }
                         Repeater {
                             model: card.r ? 4 : 0
                             Item {
@@ -851,6 +896,7 @@ Rectangle {
                     // build
                     Column {
                         id: buildCol
+                        visible: cardTab === "build"
                         width: parent.width; spacing: 6
                         Text { text: "BUILD COMMONS" + (card.canWork ? "" : " — needs presence here"); color: card.canWork ? pal.violet : pal.dim; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
                         Text { visible: !!card.r; width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
@@ -871,15 +917,15 @@ Rectangle {
                                            text: modelData.k + (parent.c ? (parent.c.built ? " ✓" : " " + parent.c.pledges + "/" + parent.c.needed) : "") }
                                     Text { x: 4; y: 58; width: parent.width - 8; horizontalAlignment: Text.AlignHCenter; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 8; text: modelData.t }
                                     Text { anchors.horizontalCenter: parent.horizontalCenter; y: 80; visible: !(parent.c && parent.c.built) && card.canWork
-                                           text: parent.planned ? "PLEDGED ✓" : "PLEDGE ›"; color: pal.violet; font.family: mono; font.pixelSize: 9; font.bold: true }
-                                    MouseArea { anchors.fill: parent; enabled: card.canWork && !(parent.c && parent.c.built); onClicked: { toggleBuild(card.r.id, modelData.k); root.forceActiveFocus() } }
+                                           text: parent.planned ? "PLEDGED ✓" : "MORE ›"; color: pal.violet; font.family: mono; font.pixelSize: 9; font.bold: true }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { commonsKind = modelData.k; root.forceActiveFocus() } }
                                 }
                             }
                         }
                     }
                     // tend
                     Column {
-                        visible: hasServices(card.r)
+                        visible: cardTab === "issues" && hasServices(card.r)
                         width: parent.width; spacing: 4
                         readonly property var tend: card.r && card.r.tree ? card.r.tree.tend : null
                         Text { text: "TEND THE SERVICES"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
@@ -969,7 +1015,7 @@ Rectangle {
     // ================================================================ the big issue card
     Rectangle {
         id: icard
-        z: 9
+        z: 11.5
         readonly property var r: dv.rr
         readonly property var n: issueKey && issueKey.charAt(0) !== "#" ? nodeByKey(r, issueKey) : null
         readonly property var iss: {
@@ -1048,6 +1094,70 @@ Rectangle {
             if (!n || !r || !r.tree) return out
             for (var i = 0; i < r.tree.nodes.length; i++) if ((r.tree.nodes[i].requires_keys || []).indexOf(n.key) >= 0) out.push(r.tree.nodes[i].title)
             return out
+        }
+    }
+
+    // ================================================================ one layer at a time
+    // While the help or a card is open, a click anywhere else closes just that.
+    MouseArea {
+        z: 11
+        anchors.fill: parent
+        enabled: legend || issueKey !== "" || commonsKind !== ""
+        visible: enabled
+        onClicked: { closeTop(); root.forceActiveFocus() }
+        Rectangle { anchors.fill: parent; color: "#000000"; opacity: parent.enabled ? 0.45 : 0; Behavior on opacity { NumberAnimation { duration: 200 } } }
+    }
+
+    // ================================================================ the commons card
+    Rectangle {
+        id: ccard
+        z: 11.5
+        readonly property var r: dv.rr
+        readonly property var c: commonsOf(r, commonsKind)
+        readonly property bool canWork: reach(r) === "home" || reach(r) === "here"
+        readonly property bool planned: r && commonsKind ? findOrder("BuildCommons", { region: r.id, kind: commonsKind }) >= 0 : false
+        readonly property var info: ({
+            Mesh: { i: "mesh", h: "the Watch", t: "Antennas on the roofs: the street talks without the Concord's wires.", d: "Lowers your exposure here and halves the Watch's reach: fewer raids for everyone here." },
+            Ledger: { i: "ledger", h: "the Creditor House", t: "A ledger the neighbourhood keeps itself.", d: "Credit kept here can't be frozen by the Creditor House; trade gets better." },
+            Vault: { i: "vault", h: "the Ministry", t: "A hidden archive under the old mill.", d: "Knowledge kept here is safe from the Ministry." } })
+        readonly property var it: commonsKind ? info[commonsKind] : null
+        visible: opacity > 0.01
+        opacity: commonsKind !== "" && districtOpen ? 1 : 0
+        scale: commonsKind !== "" && districtOpen ? 1 : 0.85
+        Behavior on opacity { NumberAnimation { duration: 220 } }
+        Behavior on scale { NumberAnimation { duration: 260; easing.type: Easing.OutBack } }
+        x: dv.cx - width / 2; y: Math.max(mapTop + 10, dv.cy - height / 2); width: Math.min(540, dv.areaW - 40); height: ccol.height + 40; radius: 12
+        color: rgba(pal.panel, 0.98); border.color: pal.cyan; border.width: 2
+        MouseArea { anchors.fill: parent; onClicked: root.forceActiveFocus() }
+        Text { anchors.right: parent.right; anchors.rightMargin: 16; y: 10; text: "×"; color: pal.dim; font.pixelSize: 24
+               MouseArea { anchors.fill: parent; anchors.margins: -8; onClicked: { commonsKind = ""; root.forceActiveFocus() } } }
+        Column {
+            id: ccol
+            x: 24; y: 20; width: parent.width - 48; spacing: 10
+            Row {
+                spacing: 16
+                Rectangle { width: 84; height: 84; radius: 12; color: "#000"; border.color: pal.cyan; border.width: ccard.c && ccard.c.built ? 3 : 1
+                    Icon { anchors.fill: parent; size: 22; name: ccard.it ? ccard.it.i : "build"; color: pal.cyan } }
+                Column { anchors.verticalCenter: parent.verticalCenter; spacing: 4
+                    Text { text: commonsKind.toUpperCase(); color: pal.text; font.family: mono; font.pixelSize: 20; font.bold: true; font.letterSpacing: 2 }
+                    Text { color: ccard.c && ccard.c.built ? pal.green : pal.amber; font.family: mono; font.pixelSize: 11
+                           text: !ccard.c ? "not started here" : ccard.c.built ? "BUILT — serving everyone here" : "being built: " + ccard.c.pledges + " of " + ccard.c.needed + " pledges" } }
+            }
+            Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.text; font.family: mono; font.pixelSize: 12; text: ccard.it ? ccard.it.t : "" }
+            Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.green; font.family: mono; font.pixelSize: 11; text: ccard.it ? "→ " + ccard.it.d : "" }
+            Rectangle { width: parent.width; height: 1; color: pal.faint }
+            Text { width: parent.width; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 11
+                   text: ccard.r ? "How it's built: communities here pledge 2 turns plus " + ccard.r.pledge_cost.supplies + " supplies, " + ccard.r.pledge_cost.credit + " credit and " + ccard.r.pledge_cost.knowledge + " knowledge each. When enough pledges are in, it stands. Some issues in the tree need it." : "" }
+            Item {
+                width: parent.width; height: 40
+                visible: !(ccard.c && ccard.c.built)
+                Text { anchors.verticalCenter: parent.verticalCenter; width: parent.width - 170; wrapMode: Text.WordWrap; font.family: mono; font.pixelSize: 11
+                       color: ccard.canWork ? pal.dim : pal.red
+                       text: ccard.canWork ? (ccard.planned ? "Your pledge is in today's orders." : "Pledge today?") : "You need presence here to pledge." }
+                Btn { anchors.right: parent.right; anchors.verticalCenter: parent.verticalCenter; visible: ccard.canWork
+                      label: ccard.planned ? "PLEDGED ✓ (undo)" : "PLEDGE · 2 turns"; tint: pal.violet; on: ccard.planned
+                      onClicked: toggleBuild(ccard.r.id, commonsKind) }
+            }
         }
     }
 
@@ -1131,8 +1241,19 @@ Rectangle {
                 }
             }
         }
+        // PRODUCE: not tied to a district, always here
+        Column {
+            x: 340; y: 14; spacing: 4
+            Row { spacing: 6
+                Icon { width: 20; height: 20; size: 7; name: "produce"; color: pal.cyan }
+                Text { anchors.verticalCenter: parent.verticalCenter; text: "PRODUCE"; color: pal.cyan; font.family: mono; font.pixelSize: 11; font.bold: true; font.letterSpacing: 1 }
+                Text { anchors.verticalCenter: parent.verticalCenter; color: pal.dim; font.family: mono; font.pixelSize: 9
+                       text: me ? "+" + me.yield.supplies + " food +" + me.yield.credit + " cr +" + me.yield.knowledge + " kn /turn · " + me.days_food + "d food" : "" } }
+            TurnSlider { width: 250; color: pal.cyan; value: turnsOf("Produce", {}); max: me ? me.turns : 0; limit: maxFor("Produce", {})
+                         onMoved: function (v) { setTurns("Produce", {}, v) } }
+        }
         Flickable {
-            x: 340; y: 0; height: 100; width: parent.width - 340 - 300; clip: true
+            x: 620; y: 0; height: 100; width: parent.width - 620 - 300; clip: true
             contentWidth: chips.width; flickableDirection: Flickable.HorizontalFlick
             Row {
                 id: chips
@@ -1150,10 +1271,12 @@ Rectangle {
                         Text { x: parent.width - 18; y: 4; text: "×"; color: pal.dim; font.pixelSize: 15
                                MouseArea { anchors.fill: parent; anchors.margins: -6; onClicked: { removeOrder(index); root.forceActiveFocus() } } }
                         MouseArea { x: 0; width: parent.width - 24; height: parent.height
-                                    onClicked: { var b = modelData[kindOf(modelData)]; if (b.region !== undefined) openDistrict(b.region); else drawer = "profile" } }
+                                    onClicked: { var k = kindOf(modelData), b = modelData[k]
+                                                 if (k === "TackleIssue") { var iss = issueOf(b.region, b.issue); if (iss) openIssue(b.region, iss) }
+                                                 else if (b.region !== undefined) openDistrict(b.region); else drawer = "profile"; root.forceActiveFocus() } }
                     }
                 }
-                Text { visible: plan.length === 0; y: 16; text: "Click a district to act there · YOU for production"; color: pal.dim; font.family: mono; font.pixelSize: 13 }
+                Text { visible: plan.length === 0; y: 16; text: "Click a district to act there"; color: pal.dim; font.family: mono; font.pixelSize: 13 }
             }
         }
         Rectangle {
@@ -1327,7 +1450,7 @@ Rectangle {
                 Item { width: 1; height: 6 }
                 Text { text: "IN A DISTRICT"; color: pal.amber; font.family: mono; font.pixelSize: 11; font.letterSpacing: 1 }
                 Text { width: 470; wrapMode: Text.WordWrap; color: pal.dim; font.family: mono; font.pixelSize: 10
-                       text: "Glowing dots are people (yours green); squares are the Concord's patrols — fewer as the grip weakens. The three plots are Mesh, Ledger and Vault: lit when built, a turning amber arc while pledges come in. The circles in the middle are its open issues: click one.\n\nIn THE TREE, lines lead from an issue to what it opens; s = a service that needs the district tended." }
+                       text: "Glowing dots are people (yours green, others in their colours); squares are the Concord's patrols, in the colour of the house holding the district — fewer as its grip weakens. The three plots are Mesh, Ledger and Vault: lit when built, a turning amber arc while pledges come in; click one. The circles in the middle are its open issues (where you're present): click one.\n\nIn THE TREE, lines lead from an issue to what it opens; s = a service that needs the district tended." }
             }
         }
         Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 12
