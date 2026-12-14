@@ -648,7 +648,7 @@ Rectangle {
                                         var from = nodeByKey(card.r, rk[j]); if (!from) continue
                                         var hot = from.key === picked || to.key === picked
                                         if ((pass === 0) === hot) continue      // hot lines drawn last, on top
-                                        var a = tg.pos(from), b = tg.pos(to), off = ((e++ % 3) - 1) * 3
+                                        var a = tg.pos(from), b = tg.pos(to), off = 0   // shared stretches merge into one track
                                         g.beginPath(); g.moveTo(a.x, a.y + 24)
                                         var y1 = tg.channel(a.row) + off
                                         g.lineTo(a.x, y1)
